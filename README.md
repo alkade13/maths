@@ -2,9 +2,9 @@
 
 some results I obtained using some of the current frontier models (gpt-6.2 astra, gemini 4 neon and opus 5.5). It was found that:
 
-Double-star-free split graphs are DOM-bounded
+double-star-free split graphs are DOM-bounded
 
-Distance-hereditary graphs are DOM-bounded
+distance-hereditary graphs are DOM-bounded
 
 Eric Angelini's greedy sequences A365768 and A365769 never get stuck and contain every prime exactly once.
 
