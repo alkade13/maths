@@ -1,6 +1,6 @@
 # maths
 
-some maths results I obtained using some of the current frontier models (gpt-6.2 astra, gemini 4 neon and opus 5.5). It was found that:
+some results I obtained using some of the current frontier models (gpt-6.2 astra, gemini 4 neon and opus 5.5). It was found that:
 
 Double-star-free split graphs are DOM-bounded
 Distance-hereditary graphs are DOM-bounded
