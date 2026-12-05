@@ -107,13 +107,24 @@ T = {0,105,158,210,262,316,498,524,527,838,1054,1414,1584,2330}: a (4,5)-set wit
 
 For comparison, the form 18τ ≤ 5n+3m (Henning–Yeo's form with 17 replaced by 18) would also give 5/9, but T violates it.
 
-> **Conjecture B′ (purely combinatorial, stronger).** Let H be a linear 3-graph with e(S) ≤ |S|−2 for all S ⊆ V(H), and
-> with no sub-configuration isomorphic to AG(2,3)−2. Then 9τ(H) ≤ 3n + m.
+> **Conjecture B′ (purely combinatorial).** Let F be the 20 certified configurations in `data/forbidden_configs.txt`.
+> Let H be a linear 3-graph with e(S) ≤ |S|−2 for all S ⊆ V(H) and no sub-configuration isomorphic to a member of F.
+> Then 9τ(H) ≤ 3n + m.
 
-B′ implies B, and hence c = 5/9. AG(2,3)−2 itself has surplus 9τ−3n−m = +1, and the abstract 6/11 structure gets its
-growing surplus from AG(2,3)−2 copies. No AG-free violator is known: none on ≤ 11 vertices (exhaustive), and none from the
-AG-free and forbidden-configuration-free periodic searches so far. A weaker but still combinatorial variant forbids all
-20 configurations in `data/forbidden_configs.txt`.
+B′ implies B, and hence c = 5/9: an AP hypergraph containing a certified configuration would force a forbidden relation.
+
+**Forbidding AG(2,3)−2 alone is not enough.** A controlled comparison at p = 11 (k = 2), with two 15-minute runs each,
+gave these counts of 6/11 hits:
+
+| search | 6/11 hits |
+|---|---|
+| unrestricted | 3 and 2 |
+| AG(2,3)−2-free | 1 and 1 |
+
+The three distinct AG-free 6/11 structures are sparse and linear on 7-period truncations. Each contains the n = 8
+configuration "two 3-stars on the same six points" (`analyze_struct.py`), and none is realizable. Each 6/11 structure has
+surplus 9τ−3n−m growing by +1 per period, so it violates the inequality on large truncations. The class therefore needs
+at least AG(2,3)−2 and the crossing 3-stars forbidden. See §3e for the run with the n ≤ 10 configurations forbidden.
 
 ### 3d. Upper-bound searches (no improvement on 5/9)
 
@@ -137,9 +148,16 @@ These are heuristic searches; they are evidence, not proofs.
 ## 5. Suggested next steps
 
 1. **Attack Conjecture B′ (or B) by minimal-counterexample/discharging**, using the 20 certified forbidden
-   configurations. Two reductions are immediate:
-   * vertices of degree ≥ 6 are reducible (τ(H) ≤ τ(H−v)+1 gives 9τ ≤ 3n+m+6−d);
-   * isolated vertices are reducible.
+   configurations. The class is closed under deleting vertices and edges, and n, m, τ are additive over components. So a
+   minimal counterexample H is connected and has no isolated vertex. Two more reductions follow:
+   * *Vertex reduction.* For a vertex a, let d = d(a), and let i = i(a) be the number of degree-1 vertices whose edge
+     contains a. Deleting a and those vertices gives τ(H) ≤ τ(H″)+1, hence 9τ ≤ 3n + m + 6 − 3i − d. So in a minimal
+     counterexample **d(a) + 3·i(a) ≤ 5 for every vertex**. Consequences:
+     * Δ ≤ 5;
+     * no edge contains two degree-1 vertices;
+     * an edge containing a degree-1 vertex has both other vertices of degree ≤ 2.
+   * Sparsity gives average degree < 3. The real work is in degree-2/3 configurations; that is where the forbidden
+     configurations, and AG(2,3)−2-freeness, have to enter.
 2. **Push the exhaustive check to n = 16** with a fast C enumerator (canonical augmentation), targeting only hypergraphs
    with τ ≥ ⌈(3n+m+1)/9⌉. n = 16 is the first size where B goes beyond Ma–Tang.
 3. **Verify the literature**: the exact hypotheses of Henning–Yeo's 17τ ≤ 5n+3m (AG(2,3)−2-free as components or as
