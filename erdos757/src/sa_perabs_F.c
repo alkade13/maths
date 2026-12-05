@@ -65,7 +65,7 @@ static int has_forbidden(){
 static int valid(const Per*P){
   for(int v=0;v<p;v++){ for(int t=0;t<2;t++) if(!P->el[v][t] && P->eu[v][t]==v) return 0; if(P->el[v][0]==P->el[v][1] && P->eu[v][0]==P->eu[v][1]) return 0; }
   int R[PMAX]; int k=per_interface(P,R); if(k<2||k>kmax) return 0;
-  build_trunc(P,Lc); if(!linear_ok()) return 0; if(forbid_ag && has_forbidden()) return 0; if(!sparse_ok()) return 0; return 1;
+  build_trunc(P,Lc); if(!linear_ok()) return 0; if(!sparse_ok()) return 0; if(forbid_ag){ build_trunc(P,3); if(has_forbidden()) return 0; } return 1;
 }
 static double Mbuf[(1<<KMAX)*(1<<KMAX)];
 static double energy(const Per*P,double*hard,int*kk){ int R[PMAX]; int k=per_interface(P,R); *kk=k; int N=per_transfer(P,k,R,Mbuf); *hard=karp_mcm(N,Mbuf); return soft_mcm(N,Mbuf,6.0)/p; }

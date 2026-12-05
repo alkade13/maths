@@ -83,7 +83,14 @@ Combining all exact small examples gives the strongest linear inequality consist
 
 This would give **c = 5/9**. Evidence so far:
 
-* Every realizable minimum of α found by search equals ⌈(5n+2)/9⌉: n = 7..14, 16, 18, 20 give α = 5,5,6,6,7,7,8,8,10,11,12.
+* **Exhaustive for n ≤ 11** (`conjB_exhaustive.py`). Every 3-AP hypergraph of a (4,5)-set is linear and hereditarily
+  sparse, so it appears among the enumerated types: 1, 2, 2, 3, 6, 12, 26, 107, 686, 7853 types for n = 2..11. No
+  *realizable* type violates 9τ ≤ 3n+m. The only *abstract* violator is AG(2,3)−2, which is non-realizable. The exact
+  values are α_min(n) = 2,2,3,4,4,5,5,6,6,7 for n = 2..11, equal to ⌈(5n+2)/9⌉ except n = 5. Caveat: for n ≤ 15 the integer
+  bound ⌈(5n+2)/9⌉ coincides with the Ma–Tang bound ⌈(9n+6)/17⌉. **The first sizes where Conjecture B says more are
+  n = 16, 18, 20, 22** (α ≥ 10, 11, 12, 13 versus 9, 10, 11, 12).
+* Annealing upper bounds on α_min(n) for n = 12, 13, 14, 16, 18, 20 are 7, 8, 8, 10, 11, 12. All equal ⌈(5n+2)/9⌉, including
+  the informative cases n = 16, 18, 20. Repeated searches for a 16-point set with α = 9 have found none.
 * The bound is attained with equality by the 14-point set below, and is sharp for S_K.
 * It holds with slack on S_K (slack 6). It fails on AG(2,3)−2, which is non-realizable.
 
