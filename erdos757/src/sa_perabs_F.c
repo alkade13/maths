@@ -40,7 +40,7 @@ static int has_ag(){
     } }
   return 0; }
 
-static int pmap[16], hused[VMAX]; static int pinc_n[VMAX]; static int pinc[VMAX][24];
+static int pdeg[16], hdeg[VMAX]; static int pmap[16], hused[VMAX]; static int pinc_n[VMAX]; static int pinc[VMAX][24];
 static int pat_rec(int pi,int k){
   if(k==PATM[pi]) return 1;
   const int*pe=PATE[pi][k];
@@ -52,7 +52,7 @@ static int pat_rec(int pi,int k){
     for(int s=0;s<6;s++){ int ok=1, newly[3], nn=0;
       for(int t=0;t<3&&ok;t++){ int pv=pe[t], hv=H[perm[s][t]];
         if(pmap[pv]>=0){ if(pmap[pv]!=hv) ok=0; }
-        else { if(hused[hv]) ok=0; else { pmap[pv]=hv; hused[hv]=1; newly[nn++]=pv; } } }
+        else { if(hused[hv] || hdeg[hv]<pdeg[pv]) ok=0; else { pmap[pv]=hv; hused[hv]=1; newly[nn++]=pv; } } }
       if(ok && pat_rec(pi,k+1)) { for(int t=0;t<nn;t++){ hused[pmap[newly[t]]]=0; pmap[newly[t]]=-1; } return 1; }
       for(int t=0;t<nn;t++){ hused[pmap[newly[t]]]=0; pmap[newly[t]]=-1; }
     } }
@@ -60,7 +60,8 @@ static int pat_rec(int pi,int k){
 static int has_forbidden(){
   for(int v=0;v<nv;v++){ pinc_n[v]=0; hused[v]=0; }
   for(int e=0;e<ne;e++) for(int t=0;t<3;t++){ int v=EV[e][t]; if(pinc_n[v]<24) pinc[v][pinc_n[v]++]=e; }
-  for(int pi=0;pi<NPAT;pi++){ for(int i=0;i<16;i++) pmap[i]=-1; if(pat_rec(pi,0)) return 1; }
+  for(int v=0;v<nv;v++) hdeg[v]=pinc_n[v];
+  for(int pi=0;pi<NPAT;pi++){ for(int i=0;i<16;i++){ pmap[i]=-1; pdeg[i]=0; } for(int k=0;k<PATM[pi];k++) for(int t=0;t<3;t++) pdeg[PATE[pi][k][t]]++; if(pat_rec(pi,0)) return 1; }
   return 0; }
 static int valid(const Per*P){
   for(int v=0;v<p;v++){ for(int t=0;t<2;t++) if(!P->el[v][t] && P->eu[v][t]==v) return 0; if(P->el[v][0]==P->el[v][1] && P->eu[v][0]==P->eu[v][1]) return 0; }
