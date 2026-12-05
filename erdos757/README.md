@@ -145,6 +145,23 @@ at least AG(2,3)−2 and the crossing 3-stars forbidden. See §3e for the run wi
 
 These are heuristic searches; they are evidence, not proofs.
 
+## 4. Search tools (`src/`, C, mod 2^61−1)
+
+* `sa_gen`: annealing over finite (4,5)-structures (free vertices allowed), minimizing α.
+* `sa_conjB`: the same with greedy edge removal; maximizes 9τ−3n−m (Conjecture B counterexample search).
+* `sa_gadget`, `sa_absgad`: 2-point-glued gadget chains (realizable or abstract), scored by the exact 4×4 transfer matrix
+  max-cycle-mean.
+* `sa_perabs`, `sa_perabs_ag`, `sa_perabs_F`: abstract periodic structures with interface size k (2^k-state transfer
+  matrix, Karp max-cycle-mean). Optionally forbids AG(2,3)−2 or all certified configurations.
+* `sa_perreal`, `sa_perpen`: realizable periodic structures (generic interface values, level-by-level solve mod p). The
+  second moves through non-realizable states with a penalty and reports only certified realizable ones; it can be seeded.
+
+Python: `verify45.py` (exact checks), `periodic_tools.py`, `struct_tools.py`, `forced.py`, `enum_configs.py`,
+`certify_forbidden.py`, `certify_file.py`, `conjB_exhaustive.py`, `minimal_nonreal_11.py`, `extend_T.py`, `ag23.py`,
+`independent_check.py`, `src/mis_file.c` (exact α of an edge list).
+
+Build: `cd src && for f in sa_*.c mis_file.c; do gcc -O2 -march=native -o ${f%.c} $f -lm; done`.
+
 ## 5. Suggested next steps
 
 1. **Attack Conjecture B′ (or B) by minimal-counterexample/discharging**, using the 20 certified forbidden
@@ -162,20 +179,3 @@ These are heuristic searches; they are evidence, not proofs.
    with τ ≥ ⌈(3n+m+1)/9⌉. n = 16 is the first size where B goes beyond Ma–Tang.
 3. **Verify the literature**: the exact hypotheses of Henning–Yeo's 17τ ≤ 5n+3m (AG(2,3)−2-free as components or as
    sub-hypergraphs?), and whether Ma–Tang's 14-point set is T.
-
-## 4. Search tools (`src/`, C, mod 2^61−1)
-
-* `sa_gen`: annealing over finite (4,5)-structures (free vertices allowed), minimizing α.
-* `sa_conjB`: the same with greedy edge removal; maximizes 9τ−3n−m (Conjecture B counterexample search).
-* `sa_gadget`, `sa_absgad`: 2-point-glued gadget chains (realizable or abstract), scored by the exact 4×4 transfer matrix
-  max-cycle-mean.
-* `sa_perabs`, `sa_perabs_ag`, `sa_perabs_F`: abstract periodic structures with interface size k (2^k-state transfer
-  matrix, Karp max-cycle-mean). Optionally forbids AG(2,3)−2 or all certified configurations.
-* `sa_perreal`, `sa_perpen`: realizable periodic structures (generic interface values, level-by-level solve mod p). The
-  second moves through non-realizable states with a penalty and reports only certified realizable ones; it can be seeded.
-
-Python: `verify45.py` (exact checks), `periodic_tools.py`, `struct_tools.py`, `forced.py`, `enum_configs.py`,
-`certify_forbidden.py`, `certify_file.py`, `conjB_exhaustive.py`, `minimal_nonreal_11.py`, `extend_T.py`, `ag23.py`,
-`independent_check.py`, `src/mis_file.c` (exact α of an edge list).
-
-Build: `cd src && for f in sa_*.c mis_file.c; do gcc -O2 -march=native -o ${f%.c} $f -lm; done`.
