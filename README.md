@@ -9,3 +9,5 @@ distance-hereditary graphs are DOM-bounded
 Eric Angelini's greedy sequences A365768 and A365769 never get stuck and contain every prime exactly once.
 
 for α ≥ 4, the Fibonacci–Stirling sums B_k have least eventual period 2^(α−3) modulo both 2^α and 3·2^α
+
+Zhi-Wei Sun's conjecture 2.4(ii) is false: −16, and −ℓ⁴ for every prime ℓ, is never the largest negative primitive root modulo any prime
