@@ -1,0 +1,107 @@
+# Erdős Problem #757: (4,5)-sets and Sidon subsets (working notes, Dec 2026)
+
+**Problem.** A finite set A ⊂ ℝ is a *(4,5)-set* if every 4 of its points span at least 5 distinct distances.
+Find the largest c such that every finite (4,5)-set A contains a Sidon subset of size ≥ c|A|.
+
+**Bounds as given in the handoff:** 9/17 ≤ c ≤ 5/9. The lower bound is attributed to Ma–Tang (arXiv:2602.23282, via a Henning–Yeo
+transversal bound). The upper bound is attributed to an Oct 2026 reader submission (self-similar chain built from the
+11-point set O). *I could not fetch erdosproblems.com or arXiv from this environment, so the literature attributions and
+the exact hypotheses of the Henning–Yeo bound are **unverified** here.* Everything below was checked computationally in this repo.
+
+## 1. Basic reductions (checked)
+
+All distance coincidences inside a 4-set a<b<c<d are equalities of differences. Two differences that share a point give
+a 3-AP. Two differences on disjoint pairs give an additive quadruple a+d=b+c, and a quadruple always produces *two*
+coincidences. Hence:
+
+* A is a (4,5)-set ⇔ the points are distinct, **all pair sums x_i+x_j (i<j) are distinct**, and the 3-AP hypergraph H(A) is
+  **linear** (no two 3-APs share 2 points). (`verify45.is45_fast`; cross-checked against brute force.)
+* In a (4,5)-set, Sidon ⇔ 3-AP-free. So the largest Sidon subset size is α(H(A)), the independence number of H(A).
+* Midpoints of 3-APs are pairwise distinct, and min A and max A are never midpoints. So e(H[S]) ≤ |S|−2 for every S ⊆ A
+  (*hereditary sparsity*).
+* Every combinatorial type is generically realizable or not at all. Consider the solution space of the equations
+  2x_b = x_a + x_c; a generic point of it satisfies exactly the implied relations. This turns realizability into exact
+  linear algebra. Mod-p arithmetic gives **rigorous positive certificates**: a nonzero determinant mod p means every
+  rational coincidence would also show up mod p.
+
+## 2. The 5/9 construction (verified exactly)
+
+O = {0,49,75,83,98,101,117,119,121,159,269}, φ(x) = 101 + 18x/269, S_K = ⋃_{j<K} φ^j(O).
+
+* O is a (4,5)-set with exactly the 9 listed 3-APs, and α(O) = 7. This was confirmed by brute force over subsets in
+  `independent_check.py`.
+* S_2, S_3, S_4 (20, 29, 38 points) are (4,5)-sets with α = 12, 17, 22, so α(S_K) = 5K+2. The mod-p check holds up to K=12,
+  in both orientations of φ.
+* The transfer matrix is M[s,t] = 5 − [s≠00] + [t≠00], exactly as in the handoff. Its max cycle mean is 5 per 9 points,
+  so α/n → 5/9.
+
+## 3. New findings in this session
+
+### 3a. Pure hypergraph properties cannot prove c ≥ 5/9
+
+An abstract periodic search over linear, hereditarily (|S|−2)-sparse 3-graphs found a 2-point-glued periodic structure
+with independence ratio **6/11 < 5/9**. Its period is 11 vertices, and sparsity and linearity were verified on
+truncations of 3–6 periods:
+
+```
+0:^5,.9 1:.5,.4 2:.6,.0 3:.0,^1 4:.8,.3 5:.7,.8 6:.9,.8 7:.10,.6 8:.10,.0 9:.2,.7 10:.2,.3
+```
+
+Notation: vertex v of each level is the midpoint of the listed pair; `^u` is vertex u of the previous level, `.u` is the
+same level. This structure is **not realizable**: x6 = x8 = x9 is forced. A minimal forcing set (`forced.py`) is exactly
+a copy of AG(2,3) minus two points. So any proof of c ≥ 5/9 (or even c > 6/11) **must use real-line realizability**, not
+just linearity and sparsity.
+
+### 3b. Forbidden configurations, rigorously certified
+
+`enum_configs.py` enumerates all linear, hereditarily sparse 3-graphs on ≤ 10 vertices up to isomorphism: 1, 2, 2, 3, 6,
+12, 26, 107, 686 for n = 2..10. It then tests realizability for every midpoint orientation. `certify_forbidden.py` turns
+each negative answer into an **exact certificate**: for every orientation with distinct midpoints, it gives a forbidden
+relation (a coincidence, an additive quadruple, or two 3-APs in a 4-set) lying in the ℚ-row-space of the 3-AP equations.
+
+The **minimal** configurations (on ≤ 10 vertices) that never occur in the 3-AP hypergraph of a (4,5)-set:
+
+| n | m | description | edges |
+|---|---|---|---|
+| 7 | 5 | AG(2,3) minus 2 points | (0,1,4) (0,2,5) (1,3,5) (0,3,6) (2,4,6) |
+| 8 | 6 | two 3-stars on the same 6 points, pairings forming a 6-cycle | (0,1,6) (2,3,6) (4,5,6) (0,2,7) (1,4,7) (3,5,7) |
+| 9 | 7 | degrees 3⁶1³ | (0,1,6) (2,3,6) (0,2,7) (1,4,7) (0,5,8) (1,2,8) (6,7,8) |
+| 9 | 6 | 3×3 grid (rows + columns), not tight | (0,1,6) (2,3,6) (0,4,7) (2,5,7) (1,5,8) (3,4,8) |
+| 10 | 8 | two Pasch configurations sharing a pair (each Pasch alone *is* realizable) | (0,1,8) (2,3,8) (4,5,8) (6,7,8) (0,2,9) (1,3,9) (4,6,9) (5,7,9) |
+| 10 | 8 | degrees 4,3⁵,2,1³ | (0,1,7) (2,3,7) (0,2,8) (1,3,8) (4,7,8) (0,3,9) (1,5,9) (6,7,9) |
+| 10 | 8 | degrees 3⁴2⁶ (a) | (0,1,6) (0,2,7) (1,3,7) (0,3,8) (2,4,8) (5,6,8) (2,6,9) (4,5,9) |
+| 10 | 8 | degrees 3⁴2⁶ (b) | (0,1,6) (0,2,7) (1,3,7) (0,4,8) (2,3,8) (5,6,8) (2,6,9) (4,5,9) |
+| 10 | 7 | degrees 3,2⁹ | (0,1,6) (0,2,7) (1,3,7) (0,4,8) (2,5,8) (3,5,9) (4,6,9) |
+
+Up to n = 7 only AG(2,3)−2 is excluded. The Pasch configuration and the Fano plane minus two lines are realizable.
+
+### 3c. A sharp conjecture that would settle the problem
+
+Combining all exact small examples gives the strongest linear inequality consistent with the data:
+
+> **Conjecture B.** For every (4,5)-set, 9·τ(H) ≤ 3n + m, where τ = n − α. Equivalently α ≥ (5n+2)/9, since m ≤ n−2.
+
+This would give **c = 5/9**. Evidence so far:
+
+* Every realizable minimum of α found by search equals ⌈(5n+2)/9⌉: n = 7..14, 16, 18, 20 give α = 5,5,6,6,7,7,8,8,10,11,12.
+* The bound is attained with equality by the 14-point set below, and is sharp for S_K.
+* It holds with slack on S_K (slack 6). It fails on AG(2,3)−2, which is non-realizable.
+
+T = {0,105,158,210,262,316,498,524,527,838,1054,1414,1584,2330}: a (4,5)-set with 12 3-APs, α = 8 (ratio 4/7), and
+9τ = 3n + m exactly.
+
+For comparison, the form 18τ ≤ 5n+3m (Henning–Yeo's form with 17 replaced by 18) would also give 5/9, but T violates it.
+
+## 4. Search tools (`src/`, C, mod 2^61−1)
+
+* `sa_gen`: annealing over finite (4,5)-structures (free vertices allowed), minimizing α.
+* `sa_conjB`: the same with greedy edge removal; maximizes 9τ−3n−m (Conjecture B counterexample search).
+* `sa_gadget`, `sa_absgad`: 2-point-glued gadget chains (realizable or abstract), scored by the exact 4×4 transfer matrix
+  max-cycle-mean.
+* `sa_perabs`, `sa_perabs_ag`, `sa_perabs_F`: abstract periodic structures with interface size k (2^k-state transfer
+  matrix, Karp max-cycle-mean). Optionally forbids AG(2,3)−2 or all certified configurations.
+* `sa_perreal`, `sa_perpen`: realizable periodic structures (generic interface values, level-by-level solve mod p). The
+  second moves through non-realizable states with a penalty and reports only certified realizable ones; it can be seeded.
+
+Python: `verify45.py` (exact checks), `periodic_tools.py`, `struct_tools.py`, `forced.py`, `enum_configs.py`,
+`certify_forbidden.py`, `ag23.py`, `independent_check.py`.

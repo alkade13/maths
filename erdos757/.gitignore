@@ -1,0 +1,16 @@
+src/sa_gen
+src/sa_max
+src/sa_abs
+src/sa_gadget
+src/sa_absgad
+src/sa_seed
+src/sa_conjB
+src/sa_perabs
+src/sa_perabs_ag
+src/sa_perreal
+src/sa_perpen
+src/test_gadget
+src/test_chain
+src/test_ag
+__pycache__/
+runs/
