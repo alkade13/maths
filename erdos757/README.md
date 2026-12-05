@@ -166,6 +166,73 @@ the realizable p = 11 gadget searches reach (§3d), and it is above 5/9. That fi
 excluded, the combinatorial class may already be no better than the realizable one. To strengthen this, forbid all 20
 configurations, check longer truncations, and run k = 3 and p = 12–14.
 
+### 3f. Attempt to settle c: what was tried after the handoff, and where it stands
+
+**Status: c is not determined. The bounds remain 9/17 ≤ c ≤ 5/9.** Everything below is either rigorous (marked) or
+computational evidence.
+
+**(i) The two-forest picture (rigorous, elementary).** Sort A. Each interior point b that is a midpoint has a left parent
+L(b) < b and a right parent R(b) > b with b − L(b) = R(b) − b. The parent maps L and R each define a forest, F_L and F_R.
+A set I is Sidon (3-AP-free) ⇔ no b ∈ I has both parents in I ⇔ V∖I *dominates* every b ∈ I via a parent. Any
+independent set of the forest F_R is therefore Sidon, which gives α ≥ (n+1)/2 at once. Reaching 5/9 needs both forests
+and the metric (next item).
+
+**(ii) Betweenness alone allows 6/11 < 5/9 (rigorous).** Consider the class of *ordered* linear 3-graphs in which each
+vertex is the middle element of at most one edge. Hereditary sparsity is automatic in this class. The three AG-free
+abstract 6/11 periodic structures of §3c all lie in it. Each has an exact similarity-periodic betweenness order
+x(j,u) = λ^j·y_u with λ = 1/20, so it is orderable for every truncation length (`explore/periodic_order2.py`; ties
+between vertices with no common edge are broken arbitrarily). Hence **any proof of c ≥ 5/9 must use the exact-midpoint
+(metric) constraints, not just the order structure**. That is exactly what the certified forbidden configurations of §3b
+encode.
+
+**(iii) A stronger, fractional form of Conjecture B.** Since 3n + m = Σ_v (3 + d(v)/3), Conjecture B says
+τ ≤ Σ_v (1/3 + d(v)/27). Consider the stronger statement *B_frac*: some probability distribution on Sidon subsets I
+satisfies P(v ∈ I) ≥ 2/3 − d(v)/27 for every v. By LP duality this is a weighted statement: α_w ≥ Σ w_v(2/3 − d(v)/27)
+for all weights w ≥ 0. Such weighted statements are usually better induction hypotheses. LP checks (`explore/bfrac.py`,
+`explore/bfrac_all.py`) gave:
+
+| structure | B_frac |
+|---|---|
+| O | holds, scale 1.052 |
+| T | holds with **equality** (scale 1.000) |
+| S_2 | holds, scale 1.028 |
+| S_3 | holds, scale 1.019 |
+| all realizable types with n ≤ 11 | holds |
+
+The only failures with n ≤ 11 are abstract (non-realizable) types containing AG(2,3)−2, with scale 0.973.
+
+**(iv) Branching gluings do not help (exact DP for O).** O admits 2-point gluings at almost every pair of its points:
+108 ordered pairs give a (4,5) union with no cross 3-APs (`explore/branch_O.py`). An exact DP over chains and binary
+trees of O-copies (`explore/tree_dp.py`) gave:
+* Among all single-pair chains, the minimum is the known pair (101,119): S_K with α = 5D+2, i.e. 19/34 at D = 30.
+* Every binary tree is worse: the best ratio at depth 9 is 2684/4601 ≈ 0.583. Leaves are a constant fraction of a tree,
+  and they are unconstrained.
+
+**(v) Exhaustive SAT search with exact certification (`explore/sat45*.py`).**
+* *Model.* Points are labelled in real order, with a variable e[a,b,c] for each potential 3-AP a<b<c. The solver
+  enforces "each b is the midpoint of at most one triple" and linearity. These make hereditary sparsity automatic.
+* *α ≤ a.* Every (a+1)-subset must contain an edge.
+* *Lazy cuts, each certified in exact rational arithmetic:*
+  * order cores (no strictly increasing solution; Gordan certificate);
+  * forced additive quadruples;
+  * closure implications (core ⇒ the forced 3-AP is an edge).
+* *Up-front strengthening:* all certified 2-edge order cores (16,744 for n=16, 35,700 for n=18, 69,768 for n=20) and
+  reflection symmetry breaking.
+* *Validation.* The model reproduces α_min for n ≤ 11, and the SAT answers come with exact witnesses re-checked by
+  `verify45`.
+
+Results:
+
+| n | Sidon number excluded | result | time |
+|---|---|---|---|
+| 12 | ≤ 6 | UNSAT | 1.6 s |
+| 13 | ≤ 7 | UNSAT | 124 s |
+| 14 | ≤ 7 | UNSAT | 365 s |
+| 16 | ≤ 9 (first case where B is stronger than Ma–Tang) | STATUS_N16 | |
+
+Up to n = 14 the purely combinatorial ordered constraints already give UNSAT, with no metric cuts needed. Those sizes
+are covered by Ma–Tang anyway. n = 16 is the first size where Conjecture B says more.
+
 ## 4. Search tools (`src/`, C, mod 2^61−1)
 
 * `sa_gen`: annealing over finite (4,5)-structures (free vertices allowed), minimizing α.
