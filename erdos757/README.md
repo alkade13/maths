@@ -113,15 +113,15 @@ For comparison, the form 18τ ≤ 5n+3m (Henning–Yeo's form with 17 replaced b
 
 B′ implies B, and hence c = 5/9: an AP hypergraph containing a certified configuration would force a forbidden relation.
 
-**Forbidding AG(2,3)−2 alone is not enough.** A controlled comparison at p = 11 (k = 2), with two 15-minute runs each,
-gave these counts of 6/11 hits:
+**Forbidding AG(2,3)−2 alone is not enough.** In a controlled comparison at p = 11 (k = 2), each arm ran as two
+15-minute runs with identical annealing parameters (`11 2 seed 60000 0.05 0.002 100000 5`). The table counts restarts that reached ratio 6/11:
 
-| search | 6/11 hits |
+| search (abstract: linear + sparse on 5-period truncation) | restarts reaching 6/11 |
 |---|---|
-| unrestricted | 3 and 2 |
-| AG(2,3)−2-free | 1 and 1 |
+| unrestricted | 32 / 312 and 33 / 310 (≈ 10%) |
+| AG(2,3)−2-free | 1 / 299 and 5 / 304 (≈ 1%) |
 
-The three distinct AG-free 6/11 structures are sparse and linear on 7-period truncations. Each contains the n = 8
+The AG-free 6/11 structures are sparse and linear on 7-period truncations. Each contains the n = 8
 configuration "two 3-stars on the same six points" (`analyze_struct.py`), and none is realizable. Each 6/11 structure has
 surplus 9τ−3n−m growing by +1 per period, so it violates the inequality on large truncations. The class therefore needs
 at least AG(2,3)−2 and the crossing 3-stars forbidden. See §3e for the run with the n ≤ 10 configurations forbidden.
