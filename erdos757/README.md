@@ -48,7 +48,9 @@ truncations of 3–6 periods:
 ```
 
 Notation: vertex v of each level is the midpoint of the listed pair; `^u` is vertex u of the previous level, `.u` is the
-same level. This structure is **not realizable**: x6 = x8 = x9 is forced. A minimal forcing set (`forced.py`) is exactly
+same level. An independent exact computation (`src/mis_file`) gives α = 14, 20, 26 on 2, 3, 4 periods (n = 24, 35, 46),
+confirming +6 per 11 vertices. The surplus 9τ−3n−m goes −4, −3, −2 and grows by 1 per period. This structure is
+**not realizable**: x6 = x8 = x9 is forced. A minimal forcing set (`forced.py`) is exactly
 a copy of AG(2,3) minus two points. So any proof of c ≥ 5/9 (or even c > 6/11) **must use real-line realizability**, not
 just linearity and sparsity.
 
@@ -74,6 +76,9 @@ The **minimal** configurations (on ≤ 10 vertices) that never occur in the 3-AP
 | 10 | 7 | degrees 3,2⁹ | (0,1,6) (0,2,7) (1,3,7) (0,4,8) (2,5,8) (3,5,9) (4,6,9) |
 
 Up to n = 7 only AG(2,3)−2 is excluded. The Pasch configuration and the Fano plane minus two lines are realizable.
+On **n = 11** there are 11 further minimal ones, all tight (9 edges). That makes **20 certified minimal forbidden
+configurations** on ≤ 11 vertices, listed in `data/forbidden_configs.txt`; `python3 certify_file.py data/forbidden_configs.txt`
+re-certifies all of them.
 
 ### 3c. A sharp conjecture that would settle the problem
 
@@ -90,7 +95,10 @@ This would give **c = 5/9**. Evidence so far:
   bound ⌈(5n+2)/9⌉ coincides with the Ma–Tang bound ⌈(9n+6)/17⌉. **The first sizes where Conjecture B says more are
   n = 16, 18, 20, 22** (α ≥ 10, 11, 12, 13 versus 9, 10, 11, 12).
 * Annealing upper bounds on α_min(n) for n = 12, 13, 14, 16, 18, 20 are 7, 8, 8, 10, 11, 12. All equal ⌈(5n+2)/9⌉, including
-  the informative cases n = 16, 18, 20. Repeated searches for a 16-point set with α = 9 have found none.
+  the informative cases n = 16, 18, 20.
+* At n = 16, a Conjecture B counterexample is any set with α = 9. None was found in 22 realizable restarts, nor in 50
+  restarts of the *abstract* search (linear + sparse only, AG(2,3)−2 allowed). Every valid 2-point extension of the tight
+  set T (1,768 of them, `extend_T.py`) has α ≥ 10.
 * The bound is attained with equality by the 14-point set below, and is sharp for S_K.
 * It holds with slack on S_K (slack 6). It fails on AG(2,3)−2, which is non-realizable.
 
@@ -98,6 +106,44 @@ T = {0,105,158,210,262,316,498,524,527,838,1054,1414,1584,2330}: a (4,5)-set wit
 9τ = 3n + m exactly.
 
 For comparison, the form 18τ ≤ 5n+3m (Henning–Yeo's form with 17 replaced by 18) would also give 5/9, but T violates it.
+
+> **Conjecture B′ (purely combinatorial, stronger).** Let H be a linear 3-graph with e(S) ≤ |S|−2 for all S ⊆ V(H), and
+> with no sub-configuration isomorphic to AG(2,3)−2. Then 9τ(H) ≤ 3n + m.
+
+B′ implies B, and hence c = 5/9. AG(2,3)−2 itself has surplus 9τ−3n−m = +1, and the abstract 6/11 structure gets its
+growing surplus from AG(2,3)−2 copies. No AG-free violator is known: none on ≤ 11 vertices (exhaustive), and none from the
+AG-free and forbidden-configuration-free periodic searches so far. A weaker but still combinatorial variant forbids all
+20 configurations in `data/forbidden_configs.txt`.
+
+### 3d. Upper-bound searches (no improvement on 5/9)
+
+* **Finite sets cannot be tested near 5/9 at small n.** Two reasons:
+  * S_K has α − 5n/9 = +8/9 of pure boundary overhead (−1/9 at the start, +1 at the end).
+  * A finite set below 5/9 needs a structure with asymptotic density below 5/9. An O-ring with two edges removed still
+    has α ≥ 5n/9.
+
+  Seeded searches from S_2 plus 2 points reached α = 13, not the 12 needed.
+* **2-point-glued maximal gadgets** (transfer 4×4). A gadget with p new points only allows cycle means in {integers}/{1..4}.
+  So p = 10 or 11 can never tie 5/9: such a gadget beats it outright (11/20 or 6/11) or loses (≥ 0.575). Realizable
+  searches found best ratios of 0.600 (p=10), 0.591 (p=11), 0.583 (p=12) and 0.615 (p=13). p = 9 reliably rediscovers the
+  O-chain. A second p = 9 representation found has the same periodic degree sequence (4,3⁷,2).
+* **k-point interfaces (k = 3, 4)**: non-maximal gadgets, which escape the handoff's "no 3-point gluing" argument.
+  Realizable penalty search for p = 10–13 gave nothing ≤ 5/9.
+* **Seeded local search**: from the doubled O-chain (p = 18), 16 restarts never went below 5/9. Seeded from the abstract
+  6/11 structure (p = 11), 780+ restarts could not repair it below 0.591.
+
+These are heuristic searches; they are evidence, not proofs.
+
+## 5. Suggested next steps
+
+1. **Attack Conjecture B′ (or B) by minimal-counterexample/discharging**, using the 20 certified forbidden
+   configurations. Two reductions are immediate:
+   * vertices of degree ≥ 6 are reducible (τ(H) ≤ τ(H−v)+1 gives 9τ ≤ 3n+m+6−d);
+   * isolated vertices are reducible.
+2. **Push the exhaustive check to n = 16** with a fast C enumerator (canonical augmentation), targeting only hypergraphs
+   with τ ≥ ⌈(3n+m+1)/9⌉. n = 16 is the first size where B goes beyond Ma–Tang.
+3. **Verify the literature**: the exact hypotheses of Henning–Yeo's 17τ ≤ 5n+3m (AG(2,3)−2-free as components or as
+   sub-hypergraphs?), and whether Ma–Tang's 14-point set is T.
 
 ## 4. Search tools (`src/`, C, mod 2^61−1)
 
@@ -111,4 +157,7 @@ For comparison, the form 18τ ≤ 5n+3m (Henning–Yeo's form with 17 replaced b
   second moves through non-realizable states with a penalty and reports only certified realizable ones; it can be seeded.
 
 Python: `verify45.py` (exact checks), `periodic_tools.py`, `struct_tools.py`, `forced.py`, `enum_configs.py`,
-`certify_forbidden.py`, `ag23.py`, `independent_check.py`.
+`certify_forbidden.py`, `certify_file.py`, `conjB_exhaustive.py`, `minimal_nonreal_11.py`, `extend_T.py`, `ag23.py`,
+`independent_check.py`, `src/mis_file.c` (exact α of an edge list).
+
+Build: `cd src && for f in sa_*.c mis_file.c; do gcc -O2 -march=native -o ${f%.c} $f -lm; done`.

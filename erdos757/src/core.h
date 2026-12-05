@@ -9,7 +9,7 @@
 #include <string.h>
 #include <stdio.h>
 typedef uint64_t u64; typedef unsigned __int128 u128;
-#define MAXN 40
+#define MAXN 64
 static const u64 P = (1ULL<<61)-1;
 static inline u64 mmul(u64 a,u64 b){u128 z=(u128)a*b; u64 lo=(u64)(z&P), hi=(u64)(z>>61); u64 r=lo+hi; if(r>=P) r-=P; return r;}
 static inline u64 madd(u64 a,u64 b){u64 r=a+b; if(r>=P) r-=P; return r;}
