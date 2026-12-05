@@ -263,7 +263,17 @@ Build: `cd src && for f in sa_*.c mis_file.c; do gcc -O2 -march=native -o ${f%.c
      * an edge containing a degree-1 vertex has both other vertices of degree ≤ 2.
    * Sparsity gives average degree < 3. The real work is in degree-2/3 configurations; that is where the forbidden
      configurations, and AG(2,3)−2-freeness, have to enter.
-2. **Push the exhaustive check to n = 16** with a fast C enumerator (canonical augmentation), targeting only hypergraphs
-   with τ ≥ ⌈(3n+m+1)/9⌉. n = 16 is the first size where B goes beyond Ma–Tang.
-3. **Verify the literature**: the exact hypotheses of Henning–Yeo's 17τ ≤ 5n+3m (AG(2,3)−2-free as components or as
+2. **Push the exhaustive check to n = 16.** The order-labelled SAT model of §3f(v) is sound and validated, but plain
+   CaDiCaL did not finish n = 16 (α ≤ 9) within about 2 CPU-hours, even when split by m. Options:
+   * finer cube-and-conquer (lookahead cubes, many cores);
+   * DRAT proof logging, so the UNSAT certificate can be checked;
+   * the induction trick: if α_min(15) = 9, then every 15-point subset of a 16-point counterexample is extremal, so one
+     can extend the (hopefully few) extremal 15-point sets by one point.
+3. **Try to prove B_frac (§3f(iii)) in its weighted form.** It holds on every realizable example tested, and with
+   equality on T. A weighted hypothesis allows reductions (deleting a vertex, shifting its weight to its neighbours) that
+   the unweighted B does not.
+4. **Use the metric, not just the order.** By §3f(ii), betweenness plus injective midpoints allows 6/11. A proof must use
+   exact midpoints, e.g. through the certified forbidden configurations or the harmonic description of maximal sets:
+   every interior point is the average of its two parents, so positions are harmonic-measure values.
+5. **Verify the literature**: the exact hypotheses of Henning–Yeo's 17τ ≤ 5n+3m (AG(2,3)−2-free as components or as
    sub-hypergraphs?), and whether Ma–Tang's 14-point set is T.
