@@ -228,9 +228,13 @@ Results:
 | 12 | ≤ 6 | UNSAT | 1.6 s |
 | 13 | ≤ 7 | UNSAT | 124 s |
 | 14 | ≤ 7 | UNSAT | 365 s |
-| 16 | ≤ 9 (first case where B is stronger than Ma–Tang) | STATUS_N16 | |
+| 15 | ≤ 8 | not finished | > 1 h |
+| 16 | ≤ 9 (first case where B is stronger than Ma–Tang) | not finished | > 3 h monolithic; m=14 and m=13 cases (with Ma–Tang degree bounds) > 1.5 h each |
 
-Up to n = 14 the purely combinatorial ordered constraints already give UNSAT, with no metric cuts needed. Those sizes
+Together with the exhaustive enumeration for n ≤ 11, these runs independently verify α ≥ ⌈(5n+2)/9⌉ for n ≤ 14,
+without using Henning–Yeo or Ma–Tang. Up to n = 14 the purely combinatorial ordered constraints already give UNSAT, with
+no metric cuts needed. The n = 15 and n = 16 instances are much harder for the solver. Outputs are in `runs/sat/`
+(not committed). Those sizes
 are covered by Ma–Tang anyway. n = 16 is the first size where Conjecture B says more.
 
 ## 4. Search tools (`src/`, C, mod 2^61−1)
