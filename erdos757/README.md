@@ -145,6 +145,27 @@ at least AG(2,3)−2 and the crossing 3-stars forbidden. See §3e for the run wi
 
 These are heuristic searches; they are evidence, not proofs.
 
+### 3e. Forbidding the certified configurations removes the 6/11 family (heuristic evidence)
+
+`src/sa_perabs_F.c` (built as `sa_perabs_F3`) runs the same abstract periodic search as §3c. It also rejects any structure
+whose 3-period truncation contains one of the 9 certified configurations with n ≤ 10 (the `CONFIGS` table in
+`certify_forbidden.py`). It does not yet check the 11 configurations with n = 11. The matcher prunes on degrees, which
+makes it about 5× faster. The parameters were the same as the controls: p = 11, k = 2, `11 2 seed 60000 0.05 0.002 100000
+5 1`, four 40-minute runs, seeds 701–704.
+
+| search | restarts reaching 6/11 | best ratio |
+|---|---|---|
+| unrestricted | 65 / 622 (10.5%) | 6/11 |
+| AG(2,3)−2-free | 6 / 603 (1.0%) | 6/11 |
+| F-free (9 configurations) | **0 / 280** | 13/22 ≈ 0.591 |
+
+Each restart uses the same annealing schedule, so per-restart rates are comparable. Against the unrestricted rate, 0/280
+is decisive. Against the AG-free rate it is only suggestive: at 1%, about 2.8 hits would be expected, and P(0) ≈ 0.06.
+This is the abstract (realizability-free) class closest to Conjecture B′. The best value found, 13/22, is the same value
+the realizable p = 11 gadget searches reach (§3d), and it is above 5/9. That fits B′: once the certified configurations are
+excluded, the combinatorial class may already be no better than the realizable one. To strengthen this, forbid all 20
+configurations, check longer truncations, and run k = 3 and p = 12–14.
+
 ## 4. Search tools (`src/`, C, mod 2^61−1)
 
 * `sa_gen`: annealing over finite (4,5)-structures (free vertices allowed), minimizing α.
