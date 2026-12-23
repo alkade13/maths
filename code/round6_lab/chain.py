@@ -8,10 +8,11 @@ In the disc about x sits x + r x e^{i alpha_x} Gamma_T, Gamma_T the coil of Theo
     one vertex each of a square only if their centres are the vertices of some Q_n;
  2. interval arithmetic: the constant E of Lemma 18.5, and the inequalities used in the proof;
  3. positive controls: if one coil is shortened alone, or if the phases of a_n and b_n are equal, there ARE squares (certified)."""
-import itertools, sys
+import itertools, os, sys
 from fractions import Fraction as F
 from mpmath import mp, iv, mpf, mpc, matrix
 from cert import certify
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "endgame_lab"))
 
 mp.dps = 200; iv.dps = 200
 R = F(1, 100)                                    # r
@@ -71,6 +72,20 @@ def part1():
     check("a square with vertices in the discs, not all in one, has them in the four discs of one Q_n", good and want <= hits, f"{len(hits)} classes")
     _, h2 = exact(base=[("z", (F(1), F(0))), ("a", (F(0), F(1))), ("b", (F(1), F(1)))])
     check("control: discs at 1, i, 1+i are linked with all small discs", any(("0", 0) in h for h in h2))
+
+
+def round5():
+    """The arrangement of Proposition 17.14 contains triples x, (1+i)x, ix.  The fourth vertex of that square is the bad point 0,
+    so for every r > 0 three coils there are linked with all sufficiently small discs, and not only by exact squares."""
+    from resonance import ladder, times_i, times_unit, times_unit_inv, value, norm2, add as plus
+    S, _ = ladder(64); S = set(S)
+
+    def rep(x):
+        while value(norm2(x)) < 1: x = times_unit_inv(x)
+        while value(norm2(x)) >= 5.8284271247: x = times_unit(x)
+        return x
+    n = sum(rep(times_i(x)) in S and rep(plus(x, times_i(x))) in S for x in S)
+    check("Round 5 arrangement: orbits x with x, ix, (1+i)x all present (fourth vertex 0)", n > 0, f"{n} of {len(S)}")
 
 
 def is_q(h, n): return h == frozenset({("z", n), ("a", n), ("z", n + 1), ("b", n)}) or (n == 1 and h == frozenset({("z", 0), ("a", 0), ("z", 1), ("b", 0)}))
@@ -194,5 +209,5 @@ def part3():
 
 
 if __name__ == "__main__":
-    part1(); part2(); part3()
+    part1(); round5(); part2(); part3()
     print("PASS" if all(OK) else "FAIL"); sys.exit(not all(OK))

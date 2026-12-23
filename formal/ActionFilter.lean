@@ -512,4 +512,53 @@ theorem small_areas (hA : ActionBound) {φ : ℂ → ℂ} {W : ℝ → ℝ} {S :
   finite_linkage hA cφ hi hW hS hSI hI hf hfi hlim hold one_pos K
     (Frequently.of_forall fun _ _ _ _ _ _ k _ _ _ _ hk _ => hsmall k hk _)
 
+/-- **The filter without discs.**  Let `f n ∘ circ → φ ∘ circ` be Liouville regular curves with primitives `V n`; nothing is
+assumed on the way in which the limit fails to be Liouville regular.  If `φ ∘ circ` has no square, then for all large `n` the curve
+`f n ∘ circ` has a square, as small as we like, with action at least `ε/2`, `ε = (π/2) c(φ)`; and for every fixed `m` the difference of the
+primitives `V n - V m` varies by at least `ε/5` between two of its vertices.  So the action is always carried by the area that was
+added after stage `m`. -/
+theorem universal_filter (hA : ActionBound) {φ : ℂ → ℂ} {f : ℕ → ℂ → ℂ} {V : ℕ → ℝ → ℝ}
+    (cφ : ContinuousOn φ (Metric.closedBall 0 2)) (hi : InjOn φ (Metric.closedBall 0 2)) (hno : ∀ t, ¬ Sq (φ ∘ circ) t)
+    (hf : ∀ n, IsLimit (f n) (V n)) (hfi : ∀ n, InjOn (f n) (Metric.closedBall 0 2))
+    (hlim : TendstoUniformlyOn f φ atTop (Metric.closedBall 0 2)) {δ : ℝ} (hδ : 0 < δ) (m : ℕ) :
+    ∀ᶠ n in atTop, ∃ t : Fin 4 → ℝ, (∀ i j, |t i - t j| < δ) ∧ Sq (f n ∘ circ) t ∧
+      Real.pi / 2 * spread φ / 2 ≤ |alt (V n) t| ∧
+      ∃ i j, Real.pi / 2 * spread φ / 5 ≤ |(V n (t i) - V m (t i)) - (V n (t j) - V m (t j))| := by
+  obtain ⟨ε, hε⟩ : ∃ ε, ε = Real.pi / 2 * spread φ := ⟨_, rfl⟩
+  have hε0 : 0 < ε := hε ▸ mul_pos (half_pos Real.pi_pos) (spread_pos cφ hi)
+  rw [← hε]
+  obtain ⟨δ', h1, h2⟩ := Metric.uniformContinuousOn_iff.1 ((isCompact_Icc (a := -(4 * Real.pi)) (b := 4 * Real.pi)
+    ).uniformContinuousOn_of_continuous ((hf m).continuous.2.continuousOn)) (ε / 40) (by positivity)
+  filter_upwards [collapse cφ hi hno hlim (lt_min hδ h1), spread_limit cφ hlim (η := ε / (10 * Real.pi)) (by positivity)]
+    with n hcol hspread
+  obtain ⟨t', ht'I, ht'sq, ht'b⟩ := limit_square hA (hf n) (hfi n)
+  obtain ⟨t, hlift, hclose, htJ⟩ := hcol t' ht'I ht'sq
+  have hb := ht'b t hlift
+  have h3 : ε - ε / 20 ≤ Real.pi / 2 * spread (f n) := by
+    have h4 := mul_le_mul_of_nonneg_left hspread (half_pos Real.pi_pos).le
+    have h5 : Real.pi / 2 * (spread φ - ε / (10 * Real.pi)) = Real.pi / 2 * spread φ - ε / 20 := by field_simp; ring
+    linarith
+  refine ⟨t, fun i j => (hclose i j).trans_le (min_le_left _ _), hlift.sq ht'sq, by linarith, ?_⟩
+  by_contra hcon
+  push Not at hcon
+  have hV : ∀ i j, |V m (t i) - V m (t j)| < ε / 40 := fun i j =>
+    h2 _ (htJ i) _ (htJ j) ((hclose i j).trans_le (min_le_right _ _))
+  have a := abs_lt.1 (hcon 1 0); have b := abs_lt.1 (hcon 3 2)
+  have c := abs_lt.1 (hV 1 0); have d := abs_lt.1 (hV 3 2)
+  have : |alt (V n) t| < ε - ε / 20 := by unfold alt; exact abs_lt.2 ⟨by linarith, by linarith⟩
+  linarith
+
+/-- **The missing lemma, as an implication.**  If `φ ∘ circ` has Liouville regular approximations of which infinitely many have no small
+square with action at least `ε/2`, then it has a square. -/
+theorem square_of_quiet_approximation (hA : ActionBound) {φ : ℂ → ℂ} {f : ℕ → ℂ → ℂ} {V : ℕ → ℝ → ℝ}
+    (cφ : ContinuousOn φ (Metric.closedBall 0 2)) (hi : InjOn φ (Metric.closedBall 0 2))
+    (hf : ∀ n, IsLimit (f n) (V n)) (hfi : ∀ n, InjOn (f n) (Metric.closedBall 0 2))
+    (hlim : TendstoUniformlyOn f φ atTop (Metric.closedBall 0 2)) {δ : ℝ} (hδ : 0 < δ)
+    (hq : ∃ᶠ n in atTop, ∀ t : Fin 4 → ℝ, (∀ i j, |t i - t j| < δ) → Sq (f n ∘ circ) t →
+      |alt (V n) t| < Real.pi / 2 * spread φ / 2) : ∃ t, Sq (φ ∘ circ) t := by
+  by_contra hno
+  push Not at hno
+  obtain ⟨n, h1, t, h2, h3, h4, -⟩ := (hq.and_eventually (universal_filter hA cφ hi hno hf hfi hlim hδ 0)).exists
+  exact absurd (h1 t h2 h3) (not_lt.2 h4)
+
 end InscribedSquare.Action

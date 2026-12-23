@@ -7,11 +7,11 @@ others on arms of the three deeper coils, and certify it (Krawczyk).  The shapes
 squares of the 248 orbit arrangement of Round 5 (Proposition 17.14).
 Control: if the three other coils end above the cap, or the larger disc next to it is 40 per cent too big (only strands within 12
 gaps of the depth of the cap are tried), nothing is found."""
-import math, pickle, random, sys, itertools
+import math, os, random, sys
 from concurrent.futures import ProcessPoolExecutor
 from mpmath import mp, iv, mpf
 from cert import certify
-sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/../endgame_lab")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "endgame_lab"))
 mp.dps = 30; iv.dps = 30
 r = 1 / 40
 
