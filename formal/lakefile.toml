@@ -1,5 +1,5 @@
 name = "InscribedSquare"
-defaultTargets = ["InscribedSquare", "NonLiouville"]
+defaultTargets = ["InscribedSquare", "NonLiouville", "Coil", "LocalIndex"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,9 @@ name = "InscribedSquare"
 
 [[lean_lib]]
 name = "NonLiouville"
+
+[[lean_lib]]
+name = "Coil"
+
+[[lean_lib]]
+name = "LocalIndex"
