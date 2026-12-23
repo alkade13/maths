@@ -19,6 +19,7 @@ length-14 frontier, and a verified toolchain}
 \author{Research notes (computer-assisted; see disclosure)}
 \date{December 2026}
 \begin{document}
+\sloppy
 \maketitle
 
 \begin{abstract}
@@ -34,11 +35,13 @@ template ($12n+28$ moves, also Lean-verified for all $n$) covers $k=2$. These ar
 proofs} of known equivalences, not new equivalences.
 \textbf{(Proved, formalised; new to our knowledge.)} For every $n\ge 3$,
 $\MS(n,x^{-1}yxy^{-n})=\langle x,y\mid x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy^{-n}\rangle\sim_{AC}\AK(n)$, by a uniform
-$28n+6$-move certificate that factors through $\MS(n,w_2)$; it was discovered by our sweep and is proved in Lean~4 for
-all $n\ge4$ (and $n=3$ by a kernel-checked certificate).
+$28n+6$-move certificate; it was discovered by our sweep and is proved in Lean~4 for all $n\ge4$ (and $n=3$ by a
+kernel-checked certificate). Its only new ingredient is a short link $\MS(n,x^{-1}yxy^{-n})\sim_{AC}\MS(n,w_{n-1})$; the
+rest of the certificate realises the known chain $w_{n-1}\to\dots\to w_2$ by elementary moves and then uses the $k=2$
+template.
 \textbf{(Computer-assisted, verified certificates.)} A sweep of the Miller--Schupp series ($n\le 7$, $|w|\le 7$)
 produced verifier-checked certificates of AC-triviality or of AC-equivalence to $\AK(n)$; among the latter,
-SWEEP-ABSTRACT-COUNT equivalences $\MS(n,w)\sim_{AC}\AK(n)$ ($n=3,4$) are not instances of the families of
+$40$ equivalences $\MS(n,w)\sim_{AC}\AK(n)$ ($n=3,4,5$) are not instances of the families of
 Shehper et al.\ (we found no published certificate for them, but cannot exclude unpublished ones).
 \textbf{(Computer-assisted, engine-relative.)} In the graph whose vertices are pairs of cyclic
 words and whose edges are all ``rotation products'' (a superset of the GS substitution moves),
@@ -106,7 +109,7 @@ reversibility of moves, transport along homomorphisms, the retraction $F_\mathbb
 unrestricted conjugators add nothing, and soundness of a computable checker, which the kernel then runs
 on concrete certificates (\texttt{by decide}).
 
-\section{Uniform certificates for the families $\MS(n,w_k)$}\label{sec:family}
+\section{\texorpdfstring{Uniform certificates for the families $\MS(n,w_k)$}{Uniform certificates for the families MS(n,w_k)}}\label{sec:family}
 Let $w_k=y^{-k}x^{-1}yxy$. Shehper et al.\ \cite[Thm.~6]{SMF24} show that $\MS(n,w_k)\sim_{AC}\MS(n,w_{k+1})$ for all
 $n,k$, and $\MS(n,w_1)\sim_{AC}\AK(n)$ by \cite{MMS02}. The second relator of $\MS(n,y^{-1}x^2y^{-1})$ is $XYx^2Y$, whose
 inverse $yX^2yx$ is a cyclic permutation of $X^2yxy=x^{-1}w_0$; so $\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\MS(n,w_0)$ by one
@@ -161,7 +164,7 @@ independent bridge, and read off a uniform template (\texttt{code/ac\_search/fam
 pass the verifier for every $3\le n\le 80$, and the template is proved for all $n\ge3$ in Lean
 (\texttt{AC.msB\_equiv\_ak}; the three $n$-dependent loops become three induction lemmas).
 
-\section{A family found by the sweep: $\MS(n,x^{-1}yxy^{-n})$}\label{sec:F3}
+\section{\texorpdfstring{A family found by the sweep: $\MS(n,x^{-1}yxy^{-n})$}{A family found by the sweep: MS(n,x^-1yxy^-n)}}\label{sec:F3}
 \begin{theorem}\label{thm:F3}
 For every $n\ge 3$, $\MS(n,x^{-1}yxy^{-n})=\langle x,y\mid x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy^{-n}\rangle$ is AC-equivalent to
 $\AK(n)$, by $28n+6$ elementary moves with conjugators in $F_2$.
@@ -179,13 +182,24 @@ moves of Proposition~\ref{prop:k2}. Verification: the verifier passes the full c
 in Lean, \texttt{AC.msF3\_equiv\_ak} proves the statement for every $n\ge 4$ in $F_2$ (the block is an induction step
 \texttt{iterF} in which $y^d$, $y^i$ and $y$ are treated as commuting atoms), and $n=3$ is a kernel-checked certificate.
 \end{proof}
+\begin{remark}[structure, and what is actually new]
+The intermediate states $(xyXY^{n-j}Xy,\ A)$, $j=1,\dots,n-2$, are exactly $\MS(n,w_{n-j})$ (the relator $XY^{n-j}Xyxy$
+up to rotation and inversion). So after a head of $6$ canonical steps the prefix runs down the chain
+$\MS(n,w_{n-1})\to\MS(n,w_{n-2})\to\dots\to\MS(n,w_2)$ of \cite[Thm.~6]{SMF24}, one uniform block of elementary moves
+per step (in Lean, the induction step \texttt{iterF} is thus an elementary-move form of that theorem's step
+$w_k\to w_{k-1}$, for $3\le k\le n-1$). Consequently the only genuinely new link in Theorem~\ref{thm:F3} is
+$\MS(n,x^{-1}yxy^{-n})\sim_{AC}\MS(n,w_{n-1})$ (six rotation-product steps); combined with \cite{SMF24,MMS02} it already
+implies the theorem. Our contribution is this link, the uniform certificate, and the complete formal proof.
+\end{remark}
 \begin{remark}
 The word $x^{-1}yxy^{-n}$ depends on $n$; up to cyclic permutation and inversion of $x^{-1}w$ it is neither a $w_k$ nor
 $w^*=y^{-1}xyx^{-1}$ nor Carreras' $P_3$. We did not find this family in the literature we could access; since the
 reduction to $\MS(n,w_2)$ is short it may well be known to experts. Four further $n$-dependent words
 ($x^{-1}y^{n-1}xy^{-1}$, $x^{-1}y^{-(n-1)}xy$, $x^{-1}y^{-1}xy^n$, $yx^{-1}y^{n-1}xy^{-1}$) give presentations AC-equivalent to
-$\AK(n)$ for $n=3,4,5$ (verified certificates), with paths through closely related states; we have not extracted
-templates for them. FAMILY-N6-SENTENCE
+$\AK(n)$ for $n=3,4,5$ (verified certificates), and the path for $x^{-1}y^{-(n-1)}xy$ (at $n=5,6$) again runs down the $w_k$ chain;
+we have not extracted templates for them. FAMILY-N6-SENTENCE Two fixed words, $w=y^2x^{-1}y^{-1}xy^{-1}$ and
+$w=y^{-1}xy^{-1}x^{-1}y^{-2}$, give $\MS(n,w)\sim_{AC}\AK(n)$ for $n=3,4,5$ (verified), not via any $\MS(n,w_k)$ state on the
+paths found.
 \end{remark}
 
 \begin{remark}
@@ -222,9 +236,31 @@ minimax value.
 \emph{Scope:} these are statements about $\Gamma$, not about AC-equivalence: elementary AC paths may use
 conjugators that are not rotations and may pass through arbitrarily long relators.
 
-\paragraph{Miller--Schupp sweep.} SWEEP-PARAGRAPH
+\paragraph{Miller--Schupp sweep.} For $1\le n\le 7$ and all $171$ words $w$ with $|w|\le 7$ and zero exponent sum on $x$
+(modulo cyclic permutation of $x^{-1}w$; \cite{SMF24} count $170$, a deduplication difference we did not track down)
+we ran a greedy trivialisation search (states modulo signed generator permutations, relator cap $L+14$, $4\cdot10^5$ states)
+and, failing that, a one-directional sublevel search for $\AK(n)$ (cap $L+6$, $3\cdot 10^6$ states). Every positive answer was
+expanded and passed the verifier before being recorded ($649$ certificates).
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+AC-trivialised & 171 & 139 & 101 & 77 & 49 & 35 & 19\\
+$\sim_{AC}\AK(n)$ (not trivialised) & 0 & 0 & 34 & 17 & 5 & 1 & 1\\
+\quad of which not covered by \cite{SMF24,Car26} & -- & -- & 26 & 12 & 2 & 0 & 0\\
+unresolved & 0 & 32 & 36 & 77 & 117 & 135 & 151\\
+\quad of which known $\sim_{AC}\AK(n)$ by \cite{SMF24} & 0 & 0 & 0 & 2 & 4 & 6 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+In total $591$ presentations were trivialised (the greedy search of \cite{SMF24}, with a different move set and a $10^6$-node
+budget, solved $533$; the comparison is only indicative) and $58$ were connected to $\AK(n)$. Coverage by published results is
+decided mechanically (\texttt{sweep\_report.py}): an entry is covered if $x^{-1}w$ is, up to rotation and inversion, $x^{-1}w_k$,
+$x^{-1}w^*$, or Carreras' $P_3$. ``Unresolved'' only means that our budgets were exhausted; $19$ unresolved entries are in fact
+known to be $\sim_{AC}\AK(n)$. Theorem~\ref{thm:F3} came from looking at the $n$-dependence of the uncovered entries.
 
-\paragraph{$\AK(3)$, $\AK(4)$.} AK-PARAGRAPH
+\paragraph{\texorpdfstring{$\AK(3)$, $\AK(4)$.}{AK(3), AK(4).}} AK-PARAGRAPH
 
 \section{Invariants (Track A): what was tested and why it fails}\label{sec:invariants}
 \begin{proposition}

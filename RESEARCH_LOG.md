@@ -138,6 +138,13 @@ prove the statement for **all n ≥ 4** (`formal/AndrewsCurtis/Family3.lean`; lo
 `iterF`/`loopF` treats y^d, y^i, y as commuting atoms); n = 3 is the kernel-checked certificate
 `AC.Certificates.MS3_XyxYYY_equiv_AK3`.  Axioms: propext, Quot.sound.
 
+*Structure (found after the proof).*  The prefix states (xyXY^{n-j}Xy, A), j = 1..n−2, are
+exactly MS(n, w_{n−j}).  So after a 6-step head the prefix runs down Shehper et al.'s Theorem 6
+chain MS(n,w_{n−1}) → … → MS(n,w₂), one uniform block per step — `iterF` in Lean is an
+elementary-move form of their step w_k → w_{k−1}.  The genuinely new link is only
+MS(n, x⁻¹yxy⁻ⁿ) ~ MS(n, w_{n−1}) (6 canonical steps); with [SFLL]+[MMS02] that already implies
+the theorem.  (The F2 paths at n = 5, 6 run down the same chain, from w_{n−1}.)
+
 *Novelty.*  w = x⁻¹yxy⁻ⁿ is not, up to rotation/inversion of x⁻¹w, any w_k or w*, nor Carreras'
 P3; `sweep_report.py` checks this mechanically.  I found no statement of this family in the
 sources I could read (Shehper et al. 2024, Carreras 2026, Lisitsa 2025); the reduction to w₂
@@ -194,7 +201,24 @@ See §"B3 runs" below (filled in after the sweep).  No trivialisation found (exp
 a deduplication-convention difference that I did not track down).  Per instance: greedy
 trivialisation (aut-canonical, cap L+14, 400k states), else one-directional AK(n)
 equivalence search (cap L+6, 3M states).  Every T/AK claim is re-verified by `verifier.py`
-before being recorded.  Results: see §"B4 results" below.
+before being recorded.  **Results (complete, 7 × 171 = 1197 instances):**
+
+| n | AC-trivialised (T) | ~AC AK(n) | not covered by [SFLL]/[Car26] | unresolved | unresolved but known ~AK(n) |
+|---|---|---|---|---|---|
+| 1 | 171 | 0 | – | 0 | 0 |
+| 2 | 139 | 0 | – | 32 | 0 |
+| 3 | 101 | 34 | 26 | 36 | 0 |
+| 4 | 77 | 17 | 12 | 77 | 2 |
+| 5 | 49 | 5 | 2 | 117 | 4 |
+| 6 | 35 | 1 | 0 | 135 | 6 |
+| 7 | 19 | 1 | 0 | 151 | 7 |
+
+Totals: 591 trivialisations, 58 AK-equivalences, all with certificates
+(`certificates/ms_sweep/`, 649 files, all PASS).  For comparison Shehper et al.'s greedy search
+solved 533 (different move set, 10⁶-node budget) — indicative only.  "Unresolved" means budget
+exhausted, nothing more: 19 unresolved entries are known ~AK(n) (w_k family), so the sweep's
+AK-search is clearly incomplete at n ≥ 4.  Coverage classification: `sweep_report.py`.
+The 40 uncovered AK-equivalences led to B1″ (F3) and to the F1/F2/F4/F5/G1/G2 evidence.
 
 *Failure note.*  The first sweep run crashed on MS(1, xyXY): the emitted certificate ended
 at the state (Y, yXY) — the relator X·w reduced to the *non-cyclically-reduced* word yXY,

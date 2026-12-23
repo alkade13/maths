@@ -148,3 +148,24 @@
 {"n": 6, "w": "yyxYXYY", "relators": ["XyyyyyyxYYYYYYY", "XyyxYXYY"], "length": 23, "status": "?"}
 {"n": 6, "w": "yyxYYXY", "relators": ["XyyyyyyxYYYYYYY", "XyyxYYXY"], "length": 23, "status": "T", "moves": 131, "canonical_steps": 29}
 {"n": 6, "w": "yyXYxyy", "relators": ["XyyyyyyxYYYYYYY", "XyyXYxyy"], "length": 23, "status": "?"}
+{"n": 6, "w": "yyXYxYY", "relators": ["XyyyyyyxYYYYYYY", "XyyXYxYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "yyXYYxy", "relators": ["XyyyyyyxYYYYYYY", "XyyXYYxy"], "length": 23, "status": "?"}
+{"n": 6, "w": "yyXYYxY", "relators": ["XyyyyyyxYYYYYYY", "XyyXYYxY"], "length": 23, "status": "?"}
+{"n": 6, "w": "yyyxyXY", "relators": ["XyyyyyyxYYYYYYY", "XyyyxyXY"], "length": 23, "status": "T", "moves": 241, "canonical_steps": 56}
+{"n": 6, "w": "yyyxYXY", "relators": ["XyyyyyyxYYYYYYY", "XyyyxYXY"], "length": 23, "status": "T", "moves": 127, "canonical_steps": 32}
+{"n": 6, "w": "yyyXYxy", "relators": ["XyyyyyyxYYYYYYY", "XyyyXYxy"], "length": 23, "status": "?"}
+{"n": 6, "w": "yyyXYxY", "relators": ["XyyyyyyxYYYYYYY", "XyyyXYxY"], "length": 23, "status": "?"}
+{"n": 6, "w": "yyyyyyy", "relators": ["XyyyyyyxYYYYYYY", "Xyyyyyyy"], "length": 23, "status": "T", "moves": 31, "canonical_steps": 8}
+{"n": 6, "w": "YxyXYYY", "relators": ["XyyyyyyxYYYYYYY", "XYxyXYYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YxyyXYY", "relators": ["XyyyyyyxYYYYYYY", "XYxyyXYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YxyyyXY", "relators": ["XyyyyyyxYYYYYYY", "XYxyyyXY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YxYXYYY", "relators": ["XyyyyyyxYYYYYYY", "XYxYXYYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YxYYXYY", "relators": ["XyyyyyyxYYYYYYY", "XYxYYXYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YxYYYXY", "relators": ["XyyyyyyxYYYYYYY", "XYxYYYXY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YXYYxyy", "relators": ["XyyyyyyxYYYYYYY", "XYXYYxyy"], "length": 23, "status": "T", "moves": 153, "canonical_steps": 36}
+{"n": 6, "w": "YXYYxYY", "relators": ["XyyyyyyxYYYYYYY", "XYXYYxYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YXYYYxy", "relators": ["XyyyyyyxYYYYYYY", "XYXYYYxy"], "length": 23, "status": "T", "moves": 253, "canonical_steps": 57}
+{"n": 6, "w": "YXYYYxY", "relators": ["XyyyyyyxYYYYYYY", "XYXYYYxY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YYxyXYY", "relators": ["XyyyyyyxYYYYYYY", "XYYxyXYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YYxYXYY", "relators": ["XyyyyyyxYYYYYYY", "XYYxYXYY"], "length": 23, "status": "?"}
+{"n": 6, "w": "YYYYYYY", "relators": ["XyyyyyyxYYYYYYY", "XYYYYYYY"], "length": 23, "status": "T", "moves": 19, "canonical_steps": 8}
