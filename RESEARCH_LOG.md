@@ -58,9 +58,75 @@ Minimise s_max over polygons enclosing the unit disc.
 2. Theorem C: relies on three properties of the spectral invariant and on the computation in Lemma 5.1 of 2404.05179; Example 6.4 is argued briefly.
 3. The verifier is independent of the Rust finder but has the same author.
 
-## 8. Next directions
+## 8. Next directions (as of Part I; items 3 and 4 were taken up in Part II)
 1. **Trapezoids at every scale.** A square-free curve inscribes a special trapezoid of every size ε ≤ 1/2. Follow the resulting one-parameter family and look for a contradiction, or search for polygons with this property over a long range of scales.
 2. **Wedge of lobes.** Port the search to Rust with cross-lobe squares as the objective, and use four or more lobes; success proves that the inradius alone never controls squares.
 3. **Signed defect.** Replace Λ by a signed version for in-and-out coils; compute the action of tiny squares on explicit coils.
 4. **Tubes for non-regular centres.** Run the gap certificate on spirals truncated at several depths.
 5. **Formalise the parity step** of Theorem A for polygons, where transversality is linear algebra.
+
+---
+
+# Part II: beyond Liouville regularity
+
+Numbers refer to `paper/manuscript.pdf`. LR = Liouville regular. Labels: (a) Lean, (b) paper proof, (b′) conditional on a cited preprint, (c) exact computation, (d) diagnostic.
+
+## 9. Starting point: the collapse mechanism
+Written out in 12 points in `paper/liouville_boundary.md`, section 1. In short: if γ has no square, all squares of the approximants shrink to points; the symplectic invariant keeps one square with action ≥ ε;
+so short arcs in discs of radius r must carry signed area ≥ ε/2, which takes about ε/r² turns. LR is the exact condition that excludes this.
+
+## 10. Audit (Objective 0)
+- The proof of Asano–Ike has three steps. Only the separation of microsupports over the diagonal uses LR. The lower bound for the action does not.
+- Two premises of the brief had to be corrected: **every quasicircle is LR**, and self-similar curves of dimension < 2 are LR. Tier 2 therefore had to be built from coils on a Cantor set, not from snowflakes.
+- New criterion (Theorem 7.3, (b)): if the integral of |change of argument| over short arcs tends to 0, γ is LR. So non-LR curves of measure zero wind at least c/d² times on arcs of diameter d.
+- I could not show that the 2-variation must be infinite, and do not claim it.
+
+## 11. Monotone spiral arms (Theorem 8.2, Corollary 8.3)
+- Idea: four points near angles φ, φ+π/2, … on chosen turns form a square as soon as ρ₁−ρ₂+ρ₃−ρ₄ = 0, ρ = r². Follow the sign of this quantity along a continuum of solutions.
+- *First attempt failed:* a sign change for one choice of turns need not exist. It took several choices at once: without squares, the loss of ρ per block grows inwards; then a flat part cannot follow a fast part.
+- Lean: complete, with Leray–Schauder continuation as explicit hypothesis. First as an infinite statement, later as the finite Theorem 8.2, which gives the infinite one.
+
+## 12. The coil lemma was false
+- I expected: *every embedded two-armed coil with enough turns contains a square.* Exact enumeration on polygons supported it, with thousands of squares.
+- `coil_scan.py` moved these squares to the smooth coil by Newton's method. Almost all of them disappeared: polygon artefacts. For arms at eight other angles at least one square remains in 63 of 64 cases, and is certified by interval arithmetic.
+- For **opposite** Fermat arms none remained, up to 4 turns. The reason is a short algebraic proof that there are none (Theorem 9.1, Lean).
+- Next hope: such coils cannot be *reached* from outside without a square. This is true for monotone entry with later loss (Theorem 8.2) but false in general: coils that wind onto a circle very fast can be inserted into a straight line (Theorem 9.2, (b)).
+- The rate matters. With d(t) = κe^(−λt) small squares on three different strands appear. This was predicted on paper and then found by `squarefree_coil.py`; it is the positive control of that search.
+- *A failed check on the way:* the first version of the search found nothing in the control either, so its silence meant nothing. It was replaced.
+
+## 13. Verdict by tier
+
+| tier | what broke | what survived | what now decides it |
+|---|---|---|---|
+| **1** isolated bad points | separation over the diagonal; every argument that looks for squares near the bad point (Corollaries 9.3, 9.4) | the action bound; Theorem 8.2 for monotone arms; everything at concentration < ε/2 (b′) | coil-only points: **open** |
+| **2** measure zero, large bad set | the same; square-free arcs with a Cantor set of bad points exist | one monotone arm of infinite length suffices | coil-only curves and curves bad everywhere: **open** |
+| **3** positive measure | nothing relevant | Lebesgue density gives squares of all orientations and arbitrarily small size | **settled** (elementary, known) |
+
+## 14. Exact experiments (`code/non_liouville_lab`, (c))
+
+| family | tier | s_max/diam, by stage | largest \|action\|/A at side < 0.02 diam, by stage |
+|---|---|---|---|
+| one spiral | 1 | .517 .517 .517 .517 .517 | – .001 .035 .069 .102 |
+| coils at one point | 1 | .422 .422 .430 .430 | – .005 .036 .056 |
+| ellipse, 4 spirals at its only square | 1 | .552 .558 .564 .566 | – .000 .003 .006 |
+| coils on a Cantor set | 2 | .457 .457 .457 | – .016 .026 |
+| Osgood arc + spiral | 3 | .560 .560 .560 .560 | .000 .004 .014 .025 |
+| Osgood arc (LR unknown) | 3 | .580 .580 .580 .580 .580 | – – .001 .001 .011 |
+| control: LR, dimension 1.79 | 2 | .460 .386 .583 .585 .601 | – – – .003 .008 |
+
+- **s_max does not decay.** Macroscopic squares persist. Their vertices are away from the bad set or on outer turns. For the first five families certificates cover the limit curves.
+- Small squares near the bad set gain action with depth, as predicted by (N4) and Proposition 10.4.
+- Spirals placed on the vertices of the largest square of the best pinching polygon, three rounds: 0.0235 → 0.0278 → 0.0293 → 0.0294 of the diameter. Up, not down.
+- At `t2_cantor` stage 2 only squares above a cut-off side were enumerated.
+- Cross-check: on the ten stages with at most 70 vertices an independent Python enumeration gives the same rational s_max². The counts agree, except that for `control_dim1.79`, k = 2, the Python program also lists an end member of a sliding family.
+
+## 15. Sharpest remaining obstruction
+A Jordan curve, smooth off **one** point x₀, where coils like those of Corollary 9.3 accumulate, with radii R → 0 and about c/R² turns. Near x₀ there may be no square at all, and with concentrated area ≥ ε/2 the known invariant cannot tell
+a collapsed square from a real one. Needed: the vanishing asked for in Remark 4.2 of arXiv 2412.21057, or a global invariant that survives the concentration.
+The specific curves of Corollary 9.4 are no threat to the conjecture: they are uniformly close to a triangle and have large squares.
+
+## 16. Weak points to check first
+1. **Theorem 9.2** (square-free coils): paper proof by cases, not formalised. The search supporting it does not cover corners and tip.
+2. **Theorem 7.3**: the bound for the Blaschke factor.
+3. **(N4)**: uses Lemma 4.7 and (4.7) of arXiv 2412.21057v5; an earlier version of that paper had an error in this part.
+4. **Leray–Schauder**: classical, but an assumption in Lean.

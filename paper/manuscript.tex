@@ -18,7 +18,7 @@
 \DeclareMathOperator{\diam}{diam}\DeclareMathOperator{\Rad}{Rad}\DeclareMathOperator{\Area}{Area}
 \newcommand{\lean}[1]{\texttt{\small #1}}
 \title{Controlling square collapse in the inscribed square problem:\\
-one-scale criteria, exact certificates, and a Liouville defect}
+one-scale criteria, exact certificates, and curves that are not Liouville regular}
 \author{}
 \date{}
 \begin{document}
@@ -27,16 +27,13 @@ one-scale criteria, exact certificates, and a Liouville defect}
 \begin{abstract}
 Toeplitz's conjecture, that every planar Jordan curve inscribes a square, remains open, and this paper does not
 settle it in either direction. We study the one obstruction to passing from smooth to continuous curves:
-the inscribed squares of approximating curves may shrink to a point. We prove (i) a refinement of a criterion of Matschke:
-if at a \emph{single} parameter scale $\eps\le\frac12$ every arc $\gamma[t,t+\eps]$ has diameter at most $\sqrt2$ times its
-chord, then $\gamma$ inscribes a square of explicitly bounded size, and $\sqrt2$ is the exact barrier of the method; (ii) two
-finite, exactly checkable certificates which force a square of definite size in \emph{every} curve of an explicit $C^0$-tube,
-with verified instances around Koch-type snowflakes and for spirals that are not Liouville regular; (iii) conditionally on
-published properties of the Greene--Lobb spectral invariants, that a curve of area $A$ and diameter $2R$ inscribes a square as soon
-as $A>\frac{\pi}{2}R^2+2\Lambda$, where the \emph{Liouville defect} $\Lambda$ measures signed area concentrating at points and
-vanishes exactly in the Liouville regular case. On the constructive side, an exact search produced polygons whose largest
-inscribed square is $0.184$ times the radius of an enclosed disc; we explain why the search has to cross a barrier at
-$\sqrt2$, and why the mechanism found does not converge to a Jordan curve.
+the inscribed squares of approximating curves may shrink to a point.
+\textbf{Part I} treats the obstruction quantitatively: a one-scale criterion with sharp constant $\sqrt2$; finite, exactly checkable certificates that force a square in every curve of an explicit $C^0$-tube; and, conditionally on Greene--Lobb,
+an inequality between area and the signed area that concentrates at points.
+\textbf{Part II} treats curves that are not Liouville regular, the class not covered by the recent symplectic proofs. (i) A monotone spiral arm of infinite length contains squares, whatever the rest of the curve does. So every Jordan curve with one non-regular monotone spiral arm inscribes a square. A quantitative version for finite arms is
+checked in Lean (with the Leray--Schauder theorem as hypothesis). (ii) Winding does not create squares: Fermat's spiral is square-free (checked in Lean), and there are square-free coils with arbitrarily many turns that can be inserted into a straight line. Hence there are square-free arcs that fail to be
+Liouville regular at one point or on a Cantor set, and non-regular Jordan curves whose approximants have concentrating area but no small squares. So no argument confined to neighbourhoods of the singular points can prove the conjecture. (iii) We collect necessary conditions for collapse; some of them are conditional on recent preprints and marked as such. (iv) Exact
+enumeration of all squares on polygonal models of non-regular curves shows no decay of the largest square.
 \end{abstract}
 
 \section{Introduction}
@@ -55,17 +52,18 @@ Greene--Lobb \cite{GL2}. Every Jordan curve inscribes rectangles for a set of an
 Several of these are recent preprints; we have read them but not verified them independently. All curve classes just listed for squares consist of \emph{Liouville regular} curves in the sense of \cite{AI1,AI2}. Beyond them, squares are known in $C^0$-neighbourhoods of
 smooth curves \cite{Mat,Cha}. The open territory is therefore the curves that are not Liouville regular, and this is where the results below are aimed.
 
-\paragraph{Results and their status.} Every claim carries one of four labels.
+\paragraph{Results and their status.} Every claim carries one of these labels.
 \begin{itemize}\itemsep1pt
 \item[\textbf{(a)}] \emph{Formally verified} in Lean~4 with Mathlib, no \lean{sorry}, standard axioms only (Section~\ref{sec:lean}).
-\item[\textbf{(b)}] \emph{Proved on paper}: Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:gap}, Proposition~\ref{prop:sector};
-Theorem~\ref{thm:C} is proved \emph{modulo} cited results on Jordan Floer homology.
+Part II: Theorem~\ref{thm:F}; Theorem~\ref{thm:S} and Corollary~\ref{cor:dich}, with Leray--Schauder continuation as an explicit hypothesis; part (N1) of Theorem~\ref{thm:N} except the parity statement.
+\item[\textbf{(b)}] \emph{Proved on paper}: Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:gap}, Proposition~\ref{prop:sector}, Theorems~\ref{thm:W}, \ref{thm:O} and their corollaries, parts (N1), (N2) of Theorem~\ref{thm:N}, Proposition~\ref{prop:pos}.
+\item[\textbf{(b$'$)}] \emph{Conditional on cited preprints}: Theorem~\ref{thm:C} (Greene--Lobb); (N3), (N4), Corollary~\ref{cor:small} and one case of Corollary~\ref{cor:onesided} (Asano--Ike).
 \item[\textbf{(c)}] \emph{Exactly certified computation}: rational arithmetic, checked by a second, independent program.
 \item[\textbf{(d)}] \emph{Open}, or supported only numerically (Section~\ref{sec:open}).
 \end{itemize}
 On novelty: Theorem~\ref{thm:A} sharpens a known criterion, Theorems~\ref{thm:B}--\ref{thm:gap} are standard degree
 arguments made effective, and Theorem~\ref{thm:C} rests on the work of Greene and Lobb. The explicit constants, the certificates, the
-defect inequality and the pinching data are new as far as we know; we did not carry out an exhaustive search.
+defect inequality, the pinching data and the results of Part II (Sections~\ref{sec:nonlr}--\ref{sec:nonlrlab}) are new as far as we know; we did not carry out an exhaustive search.
 
 \section{Why existing methods stall when $s\to0$}\label{sec:diag}
 
@@ -348,6 +346,281 @@ the coil where it starts, one from the coil where it ends, with opposite signs i
 annuli we know of no other argument.
 \end{example}
 
+\section{Beyond Liouville regularity: what winding must happen}\label{sec:nonlr}
+
+From here on $\lambda=\frac12(x\,dy-y\,dx)$, and $\gamma$ is \emph{Liouville regular} (LR) if there are $C^1$ embeddings $\gamma_n\to\gamma$, uniformly, whose
+primitives $f_n(t)=\int_0^t\gamma_n^*\lambda$ converge locally uniformly on $\R$ to a continuous $f$ \cite{AI1,AI2}. The same definition is used for arcs. The property does not depend on the parametrisation. For a (closed) curve or arc $\gamma$ let $\Sigma(\gamma)$ be the closed set of
+parameters without an LR neighbourhood arc. A Jordan curve is LR if and only if $\Sigma(\gamma)=\emptyset$: concatenations of finitely many LR arcs are LR \cite[Prop.~2.7]{AI2}, and one uses compactness. The file \lean{paper/liouville\_boundary.md} contains a survey of the boundary of this class.
+Two facts set the scene. Every quasicircle is LR \cite{AI2}, and so is every curve of finite $p$-variation with $p<2$; so non-LR curves are not found among the usual fractals of dimension $<2$. And curves of positive area need no analysis at all:
+
+\begin{proposition}\label{prop:osgood}
+If $|\gamma|>0$ (plane measure), then $\gamma$ inscribes squares of every orientation and of arbitrarily small size.
+\end{proposition}
+\begin{proof}
+Let $x$ be a density point of $E=\gamma(\R/\Z)$ and $q_1,\dots,q_4$ the vertices of a unit square centred at $0$. For small $s$ we have $|B(x,2s)\setminus E|<\frac14|B(x,s)|$. For uniformly random $y\in B(x,s)$ each event $y+sq_j\notin E$ has probability $<\frac14$, so for some $y$ all
+four points lie in $E$.
+\end{proof}
+The remark is also in \cite{AI1}. We therefore assume $|\gamma|=0$ where needed.
+
+\begin{lemma}\label{lem:prim}
+Let $\gamma$ be an LR Jordan curve or an LR arc with $|\gamma|=0$ and primitive $f$. Let $\gamma[s,t]$ be a proper subarc and $\sigma$ a rectifiable arc from $\gamma(t)$ to $\gamma(s)$ whose interior is disjoint from $\gamma$. Then $f(t)-f(s)=\pm|W|-\int_\sigma\lambda$, where $W$ is the domain bounded by $\gamma[s,t]\cup\sigma$.
+\end{lemma}
+\begin{proof}
+Start from an interior point $m$ of $\sigma$, follow $\sigma$ towards $\gamma(t)$ and then the segment from $\gamma(t)$ to the nearest point of $\gamma_n$. The first point of $\gamma_n$ on this path is $\gamma_n(t_n)$ with $\gamma_n(t_n)\to\gamma(t)$, so $t_n\to t$. Proceed in the same way towards $\gamma(s)$. This gives
+arcs $\sigma_n$ from $\gamma_n(t_n)$ to $\gamma_n(s_n)$, with interior disjoint from $\gamma_n$ and $\int_{\sigma_n}\lambda\to\int_\sigma\lambda$. The Jordan domains $W_n$ of $\gamma_n[s_n,t_n]\cup\sigma_n$ satisfy $1_{W_n}\to1_W$ off the null set $\gamma\cup\sigma$, so $|W_n|\to|W|$. By Green's formula $\pm|W_n|=f_n(t_n)-f_n(s_n)+\int_{\sigma_n}\lambda$, and $f_n(t_n)\to f(t)$, $f_n(s_n)\to f(s)$.
+\end{proof}
+
+\begin{theorem}[absolute winding]\label{thm:W}
+Let $|\gamma|=0$ and let $B$ be a disc containing $\gamma$. For $p\notin\gamma$ let $\Delta_{s,t}(p)$ be the change of $\arg(\gamma-p)$ along $\gamma[s,t]$, and let $\omega(\delta)=\sup_{0\le t-s\le\delta}\int_B|\Delta_{s,t}(p)|\,dA(p)$. If $\omega(\delta)\to0$ as $\delta\to0$, then $\gamma$ is LR.
+\end{theorem}
+\begin{proof}
+Let $\Omega$ be the interior domain and $\Phi$ the homeomorphic extension to $\{|z|\le1\}$ of a Riemann map onto $\Omega$. Reparametrising, let $\gamma(\theta)=\Phi(e^{i\theta})$; the hypothesis is not affected. Put $\gamma_r(\theta)=\Phi(re^{i\theta})$ for $r<1$. Let $c_r$ be the arc of $\gamma_r$ over an interval $I$ of length
+$\delta$, and $H_r$ its convex hull. The loop formed by $c_r$ and its chord has winding number $0$ outside $H_r$, and the chord contributes at most $\pi$ to the change of argument. So the absolute value of its area is at most $\frac1{2\pi}\int_{H_r}|\Delta_{c_r}|\,dA+\frac12|H_r|$.
+
+If $p\notin\overline\Omega$, then $\arg(\Phi-p)$ is a single-valued harmonic function, continuous up to the boundary. So $\Delta_{c_r}(p)$ is a Poisson average of the changes $\Delta(p)$ along the boundary arcs over $I-\tau$. If $p=\Phi(w)$, write $\Phi(z)-p=\frac{z-w}{1-\bar wz}g(z)$ with $g\neq0$. The same argument applies to $\arg g$. The argument of the
+Blaschke factor changes by at most $2\pi$ along a boundary arc, and also along an arc of $|z|=r$, whose image is an arc of a circle traversed at most once. Hence $|\Delta_{c_r}(p)|$ is at most $4\pi$ plus an average of $|\Delta(p)|$ over boundary arcs. Integrating, the area of the loop is at most
+$\frac1{2\pi}\omega(\delta)+\frac52|H_r|$. Since $\Phi$ is uniformly continuous, $\diam H_r\to0$ as $\delta\to0$, uniformly in $r$. The integral of $\lambda$ over the chord also tends to $0$. So the primitives of the $\gamma_r$ are equicontinuous, and Arzel\`a--Ascoli gives a sequence $r_j\to1$ as required.
+\end{proof}
+
+\begin{corollary}\label{cor:wind}
+If $\gamma$ is not LR and $|\gamma|=0$, there are $c>0$, subarcs $\alpha_n$ of diameter $d_n\to0$ whose parameter intervals converge to a point, and points $p_n$ with $\operatorname{dist}(p_n,\alpha_n)\le2d_n$, such that the argument of $\alpha_n-p_n$ changes by at least $c/d_n^2$. Every such arc has length at least $c'/d_n$.
+\end{corollary}
+\begin{proof}
+There are $c_0>0$ and arcs $\alpha_n$ of parameter length tending to $0$ with $\int_B|\Delta_{\alpha_n}|\ge c_0$. If $\operatorname{dist}(p,\alpha_n)=D\ge2d_n$, then $|\Delta_{\alpha_n}(p)|\le2d_n/D$, and the integral of this over $B$ is $O(d_n)$. So the points with $D\le2d_n$, which form a set of area at most $9\pi d_n^2$, contribute at least $c_0/2$. For the length $\ell$ use
+$\int_{D\le2d_n}|\Delta_{\alpha_n}|\,dA\le\int_{\alpha_n}\int\frac{dA(p)}{|z-p|}\,|dz|=O(\ell d_n)$.
+\end{proof}
+
+\section{Monotone arms}\label{sec:arms}
+
+\begin{definition}
+A \emph{monotone arm} is a path $\sigma(u)=x_0+r(u)e^{iu}$, $u\in[a,b]$ (or $[a,\infty)$), with $r>0$ continuous and nonincreasing. Put $\rho=r^2$.
+\end{definition}
+
+\begin{theorem}[finite arms; Lean: \lean{coil\_inscribes}]\label{thm:S}
+For every integer $k\ge160$ there is $L=L_k$ with the following property. Let $n=2\pi(6k+3)$ and let $\sigma$ be a monotone arm on $[a,b]$ with points $a+1\le V\le Y$ and $Z$ (with $V+n$, $Y+L$, $Z+\frac15\le b$) such that
+\[ \underbrace{\rho(V+n)<0.9\,\rho(V)}_{\text{fast}},\qquad\underbrace{\rho(Y+L)\ge0.9\,\rho(Y)}_{\text{then flat}},\qquad\underbrace{\rho(Z)\le0.85\,\rho(Y)}_{\text{then a further loss}} .\]
+Then $\sigma([V-1,Z+\frac15])$ contains the vertices of a non-degenerate square.
+\end{theorem}
+
+\begin{corollary}[dichotomy; Lean: \lean{spiral\_dichotomy}, \lean{inscribes\_of\_spiral}]\label{cor:dich}
+Let $\sigma$ be a monotone arm on $[a,\infty)$ with $r\to0$. Either there are $N,U$ with $\rho(u+N)<0.9\,\rho(u)$ for all $u\ge U$, and then $\sigma$ has finite length; or $\sigma([U,\infty))$ contains the vertices of a square for every $U$. In particular every Jordan curve, however wild elsewhere, that contains a monotone arm of infinite length inscribes a square.
+\end{corollary}
+\begin{proof}
+In the second case choose $V\ge U+1$, then $k$ with $\rho(V+n)<0.9\rho(V)$, then $Y\ge V$ with $\rho(Y+L_k)\ge0.9\rho(Y)$, then $Z$. In the first case $\int r\,du<\infty$ and the length is at most $r(a)+\int r\,du$.
+\end{proof}
+This covers all non-LR monotone spirals, for example $r=u^{-\alpha}$ with $\alpha\le\frac12$, which is non-LR by \cite[Thm.~6.3]{AI2}. It uses no property of the rest of the curve.
+
+\begin{corollary}[number of turns]\label{cor:turns}
+Let a monotone arm on $[a,b]$ contain no square and let $\rho(V+n)<0.9\rho(V)$ for some $V\ge a+1$. If $x>\rho(b-\frac15)/0.85$, then $\rho$ falls from $\rho(V)$ to $x$ within an angle $L\,(1+\log(\rho(V)/x)/\log\frac{10}9)$. Hence the arm sweeps area at most $5L\rho(V)$ before its last stage, where $\rho$ varies by $15\%$.
+\end{corollary}
+\begin{proof}
+For $Y\ge V$ with $\rho(Y)\ge x$ and $Y+L\le b$ the theorem forces $\rho(Y+L)<0.9\rho(Y)$. The swept area is $\frac12\int\rho\,du$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}]
+Let $x_0=0$.
+
+\emph{Step 1: near-concentric squares.} Let $\rho_1=1$, $\rho_2,\rho_3\in[0.9,1]$, $\rho_4=\rho_1-\rho_2+\rho_3$. Put $\alpha=\frac{\rho_1-\rho_3}4$, $\beta=\frac{\rho_2-\rho_4}4$, $S=\frac{\rho_1+\rho_3}2$, let $h^2$ be the larger root of $X^2-SX+\alpha^2+\beta^2=0$ and $z=(\alpha+i\beta)/h$. Then
+$v_j=z+hi^{\,j-1}$ is a positively oriented square with $|v_j|^2=\rho_j$. Here $0\le\alpha\le0.025$, $|\beta|\le0.05$, $S\ge0.95$, so $h\ge0.97$ and $|z|\le0.058$. Thus $v_j=i^{\,j-1}\zeta_j$ with $\delta_j=\arg\zeta_j\in(-0.1,0.1)$. The $\delta_j$ are continuous functions of $(\rho_2,\rho_3)$; by scaling, they are functions of the ratios $\rho_2/\rho_1$, $\rho_3/\rho_1$.
+
+\emph{Step 2: a continuum of candidates.} Let $0\le a$, $a+1\le c$ be integers,
+\begin{gather*} L_1=2\pi a+\tfrac\pi2,\qquad L_2=2\pi a+\tfrac{3\pi}2,\qquad P=2\pi c-\tfrac\pi2,\\
+u_1=\varphi+\delta_1,\quad u_2=\varphi+L_1+\delta_2,\quad u_3=\varphi+P+L_2+\delta_3,\quad u_4=\varphi+P+\delta_4, \end{gather*}
+where the $\delta_j$ are evaluated at the ratios $\rho(u_2)/\rho(u_1)$, $\rho(u_3)/\rho(u_1)$ clamped to $[0.9,1]$. For fixed $\varphi$ this is a fixed-point equation for $(\delta_1,\delta_2,\delta_3)$ with a continuous right side bounded by $0.1$. By the Leray--Schauder continuation theorem (Browder \cite{Br}), over every interval $[X,\varphi_1]$ the solutions contain a connected set $K$
+that meets the slices over both ends, hence every slice. On $K$ consider the continuous function
+\[ G=\rho_1-\max(\rho_2,0.9\rho_1)+\max(\rho_3,0.9\rho_1)-\rho_4,\qquad\rho_j=\rho(u_j). \]
+If $G=0$ and $\rho_2,\rho_3\ge0.9\rho_1$ (an \emph{unclamped zero}), then $\sigma(u_1),\dots,\sigma(u_4)$ is a square by Step~1, because $u_j\equiv\varphi+(j-1)\frac\pi2+\delta_j$ modulo $2\pi$.
+
+\emph{Step 3: before a flat window, $G<0$ somewhere on every slice.} Let $R=\rho(Y'-0.1)$ and suppose $\rho(Y'+W)\ge(1-\eps)R$ with $W\ge P+L_2$ and $\eps(16a+11)\le\frac18$. Let $\rho(Z)\le0.95R$, and let $p\le Z$ be the first point with $\rho(p)\le0.95R$; so $p>Y'+W$. Put $\varphi_1=p-P-L_2+0.1\ge Y'$. We claim that it is impossible that every slice $\varphi\in[Y',\varphi_1]$ contains a solution with
+$G>0$. On these slices $u_2,u_4\le p$, so $\rho_2,\rho_4>0.95R\ge0.95\rho_1$, and with $\hat\rho=\max(\rho,0.9R)$ the inequality $G>0$ gives
+\begin{equation}\label{eq:avg}
+\begin{aligned}\rho(\varphi-0.1)-\rho(\varphi+L_1+0.1)&\ge\rho_1-\rho_2>\rho_4-\max(\rho_3,0.9\rho_1)\\&\ge\hat\rho(\varphi+P+0.1)-\hat\rho(\varphi+P+L_2-0.1).\end{aligned}
+\end{equation}
+Integrate over $[Y',\varphi_1]$. The left side telescopes to at most $(L_1+0.2)D_1$ and the right side to at least $(L_2-0.2)(D_2-\eps R)$, where $R-D_1$ and $R-D_2$ are the means of $\rho$ over $[\varphi_1-0.1,\varphi_1+L_1+0.1]$ and over $[p-L_2+0.2,\,p]$. The first interval lies to the left of the second because $L_1\le P$, so $D_1\le D_2$. As $L_2-L_1=\pi$, we get
+$D_1\le\frac{\eps(L_2-0.2)}{\pi-0.4}R$ and then $D_2\le\eps\bigl(\frac{L_1+0.2}{\pi-0.4}+1\bigr)R\le\eps(2.4a+1.7)R<0.02R$. So $\rho(p-L_2+0.2)\ge0.98R$. Now consider the slice $\varphi_1$. There $u_1\ge\varphi_1-0.1$ and $u_2\le\varphi_1+L_1+0.1\le p-L_2+0.2$, hence $\rho_1-\rho_2\le0.02R$; moreover $\rho_4\ge0.98R$, and $u_3\ge p$ gives $\max(\rho_3,0.9\rho_1)\le0.95R$. So $G<0$ for every solution, a contradiction.
+
+A zero of $G$ on a slice in $[Y',\varphi_1]$ is unclamped: if $\rho_3<0.9\rho_1$, then $G=(\rho_1-\rho_2)+(0.9\rho_1-\rho_4)<0.05R-0.05R=0$. Consequently: \emph{let $X\le Y'$, suppose that all zeros of $G$ on slices in $[X,Y']$ are unclamped and that there is no square on $\sigma([X-0.1,Z+0.2])$. Then every slice $\varphi\in[X,Y']$ contains a solution with $G<0$.} Indeed $G$ has a constant sign on the connected set $K$ over $[X,\varphi_1]$, and it is not positive. (All $u_j\le p+0.2$.)
+
+\emph{Step 4: drops grow inwards.} Let $S(x;a)=\rho(x)-\rho(x+2\pi a)$. If a solution on the slice $\varphi=x-0.1$ has $G<0$ and $\rho_2\ge0.9\rho_1$, then $\rho_1-\rho_2<\rho_4-\rho_3$, and by monotonicity
+\begin{equation}\label{eq:drop} S(x;a)\le S(x+2\pi(c-1);\,a+2). \end{equation}
+Use this with $c=3k+1$ and $a=k,k+2,\dots,3k-2$. The $k+1$ blocks that arise, starting at $x+6\pi kj$ and of length $2\pi(k+2j)$, are disjoint, and each loses at least $S(x;k)$. Therefore $(k+1)S(x;k)\le\rho(x)$.
+
+\emph{Step 5: conclusion.} Suppose there is no square on $\sigma([V-1,Z+\frac15])$. Let $\eps=\frac1{8(48k+11)}$, $W=n$, $D=6\pi k^2+16\pi k+2$, choose $M$ with $(1-\eps)^M<0.9$, and set $L=D+M(W+1)+n+2$. By the second hypothesis and the pigeonhole principle there is $Y'\in[Y+D,Y+L-n-1]$ with $\rho(Y'+W)\ge(1-\eps)\rho(Y'-0.1)$, and $\rho(Z)\le0.85\rho(Y)\le0.95\rho(Y'-0.1)$. Let $x_0$ be the supremum of the
+$x\in[V,Y]$ with $\rho(x+n)<0.9\rho(x)$; the first hypothesis says that $V$ is such a point. By continuity $\rho(x_0+n)=0.9\rho(x_0)$, and $\rho(x+n)\ge0.9\rho(x)$ for $x_0<x\le Y'+1$. So for $a\le3k$, $c\le3k+1$ no solution on a slice $\varphi\in(x_0+0.1,Y']$ is clamped. Steps 3 and 4 apply, and seven consecutive blocks of $k$ turns starting at $x_0+0.3$ lose together at most
+$\frac7{k+1}\rho(x_0)$. They reach beyond $x_0+n$, so
+\[ \rho(x_0+0.3)\le(0.9+\tfrac7{161})\rho(x_0)\le0.944\,\rho(x_0): \]
+the $10\%$ are lost almost entirely right at $x_0$. Now take $(a,c)=(0,1)$ and a slice $\varphi\in[x_0-0.1,x_0+0.1]$. Here $u_2,u_3,u_4\in[x_0+0.3,x_0+n]$ and $u_4>u_2$, so $\rho_4\le\rho_2\le0.944\rho(x_0)$ and $\rho_3\ge0.9\rho(x_0)$. If $\rho_2<0.9\rho_1$, then $\rho_3\le\rho_2$ and $G=\rho_1-\rho_4>0$. If $\rho_2\ge0.9\rho_1>\rho_3$, then $\rho_1>\rho(x_0)$ and
+$G\ge1.9\rho_1-2\rho_2>0$. So zeros on these slices are unclamped, and Step~3 gives a solution with $G<0$ on the slice $\varphi=x_0-0.1$. But there $\rho_1\ge\rho(x_0)$, and if $\rho_2\ge0.9\rho_1$ then $G\ge\rho_1-2\rho_2+\rho_3\ge(1-1.888+0.9)\rho(x_0)>0$; the other case was treated above. This contradiction proves the theorem.
+\end{proof}
+
+\section{Coils without squares}\label{sec:coils}
+
+Each of the three conditions in Theorem~\ref{thm:S} is needed. More importantly, winding and concentration of area alone do not create squares.
+
+\begin{theorem}[Lean: \lean{fermat\_spiral\_no\_square}]\label{thm:F}
+For $c>0$ the Fermat spiral $\{\pm\sqrt{cu}\,e^{iu}:u\ge0\}$ contains no four vertices of a square. Its part $u\le U$ is an embedded arc that turns $U/\pi$ times in a disc of radius $\sqrt{cU}$.
+\end{theorem}
+\begin{proof}
+On the curve $\arg v\equiv|v|^2/c$ modulo $\pi$. Let $v_{1,3}=z\pm m$, $v_{2,4}=z\pm im$ be a square on it. As $|v_1|^2+|v_3|^2=|v_2|^2+|v_4|^2$, the products $v_1v_3=z^2-m^2$ and $v_2v_4=z^2+m^2$ are real multiples of each other, so $(z\bar m)^2$ is real, and $\operatorname{Re}z\bar m=0$ or $\operatorname{Im}z\bar m=0$. That is, $|v_1|=|v_3|$ or $|v_2|=|v_4|$. Say
+$|v_1|=|v_3|$. Then $v_1=\pm v_3$ by the equation of the curve, so $v_1=-v_3$ and $z=0$. But then all $|v_j|$ are equal, so $v_2=\pm v_1$, while $v_2\perp v_1$. (If a vertex is $0$, the products vanish only if $z=\pm m$ or $z=\pm im$, and the same conclusion holds.)
+\end{proof}
+
+The first condition of Theorem~\ref{thm:S} fails here: the arms are flattest at the outside. By Theorem~\ref{thm:S} an arc that arrives from far away cannot continue monotonically into such a coil, if the coil has many turns, without creating a square. It can, however, wind onto a circle.
+
+\begin{theorem}[square-free coils on a line]\label{thm:O}
+Let $\kappa=\frac1{100}$, $d(t)=\kappa^{2^t}$, $r(t)=\sqrt{1+d(t)}$ and $T>0$. Let $\Gamma_T$ be the union of the rays $\{\pm x:x\ge\sqrt{1+\kappa}\}$, the arms
+\[ A=\{r(t)e^{it}:0\le t\le T\},\qquad B=\{-r(t)e^{it}:0\le t\le T+\pi\}, \]
+and the radial segment $J$ from $r(T)e^{iT}$ to $r(T+\pi)e^{iT}$. Then $\Gamma_T$ is an embedded line that agrees with the $x$-axis outside a disc, and it contains no four vertices of a square.
+\end{theorem}
+\begin{proof}
+Note $d(0)=\kappa$; $d$ is decreasing and convex, and
+\begin{equation}\label{eq:H} |d'(t)|\ge d(t),\qquad d(t+1)\le\kappa d(t),\qquad d(t+2)\le\kappa d(t)^2,\qquad |d'(t+2)|\le\kappa d(t)^2 . \end{equation}
+For $v\in\Gamma_T$ let $d_v=|v|^2-1>0$ and define its \emph{time} $t_v$: the parameter $t$ on $A$ and $B$, $0$ on the rays, $T$ on $J$. Then $t_v\equiv\arg v$ modulo $\pi$. We have $d_v=d(t_v)$ on the arms, $d_v\ge\kappa=d(0)$ on the rays, and $d(T+\pi)\le d_v\le d(T)$ on $J$. In particular $d_v\le d(t_v)$ if $t_v>0$, and $d_v\ge d(t_v)$ if $v\notin J$. Embeddedness is clear. Let $v_1,\dots,v_4$ be a square on $\Gamma_T$ with centre $z$, half diagonal $h$ and side $s=\sqrt2h$. Always
+\begin{equation}\label{eq:alt} d_{v_1}+d_{v_3}=d_{v_2}+d_{v_4}. \end{equation}
+
+\emph{Reduction to a thin annulus.} At most one vertex lies on the rays with $d_v>\kappa$: three are collinear; two opposite ones contradict \eqref{eq:alt}; if two adjacent ones $v_1,v_2$ are given, then $v_3$ is off the axis with $|v_3|^2=|v_2|^2+s^2>1+\kappa$, but $\Gamma_T$ has no such point. So \eqref{eq:alt} gives $d_v\le2\kappa$ for all four vertices. Since $4h|z|$ is the length of the vector $(d_{v_1}-d_{v_3},d_{v_2}-d_{v_4})$, we have $h|z|\le0.0071$, while $h^2+|z|^2$ is the mean of the $|v_j|^2$ and is $\ge1$. So either $|z|\le0.0072$ or $h\le0.0072$.
+
+\emph{Case I: $|z|\le0.0072$.} The arguments of consecutive vertices differ by $\frac\pi2$ up to $0.015$. So the time of an odd vertex and the time of an even vertex differ by at least $1.5$. Let $v_1$ have the smallest time. If $v_1\notin J$, then $d_{v_1}\ge d(t_{v_1})$ and $d_{v_2},d_{v_4}\le d(t_{v_1}+1)\le\kappa d_{v_1}$, contradicting \eqref{eq:alt}. If $v_1\in J$, all times are at least $T$. Then $v_2,v_4$ lie on $B$
+with times in $[T,T+\pi]$ congruent to $T+\frac\pi2$ modulo $\pi$ up to $0.015$; so their arguments differ by at most $0.03$, but they should differ by nearly $\pi$.
+
+\emph{Case II: $h\le0.0072$.} All arguments lie in a window of width $0.015$. Two times differ by at most $0.015$ or by at least $3.1$. In the first case the vertices are in the same \emph{class}. A class lies on one arm, together with its ray and, for $A$, with $J$; along this path the lifted argument $\theta$ is nondecreasing and $|v|$ nonincreasing. If $v'$ is in a later class than $v\notin J$, then $d_{v'}\le d(t_v+2)\le\kappa d_v^2$ by \eqref{eq:H}.
+
+\emph{Claim: a class contains at most two vertices.} Three of them form an isosceles right triangle with legs $s\le0.0102$. Let $P_1,P_2,P_3$ be its vertices in the order of the path, $r_i=|P_i|$, $d_i=d_{P_i}$. For $i<j$,
+\[ P_j-P_i=(r_i+r_j)\sin\tfrac{\theta_j-\theta_i}2\;e_\theta(m)-(r_i-r_j)\cos\tfrac{\theta_j-\theta_i}2\;e_r(m),\qquad m=\tfrac{\theta_i+\theta_j}2 . \]
+So the direction of $P_j-P_i$ is $m+\frac\pi2+\beta_{ij}$ with $\beta_{ij}\in[0,\frac\pi2]$. If the right angle is at $P_1$ or at $P_3$, the two legs, taken forwards, are $se_\theta$ and $-se_r$ up to an error of $0.03s$. The hypotenuse is then $\pm s(e_r+e_\theta)$ up to $0.1s$, which is not an admissible direction. If it is at $P_2$, then $\beta_{12}-\beta_{23}=\frac\pi2+\frac{\theta_3-\theta_1}2$, or $\beta_{12}+(\frac\pi2-\beta_{23})=\frac{\theta_3-\theta_1}2$. The first forces
+$\theta_1=\theta_2=\theta_3$ and $\beta_{23}=0$, that is, $P_2=P_3$. In the second case $\tan(\frac\pi2-\beta_{23})\le0.51(\theta_3-\theta_1)$ and $r_2-r_3\le s$ show $\theta_3-\theta_2\le0.01(\theta_3-\theta_1)$. So $x=\theta_2-\theta_1>0$ and $\tan\beta_{12}\le0.52x$. By convexity and $|d'|\ge d$ we have $d_1-d_2\ge d_2x$, whence $\tan\beta_{12}\ge\frac{r_1-r_2}{1.02x}\ge0.48d_2$ and $s\ge0.99x\ge0.9d_2$. But $P_2P_3$ is nearly radial, so $0.99s\le r_2-r_3\le\frac12d_2$, a contradiction.
+
+Let $\mathcal C$ be the earliest class that contains a vertex.
+
+\emph{One vertex $v_1$ in $\mathcal C$.} If $v_1\notin J$, then $d_{v_1}\le d_{v_2}+d_{v_4}\le2\kappa d_{v_1}^2$, impossible. If $v_1\in J$, the only later class is the end of $B$, and it would contain three vertices.
+
+\emph{Two opposite vertices $v_1,v_3$ in $\mathcal C$.} If $v_1\notin J$, the same inequality applies. If both are on $J$, then $v_2,v_4$ lie at the end of $B$, where $\theta\le T$, but they are on opposite sides of the line $\arg=T$.
+
+\emph{Two adjacent vertices $P,P'$ in $\mathcal C$}, $P$ earlier than $P'$. Let $Q,Q'$ be the vertices adjacent to $P$ and $P'$, so $P-P'=Q-Q'$ and $d_P-d_{P'}=d_Q-d_{Q'}$ by \eqref{eq:alt}. Let $x=\theta_{P'}-\theta_P\ge0$; then $s\le1.02x+\frac12(d_P-d_{P'})$. If $P'\notin J$, then $d_P-d_{P'}\le d_Q\le\kappa d_{P'}^2$, and $d_P-d_{P'}\ge d_{P'}x$ (trivially if $P'$ is on a ray, where $x=0$). So $x\le\kappa d_{P'}$ and $s\le0.02d_{P'}$. But
+$s=|P'-Q'|\ge|P'|-|Q'|\ge\frac{(1-\kappa)d_{P'}}{2.02}\ge0.4d_{P'}$, a contradiction. If $P'\in J$, then $Q,Q'$ lie at the end of $B$, where $|d'|\le\kappa d(T)^2$ by \eqref{eq:H}; hence $d_P-d_{P'}\le2\kappa d(T)^2s$. If also $P\in J$, then $s=|P|-|P'|\le\frac12(d_P-d_{P'})<s$. If $P\notin J$, then $x\ge0.9s$ and $d_P-d_{P'}\ge d(t_P)-d(T)\ge d(T)x\ge0.9d(T)s$. Both are impossible.
+\end{proof}
+
+\begin{corollary}[square-free arcs that are not LR]\label{cor:arc}
+Let $E\subset\R$ be a compact set that is either a point or perfect and nowhere dense. There is a properly embedded line $\Gamma\subset\R^2$ of measure zero with the following properties. It is a locally finite union of smooth arcs off $E$. It passes through $E\times\{0\}$, where it is not LR at any point. It contains no four vertices of a square.
+\end{corollary}
+\begin{proof}
+Choose centres $p_k\in\R\setminus E$ and radii $R_k\to0$ with $|p_j-p_k|\ge10\max(R_j,R_k)$ for $j\ne k$, $10R_k\le\operatorname{dist}(p_k,E)$, and such that the set of accumulation points of the $p_k$ is $E$. (For a point, $p_k=4^{-k}$, $R_k=4^{-k}/20$. For a perfect set take the midpoints of the bounded gaps, and $R_k\le\frac1{20}$ of the length of the gap.) Replace the segment of the axis in the disc $D_k$ of radius $1.01R_k$ about $p_k$ by the corresponding part of $p_k+R_k\Gamma_{T_k}$, $T_k\ge R_k^{-2}$.
+The result is an embedded line.
+
+Suppose it contains a square of side $s$. It has vertices off the axis; let $D_k$ be the largest disc containing one. If all vertices off the axis are in $D_k$, the square lies on $p_k+R_k\Gamma_{T_k}$, against Theorem~\ref{thm:O}. Otherwise two vertices have distance $\ge(10-2.02)R_k$, so $s\ge5R_k$. But all vertices satisfy $|y|\le1.01R_k$, while the width of the square in every direction is at least $s$.
+
+Suppose $\Gamma$ has an LR neighbourhood arc of $(e,0)$, $e\in E$, with primitive $f$. For infinitely many $k$ it contains the $k$-th coil. Let $s_k,t_k$ be the parameters of the points $r(0)$ and $r(T_k)e^{iT_k}$ of $A$. The path that runs along the inner side of $A$ from the second to the first of these points, at a sufficiently small distance, is admissible in Lemma~\ref{lem:prim}. With origin at $p_k$, the integral of $\lambda$ over it is
+$-\frac12R_k^2\int_0^{T_k}(1+d)\,dt+o(1)$, and moving the origin changes this by $O(R_k)$. The domain $W$ has area $O(R_k^2)$. Hence $|f(t_k)-f(s_k)|\ge\frac12-o(1)$ while $s_k,t_k$ tend to the same parameter. This contradicts the continuity of $f$.
+\end{proof}
+
+\begin{corollary}[area concentration without collapse]\label{cor:nocollapse}
+There is a Jordan curve $\gamma$, smooth off one point except for corners, and piecewise smooth Jordan curves $\gamma_n\to\gamma$ such that $\gamma$ is not LR and
+$\gamma_n$ has a subarc in a disc of radius $r_n\to0$ that makes at least $1/(2\pi r_n^2)$ turns, but all squares inscribed in any $\gamma_n$ or in $\gamma$ have side at least a constant $\eta>0$. One can also have a Cantor set of non-LR points.
+\end{corollary}
+\begin{proof}
+Let $E\subset[\frac14,\frac34]$, and replace the base $[0,1]$ of a triangle with non-right base angles by $\Gamma\cap\{0\le x\le1\}$, all coils being contained in $\{\frac18<x<\frac78,|y|<\frac1{20}\}$. Let $\gamma_n$ contain the first $n$ coils only. There is $\eta_0>0$, independent of $n$, such that every set of diameter $\eta_0$ meets either only the base line with its coils, or only one of the other sides, or only the two straight sides at one corner. The first
+contains no square by Corollary~\ref{cor:arc}, whose proof applies to finitely many coils as well. Two segments forming an angle contain no square: one of them would contain two vertices; if these are opposite, the other two lie on opposite sides of its line; if they are adjacent, the other two would have to lie on a parallel line.
+\end{proof}
+
+So blow-up of winding, concentration of area and failure of Liouville regularity at a point $x_0$ do not force any square near $x_0$, and they do not force the squares of approximating curves to collapse. In particular no argument that looks for a square \emph{near} $\Sigma(\gamma)$ can prove the conjecture, already for a single singular point. Any such proof has to use the curve globally.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{nonlr_coils.png}
+\caption{Coils. Left: Theorem~\ref{thm:F}. Middle: the same arms at another angle; the square is certified by interval arithmetic on the smooth curve. Right: the shape of the coils in Theorem~\ref{thm:O}.}\label{fig:coils}
+\end{figure}
+
+\section{Necessary conditions for collapse}\label{sec:nec}
+
+\paragraph{Action.} Let $Q=(v_1,\dots,v_4)$ be a square on a piecewise smooth Jordan curve $\beta$ enclosing area $A$, labelled in the cyclic order of $\beta$, with centre $c$. Its action $\mathcal A(Q)$ is the sum of the signed areas of the loops $\beta[v_1,v_2]\cup[v_2,c]\cup[c,v_1]$ and $\beta[v_3,v_4]\cup[v_4,c]\cup[c,v_3]$, modulo $A$. Shifting the labels replaces $\mathcal A$ by $-\mathcal A$. So $|\mathcal A|:=\operatorname{dist}(\mathcal A(Q),A\Z)\in[0,\frac A2]$ is well defined.
+
+\begin{definition}
+Let $C_0$ be a round circle of area $A$. A sequence $\gamma_n$ is \emph{admissible} for $\gamma$ if $\gamma_n=\varphi_n(C_0)$ with compactly supported Hamiltonian diffeomorphisms $\varphi_n$ which converge uniformly to a homeomorphism $\varphi$ with $\gamma=\varphi(C_0)$. Its \emph{concentration} at a parameter $t$ is
+\[ c(t)=\lim_{r\to0}\limsup_n\ \sup\{|\text{signed area of }\alpha\cup\text{chord}|:\ \alpha\subset\gamma_n(t-r,t+r)\text{ a subarc}\}. \]
+\end{definition}
+If $|\gamma|=0$, admissible sequences exist after an area normalisation \cite{AI1}.
+
+\begin{theorem}[necessary conditions for collapse]\label{thm:N}
+Let $\gamma$ be a Jordan curve without inscribed squares and $\gamma_k\to\gamma$ uniformly.
+\begin{itemize}\itemsep1pt
+\item[(N1)] \emph{(Lean: \lean{squares\_collapse}, \lean{parameters\_collapse}.)} For each $\eta>0$ and $k\ge k(\eta)$, every square of $\gamma_k$ has side $<\eta$ and its four parameters are within $\eta$ of each other. If each $\gamma_k$ has an odd finite number of squares, there are nested dyadic arcs $I_1\supset I_2\supset\cdots$ of $\R/\Z$ such that for every $m$ there are infinitely many $k$ for which an odd number of squares of $\gamma_k$ have their first vertex in $I_m$.
+\item[(N2)] $|\gamma|=0$. For each $\eps\le\frac12$ some arc $\gamma[t,t+\eps]$ has diameter $>\sqrt2$ times its chord. $\gamma$ contains no monotone arm of infinite length, and no finite monotone arm as in Theorem~\ref{thm:S}.
+\item[(N3)] \emph{(Conditional on \cite{AI1,AI2}.)} $\Sigma(\gamma)\neq\emptyset$. Hence $\gamma$ has infinite $p$-variation for every $p<2$, and there are arcs of diameter $d_n\to0$ winding at least $c/d_n^2$ times around nearby points, as in Corollary~\ref{cor:wind}.
+\item[(N4)] \emph{(Conditional on \cite{AI1}.)} If $(\gamma_k)$ is admissible, there are $\eps>0$, depending on $\varphi$ only, and squares $Q_k$ of $\gamma_k$ with $|\mathcal A(Q_k)|\ge\eps$. At every accumulation point $t_0$ of their parameters, $c(t_0)\ge\frac\eps2$. If moreover the primitives of $\gamma_k$ converge locally uniformly off $\Sigma(\gamma)$, then $t_0\in\Sigma(\gamma)$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(N1) If the first statement fails, a subsequence carries squares of side $\ge\eta$, and Lemma~\ref{lem:limit} gives a square in $\gamma$. For the parameters use $m_\gamma>0$. For large $k$ a square has one long complementary arc, and its first vertex is the one that follows it. If an odd number of squares have their first vertex in a dyadic arc, this holds for one of its two halves; choose a half for which it happens infinitely often.
+
+(N2) is Proposition~\ref{prop:osgood}, Theorem~\ref{thm:A}, Corollary~\ref{cor:dich} and Theorem~\ref{thm:S}.
+
+(N3) LR curves inscribe squares by \cite{AI1}. If $\Sigma(\gamma)=\emptyset$, then $\gamma$ is LR. Curves of finite $p$-variation, $p<2$, are LR by \cite{AI2}. The last claim is Corollary~\ref{cor:wind}.
+
+(N4) Normalise $A=\pi$. For $\theta=\frac\pi2$ let $a_k=a(\frac\pi2,\gamma_k)$ be the spectral number of \cite[Section~4]{AI1}. It is the action, modulo $\pi$, of a square $Q_k$ on $\gamma_k$ if it is not in $\pi\Z$. By \cite[Lemma~4.7]{AI1} there is $\eps_1>0$ with $a_k\ge\eps_1$ for all $k$, and by \cite[(4.7)]{AI1}, $a_k\le\frac\pi2$. Hence $|\mathcal A(Q_k)|\ge\eps:=\min(\eps_1,\frac\pi2)$, up to an error $O(\diam(Q_k)^2)$ due to the normalisation of the action;
+decrease $\eps$ slightly. By (N1) the $Q_k$ collapse, so three of the four arcs of $\gamma_k\setminus Q_k$ are contained in $\gamma_k(t_0-r,t_0+r)$ for a subsequence. If the long arc is one of the two arcs in the definition of $\mathcal A$, shift the labels. Then $|\mathcal A(Q_k)|$ is at most the sum of two areas of loops of the kind in the definition of $c(t_0)$, up to $O(r^2)$. So $\eps\le2c(t_0)$. If the primitives converge near $t_0$ to a continuous function, then $c(t_0)=0$.
+\end{proof}
+
+\begin{corollary}[a positive result beyond LR; conditional on {\cite{AI1}}]\label{cor:small}
+If $\gamma$ has an admissible sequence with $c(t)<\frac{\eps}2$ for all $t$, where $\eps=\eps(\varphi)$ is the constant of (N4), then $\gamma$ inscribes a square.
+\end{corollary}
+For LR curves one can take $c\equiv0$. The constant is not explicit. Theorem~\ref{thm:C} is the version with explicit constants, but with an additional condition on the shape.
+
+\begin{proposition}[collapse with positive action is locally possible]\label{prop:pos}
+Let $\beta$ be a smooth Jordan curve of area $A$, $x_0\in\beta$ and $0<a<\frac A2$. There are piecewise smooth Jordan curves $\beta_k\to\beta$ with squares $Q_k\to\{x_0\}$ of side at least $R_k/2$, $R_k\to0$, and $|\mathcal A(Q_k)|\to a$.
+\end{proposition}
+\begin{proof}
+Near $x_0$ replace a small arc by a coil of radius $R_k$ as in Theorem~\ref{thm:O}, with $N_k\sim a/(\pi R_k^2)$ turns, but cut the tip open and let the curve make an excursion into the empty disc of radius $R_k$. In units of $R_k$ and with origin at the centre, the square with vertices $(1.05,0)$, $(0.35,\pm0.7)$, $(-0.35,0)$ has one vertex on the ray by which the curve enters the coil and three in the open unit disc. Let the excursion visit these three in cyclic order. Of the two arcs in $\mathcal A$, one makes the $N_k$ turns and sweeps area
+$\pm N_k\pi R_k^2+O(R_k)$, the other stays in the disc and has area $O(R_k^2)$ if the excursion is simple and short.
+\end{proof}
+
+\paragraph{Answers to three natural questions.} \emph{Must the collapse set meet $\Sigma(\gamma)$?} For squares with action bounded away from $0$ in sequences adapted to $\Sigma$: yes, by (N4). For arbitrary squares: no, since one can add tiny square bumps to $\gamma_k$ anywhere. \emph{Can collapsing squares keep positive action?} Yes, by Proposition~\ref{prop:pos}, and the price is about $a/(\pi R_k^2)$ turns around $Q_k$. \emph{Does concentration force collapse?} No, by Corollary~\ref{cor:nocollapse}.
+
+\begin{corollary}[one-sided arms]\label{cor:onesided}
+Suppose each point of $\gamma$ has, on each side, a one-sided neighbourhood arc that is rectifiable or a monotone arm. Then $\gamma$ inscribes a square. This is unconditional if one of the arms has infinite length, and conditional on \cite{AI1} otherwise.
+\end{corollary}
+\begin{proof}
+If an arm has infinite length use Corollary~\ref{cor:dich}. Otherwise $\gamma$ is rectifiable by compactness, and \cite{AI1} applies.
+\end{proof}
+
+\begin{remark}[relation to Hugelmeyer's work]
+Hugelmeyer \cite{Hug} shows that a square-free Jordan curve carries a one-parameter family of squares (an \emph{envelope}), winding once around the curve, with two vertices inside, two outside, and side tending to $0$ at both ends. He deduces from a \emph{spiral conjecture} on paths to the origin that Jordan curves smooth off finitely many points inscribe squares. We know of neither a proof nor a counterexample of that conjecture. Corollary~\ref{cor:dich} proves the conclusion unconditionally for monotone arms and places no condition on the rest of the curve. It does not prove the spiral conjecture.
+Theorem~\ref{thm:F} and Corollary~\ref{cor:arc} show that a square cannot always be found inside the coils.
+\end{remark}
+
+\section{Exact experiments on curves that are not Liouville regular}\label{sec:nonlrlab}
+
+For polygonal stages $P_0,P_1,\dots$ of seven families we computed \emph{all} inscribed squares exactly, with side, action (as a rational number) and distance to the singular set. Table~\ref{tab:nonlr} and Figures~\ref{fig:stages}--\ref{fig:scatter} summarise the outcome (class (c)).
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lclrrr@{}}\toprule
+family & tier & stages & $s_{\max}/\diam$ by stage & squares (last) & max.\ $|\mathcal A|/A$\\\midrule
+one spiral & 1 & 0--4 & .517 \ .517 \ .517 \ .517 \ .517 & 223013 & .102\\
+coils at one point & 1 & 0--3 & .422 \ .422 \ .430 \ .430 & 56713 & .056\\
+ellipse with 4 spirals & 1 & 0--3 & .552 \ .558 \ .564 \ .566 & 12381 & .006\\
+coils on a Cantor set & 2 & 0--2 & .457 \ .457 \ .457 & 441061$^*$ & .026\\
+Osgood arc with a spiral & 3 & 0--3 & .560 \ .560 \ .560 \ .560 & 18937 & .025\\
+Osgood arc (LR unknown) & 3 & 0--4 & .580 \ .580 \ .580 \ .580 \ .580 & 38369 & .011\\
+control: LR, dim.\ $1.79$ & 2 & 0--4 & .460 \ .386 \ .583 \ .585 \ .601 & 39781 & .008\\\bottomrule
+\end{tabular}
+\caption{All inscribed squares of polygonal stages. The spirals of the third family sit on the vertices of the only square of the ellipse. Last column: largest $|\mathcal A|/A$ among squares of side $<0.02\diam$ at the last stage. $^*$Only squares of side above a cut-off were enumerated at this stage.}\label{tab:nonlr}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{nonlr_stages.png}
+\caption{Largest square, and largest action among small squares, against the stage $k$.}\label{fig:stages}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{nonlr_side_action.png}
+\caption{Side and action of inscribed squares for all stages (the largest squares, the small squares of largest action, and a random sample).}\label{fig:scatter}
+\end{figure}
+
+\begin{itemize}\itemsep1pt
+\item \emph{No decay.} $s_{\max}/\diam$ never tends to $0$. The largest squares have their vertices at macroscopic distance from the singular set, or on outer turns. They lie on edges that later stages do not change. So the limit curves themselves inscribe squares: exact certificates (Theorem~\ref{thm:B}) give side $\ge0.517$, $0.125$, $0.547$, $0.456$, $0.138$ times the diameter for the first five families.
+\item \emph{Small squares gain action.} Near the singular set there are more and more small squares, and the largest action among them increases with $k$, as (N4) and Proposition~\ref{prop:pos} suggest.
+\item \emph{Adversarial placement fails.} Putting spirals on the four vertices of the only square of an ellipse makes the largest square bigger. Starting from the best pinching polygon of Section~\ref{sec:B} and repeating this three times, $s_{\max}/\diam$ goes $0.0235$, $0.0278$, $0.0293$, $0.0294$.
+\item \emph{A warning.} Counts of small squares on polygonal coils do not carry over to smooth coils. For opposite Fermat arms the polygons had up to $4388$ squares and the smooth coil has none (Theorem~\ref{thm:F}). For arms at eight other angles and $\frac12$ to $4$ turns, we therefore certified squares on the smooth coil itself with the Krawczyk test: they exist in $63$ of $64$ cases. In the remaining case ($3$ rad, half a turn) none was found.
+\end{itemize}
+A high-precision search on the coils of Theorem~\ref{thm:O} found no squares, while the same search found the expected ones on coils with $d(t)=\kappa e^{-3t}$. The rate of approach matters, then. With exponential approach small squares with vertices on three different strands do appear.
+
 \section{Track B: pinching squares}\label{sec:B}
 
 Our exact finder enumerates every square inscribed in a polygon with integer vertices, including one-parameter families, by solving \eqref{eq:sq} for all quadruples of edges surviving bounding-box tests.
@@ -408,7 +681,11 @@ Lipschitz graphs, $L=5$ & .233 & .190 & .224 & .282 & .402 & 214\\\bottomrule
 The file \lean{formal/InscribedSquare.lean} builds with \lean{lake build} against Mathlib v4.37.1. It contains no \lean{sorry}; every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. It states Toeplitz's conjecture (as a definition) and proves:
 the geometry of special trapezoids including both constants of Theorem~\ref{thm:A} (\lean{IsTrap.*}, \lean{no\_trap\_of\_bounded\_turning}, \lean{trap\_one\_isSquare}); the modulus of injectivity; Lemma~\ref{lem:limit}; the reduction \lean{toeplitz\_of\_noncollapsing}, by which the conjecture follows if every Jordan curve
 has uniform approximants with non-collapsing squares; the two bounds of Proposition~\ref{prop:sector}; and Theorem~\ref{thm:B} with Brouwer's theorem as hypothesis.
-\emph{Not} formalised: the transversality and parity argument of Theorem~\ref{thm:A}, Theorem~\ref{thm:gap}, everything in Section~\ref{sec:C}, and the correctness of the two programs.
+
+The file \lean{formal/NonLiouville.lean} belongs to Part II. It proves Theorem~\ref{thm:S} (\lean{coil\_inscribes}), Corollary~\ref{cor:dich} (\lean{spiral\_dichotomy} and \lean{inscribes\_of\_spiral}), Theorem~\ref{thm:F} and the collapse statements in (N1), namely \lean{squares\_collapse} and \lean{parameters\_collapse}. Leray--Schauder continuation in dimension $3$ is not in Mathlib; it enters Theorem~\ref{thm:S} as the
+explicit hypothesis \lean{LeraySchauder}. The averaging in Step~3 is done there with finite sums on a grid instead of integrals, with other constants.
+
+\emph{Not} formalised: the transversality and parity argument of Theorem~\ref{thm:A}, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, and the correctness of the programs.
 
 The Rust finder uses $128$-bit integers with overflow checks. Its tests include agreement with unpruned enumeration on random polygons and the parity law. On five family polygons and on the best pinching polygon its value of $s_{\max}^2$ was compared, as a rational number, with a separate Python enumeration based on a different parametrisation.
 
@@ -417,6 +694,9 @@ The Rust finder uses $128$-bit integers with overflow checks. Its tests include 
 \begin{enumerate}\itemsep2pt
 \item \textbf{Toeplitz's conjecture} itself. Nothing here decides it.
 \item \textbf{Beyond $\sqrt2$.} The trapezoid count breaks exactly when trapezoids of size $\eps$ exist in odd number. By the proof of Theorem~\ref{thm:A}, a square-free Jordan curve inscribes a special trapezoid with $k<1$ of \emph{every} size $\eps\le\frac12$. Can this be contradicted, or realised?
+\item \textbf{Coils that are square-free.} This is the sharpest remaining case, and it already occurs with a single singular point. Let $\gamma$ be a Jordan curve that is smooth off $x_0$, where coils as in Corollary~\ref{cor:arc}, or coils of other shapes without monotone arms, accumulate. Near $x_0$ there may be no squares at all, so the square has to come from a global argument. Is there an invariant that survives a concentration of area $c(x_0)\ge\frac\eps2$? By \cite[Remarks~4.2, 5.7]{AI1} the vanishing of one cohomology
+class on the diagonal would be enough for all curves of measure zero. The curves of Corollary~\ref{cor:nocollapse} do inscribe squares, for a trivial reason: they are uniformly close to a triangle.
+\item \textbf{Arms that are not monotone.} Does Theorem~\ref{thm:S} hold for spiral arms whose radius oscillates, or that wind around a non-round shape?
 \item \textbf{Defect.} Theorem~\ref{thm:C} loses when $2\Lambda$ exceeds the spectral gap. Is there an invariant that sees the \emph{sign} of the concentrated area? \item \textbf{$\sigma^*=0$.} Prove it by a wedge of lobes in which every square contains the common point, or find a positive lower bound, which would prove the conjecture by Proposition~\ref{prop:sigma}.
 \item \textbf{Hub versus injectivity.} In the best pinching polygons found, the largest square sits in the hub and has about its width. An inequality $s_{\max}(\gamma)\ge c\,m_\gamma(\delta_0)$ with a universal $\delta_0>0$ and $c>0$, for a suitable normalised parametrisation, would imply the conjecture and is consistent with all our data.
 \end{enumerate}
@@ -424,11 +704,13 @@ The Rust finder uses $128$-bit integers with overflow checks. Its tests include 
 \begin{thebibliography}{99}\small\itemsep1pt
 \bibitem{AI1} T.~Asano, Y.~Ike, \emph{The rectifiable rectangular peg problem}, arXiv:2412.21057.
 \bibitem{AI2} T.~Asano, Y.~Ike, \emph{Liouville regular Jordan curves}, arXiv:2609.11598.
+\bibitem{Br} F.~E.~Browder, \emph{On continuity of fixed points under deformations of continuous mappings}, Summa Brasil.\ Math.\ 4 (1960), 183--191.
 \bibitem{CDM} J.~Cantarella, E.~Denne, J.~McCleary, \emph{Transversality in configuration spaces and the ``square-peg'' theorem}, arXiv:1402.6174.
 \bibitem{Cha} G.~R.~Chambers, \emph{On the square peg problem}, arXiv:2203.02613.
 \bibitem{GL1} J.~E.~Greene, A.~Lobb, \emph{Floer homology and square pegs}, arXiv:2404.05179.
 \bibitem{GL2} J.~E.~Greene, A.~Lobb, \emph{Square pegs between two graphs}, arXiv:2407.07798.
 \bibitem{GL3} J.~E.~Greene, A.~Lobb, \emph{Jordan curves inscribe a positive measure of rectangles}, arXiv:2604.17116.
+\bibitem{Hug} C.~Hugelmeyer, \emph{Square envelopes and the spiral conjecture}, arXiv:2301.01340.
 \bibitem{LP} X.~Li, Y.~Pan, \emph{Rectangular pegs on Jordan curves of finite $p$-variation}, arXiv:2609.04918.
 \bibitem{Mat} B.~Matschke, \emph{On the square peg problem and some relatives}, arXiv:1001.0186.
 \bibitem{Tao} T.~Tao, \emph{An integration approach to the Toeplitz square peg problem}, arXiv:1611.07441.
