@@ -1,0 +1,60 @@
+{
+ "v1 on an arm": {
+  "boxes": 615,
+  "undecided": 0
+ },
+ "v1 on a ray": {
+  "boxes": 87,
+  "undecided": 0
+ },
+ "controls": [
+  {
+   "control": "corner arm/tip with the arm",
+   "side": 0.4511375807298894,
+   "boxes": 125,
+   "undecided": 1,
+   "planted_square_kept": true,
+   "distance_of_undecided_boxes": 0.0079
+  },
+  {
+   "control": "corner ray/arm with corner arm/tip",
+   "side": 0.45228386743593696,
+   "boxes": 125,
+   "undecided": 2,
+   "planted_square_kept": true,
+   "distance_of_undecided_boxes": 0.0169
+  },
+  {
+   "control": "corner arm/tip with corner tip/arm B",
+   "side": 0.499376557634168,
+   "boxes": 141,
+   "undecided": 3,
+   "planted_square_kept": true,
+   "distance_of_undecided_boxes": 0.0125
+  },
+  {
+   "control": "arm with the middle of the tip",
+   "side": 0.44775050430261076,
+   "boxes": 133,
+   "undecided": 1,
+   "planted_square_kept": true,
+   "distance_of_undecided_boxes": 0.0062
+  },
+  {
+   "control": "arm with a later strand",
+   "side": 0.499376557634168,
+   "boxes": 129,
+   "undecided": 2,
+   "planted_square_kept": true,
+   "distance_of_undecided_boxes": 0.0125
+  },
+  {
+   "control": "ray with the arm",
+   "side": 0.45256427119686693,
+   "boxes": 125,
+   "undecided": 1,
+   "planted_square_kept": true,
+   "distance_of_undecided_boxes": 0.0071
+  }
+ ]
+}

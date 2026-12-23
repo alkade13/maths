@@ -1,0 +1,1522 @@
+{
+ "exact_W": {
+  "sink": 1,
+  "symmetric": 0
+ },
+ "germs": [
+  {
+   "germ": "sink",
+   "turns": 30,
+   "cap": "chord",
+   "reversed": false,
+   "near": {
+    "I": 0,
+    "II": 0,
+    "III": 3,
+    "signed": -1,
+    "signed by type": [
+     0,
+     0,
+     -1
+    ],
+    "min |det|": 0.143545
+   },
+   "far": {
+    "I": 3,
+    "II": 4,
+    "III": 3,
+    "signed": 0,
+    "signed by type": [
+     -1,
+     0,
+     1
+    ],
+    "min |det|": 0.200272
+   },
+   "total_type_I": 3,
+   "scale_gap": [
+    2.0,
+    8.9
+   ],
+   "W": 1
+  },
+  {
+   "germ": "sink",
+   "turns": 30,
+   "cap": "chord",
+   "reversed": true,
+   "near": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": 1,
+    "signed by type": [
+     1,
+     0,
+     0
+    ],
+    "min |det|": 0.143544
+   },
+   "far": {
+    "I": 8,
+    "II": 4,
+    "III": 0,
+    "signed": -2,
+    "signed by type": [
+     -2,
+     0,
+     0
+    ],
+    "min |det|": 0.224327
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.0,
+    9.3
+   ],
+   "W": -1
+  },
+  {
+   "germ": "sink",
+   "turns": 30,
+   "cap": "through 0",
+   "reversed": false,
+   "near": {
+    "I": 0,
+    "II": 0,
+    "III": 3,
+    "signed": -1,
+    "signed by type": [
+     0,
+     0,
+     -1
+    ],
+    "min |det|": 0.265796
+   },
+   "far": {
+    "I": 3,
+    "II": 4,
+    "III": 3,
+    "signed": 0,
+    "signed by type": [
+     -1,
+     0,
+     1
+    ],
+    "min |det|": 0.200272
+   },
+   "total_type_I": 3,
+   "scale_gap": [
+    2.0,
+    8.9
+   ],
+   "W": 1
+  },
+  {
+   "germ": "sink",
+   "turns": 30,
+   "cap": "through 0",
+   "reversed": true,
+   "near": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": 1,
+    "signed by type": [
+     1,
+     0,
+     0
+    ],
+    "min |det|": 0.265797
+   },
+   "far": {
+    "I": 8,
+    "II": 4,
+    "III": 0,
+    "signed": -2,
+    "signed by type": [
+     -2,
+     0,
+     0
+    ],
+    "min |det|": 0.224327
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.0,
+    9.3
+   ],
+   "W": -1
+  },
+  {
+   "germ": "sink",
+   "turns": 30,
+   "cap": "bent",
+   "reversed": false,
+   "near": {
+    "I": 0,
+    "II": 0,
+    "III": 3,
+    "signed": -1,
+    "signed by type": [
+     0,
+     0,
+     -1
+    ],
+    "min |det|": 0.279418
+   },
+   "far": {
+    "I": 3,
+    "II": 4,
+    "III": 3,
+    "signed": 0,
+    "signed by type": [
+     -1,
+     0,
+     1
+    ],
+    "min |det|": 0.200272
+   },
+   "total_type_I": 3,
+   "scale_gap": [
+    2.0,
+    8.9
+   ],
+   "W": 1
+  },
+  {
+   "germ": "sink",
+   "turns": 30,
+   "cap": "bent",
+   "reversed": true,
+   "near": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": 1,
+    "signed by type": [
+     1,
+     0,
+     0
+    ],
+    "min |det|": 0.279419
+   },
+   "far": {
+    "I": 8,
+    "II": 4,
+    "III": 0,
+    "signed": -2,
+    "signed by type": [
+     -2,
+     0,
+     0
+    ],
+    "min |det|": 0.224327
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.0,
+    9.3
+   ],
+   "W": -1
+  },
+  {
+   "germ": "sink",
+   "turns": 44,
+   "cap": "chord",
+   "reversed": false,
+   "near": {
+    "I": 0,
+    "II": 0,
+    "III": 3,
+    "signed": -1,
+    "signed by type": [
+     0,
+     0,
+     -1
+    ],
+    "min |det|": 0.143545
+   },
+   "far": {
+    "I": 3,
+    "II": 4,
+    "III": 3,
+    "signed": 0,
+    "signed by type": [
+     -1,
+     0,
+     1
+    ],
+    "min |det|": 0.200272
+   },
+   "total_type_I": 3,
+   "scale_gap": [
+    2.0,
+    24.0
+   ],
+   "W": 1
+  },
+  {
+   "germ": "sink",
+   "turns": 44,
+   "cap": "chord",
+   "reversed": true,
+   "near": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": 1,
+    "signed by type": [
+     1,
+     0,
+     0
+    ],
+    "min |det|": 0.143544
+   },
+   "far": {
+    "I": 8,
+    "II": 4,
+    "III": 0,
+    "signed": -2,
+    "signed by type": [
+     -2,
+     0,
+     0
+    ],
+    "min |det|": 0.224327
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.0,
+    26.0
+   ],
+   "W": -1
+  },
+  {
+   "germ": "sink",
+   "turns": 44,
+   "cap": "through 0",
+   "reversed": false,
+   "near": {
+    "I": 0,
+    "II": 0,
+    "III": 3,
+    "signed": -1,
+    "signed by type": [
+     0,
+     0,
+     -1
+    ],
+    "min |det|": 0.265796
+   },
+   "far": {
+    "I": 3,
+    "II": 4,
+    "III": 3,
+    "signed": 0,
+    "signed by type": [
+     -1,
+     0,
+     1
+    ],
+    "min |det|": 0.200272
+   },
+   "total_type_I": 3,
+   "scale_gap": [
+    2.0,
+    24.0
+   ],
+   "W": 1
+  },
+  {
+   "germ": "sink",
+   "turns": 44,
+   "cap": "through 0",
+   "reversed": true,
+   "near": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": 1,
+    "signed by type": [
+     1,
+     0,
+     0
+    ],
+    "min |det|": 0.265796
+   },
+   "far": {
+    "I": 8,
+    "II": 4,
+    "III": 0,
+    "signed": -2,
+    "signed by type": [
+     -2,
+     0,
+     0
+    ],
+    "min |det|": 0.224327
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.0,
+    26.0
+   ],
+   "W": -1
+  },
+  {
+   "germ": "sink",
+   "turns": 44,
+   "cap": "bent",
+   "reversed": false,
+   "near": {
+    "I": 0,
+    "II": 0,
+    "III": 3,
+    "signed": -1,
+    "signed by type": [
+     0,
+     0,
+     -1
+    ],
+    "min |det|": 0.279417
+   },
+   "far": {
+    "I": 3,
+    "II": 4,
+    "III": 3,
+    "signed": 0,
+    "signed by type": [
+     -1,
+     0,
+     1
+    ],
+    "min |det|": 0.200272
+   },
+   "total_type_I": 3,
+   "scale_gap": [
+    2.0,
+    24.0
+   ],
+   "W": 1
+  },
+  {
+   "germ": "sink",
+   "turns": 44,
+   "cap": "bent",
+   "reversed": true,
+   "near": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": 1,
+    "signed by type": [
+     1,
+     0,
+     0
+    ],
+    "min |det|": 0.279418
+   },
+   "far": {
+    "I": 8,
+    "II": 4,
+    "III": 0,
+    "signed": -2,
+    "signed by type": [
+     -2,
+     0,
+     0
+    ],
+    "min |det|": 0.224327
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.0,
+    26.0
+   ],
+   "W": -1
+  },
+  {
+   "germ": "symmetric",
+   "turns": 30,
+   "cap": "chord",
+   "reversed": false,
+   "near": {
+    "I": 4,
+    "II": 0,
+    "III": 4,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.218731
+   },
+   "far": {
+    "I": 9,
+    "II": 6,
+    "III": 6,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 0.208623
+   },
+   "total_type_I": 13,
+   "scale_gap": [
+    2.7,
+    2.8
+   ],
+   "W": 0
+  },
+  {
+   "germ": "symmetric",
+   "turns": 30,
+   "cap": "through 0",
+   "reversed": false,
+   "near": {
+    "I": 4,
+    "II": 0,
+    "III": 4,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.218731
+   },
+   "far": {
+    "I": 9,
+    "II": 6,
+    "III": 6,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 0.208623
+   },
+   "total_type_I": 13,
+   "scale_gap": [
+    2.7,
+    2.8
+   ],
+   "W": 0
+  },
+  {
+   "germ": "symmetric",
+   "turns": 30,
+   "cap": "bent",
+   "reversed": false,
+   "near": {
+    "I": 2,
+    "II": 0,
+    "III": 10,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.051209
+   },
+   "far": {
+    "I": 9,
+    "II": 6,
+    "III": 6,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 0.078772
+   },
+   "total_type_I": 11,
+   "scale_gap": [
+    2.7,
+    2.8
+   ],
+   "W": 0
+  }
+ ],
+ "coils": [
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 1.5,
+   "cap": "chord",
+   "vertices": 65,
+   "near": {
+    "I": 56,
+    "II": 28,
+    "III": 56,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.009896
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 53,
+   "type_I_action_negative": 3
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 1.5,
+   "cap": "S",
+   "vertices": 68,
+   "near": {
+    "I": 58,
+    "II": 34,
+    "III": 62,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.009896
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 53,
+   "type_I_action_negative": 5
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 3,
+   "cap": "chord",
+   "vertices": 125,
+   "near": {
+    "I": 530,
+    "II": 906,
+    "III": 536,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003388
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 382,
+   "type_I_action_negative": 148
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 3,
+   "cap": "S",
+   "vertices": 128,
+   "near": {
+    "I": 542,
+    "II": 938,
+    "III": 550,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003388
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 388,
+   "type_I_action_negative": 154
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 150,
+   "turns": 1.5,
+   "cap": "chord",
+   "vertices": 67,
+   "near": {
+    "I": 16,
+    "II": 20,
+    "III": 28,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.071146
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 9,
+   "type_I_action_negative": 7
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 150,
+   "turns": 1.5,
+   "cap": "S",
+   "vertices": 70,
+   "near": {
+    "I": 18,
+    "II": 22,
+    "III": 28,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.071146
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 9,
+   "type_I_action_negative": 9
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 150,
+   "turns": 3,
+   "cap": "chord",
+   "vertices": 127,
+   "near": {
+    "I": 304,
+    "II": 356,
+    "III": 332,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003395
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 187,
+   "type_I_action_negative": 117
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 150,
+   "turns": 3,
+   "cap": "S",
+   "vertices": 130,
+   "near": {
+    "I": 320,
+    "II": 372,
+    "III": 344,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003395
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 195,
+   "type_I_action_negative": 125
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 120,
+   "turns": 1.5,
+   "cap": "chord",
+   "vertices": 69,
+   "near": {
+    "I": 20,
+    "II": 18,
+    "III": 40,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.057609
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 13,
+   "type_I_action_negative": 7
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 120,
+   "turns": 1.5,
+   "cap": "S",
+   "vertices": 72,
+   "near": {
+    "I": 22,
+    "II": 22,
+    "III": 42,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.057609
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 13,
+   "type_I_action_negative": 9
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 120,
+   "turns": 3,
+   "cap": "chord",
+   "vertices": 129,
+   "near": {
+    "I": 278,
+    "II": 338,
+    "III": 306,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003391
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 175,
+   "type_I_action_negative": 103
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 120,
+   "turns": 3,
+   "cap": "S",
+   "vertices": 132,
+   "near": {
+    "I": 288,
+    "II": 350,
+    "III": 316,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003391
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 177,
+   "type_I_action_negative": 111
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 90,
+   "turns": 1.5,
+   "cap": "chord",
+   "vertices": 71,
+   "near": {
+    "I": 26,
+    "II": 48,
+    "III": 50,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.060353
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 19,
+   "type_I_action_negative": 7
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 90,
+   "turns": 1.5,
+   "cap": "S",
+   "vertices": 74,
+   "near": {
+    "I": 26,
+    "II": 52,
+    "III": 50,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.085221
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 19,
+   "type_I_action_negative": 7
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 90,
+   "turns": 3,
+   "cap": "chord",
+   "vertices": 131,
+   "near": {
+    "I": 310,
+    "II": 576,
+    "III": 318,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003388
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 199,
+   "type_I_action_negative": 111
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 90,
+   "turns": 3,
+   "cap": "S",
+   "vertices": 134,
+   "near": {
+    "I": 316,
+    "II": 594,
+    "III": 332,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003388
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 199,
+   "type_I_action_negative": 117
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 60,
+   "turns": 1.5,
+   "cap": "chord",
+   "vertices": 73,
+   "near": {
+    "I": 24,
+    "II": 34,
+    "III": 60,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.01586
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 17,
+   "type_I_action_negative": 7
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 60,
+   "turns": 1.5,
+   "cap": "S",
+   "vertices": 76,
+   "near": {
+    "I": 24,
+    "II": 38,
+    "III": 62,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.01586
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 17,
+   "type_I_action_negative": 7
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 60,
+   "turns": 3,
+   "cap": "chord",
+   "vertices": 133,
+   "near": {
+    "I": 284,
+    "II": 382,
+    "III": 372,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003395
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 174,
+   "type_I_action_negative": 110
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 60,
+   "turns": 3,
+   "cap": "S",
+   "vertices": 136,
+   "near": {
+    "I": 294,
+    "II": 412,
+    "III": 386,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.003395
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.492561
+   },
+   "type_I_action_positive": 176,
+   "type_I_action_negative": 118
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 6,
+   "cap": "chord",
+   "vertices": 245,
+   "near": {
+    "I": 5026,
+    "II": 9748,
+    "III": 5014,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.000627
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 3043,
+   "type_I_action_negative": 1983
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 6,
+   "cap": "through 0",
+   "vertices": 246,
+   "near": {
+    "I": 5026,
+    "II": 9748,
+    "III": 5014,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.000627
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 3043,
+   "type_I_action_negative": 1983
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 6,
+   "cap": "S",
+   "vertices": 248,
+   "near": {
+    "I": 5062,
+    "II": 9834,
+    "III": 5056,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.000627
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 3065,
+   "type_I_action_negative": 1997
+  },
+  {
+   "law": "fermat",
+   "psi_deg": 180,
+   "turns": 6,
+   "cap": "bump",
+   "vertices": 247,
+   "near": {
+    "I": 5036,
+    "II": 9770,
+    "III": 5022,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.000627
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 3047,
+   "type_I_action_negative": 1989
+  },
+  {
+   "law": "linear",
+   "psi_deg": 180,
+   "turns": 2.5,
+   "cap": "chord",
+   "vertices": 105,
+   "near": {
+    "I": 174,
+    "II": 146,
+    "III": 170,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.000666
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 137,
+   "type_I_action_negative": 37
+  },
+  {
+   "law": "linear",
+   "psi_deg": 180,
+   "turns": 2.5,
+   "cap": "bump",
+   "vertices": 107,
+   "near": {
+    "I": 184,
+    "II": 154,
+    "III": 178,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.000666
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.536092
+   },
+   "type_I_action_positive": 139,
+   "type_I_action_negative": 45
+  },
+  {
+   "law": "linear",
+   "psi_deg": 100,
+   "turns": 2.5,
+   "cap": "chord",
+   "vertices": 110,
+   "near": {
+    "I": 142,
+    "II": 224,
+    "III": 174,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.005346
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.489697
+   },
+   "type_I_action_positive": 117,
+   "type_I_action_negative": 25
+  },
+  {
+   "law": "linear",
+   "psi_deg": 100,
+   "turns": 2.5,
+   "cap": "bump",
+   "vertices": 112,
+   "near": {
+    "I": 140,
+    "II": 232,
+    "III": 184,
+    "signed": 0,
+    "signed by type": [
+     0,
+     0,
+     0
+    ],
+    "min |det|": 0.005346
+   },
+   "far": {
+    "I": 3,
+    "II": 0,
+    "III": 0,
+    "signed": -1,
+    "signed by type": [
+     -1,
+     0,
+     0
+    ],
+    "min |det|": 1.489697
+   },
+   "type_I_action_positive": 115,
+   "type_I_action_negative": 25
+  }
+ ],
+ "action_example": {
+  "cap": [
+   [
+    -0.2,
+    0.7
+   ],
+   [
+    -0.2,
+    -0.7
+   ],
+   [
+    0.9,
+    -0.5
+   ],
+   [
+    0.0,
+    0.6
+   ],
+   [
+    0.1,
+    1.0
+   ],
+   [
+    1.0,
+    0.2
+   ]
+  ],
+  "near": {
+   "I": 6,
+   "II": 2,
+   "III": 0,
+   "signed": 0,
+   "signed by type": [
+    0,
+    0,
+    0
+   ],
+   "min |det|": 0.154135
+  },
+  "actions": [
+   -0.0181,
+   0.0311,
+   0.0326,
+   0.306,
+   0.3533,
+   0.3601
+  ]
+ }
+}
