@@ -102,7 +102,58 @@ def fig_curves():
     save(fig, "nonlr_curves")
 
 
+def fig_coils():
+    import coil_scan as cs
+    fig, ax = plt.subplots(1, 3, figsize=(11, 3.9))
+    t = np.linspace(0, 1, 4000)
+
+    def coil(a, N, psi):
+        for shift, c in ((0, C[0]), (psi, C[2])):
+            z = np.sqrt(1 - t) * np.exp(1j * (2 * np.pi * N * t + shift))
+            a.plot(z.real, z.imag, color=c, lw=1.4)
+
+    coil(ax[0], 4, np.pi)
+    ax[0].set_title("Fermat spiral, arms opposite:\nno square, for any number of turns", fontsize=10)
+    N, psi = 2, 2
+    coil(ax[1], N, psi)
+    z, m = cs.polygon(N, psi, 128)
+    P, _ = fam.curves.to_int(z)
+    path = os.path.join(WORK, "fig_coil.txt")
+    with open(path, "w") as fh:
+        fh.writelines(f"{a} {b}\n" for a, b in P)
+    import subprocess
+    d = json.loads(subprocess.run([cs.BIN, path, "--json", "--top", "100000000"], capture_output=True, text=True, check=True).stdout)
+    best = (0, None)
+    for s in d["squares"]:
+        if max(s["edges"]) < 2 * m:
+            p = [e + float(F(str(x))) for e, x in zip(s["edges"], s["t"])]
+            arm = np.array([int(q > m) for q in p])
+            r = cs.newton(N, psi, arm, [(q if q <= m else 2 * m - q) * 2 * np.pi * N / m for q in p])
+            if r and r[1] > best[0] and cs.krawczyk(N, psi, arm, r[0], r[2]):
+                best = (r[1], np.sqrt(1 - r[0] / (2 * np.pi * N)) * np.exp(1j * (r[0] + psi * arm)))
+    q = list(best[1]) + [best[1][0]]
+    ax[1].plot([w.real for w in q], [w.imag for w in q], color=C[1], lw=1.8, marker="o", ms=6, mec="white", mew=1)
+    ax[1].set_title(f"Same arms at angle 2 rad:\ncertified square of side {best[0]:.3f}", fontsize=10)
+    # schematic: coil on a line, spacing exaggerated
+    T, f = 5 * np.pi - 1.2, lambda u: .62 + .38 * np.exp(-.11 * u)
+    u = np.linspace(0, T, 3000)
+    ax[2].plot([2, 1], [0, 0], color=C[0], lw=1.4)
+    ax[2].plot(f(u) * np.cos(u), f(u) * np.sin(u), color=C[0], lw=1.4)
+    u = np.linspace(0, T + np.pi, 3000)
+    ax[2].plot([-2, -1], [0, 0], color=C[2], lw=1.4)
+    ax[2].plot(-f(u) * np.cos(u), -f(u) * np.sin(u), color=C[2], lw=1.4)
+    e = np.exp(1j * T) * np.array([f(T), f(T + np.pi)])
+    ax[2].plot(e.real, e.imag, color=INK, lw=2)
+    ax[2].set_title("Coil in a straight line (spacing exaggerated):\nno square if the arms approach the circle fast enough", fontsize=10)
+    for a in ax:
+        a.set_aspect("equal")
+        a.axis("off")
+    fig.tight_layout()
+    save(fig, "nonlr_coils")
+
+
 if __name__ == "__main__":
+    fig_coils()
     fig_stages()
     fig_scatter()
     fig_curves()

@@ -10,14 +10,18 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 /-!
 # Squares on spirals that are not Liouville regular
 
-`spiral_dichotomy`, `inscribes_of_spiral`: a monotone spiral arm `u ↦ r(u) e^{iu}` either decays
-uniformly exponentially or contains the vertices of squares arbitrarily close to its centre.  This
-covers every monotone spiral that is not Liouville regular, inside any Jordan curve whatsoever.
+`coil_inscribes`: a finite monotone arm `u ↦ r(u) e^{iu}` which first loses 10% of `r²` within a fixed number
+of turns, then runs almost flat for a long angle, and later loses 15%, contains the vertices of a square.
+
+`spiral_dichotomy`, `inscribes_of_spiral`: hence an infinite monotone arm either decays uniformly
+exponentially or contains squares arbitrarily close to its centre.  This covers every monotone spiral
+that is not Liouville regular, inside any Jordan curve whatsoever.
+
 The only unproved input is Leray--Schauder continuation in dimension 3 (`LeraySchauder`), a
 classical theorem that is not in Mathlib and appears as an explicit hypothesis.
 
-`fermat_arm_no_square`: an arm that turns arbitrarily often in an arbitrarily small disc, carrying a
-prescribed amount of area, need not contain any square: winding alone does not create squares.
+`fermat_spiral_no_square`: the two-armed spiral `±√(c·u) e^{iu}`, which winds arbitrarily often inside
+arbitrarily small discs, contains no square: winding alone does not create squares.
 
 `squares_collapse`, `parameters_collapse`: along any uniform approximation of a square-free Jordan
 curve, all inscribed squares shrink to points, in the plane and in the parameter circle.
@@ -320,13 +324,13 @@ def Flat (ρ : ℝ → ℝ) (Y W ε : ℝ) : Prop := (1 - ε) * ρ (Y - 1/10) �
 set_option maxHeartbeats 1000000 in
 /-- Without squares, the gap is negative somewhere on every slice before a flat window. -/
 theorem neg_of_no_square (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < ρ u)
-    (hlim : Tendsto ρ atTop (𝓝 0)) (hτ : 2 ≤ τ) {Sq : ℝ → ℝ → ℝ → ℝ → Prop}
-    (hK : Continua ρ τ Sq) {a c : ℕ} (hac : a + 1 ≤ c) {X Y W ε : ℝ} (hXY : X ≤ Y) (hε0 : 0 ≤ ε)
-    (hflat : Flat ρ Y W ε)
+    (hτ : 2 ≤ τ) {Sq : ℝ → ℝ → ℝ → ℝ → Prop}
+    (hK : Continua ρ τ Sq) {a c : ℕ} (hac : a + 1 ≤ c) {X Y W ε Z : ℝ} (hXY : X ≤ Y) (hε0 : 0 ≤ ε)
+    (hflat : Flat ρ Y W ε) (hZ : ρ Z ≤ 19/20 * ρ (Y - 1/10))
     (hW : (2*τ*c - τ/2) + (2*c+3) * (2*τ*a + 3*τ/2) ≤ W)
     (hκ : ε * (16*a+11) * (2*c+4) < 1/4)
-    (hno : ∀ u₁ u₂ u₃ u₄, X - 1/10 ≤ u₁ → X - 1/10 ≤ u₂ → X - 1/10 ≤ u₃ → X - 1/10 ≤ u₄ →
-      ¬ Sq u₁ u₂ u₃ u₄)
+    (hno : ∀ u₁ ∈ Icc (X - 1/10) (Z + 1/5), ∀ u₂ ∈ Icc (X - 1/10) (Z + 1/5),
+      ∀ u₃ ∈ Icc (X - 1/10) (Z + 1/5), ∀ u₄ ∈ Icc (X - 1/10) (Z + 1/5), ¬ Sq u₁ u₂ u₃ u₄)
     (hfalse : ∀ φ ∈ Icc X Y, ∀ u₁ u₂ u₃ u₄, Near τ a c φ u₁ u₂ u₃ u₄ → gap ρ u₁ u₂ u₃ u₄ = 0 →
       9/10 * ρ u₁ ≤ ρ u₂ ∧ 9/10 * ρ u₁ ≤ ρ u₃) :
     ∀ φ ∈ Icc X Y, ∃ u₁ u₂ u₃ u₄, Near τ a c φ u₁ u₂ u₃ u₄ ∧ gap ρ u₁ u₂ u₃ u₄ < 0 := by
@@ -353,13 +357,13 @@ theorem neg_of_no_square (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u,
     unfold Flat at hflat
     rw [← hR] at hflat
     nlinarith
-  have hAne : A.Nonempty := by
-    obtain ⟨u, hu⟩ := ((tendsto_order.1 hlim).2 (19/20 * R) (by linarith)).exists
-    exact ⟨u, hu.le⟩
+  have hZA : ρ Z ≤ 19/20 * R := by rw [hR]; exact hZ
+  have hAne : A.Nonempty := ⟨Z, hZA⟩
   have hAb : BddBelow A := ⟨Y + W, hAlow⟩
   obtain ⟨p, hpdef⟩ : ∃ p, p = sInf A := ⟨_, rfl⟩
   have hpA : p ∈ A := hpdef ▸ hAc.csInf_mem hAne hAb
   have hpW := hAlow p hpA
+  have hpZ : p ≤ Z := hpdef ▸ csInf_le hAb hZA
   have hp' : ∀ u < p, 19/20 * R < ρ u := by
     intro u hu
     by_contra h
@@ -392,8 +396,8 @@ theorem neg_of_no_square (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u,
         unfold gap at hg
         rw [max_eq_left s2, max_eq_right (le_of_not_ge h)] at hg
         linarith
-    refine hno _ _ _ _ ?_ ?_ ?_ ?_ (hS hun.1 hun.2 hg)
-    all_goals linarith [hφ.1]
+    refine hno _ ⟨?_, ?_⟩ _ ⟨?_, ?_⟩ _ ⟨?_, ?_⟩ _ ⟨?_, ?_⟩ (hS hun.1 hun.2 hg)
+    all_goals linarith [hφ.1, hφ.2]
   rcases pos_or_neg hKc (continuous_gap hc) h0 with h | h
   · refine absurd (fun φ hφ => ?_) hnot
     obtain ⟨q, hq, rfl⟩ := hKs φ ⟨hXY.trans hφ.1, hφ.2⟩
@@ -501,31 +505,19 @@ theorem seven_blocks (hρ : Antitone ρ) {k : ℕ} {z τ : ℝ} (hτ : 0 ≤ τ)
   exact_mod_cast h
 
 set_option maxHeartbeats 1000000 in
-/-- **Analytic core of the spiral theorem.**  If `ρ = r²` decreases to `0` but not uniformly
-exponentially, the balanced quadruples contain a square arbitrarily far along the spiral. -/
-theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < ρ u)
-    (hlim : Tendsto ρ atTop (𝓝 0)) (hτ : 2 ≤ τ) (hτ4 : τ ≤ 4)
-    (hslow : ∀ N U : ℝ, ∃ Y ≥ U, 9/10 * ρ Y ≤ ρ (Y + N))
-    {Sq : ℝ → ℝ → ℝ → ℝ → Prop} (hK : Continua ρ τ Sq) (U : ℝ) :
-    ∃ u₁ u₂ u₃ u₄, U ≤ u₁ ∧ U ≤ u₂ ∧ U ≤ u₃ ∧ U ≤ u₄ ∧ Sq u₁ u₂ u₃ u₄ := by
-  by_contra hno
-  replace hno : ∀ u₁ u₂ u₃ u₄, U ≤ u₁ → U ≤ u₂ → U ≤ u₃ → U ≤ u₄ → ¬ Sq u₁ u₂ u₃ u₄ :=
-    fun u₁ u₂ u₃ u₄ h1 h2 h3 h4 h => hno ⟨u₁, u₂, u₃, u₄, h1, h2, h3, h4, h⟩
-  obtain ⟨V, hV⟩ : ∃ V, V = U + 1 := ⟨_, rfl⟩
-  -- the number of turns
-  obtain ⟨k, hk160, hkV⟩ : ∃ k : ℕ, 160 ≤ k ∧ ρ (V + 2*τ*(6*k+3)) < 9/10 * ρ V := by
-    obtain ⟨u₀, hu₀⟩ := eventually_atTop.1
-      ((tendsto_order.1 hlim).2 (9/10 * ρ V) (by linarith [hpos V]))
-    refine ⟨max 160 ⌈u₀ - V⌉₊, le_max_left _ _, hu₀ _ ?_⟩
-    have h1 : u₀ - V ≤ ((max 160 ⌈u₀ - V⌉₊ : ℕ) : ℝ) :=
-      (Nat.le_ceil _).trans (by exact_mod_cast le_max_right _ _)
-    have h2 : (0:ℝ) ≤ ((max 160 ⌈u₀ - V⌉₊ : ℕ) : ℝ) := Nat.cast_nonneg _
-    nlinarith
+/-- **Analytic core.**  Three events along a monotone arm, in this order: a 10% loss of `ρ = r²` within
+`6k+3` turns (at `V`), a long stretch with less than 10% loss (at `Yl`), and later a total loss of 15% (at `Z`).
+Then a balanced quadruple between `V - 1` and `Z + 1/5` is a square. -/
+theorem coil_core {τ : ℝ} (hτ : 2 ≤ τ) (hτ4 : τ ≤ 4) {k : ℕ} (hk160 : 160 ≤ k) :
+    ∃ L > 0, ∀ {ρ : ℝ → ℝ}, Continuous ρ → Antitone ρ → (∀ u, 0 < ρ u) →
+      ∀ {Sq : ℝ → ℝ → ℝ → ℝ → Prop}, Continua ρ τ Sq → ∀ {V Yl Z : ℝ},
+      ρ (V + 2*τ*(6*k+3)) < 9/10 * ρ V → V ≤ Yl → 9/10 * ρ Yl ≤ ρ (Yl + L) → ρ Z ≤ 17/20 * ρ Yl →
+      ∃ u₁ ∈ Icc (V - 1) (Z + 1/5), ∃ u₂ ∈ Icc (V - 1) (Z + 1/5), ∃ u₃ ∈ Icc (V - 1) (Z + 1/5),
+        ∃ u₄ ∈ Icc (V - 1) (Z + 1/5), Sq u₁ u₂ u₃ u₄ := by
   have hk : (160:ℝ) ≤ k := by exact_mod_cast hk160
   have hτk : 320 ≤ τ * k := by nlinarith
   have hτk4 : τ * k ≤ 4 * k := by nlinarith
   obtain ⟨n, hn⟩ : ∃ n, n = 2*τ*(6*k+3) := ⟨_, rfl⟩
-  rw [← hn] at hkV
   have hn0 : 0 < n := by rw [hn]; nlinarith
   -- flatness constants
   obtain ⟨ε, hε⟩ : ∃ ε : ℝ, ε = 1/(4*((48*k+12)*(6*k+7))) := ⟨_, rfl⟩
@@ -542,7 +534,13 @@ theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < 
   have hD0 : 0 ≤ D := by rw [hD]; nlinarith
   obtain ⟨w, hw⟩ : ∃ w, w = W + 1 := ⟨_, rfl⟩
   have hMw : 0 ≤ (M:ℝ) * w := by rw [hw]; positivity
-  obtain ⟨Yl, hYlV, hYl⟩ := hslow (D + M*w + n + 2) V
+  refine ⟨D + M*w + n + 2, by linarith, ?_⟩
+  intro ρ hc hρ hpos Sq hK V Yl Z hkV hYlV hYl hZ
+  rw [← hn] at hkV
+  by_contra hcon0
+  have hno : ∀ u₁ ∈ Icc (V - 1) (Z + 1/5), ∀ u₂ ∈ Icc (V - 1) (Z + 1/5),
+      ∀ u₃ ∈ Icc (V - 1) (Z + 1/5), ∀ u₄ ∈ Icc (V - 1) (Z + 1/5), ¬ Sq u₁ u₂ u₃ u₄ :=
+    fun u₁ h1 u₂ h2 u₃ h3 u₄ h4 h => hcon0 ⟨u₁, h1, u₂, h2, u₃, h3, u₄, h4, h⟩
   have hflatV : 9/10 * ρ (Yl + D) ≤ ρ (Yl + D + M*w) := by
     have h1 : ρ (Yl + D) ≤ ρ Yl := hρ (by linarith)
     have h2 : ρ (Yl + (D + M*w + n + 2)) ≤ ρ (Yl + D + M*w) := hρ (by linarith)
@@ -557,6 +555,9 @@ theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < 
     have e : Y - 1/10 = Yl + D + i*w := by rw [hY]; ring
     rw [e]
     exact hi.trans (hρ (by rw [hY, hw]; linarith))
+  have hZ' : ρ Z ≤ 19/20 * ρ (Y - 1/10) := by
+    have h1 : ρ (Yl + (D + M*w + n + 2)) ≤ ρ (Y - 1/10) := hρ (by rw [hY]; linarith)
+    linarith [hpos Yl]
   have hYN : Y + 1 + n ≤ Yl + (D + M*w + n + 2) := by rw [hY]; linarith
   -- the last point before `Yl` where 10% is lost within the next `6k+3` turns
   let B : Set ℝ := {x | x ∈ Icc V Yl ∧ ρ (x + n) < 9/10 * ρ x}
@@ -622,11 +623,11 @@ theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < 
       ρ x - ρ (x + 2*τ*a) ≤ ρ (x + 2*τ*(3*k)) - ρ (x + 2*τ*(3*k+a+2)) := by
     intro a ha x hx hxY
     have hac : a + 1 ≤ 3*k+1 := by omega
-    obtain ⟨u₁, u₂, u₃, u₄, hN, hg⟩ := neg_of_no_square hc hρ hpos hlim hτ hK hac
-      (X := x - 1/10) (Y := Y) (by linarith) hε0.le hflat (hnum a _ ha le_rfl).1
+    obtain ⟨u₁, u₂, u₃, u₄, hN, hg⟩ := neg_of_no_square hc hρ hpos hτ hK hac
+      (X := x - 1/10) (Y := Y) (by linarith) hε0.le hflat hZ' (hnum a _ ha le_rfl).1
       (hnum a _ ha le_rfl).2
-      (fun u₁ u₂ u₃ u₄ h1 h2 h3 h4 => hno u₁ u₂ u₃ u₄ (by linarith) (by linarith) (by linarith)
-        (by linarith))
+      (fun u₁ h1 u₂ h2 u₃ h3 u₄ h4 => hno u₁ ⟨by linarith [h1.1], h1.2⟩ u₂ ⟨by linarith [h2.1], h2.2⟩
+        u₃ ⟨by linarith [h3.1], h3.2⟩ u₄ ⟨by linarith [h4.1], h4.2⟩)
       (fun φ hφ u₁ u₂ u₃ u₄ hN _ => hunc a _ ha le_rfl hac φ (by linarith [hφ.1]) hφ.2 _ _ _ _ hN)
       (x - 1/10) ⟨le_rfl, by linarith⟩
     have h := drop_le hρ hτ hN hg (hunc a _ ha le_rfl hac _ (by linarith) (by linarith) _ _ _ _ hN).1
@@ -674,11 +675,11 @@ theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < 
     · linarith
     · linarith
     · rw [hn]; linarith
-  obtain ⟨u₁, u₂, u₃, u₄, hN, hg⟩ := neg_of_no_square hc hρ hpos hlim hτ hK (a := 0) (c := 1) le_rfl
-    (X := x₀ - 1/10) (Y := Y) (by linarith) hε0.le hflat (hnum 0 1 (by omega) (by omega)).1
+  obtain ⟨u₁, u₂, u₃, u₄, hN, hg⟩ := neg_of_no_square hc hρ hpos hτ hK (a := 0) (c := 1) le_rfl
+    (X := x₀ - 1/10) (Y := Y) (by linarith) hε0.le hflat hZ' (hnum 0 1 (by omega) (by omega)).1
     (hnum 0 1 (by omega) (by omega)).2
-    (fun u₁ u₂ u₃ u₄ h1 h2 h3 h4 => hno u₁ u₂ u₃ u₄ (by linarith) (by linarith) (by linarith)
-      (by linarith))
+    (fun u₁ h1 u₂ h2 u₃ h3 u₄ h4 => hno u₁ ⟨by linarith [h1.1], h1.2⟩ u₂ ⟨by linarith [h2.1], h2.2⟩
+        u₃ ⟨by linarith [h3.1], h3.2⟩ u₄ ⟨by linarith [h4.1], h4.2⟩)
     (by
       intro φ hφ u₁ u₂ u₃ u₄ hN hg
       rcases lt_or_ge (x₀ + 1/10) φ with h | h
@@ -702,6 +703,27 @@ theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < 
   have q3 := le_max_left (ρ u₃) (9/10 * ρ u₁)
   have q3' := le_max_right (ρ u₃) (9/10 * ρ u₁)
   rcases max_cases (ρ u₂) (9/10 * ρ u₁) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h] at hg <;> linarith
+
+/-- The infinite spiral as a special case. -/
+theorem spiral_core (hc : Continuous ρ) (hρ : Antitone ρ) (hpos : ∀ u, 0 < ρ u)
+    (hlim : Tendsto ρ atTop (𝓝 0)) (hτ : 2 ≤ τ) (hτ4 : τ ≤ 4)
+    (hslow : ∀ N U : ℝ, ∃ Y ≥ U, 9/10 * ρ Y ≤ ρ (Y + N))
+    {Sq : ℝ → ℝ → ℝ → ℝ → Prop} (hK : Continua ρ τ Sq) (U : ℝ) :
+    ∃ u₁ u₂ u₃ u₄, U ≤ u₁ ∧ U ≤ u₂ ∧ U ≤ u₃ ∧ U ≤ u₄ ∧ Sq u₁ u₂ u₃ u₄ := by
+  obtain ⟨V, hV⟩ : ∃ V, V = U + 1 := ⟨_, rfl⟩
+  obtain ⟨k, hk160, hkV⟩ : ∃ k : ℕ, 160 ≤ k ∧ ρ (V + 2*τ*(6*k+3)) < 9/10 * ρ V := by
+    obtain ⟨u₀, hu₀⟩ := eventually_atTop.1
+      ((tendsto_order.1 hlim).2 (9/10 * ρ V) (by linarith [hpos V]))
+    refine ⟨max 160 ⌈u₀ - V⌉₊, le_max_left _ _, hu₀ _ ?_⟩
+    have h1 : u₀ - V ≤ ((max 160 ⌈u₀ - V⌉₊ : ℕ) : ℝ) :=
+      (Nat.le_ceil _).trans (by exact_mod_cast le_max_right _ _)
+    have h2 : (0:ℝ) ≤ ((max 160 ⌈u₀ - V⌉₊ : ℕ) : ℝ) := Nat.cast_nonneg _
+    nlinarith
+  obtain ⟨L, -, hL⟩ := coil_core hτ hτ4 hk160
+  obtain ⟨Yl, hYlV, hYl⟩ := hslow L V
+  obtain ⟨Z, hZ⟩ := ((tendsto_order.1 hlim).2 (17/20 * ρ Yl) (by linarith [hpos Yl])).exists
+  obtain ⟨u₁, h1, u₂, h2, u₃, h3, u₄, h4, h⟩ := hL hc hρ hpos hK hkV hYlV hYl hZ.le
+  exact ⟨u₁, u₂, u₃, u₄, by linarith [h1.1], by linarith [h2.1], by linarith [h3.1], by linarith [h4.1], h⟩
 
 /-- **Leray--Schauder continuation** (Browder 1960), for maps bounded by `d`: the fixed points of a
 continuous family `F(φ, ·)`, `X ≤ φ ≤ Z`, contain a connected set meeting both end slices.
@@ -1065,6 +1087,47 @@ theorem spiral_inscribes (hLS : LeraySchauder (1/10)) {r : ℝ → ℝ} {u₀ : 
   rw [(g u₁ h1).2, (g u₂ h2).2, (g u₃ h3).2, (g u₄ h4).2] at hS
   exact ⟨u₁, u₂, u₃, u₄, (g u₁ h1).1, (g u₂ h2).1, (g u₃ h3).1, (g u₄ h4).1, hS⟩
 
+/-- **Finite coils.**  For `k ≥ 160` there is `L` such that every monotone arm which first loses 10% of `r²`
+within `6k+3` turns, later loses less than 10% over an angle `L`, and still later loses 15%, contains
+the vertices of a square.  Each of the three conditions is needed. -/
+theorem coil_inscribes (hLS : LeraySchauder (1/10)) {k : ℕ} (hk : 160 ≤ k) :
+    ∃ L > 0, ∀ {r : ℝ → ℝ} {a b : ℝ}, a ≤ b → ContinuousOn r (Icc a b) → AntitoneOn r (Icc a b) →
+      (∀ u ∈ Icc a b, 0 < r u) → ∀ {V Y Z : ℝ}, a ≤ V - 1 → V ≤ Y → Y + L ≤ b → Z + 1/5 ≤ b →
+      V + 2*Real.pi*(6*k+3) ≤ b → a ≤ Z →
+      r (V + 2*Real.pi*(6*k+3)) ^ 2 < 9/10 * r V ^ 2 → 9/10 * r Y ^ 2 ≤ r (Y + L) ^ 2 →
+      r Z ^ 2 ≤ 17/20 * r Y ^ 2 →
+      ∃ u₁ ∈ Icc a b, ∃ u₂ ∈ Icc a b, ∃ u₃ ∈ Icc a b, ∃ u₄ ∈ Icc a b,
+        IsSquare4 (polar (r u₁) u₁) (polar (r u₂) u₂) (polar (r u₃) u₃) (polar (r u₄) u₄) := by
+  obtain ⟨L, hL0, hL⟩ := coil_core Real.two_le_pi Real.pi_le_four hk
+  refine ⟨L, hL0, ?_⟩
+  intro r a b hab hc hr hpos V Y Z haV hVY hYb hZb hVb haZ h1 h2 h3
+  let R : ℝ → ℝ := fun u => r (max a (min u b))
+  have hmem : ∀ u, max a (min u b) ∈ Icc a b := fun u =>
+    ⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩
+  have hRr : ∀ u ∈ Icc a b, R u = r u := fun u hu => by
+    simp only [R]; rw [min_eq_left hu.2, max_eq_right hu.1]
+  have hRc : Continuous R := hc.comp_continuous (by fun_prop) hmem
+  have hRa : Antitone R := fun x y h =>
+    hr (hmem _) (hmem _) (max_le_max_left _ (min_le_min_right _ h))
+  have hRp : ∀ u, 0 < R u := fun u => hpos _ (hmem u)
+  have hn0 : (0:ℝ) ≤ 2*Real.pi*(6*k+3) := by positivity
+  obtain ⟨u₁, m1, u₂, m2, u₃, m3, u₄, m4, hS⟩ := hL (ρ := fun u => R u ^ 2) (hRc.pow 2)
+    (fun x y h => pow_le_pow_left₀ (hRp y).le (hRa h) 2) (fun u => pow_pos (hRp u) 2)
+    (continua_of_leraySchauder hLS hRc hRa hRp) (V := V) (Yl := Y) (Z := Z)
+    (by
+      show R _ ^ 2 < 9/10 * R _ ^ 2
+      rw [hRr _ ⟨by linarith, hVb⟩, hRr V ⟨by linarith, by linarith⟩]; exact h1)
+    hVY
+    (by
+      show 9/10 * R _ ^ 2 ≤ R _ ^ 2
+      rw [hRr Y ⟨by linarith, by linarith⟩, hRr _ ⟨by linarith, hYb⟩]; exact h2)
+    (by
+      show R _ ^ 2 ≤ 17/20 * R _ ^ 2
+      rw [hRr Y ⟨by linarith, by linarith⟩, hRr Z ⟨haZ, by linarith⟩]; exact h3)
+  have g : ∀ u ∈ Icc (V - 1) (Z + 1/5), u ∈ Icc a b := fun u hu => ⟨haV.trans hu.1, hu.2.trans hZb⟩
+  rw [hRr _ (g _ m1), hRr _ (g _ m2), hRr _ (g _ m3), hRr _ (g _ m4)] at hS
+  exact ⟨u₁, g _ m1, u₂, g _ m2, u₃, g _ m3, u₄, g _ m4, hS⟩
+
 /-- Any set, in particular the image of any Jordan curve, that contains such a spiral arm
 (up to translation) inscribes a square. -/
 theorem inscribes_of_spiral (hLS : LeraySchauder (1/10)) {S : Set Plane} {c : Plane} {r : ℝ → ℝ} {u₀ : ℝ}
@@ -1092,9 +1155,9 @@ theorem spiral_dichotomy (hLS : LeraySchauder (1/10)) {r : ℝ → ℝ} {u₀ : 
   · push Not at h
     exact Or.inr (spiral_inscribes hLS hc hr hpos hlim h)
 
-/-- Algebra behind the Fermat arm: opposite vertices of a square whose products are positively
-proportional include two of equal modulus. -/
-theorem square_products {x₁ y₁ x₂ y₂ x₃ y₃ x₄ y₄ p q s t : ℝ} (hst : 0 < t + s)
+/-- For a square with centre `z` and half diagonal `m` the products of opposite vertices are `z² ∓ m²`.  If they are
+real multiples of each other, then two opposite vertices have equal modulus. -/
+theorem square_products {x₁ y₁ x₂ y₂ x₃ y₃ x₄ y₄ p q s t : ℝ} (hst : t + s ≠ 0 ∨ s - t ≠ 0)
     (b1 : x₂ = x₁ + p) (b2 : y₂ = y₁ + q) (c1 : x₃ = x₁ + p - q) (c2 : y₃ = y₁ + q + p)
     (d1 : x₄ = x₁ - q) (d2 : y₄ = y₁ + p)
     (hre : s * (x₁*x₃ - y₁*y₃) = t * (x₂*x₄ - y₂*y₄))
@@ -1113,68 +1176,116 @@ theorem square_products {x₁ y₁ x₂ y₂ x₃ y₃ x₄ y₄ p q s t : ℝ} 
   have a7 : x₄ = X + n := by rw [d1, hX, hn]; ring
   have a8 : y₄ = Y - m := by rw [d2, hY, hm]; ring
   rw [a1, a2, a3, a4, a5, a6, a7, a8] at hre him
-  have hz : (t + s) * ((X*m + Y*n) * (Y*m - X*n)) = 0 := by
-    linear_combination (-(X*Y)) * hre + ((X^2-Y^2)/2) * him
+  have h : (X*m + Y*n) * (Y*m - X*n) = 0 := by
+    rcases hst with h | h
+    · refine (mul_eq_zero.1 (?_ : (t + s) * ((X*m + Y*n) * (Y*m - X*n)) = 0)).resolve_left h
+      linear_combination (-(X*Y)) * hre + ((X^2-Y^2)/2) * him
+    · refine (mul_eq_zero.1 (?_ : (s - t) * ((X*m + Y*n) * (Y*m - X*n)) = 0)).resolve_left h
+      linear_combination (-(m*n)) * hre + ((m^2-n^2)/2) * him
   rw [a1, a2, a3, a4, a5, a6, a7, a8]
-  rcases mul_eq_zero.1 hz with h | h
-  · exact absurd h hst.ne'
-  · rcases mul_eq_zero.1 h with h | h
-    · left; linear_combination 4 * h
-    · right; linear_combination 4 * h
+  rcases mul_eq_zero.1 h with h | h
+  · left; linear_combination 4 * h
+  · right; linear_combination 4 * h
 
-/-- **Fermat arms are square-free.**  The arm `|z|² = c·u`, `arg z = u`, `u ≥ 0`, turns arbitrarily often
-inside an arbitrarily small disc and yet contains no four vertices of a square. -/
-theorem fermat_arm_no_square {c : ℝ} (hc : 0 < c) {u₁ u₂ u₃ u₄ : ℝ} (h₁ : 0 ≤ u₁) (h₂ : 0 ≤ u₂)
-    (h₃ : 0 ≤ u₃) (h₄ : 0 ≤ u₄) :
-    ¬ IsSquare4 (polar √(c*u₁) u₁) (polar √(c*u₂) u₂) (polar √(c*u₃) u₃) (polar √(c*u₄) u₄) := by
+/-- Algebraic core: four vertices of a square with `|v_j|² = c·u_j`, where equal parameters mean equal or opposite
+points and the products of opposite vertices are real multiples of each other, cannot exist. -/
+theorem fermat_algebra {c : ℝ} (hc : 0 < c) {u₁ u₂ u₃ u₄ x₁ y₁ x₂ y₂ x₃ y₃ x₄ y₄ p q s t : ℝ}
+    (hpq : 0 < p^2 + q^2) (hsum : u₁ + u₃ = u₂ + u₄) (hst : t + s ≠ 0 ∨ s - t ≠ 0)
+    (n1 : x₁^2 + y₁^2 = c * u₁) (n2 : x₂^2 + y₂^2 = c * u₂) (n3 : x₃^2 + y₃^2 = c * u₃) (n4 : x₄^2 + y₄^2 = c * u₄)
+    (b1 : x₂ = x₁ + p) (b2 : y₂ = y₁ + q) (c1 : x₃ = x₁ + p - q) (c2 : y₃ = y₁ + q + p)
+    (d1 : x₄ = x₁ - q) (d2 : y₄ = y₁ + p)
+    (hre : s * (x₁*x₃ - y₁*y₃) = t * (x₂*x₄ - y₂*y₄)) (him : s * (x₁*y₃ + y₁*x₃) = t * (x₂*y₄ + y₂*x₄))
+    (o12 : u₁ = u₂ → (x₁ = x₂ ∧ y₁ = y₂) ∨ (x₁ = -x₂ ∧ y₁ = -y₂))
+    (o34 : u₃ = u₄ → (x₃ = x₄ ∧ y₃ = y₄) ∨ (x₃ = -x₄ ∧ y₃ = -y₄))
+    (o13 : u₁ = u₃ → (x₁ = x₃ ∧ y₁ = y₃) ∨ (x₁ = -x₃ ∧ y₁ = -y₃))
+    (o24 : u₂ = u₄ → (x₂ = x₄ ∧ y₂ = y₄) ∨ (x₂ = -x₄ ∧ y₂ = -y₄)) : False := by
+  have nz : p = 0 → q = 0 → False := fun h h' => by rw [h, h'] at hpq; norm_num at hpq
+  -- adjacent vertices with equal parameters
+  have adj : u₁ = u₂ → False := by
+    intro h
+    rcases o12 h with ⟨g1, g2⟩ | ⟨g1, g2⟩
+    · exact nz (by linarith) (by linarith)
+    · rcases o34 (by linarith) with ⟨g3, g4⟩ | ⟨g3, g4⟩
+      · exact nz (by linarith) (by linarith)
+      · exact nz (by linarith) (by linarith)
+  -- a square centred at the origin has equal parameters
+  have cen : x₁ = (q - p)/2 → y₁ = -(p + q)/2 → False := by
+    intro k1 k2
+    refine adj (mul_left_cancel₀ hc.ne' (?_ : c * u₁ = c * u₂))
+    rw [← n1, ← n2, b1, b2, k1, k2]; ring
+  rcases square_products hst b1 b2 c1 c2 d1 d2 hre him with h | h
+  · rcases o13 (mul_left_cancel₀ hc.ne' (by rw [← n1, ← n3, h])) with ⟨g1, g2⟩ | ⟨g1, g2⟩
+    · exact nz (by linarith) (by linarith)
+    · exact cen (by linarith) (by linarith)
+  · rcases o24 (mul_left_cancel₀ hc.ne' (by rw [← n2, ← n4, h])) with ⟨g1, g2⟩ | ⟨g1, g2⟩
+    · exact nz (by linarith) (by linarith)
+    · exact cen (by linarith) (by linarith)
+
+/-- **Fermat's spiral is square-free.**  The curve `z = ±√(c·u)·e^{iu}`, `u ≥ 0`, consists of two arms winding
+arbitrarily often around the origin inside arbitrarily small discs.  It contains no four vertices of a square. -/
+theorem fermat_spiral_no_square {c : ℝ} (hc : 0 < c) {e₁ e₂ e₃ e₄ u₁ u₂ u₃ u₄ : ℝ}
+    (E₁ : e₁ = 1 ∨ e₁ = -1) (E₂ : e₂ = 1 ∨ e₂ = -1) (E₃ : e₃ = 1 ∨ e₃ = -1) (E₄ : e₄ = 1 ∨ e₄ = -1)
+    (h₁ : 0 ≤ u₁) (h₂ : 0 ≤ u₂) (h₃ : 0 ≤ u₃) (h₄ : 0 ≤ u₄) :
+    ¬ IsSquare4 (polar (e₁ * √(c*u₁)) u₁) (polar (e₂ * √(c*u₂)) u₂) (polar (e₃ * √(c*u₃)) u₃)
+      (polar (e₄ * √(c*u₄)) u₄) := by
+  have sq : ∀ {e : ℝ}, e = 1 ∨ e = -1 → e^2 = 1 := by rintro e (rfl | rfl) <;> norm_num
   rintro ⟨p, q, hpq, hB, hC, hD⟩
-  have norm : ∀ u, 0 ≤ u → (√(c*u) * Real.cos u)^2 + (√(c*u) * Real.sin u)^2 = c*u := fun u hu => by
+  have norm : ∀ {e u : ℝ}, e = 1 ∨ e = -1 → 0 ≤ u →
+      (e * √(c*u) * Real.cos u)^2 + (e * √(c*u) * Real.sin u)^2 = c*u := fun {e u} he hu => by
     have h := Real.sq_sqrt (mul_nonneg hc.le hu)
-    linear_combination √(c*u)^2 * Real.sin_sq_add_cos_sq u + h
-  have hpq' : p ≠ 0 ∨ q ≠ 0 := by
+    linear_combination (e^2 * √(c*u)^2) * Real.sin_sq_add_cos_sq u + e^2 * h + c * u * sq he
+  have hpq' : 0 < p^2 + q^2 := by
     by_contra h
-    push Not at h
-    exact hpq (by rw [h.1, h.2])
+    have hp : p = 0 := by nlinarith [sq_nonneg p, sq_nonneg q]
+    have hq : q = 0 := by nlinarith [sq_nonneg p, sq_nonneg q]
+    exact hpq (by rw [hp, hq])
   simp only [polar, Prod.mk.injEq] at hB hC hD
   obtain ⟨b1, b2⟩ := hB; obtain ⟨c1, c2⟩ := hC; obtain ⟨d1, d2⟩ := hD
-  have n1 := norm u₁ h₁; have n2 := norm u₂ h₂; have n3 := norm u₃ h₃; have n4 := norm u₄ h₄
+  have n1 := norm E₁ h₁; have n2 := norm E₂ h₂; have n3 := norm E₃ h₃; have n4 := norm E₄ h₄
   have hsum : u₁ + u₃ = u₂ + u₄ := by
     have : c * (u₁ + u₃) = c * (u₂ + u₄) := by
       rw [mul_add, mul_add, ← n1, ← n2, ← n3, ← n4, b1, b2, c1, c2, d1, d2]; ring
     exact mul_left_cancel₀ hc.ne' this
-  have hre : (√(c*u₂)*√(c*u₄)) * ((√(c*u₁)*Real.cos u₁)*(√(c*u₃)*Real.cos u₃) - (√(c*u₁)*Real.sin u₁)*(√(c*u₃)*Real.sin u₃))
-      = (√(c*u₁)*√(c*u₃)) * ((√(c*u₂)*Real.cos u₂)*(√(c*u₄)*Real.cos u₄) - (√(c*u₂)*Real.sin u₂)*(√(c*u₄)*Real.sin u₄)) := by
-    have h := congrArg Real.cos hsum
-    rw [Real.cos_add, Real.cos_add] at h
-    linear_combination (√(c*u₂)*√(c*u₄)*√(c*u₁)*√(c*u₃)) * h
-  have him : (√(c*u₂)*√(c*u₄)) * ((√(c*u₁)*Real.cos u₁)*(√(c*u₃)*Real.sin u₃) + (√(c*u₁)*Real.sin u₁)*(√(c*u₃)*Real.cos u₃))
-      = (√(c*u₁)*√(c*u₃)) * ((√(c*u₂)*Real.cos u₂)*(√(c*u₄)*Real.sin u₄) + (√(c*u₂)*Real.sin u₂)*(√(c*u₄)*Real.cos u₄)) := by
-    have h := congrArg Real.sin hsum
-    rw [Real.sin_add, Real.sin_add] at h
-    linear_combination (√(c*u₂)*√(c*u₄)*√(c*u₁)*√(c*u₃)) * h
-  have eqA : u₁ = u₃ → False := by
-    intro h
-    rw [h] at c1 c2
-    rcases hpq' with h | h <;> exact h (by linarith)
-  have eqB : u₂ = u₄ → False := by
-    intro h
-    rw [h] at b1 b2
-    rcases hpq' with h | h <;> exact h (by linarith)
-  have g13 := mul_nonneg (Real.sqrt_nonneg (c*u₁)) (Real.sqrt_nonneg (c*u₃))
-  have g24 := mul_nonneg (Real.sqrt_nonneg (c*u₂)) (Real.sqrt_nonneg (c*u₄))
-  rcases (add_nonneg g13 g24).eq_or_lt with h0 | h0
-  · -- two vertices at the centre
-    have z13 := mul_eq_zero.1 (show √(c*u₁) * √(c*u₃) = 0 by linarith)
-    have z24 := mul_eq_zero.1 (show √(c*u₂) * √(c*u₄) = 0 by linarith)
+  -- two vertices with equal parameter are equal or opposite
+  have opp : ∀ {e f u v : ℝ}, e = 1 ∨ e = -1 → f = 1 ∨ f = -1 → u = v →
+      (e * √(c*u) * Real.cos u = f * √(c*v) * Real.cos v ∧ e * √(c*u) * Real.sin u = f * √(c*v) * Real.sin v) ∨
+      (e * √(c*u) * Real.cos u = -(f * √(c*v) * Real.cos v) ∧ e * √(c*u) * Real.sin u = -(f * √(c*v) * Real.sin v)) := by
+    rintro e f u v (rfl | rfl) (rfl | rfl) rfl <;> simp
+  -- products of opposite vertices
+  obtain ⟨s, hs⟩ : ∃ s, s = √(c*u₂) * √(c*u₄) := ⟨_, rfl⟩
+  obtain ⟨t, ht⟩ : ∃ t, t = √(c*u₁) * √(c*u₃) := ⟨_, rfl⟩
+  have hs0 : 0 ≤ s := hs ▸ mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have ht0 : 0 ≤ t := ht ▸ mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  obtain ⟨σ, hσ⟩ : ∃ σ, σ = e₁ * e₃ * (e₂ * e₄) := ⟨_, rfl⟩
+  have hσ' : σ = 1 ∨ σ = -1 := by
+    rw [hσ]
+    rcases E₁ with rfl | rfl <;> rcases E₂ with rfl | rfl <;> rcases E₃ with rfl | rfl <;>
+      rcases E₄ with rfl | rfl <;> norm_num
+  have h24 : (e₂*e₄)^2 = 1 := by rw [mul_pow, sq E₂, sq E₄]; norm_num
+  have hcos := congrArg Real.cos hsum
+  have hsin := congrArg Real.sin hsum
+  rw [Real.cos_add, Real.cos_add] at hcos
+  rw [Real.sin_add, Real.sin_add] at hsin
+  rcases (add_nonneg ht0 hs0).eq_or_lt with h0 | h0
+  · -- two adjacent vertices at the centre
+    have z13 := mul_eq_zero.1 (ht.symm.trans (by linarith : t = 0))
+    have z24 := mul_eq_zero.1 (hs.symm.trans (by linarith : s = 0))
+    clear hcos hsin n1 n2 n3 n4 opp norm
     rcases z13 with h | h <;> rcases z24 with h' | h' <;>
-      simp only [h, h', zero_mul] at b1 b2 c1 c2 d1 d2 <;>
-      rcases hpq' with h'' | h'' <;> exact h'' (by linarith)
-  · rcases square_products h0 b1 b2 c1 c2 d1 d2 hre him with h | h
-    · rw [n1, n3] at h
-      exact eqA (mul_left_cancel₀ hc.ne' h)
-    · rw [n2, n4] at h
-      exact eqB (mul_left_cancel₀ hc.ne' h)
-
+      simp only [h, h', mul_zero, zero_mul] at b1 b2 c1 c2 d1 d2 <;>
+      (have hp : p = 0 := by linarith) <;> (have hq : q = 0 := by linarith) <;>
+      rw [hp, hq] at hpq' <;> norm_num at hpq'
+  · refine fermat_algebra hc hpq' hsum (s := s) (t := σ * t) ?_ n1 n2 n3 n4 b1 b2 c1 c2 d1 d2 ?_ ?_
+      (opp E₁ E₂) (opp E₃ E₄) (opp E₁ E₃) (opp E₂ E₄)
+    · rcases hσ' with h | h <;> rw [h]
+      · left; linarith
+      · right; linarith
+    · rw [hs, ht, hσ]
+      linear_combination (√(c*u₂)*√(c*u₄)*√(c*u₁)*√(c*u₃)*e₁*e₃) * hcos
+        - (√(c*u₂)*√(c*u₄)*√(c*u₁)*√(c*u₃)*e₁*e₃*(Real.cos u₂*Real.cos u₄ - Real.sin u₂*Real.sin u₄)) * h24
+    · rw [hs, ht, hσ]
+      linear_combination (√(c*u₂)*√(c*u₄)*√(c*u₁)*√(c*u₃)*e₁*e₃) * hsin
+        - (√(c*u₂)*√(c*u₄)*√(c*u₁)*√(c*u₃)*e₁*e₃*(Real.cos u₂*Real.sin u₄ + Real.sin u₂*Real.cos u₄)) * h24
 end Spiral
 
 end InscribedSquare
