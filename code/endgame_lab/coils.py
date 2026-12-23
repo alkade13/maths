@@ -1,4 +1,4 @@
-"""Which limit shapes and packings force squares?  (Sections 17.4, 17.6)
+"""Which limit shapes and packings force squares?  (Theorems 17.9 and 17.11, Corollary 17.10, Remark 17.12)
 
 A coil: two arms wind onto a limit curve G (polar radius rho(a)), radial offset of arm A at angle a is n(a), of arm B at
 angle a + pi also n(a), n decreasing; they are joined at the tip.  The turns fill a thin strip around G.
@@ -8,8 +8,8 @@ count the distinct ones (vertices on both arms and the tip; the closing path is 
  fourfold        rho = 1 + e cos 4a                      every point of G is a vertex of an inscribed square
  ellipse, egg    no fourfold symmetry                    only isolated points of G are vertices
  oscillating     round, but the gap is not monotone
-Expected: no large squares on the first two (Theorem 9.2, Proposition 17.8), many on the others (vertex sweep, gap
-extremum).  The arms shrink exponentially here, so tiny squares between three strands can occur; the doubly exponential
+Expected: many large squares on the last three (vertex sweep, gap extremum).  For the first two these theorems say nothing;
+the experiment finds no large squares there.  The arms shrink exponentially here, so tiny squares between three strands can occur; the doubly exponential
 arms of Theorem 9.2 have none.
 The table also gives the signed area that the coil sweeps out: it grows linearly in the number of turns, so the
 supremum A_sf(r) of the area of square-free arcs in a disc is infinite.

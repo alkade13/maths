@@ -1302,7 +1302,12 @@ There are a set $P\subset\Z[e^{i\pi/4}]\setminus\{0\}$ and $r>0$ such that the c
 \begin{proof}
 The last statement holds for all squares, since multiplication by $1+re^{i\phi}$ is a similarity. For the others let $x^*$ be the conjugate of $x$ under $\sqrt2\mapsto-\sqrt2$. Multiplication by the unit $\sqrt2-1$ preserves $N(x)=|x|^2|x^*|^2$. \lean{resonance.py} starts with the finitely many orbits of this multiplication that contain elements with $N\le64$ and small coefficients. It removes orbits without a square as required until nothing changes, in integer arithmetic. $248$ orbits remain. Their union $P$ is discrete off $0$. For example, with $\zeta=e^{i\pi/4}$, $-4+2\zeta-2\zeta^3$ is the fourth vertex of the square with the other vertices $-2+2\zeta-2\zeta^2+\zeta^3$, $-\zeta+\zeta^3$, $-2-\zeta+2\zeta^2-2\zeta^3$. Distinct points $x,y\in P$ have distance $\ge0.08\max(|x|,|y|)$ (checked for a fundamental domain), so $r=\frac1{40}$ will do.
 \end{proof}
-So linkage across all scales cannot be excluded by looking at the discs alone. We do not know whether coils in these discs can be chosen such that a curve through them is square-free. We tried to show that such a chain can still be trimmed, by shortening all coils at once by the same motion in the parameter $\phi$, and did not succeed.
+Every disc near $0$ is linked with one farther out, and so on. So discs at arbitrarily small scales are linked, through chains of squares, with the finitely many ones at scale $1$, and an infinite connected component accumulates at $0$, as in Corollary~\ref{cor:chain} (Figure~\ref{fig:end}c). Linkage across all scales cannot be excluded by looking at the discs alone. We do not know whether coils in these discs can be chosen such that a curve through them is square-free. We tried to show that such a chain can still be trimmed, by shortening all coils at once by the same motion in the parameter $\phi$, and did not succeed.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{endgame.png}
+\caption{(a) Fermat's coil (grey: removed part) with a shortcut (black) and the small square behind it, Proposition~\ref{prop:shortcut}. (b) A coil onto an ellipse, Theorem~\ref{thm:sweep}. (c) The discs of Proposition~\ref{prop:ladder} with one square at three scales. In each such square the four discs are linked at every angle.}\label{fig:end}
+\end{figure}
 
 \subsection*{Endgame roadmap}
 

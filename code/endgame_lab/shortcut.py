@@ -1,4 +1,4 @@
-"""Case (i): what a shortcut through a coil does.
+"""Case (i): what a shortcut through a coil does (Proposition 17.7).
 
 Fermat coil: arms +-sqrt(u) e^{iu}, u <= U.  It has no squares (Theorem 9.1, Lean).  Cut the inner part off and join the ends
 of two adjacent strands A(t), B(t+pi+delta) by a segment of length l.  In units of the coil l -> 0 as t grows.

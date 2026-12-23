@@ -1,12 +1,10 @@
-"""Resonant positions of coils (Section 17.5).
+"""Resonant positions of coils (Theorem 17.13, Proposition 17.14).
 
 1. Slow crossing.  Four coils at the vertices of a square, equal radii except for a mismatch e in the first one.  The strands
    v_k = c_k + r_k(f) e^{if} carry a square iff  r_1^2 - r_2^2 + r_3^2 - r_4^2 = 0  somewhere (up to second order).  If all
    coils are deeper than |e|, a strand crosses the level |e| and there is a REAL square: near-resonance forces squares.
    Residuals of Newton's method (floating point) are printed.  Control: a large mismatch gives none.
-2. Classification: a 1-parameter family of squares with vertices turning on circles or fixed is R1 (rigid rotation).
-   Numerical control of the two identities behind it.
-3. An infinite resonant ladder exists: a self-similar set P in Z[zeta_8] (exact integer arithmetic) such that every point is
+2. An infinite resonant ladder exists: a self-similar set P in Z[zeta_8] (exact integer arithmetic) such that every point is
    the fourth vertex of a square whose other three vertices are points of P that are farther from 0, and
    |a|^2 - |b|^2 + |c|^2 - |d|^2 = 0 holds for all squares, so discs of radius r|x| about x in P are in exact resonance."""
 import cmath, csv, itertools, math, os

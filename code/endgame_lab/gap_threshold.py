@@ -1,4 +1,4 @@
-"""Gap-Extremum Lemma: "curvature x gap small" is not enough, the extremum needs a margin.
+"""Gap-Extremum Lemma: "curvature x gap small" is not enough, the extremum needs a margin (Theorem 17.11).
 
 Inner strand y = k x^2/2 + q x^3/6 (curvature k + q x near 0), outer strand at distance G = 1 - m s^2 along the normals
 (s = x-coordinate of the foot): the gap has a strict maximum at 0, and k * gap is small.
