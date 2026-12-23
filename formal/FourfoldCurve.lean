@@ -263,7 +263,7 @@ theorem fourfold_ring (hLS : ∀ d, LeraySchauderE E7 d) {ρ ρ' : ℝ → ℝ} 
     rw [← Complex.exp_add, ← Complex.exp_add]
     congr 1
     conv_rhs => rw [← Complex.re_add_im (lg ρ' k φ x)]
-    push_cast; ring
+    ring
   have rad : ∀ k, ∀ n : ℕ, ∀ u σ' : ℝ, u = φ + n * (Real.pi / 2) + (lg ρ' k φ x).im →
       σ' = (x.1 + x.2.2) / 2 + (lg ρ' k φ x).re - (ρ (φ + (lg ρ' k φ x).im) - ρ φ) →
       Real.exp (σ' + ρ u) = Real.exp ((x.1 + x.2.2) / 2 + (lg ρ' k φ x).re + ρ φ) := fun k n u σ' h1 h2 => by
