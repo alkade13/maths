@@ -86,8 +86,14 @@ def neighbours(rels):
 
 
 def finish(rels, gens):
-    """Moves taking a state of single letters (a permutation/sign pattern of gens) to gens."""
+    """Moves taking a state whose relators are conjugates of single letters (a
+    permutation/sign pattern of gens) exactly to gens."""
     rels, moves = list(rels), []
+    for i, r in enumerate(rels):  # conjugate each relator to its cyclic reduction
+        u, v = cyc_reduce(r)
+        if u:
+            moves.append(["AC3", i, inv(u)])
+            rels[i] = v
     for i, r in enumerate(rels):
         if r.isupper():
             moves.append(["AC1", i])

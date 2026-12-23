@@ -1,0 +1,12 @@
+PASS certificates/AK2_trivialization.json: AC certificate OK: 29 moves, final generators 'xy', peak total length 16
+PASS certificates/family_ms_ak/MS10_YxxY_equiv_AK10.json: AC certificate OK: 54 moves, final generators 'xy', peak total length 70
+PASS certificates/family_ms_ak/MS20_YxxY_equiv_AK20.json: AC certificate OK: 94 moves, final generators 'xy', peak total length 130
+PASS certificates/family_ms_ak/MS2_YxxY_equiv_AK2.json: AC certificate OK: 22 moves, final generators 'xy', peak total length 22
+PASS certificates/family_ms_ak/MS3_YxxY_equiv_AK3.json: AC certificate OK: 26 moves, final generators 'xy', peak total length 28
+PASS certificates/family_ms_ak/MS4_YxxY_equiv_AK4.json: AC certificate OK: 30 moves, final generators 'xy', peak total length 34
+PASS certificates/family_ms_ak/MS5_YxxY_equiv_AK5.json: AC certificate OK: 34 moves, final generators 'xy', peak total length 40
+PASS certificates/family_ms_ak/MS6_YxxY_equiv_AK6.json: AC certificate OK: 38 moves, final generators 'xy', peak total length 46
+PASS certificates/family_ms_ak/MS7_YxxY_equiv_AK7.json: AC certificate OK: 42 moves, final generators 'xy', peak total length 52
+PASS certificates/family_ms_ak/MS8_YxxY_equiv_AK8.json: AC certificate OK: 46 moves, final generators 'xy', peak total length 58
+PASS certificates/reproductions/MS3_YxxY_equiv_AK3.json: AC certificate OK: 26 moves, final generators 'xy', peak total length 28
+PASS certificates/reproductions/MS3_yxxy_equiv_AK3.json: AC certificate OK: 111 moves, final generators 'xy', peak total length 28

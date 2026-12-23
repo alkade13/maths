@@ -121,7 +121,7 @@ def main():
     cur, moves = bridge(states, initial, a.aut)
     if a.trivial:
         # cur consists of single letters forming a signed permutation of (x, y)
-        assert sorted(r.lower() for r in cur) == ["x", "y"], cur
+        assert sorted(cyc_reduce(r)[1].lower() for r in cur) == ["x", "y"], cur
         moves += finish(cur, "xy")
         target = ["x", "y"]
     else:

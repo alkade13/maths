@@ -33,6 +33,7 @@ def main():
         out.append("/-- %s (%d elementary moves; source `%s`) -/" % (c.get("name") or name, len(c["moves"]), path))
         out.append("def %s_moves : List Move := [\n    %s]" % (name, moves))
         out.append("")
+        out.append("set_option maxRecDepth 100000 in")
         out.append("theorem %s : ACPath (InRank 2) (pres [%s]) (pres [%s]) :=" % (name, init, tgt))
         out.append("  check_sound 2 _ %s_moves _ (by decide)" % name)
         out.append("")

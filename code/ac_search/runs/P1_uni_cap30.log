@@ -27,3 +27,7 @@ level 25 exhausted: map 12626534 expanded 366604 t=16.5s
 level 26 exhausted: map 16048146 expanded 864908 t=32.7s
 level 27 exhausted: map 24107274 expanded 2350516 t=76.9s
 level 28 exhausted: map 26496934 expanded 5445188 t=147.2s
+level 29 exhausted: map 35840234 expanded 18008264 t=463.9s
+level 30 exhausted: map 42453814 expanded 42453812 t=989.5s
+final: states label0=42453812 label1=2 expanded=42453812 time=989.8s
+NOT FOUND (exhausted up to cap 30 or budget)

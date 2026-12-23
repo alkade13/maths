@@ -10,7 +10,7 @@ Each theorem is proved by running the verified checker inside the Lean kernel
 namespace AC.Certificates
 open AC
 
-/-- AK2_trivial (29 elementary moves; source `certificates/AK2_trivialization.json`) -/
+/-- AK(2) AC-trivialisation (regression) (29 elementary moves; source `certificates/AK2_trivialization.json`) -/
 def AK2_trivial_moves : List Move := [
     .ac1 1,
     .ac2 0 1 true,
@@ -42,11 +42,12 @@ def AK2_trivial_moves : List Move := [
     .ac3 0 "Y",
     .ac1 0]
 
+set_option maxRecDepth 100000 in
 theorem AK2_trivial : ACPath (InRank 2) (pres ["xyxYXY", "xxYYY"]) (pres ["x", "y"]) :=
   check_sound 2 _ AK2_trivial_moves _ (by decide)
 
-/-- MS3_YxxY_AK3 (26 elementary moves; source `/tmp/claude-0/s/059424513820/scratchpad/ms3_YxxY.json`) -/
-def MS3_YxxY_AK3_moves : List Move := [
+/-- MS(3,y^-1x^2y^-1) ~AC AK(3) (reproduces Carreras 2026 Thm 4) (26 elementary moves; source `certificates/reproductions/MS3_YxxY_equiv_AK3.json`) -/
+def MS3_YxxY_equiv_AK3_moves : List Move := [
     .ac3 0 "XYYYx",
     .ac2 1 0 true,
     .ac3 1 "yx",
@@ -74,7 +75,278 @@ def MS3_YxxY_AK3_moves : List Move := [
     .ac1 0,
     .ac3 1 "xxxY"]
 
-theorem MS3_YxxY_AK3 : ACPath (InRank 2) (pres ["XyyyxYYYY", "XYxxY"]) (pres ["xyxYXY", "xxxYYYY"]) :=
-  check_sound 2 _ MS3_YxxY_AK3_moves _ (by decide)
+set_option maxRecDepth 100000 in
+theorem MS3_YxxY_equiv_AK3 : ACPath (InRank 2) (pres ["XyyyxYYYY", "XYxxY"]) (pres ["xyxYXY", "xxxYYYY"]) :=
+  check_sound 2 _ MS3_YxxY_equiv_AK3_moves _ (by decide)
+
+/-- MS(3,yx^2y) ~AC AK(3) (reproduces Carreras 2026 Thm 3; engine bottleneck 19) (111 elementary moves; source `certificates/reproductions/MS3_yxxy_equiv_AK3.json`) -/
+def MS3_yxxy_equiv_AK3_moves : List Move := [
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Yx",
+    .ac3 1 "X",
+    .ac3 0 "x",
+    .ac2 1 0 true,
+    .ac3 1 "YYYYX",
+    .ac3 1 "yyxY",
+    .ac2 0 1 true,
+    .ac3 0 "YY",
+    .ac3 0 "XY",
+    .ac3 1 "yxYXYYYX",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "YXy",
+    .ac3 0 "Yx",
+    .ac2 1 0 true,
+    .ac3 1 "YYXy",
+    .ac3 0 "xyyxyXYX",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "YXY",
+    .ac3 1 "yx",
+    .ac2 0 1 true,
+    .ac3 0 "XY",
+    .ac3 0 "yxyXY",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "YXYX",
+    .ac3 0 "YX",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "YxYX",
+    .ac3 0 "yxyX",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "YxYX",
+    .ac3 0 "X",
+    .ac3 1 "xYX",
+    .ac2 0 1 true,
+    .ac3 0 "xyX",
+    .ac3 0 "Yxy",
+    .ac3 1 "yxY",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "xYXX",
+    .ac3 1 "X",
+    .ac3 0 "xyXy",
+    .ac2 1 0 true,
+    .ac3 1 "YxYX",
+    .ac3 1 "x",
+    .ac3 0 "Y",
+    .ac2 1 0 true,
+    .ac3 1 "YXy",
+    .ac3 0 "yXyyXY",
+    .ac2 1 0 true,
+    .ac3 1 "Y",
+    .ac3 0 "yyXYYx",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "YxyX",
+    .ac3 1 "XX",
+    .ac3 0 "YYxyX",
+    .ac2 1 0 true,
+    .ac3 1 "YXyy",
+    .ac3 1 "XXXyxY",
+    .ac2 0 1 true,
+    .ac3 1 "XXyxYXyy",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "yyX",
+    .ac3 1 "yX",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "YXy",
+    .ac3 1 "XXXyx",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "YXy",
+    .ac3 1 "x",
+    .ac3 0 "yXYXy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Xyx",
+    .ac3 0 "yx",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "X",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "X",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "YX",
+    .ac1 1,
+    .ac3 1 "xx"]
+
+set_option maxRecDepth 100000 in
+theorem MS3_yxxy_equiv_AK3 : ACPath (InRank 2) (pres ["XyyyxYYYY", "Xyxxy"]) (pres ["xyxYXY", "xxxYYYY"]) :=
+  check_sound 2 _ MS3_yxxy_equiv_AK3_moves _ (by decide)
+
+/-- MS(2, y^-1 x^2 y^-1) ~AC AK(2) (22 elementary moves; source `certificates/family_ms_ak/MS2_YxxY_equiv_AK2.json`) -/
+def MS2_YxxY_equiv_AK2_moves : List Move := [
+    .ac3 0 "XYYx",
+    .ac2 1 0 true,
+    .ac3 1 "yx",
+    .ac3 1 "X",
+    .ac3 0 "YYxyyy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "yyyX",
+    .ac3 1 "Yxy",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "yyX",
+    .ac3 1 "XyyX",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Yxy",
+    .ac3 0 "xy",
+    .ac3 1 "yyX",
+    .ac1 0]
+
+set_option maxRecDepth 100000 in
+theorem MS2_YxxY_equiv_AK2 : ACPath (InRank 2) (pres ["XyyxYYY", "XYxxY"]) (pres ["xyxYXY", "xxYYY"]) :=
+  check_sound 2 _ MS2_YxxY_equiv_AK2_moves _ (by decide)
+
+/-- MS(3, y^-1 x^2 y^-1) ~AC AK(3) (26 elementary moves; source `certificates/family_ms_ak/MS3_YxxY_equiv_AK3.json`) -/
+def MS3_family_equiv_AK3_moves : List Move := [
+    .ac3 0 "XYYYx",
+    .ac2 1 0 true,
+    .ac3 1 "yx",
+    .ac3 1 "X",
+    .ac3 0 "YYYxyyyy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "yyyyX",
+    .ac3 1 "YYxy",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "yyyX",
+    .ac3 1 "XyyyX",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Yxy",
+    .ac3 0 "xy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac3 1 "yyyX",
+    .ac1 0]
+
+set_option maxRecDepth 100000 in
+theorem MS3_family_equiv_AK3 : ACPath (InRank 2) (pres ["XyyyxYYYY", "XYxxY"]) (pres ["xyxYXY", "xxxYYYY"]) :=
+  check_sound 2 _ MS3_family_equiv_AK3_moves _ (by decide)
+
+/-- MS(4, y^-1 x^2 y^-1) ~AC AK(4) (30 elementary moves; source `certificates/family_ms_ak/MS4_YxxY_equiv_AK4.json`) -/
+def MS4_YxxY_equiv_AK4_moves : List Move := [
+    .ac3 0 "XYYYYx",
+    .ac2 1 0 true,
+    .ac3 1 "yx",
+    .ac3 1 "X",
+    .ac3 0 "YYYYxyyyyy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "yyyyyX",
+    .ac3 1 "YYYxy",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "yyyyX",
+    .ac3 1 "XyyyyX",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Yxy",
+    .ac3 0 "xy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac3 1 "yyyyX",
+    .ac1 0]
+
+set_option maxRecDepth 100000 in
+theorem MS4_YxxY_equiv_AK4 : ACPath (InRank 2) (pres ["XyyyyxYYYYY", "XYxxY"]) (pres ["xyxYXY", "xxxxYYYYY"]) :=
+  check_sound 2 _ MS4_YxxY_equiv_AK4_moves _ (by decide)
+
+/-- MS(8, y^-1 x^2 y^-1) ~AC AK(8) (46 elementary moves; source `certificates/family_ms_ak/MS8_YxxY_equiv_AK8.json`) -/
+def MS8_YxxY_equiv_AK8_moves : List Move := [
+    .ac3 0 "XYYYYYYYYx",
+    .ac2 1 0 true,
+    .ac3 1 "yx",
+    .ac3 1 "X",
+    .ac3 0 "YYYYYYYYxyyyyyyyyy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "yyyyyyyyyX",
+    .ac3 1 "YYYYYYYxy",
+    .ac1 1,
+    .ac2 0 1 true,
+    .ac1 1,
+    .ac3 0 "yyyyyyyyX",
+    .ac3 1 "XyyyyyyyyX",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Yxy",
+    .ac3 0 "xy",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac1 0,
+    .ac2 1 0 true,
+    .ac1 0,
+    .ac3 1 "Y",
+    .ac3 1 "yyyyyyyyX",
+    .ac1 0]
+
+set_option maxRecDepth 100000 in
+theorem MS8_YxxY_equiv_AK8 : ACPath (InRank 2) (pres ["XyyyyyyyyxYYYYYYYYY", "XYxxY"]) (pres ["xyxYXY", "xxxxxxxxYYYYYYYYY"]) :=
+  check_sound 2 _ MS8_YxxY_equiv_AK8_moves _ (by decide)
 
 end AC.Certificates

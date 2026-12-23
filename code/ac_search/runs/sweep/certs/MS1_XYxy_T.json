@@ -1,0 +1,1 @@
+{"kind": "moves", "generators": "xy", "initial": ["XyxYY", "XXYxy"], "target": ["x", "y"], "target_match": "exact", "claimed_class": "AC", "moves": [["AC3", 1, "Xyxx"], ["AC2", 0, 1, "R"], ["AC3", 0, "XYx"], ["AC3", 1, "xY"], ["AC3", 0, "y"], ["AC1", 0], ["AC2", 1, 0, "R"], ["AC1", 0], ["AC3", 1, "Xyx"], ["AC2", 0, 1, "R"], ["AC1", 0]], "name": "MS(1,XYxy) trivialisation"}
