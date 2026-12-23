@@ -1,7 +1,61 @@
 # Inscribed squares: summary
 
 **Toeplitz's conjecture is not resolved here, in either direction.** No square-free Jordan curve was found and no proof for
-all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II and III are about.
+all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–IV are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340.
+
+**Labels.** Every theorem in the manuscript has one of these, and Table 1 there lists all of them with their prerequisites.
+
+| label | meaning | in the older parts below |
+|---|---|---|
+| [i] | verified in Lean 4: no `sorry`, standard axioms; Brouwer and Leray–Schauder appear as explicit hypotheses | (a) |
+| [ii] | unconditional paper proof; uses only [i] and refereed publications | (b) |
+| [ii-c] | the same, with a certified computation inside the proof | (c) |
+| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598) | (b′) |
+
+# Part IV: can an odd sink carry concentrated area?
+
+Part III left one local case: an isolated bad point of odd index, neither flat nor symmetric at small scales, whose concentrated area cannot be cut out. Part IV tries to build it and to exclude it.
+
+## Verdict
+
+**Neither is complete.** A non-LR square sink of odd index exists, with large coils at every scale that are not separated. But its area *can* be cut out, so it cannot give a counterexample that is rectifiable elsewhere (this last step is conditional on Asano–Ike). A sink whose area cannot be cut out was not found and not excluded.
+
+## Results
+
+1. **The exact sink has no concentrated area** [i]. It is rectifiable, hence LR. Its odd index comes from the angle of 143° between the arms: no symmetry pairs the squares. Lean confirms that it is square-free and that every cut at level n ≥ 20 sets free exactly 3 squares, none of type I and three of type III (Theorem 16.1).
+2. **An odd sink that is not LR** (Theorem 16.2). Arbitrary square-free arcs may be inserted in discs of radius |μ|ᵏ/50 on every edge of one arm, for example coils with any number of turns. The germ stays square-free [i] and its index stays 1 [ii-c].
+3. **No coils around the bad point** [i] (Theorem 16.3). An arc that crosses a thin round ring from outside to inside with many turns in the middle contains a square, even if radius and angle are not monotone.
+4. **Cutting out** [ii] (Proposition 16.4, Theorem 16.5). Changing a germ in ever smaller discs, without creating squares, does not affect whether the curve has a square, nor the index. A coil can be shortened without creating squares unless the squares through its outer circle follow it all the way around ("resonance"). So germs with coils in non-resonant position reduce to germs of finite length. For these Asano–Ike gives a square [iii].
+5. **θ-rectangles** (16.6–16.9). For θ ≠ 90° the number of θ-rectangles on a smooth curve is **even**, not odd; the premise of a parity law for all θ was wrong. The index of the sink exists only in three windows of angles: (43.56°, 61.28°), (84.35°, 95.65°), (118.72°, 136.44°). It is constant inside each. At the ends it does not jump: it stops being defined, because rectangles appear at all scales. So there are no limits for θ → 0° or 180°.
+   - In the outer windows the index is odd. So a curve that is C¹ (corners allowed) off one such sink has a θ-rectangle for every θ in [43.66°, 61.25°] [ii-c].
+   - Around 90° parity says nothing, on either side. Continuation in θ does not reach the square.
+   - For coils in a straight line the index is 0 for every θ [ii].
+
+## What an odd bad point of a square-free curve must look like (Theorem 16.10)
+
+- [ii] Odd index; not flat, not symmetric; not produced by separated insertions into a C¹ curve.
+- [i] No infinite monotone arm, no finite arm as in Theorem 8.2, no slow passage through a round ring.
+- [iii] Not LR, and not reducible to an LR germ by cutting out. The squares of positive action sit deep: a vertex is reached only after an arc that encloses area ≥ ε/4.
+
+## Audit of Hugelmeyer's Theorem 3
+
+**The gap survives.** Six ways to defend the argument fail. Seven certified logarithmic paths now contradict it, with winding numbers (−1,−1), (1,1), (−1,0) and (0,1). The two areas that the proof calls equal always differ by half the area of the initial square (Lean). The paths with unequal parities show a second gap, in the proof of Lemma 2. Neither the theorem nor the conjecture is refuted. No result here uses that paper.
+
+## Which results need preprints
+
+The parity results need only published theorems (Cantarella–Denne–McCleary, Illinois J. Math. 2022) and proofs given in the text. A curve with a *single* odd sink needs a lower bound for the action of some square. The published theorem of Greene–Lobb (Annals 2021) has no such bound, and I found no direct proof. So these statements stay [iii].
+
+Asano–Ike 2412.21057 was corrected on 10 December 2026, in the section that is used here. The references are to the corrected version 5.
+
+## Sharpest remaining obstruction
+
+One isolated bad point of odd index whose area cannot be trimmed. Three forms are left:
+
+- **resonant coils**: every way of shortening a coil creates a square, at all small scales;
+- **coils that are not round**;
+- **arms around the point with oscillating radius** that sweep area without crossing a thin round ring slowly.
+
+I know no square-free germ of any of these kinds. Since no such sink was found, nothing was grafted onto the best pinching polygon, and its record 0.1547 is unchanged.
 
 # Part III: cutting off a bad point
 
@@ -20,7 +74,7 @@ Part II found square-free coils near bad points and asked for a global argument.
    - Counting squares of positive action fails too, since that number depends on the cap.
    - This sink has finite length, so Asano–Ike gives a square. Non-LR sinks exist as well; those I can build have squares, conditionally on Asano–Ike.
 5. **Rectangles near 90°.** Fermat's spiral inscribes a rectangle of every shape except the square (partly computer-assisted). As the angle tends to 90° its rectangles grow and move outwards. The coil of Theorem 9.2 has none for angles between 61.93° and 118.07°. So rectangles do not slip into these points at 90°: either there is a square, or no rectangle with angle near 90° is left on the curve (Proposition 14.3).
-6. **Hugelmeyer's spiral conjectures.** Theorems 9.1 and 9.2 refute none of the three versions. The hypothesis that separates them is relation avoidance between *all* pairs of scales on an infinite path. But the proof that the conjecture implies the case of finitely many singular points has a gap: three explicit logarithmic paths, certified in interval arithmetic, contradict its last step (Proposition 13.11). This disproves neither the conjecture nor the theorem.
+6. **Hugelmeyer's spiral conjectures.** Theorems 9.1 and 9.2 refute none of the three versions. The hypothesis that separates them is relation avoidance between *all* pairs of scales on an infinite path. But the proof that the conjecture implies the case of finitely many singular points has a gap: explicit logarithmic paths, certified in interval arithmetic, contradict its last step (Proposition 13.11; Part IV has more). This disproves neither the conjecture nor the theorem.
 7. **Pinching with sinks.** In 78 exact enumerations the largest square does not shrink as the cut-off radius goes to 0. A single sink did not help the optimiser: best value 0.160, against 0.155 without a sink. The latter is a new record (before: 0.184, as multiples of the enclosed radius).
 
 ## Evidence for Part III
@@ -33,9 +87,7 @@ Part II found square-free coils near bad points and asked for a global argument.
 | (c) exact or interval arithmetic | the sinks; the paths in 6; the rectangles in 5 for side ratios up to 0.83 and part of the rest; all counts in 7 |
 | (d) floating point | the phase diagram of W for smooth spirals |
 
-## Sharpest remaining obstruction
-
-One isolated bad point with **odd index** that is neither flat nor symmetric at any small scale, and whose concentrated area cannot be excised. I know no example and no way to exclude one.
+The obstruction named here originally (an odd point whose concentrated area cannot be excised) is narrowed in Part IV.
 
 # Part II: curves that are not Liouville regular
 
@@ -55,7 +107,7 @@ Liouville regular (LR) curves inscribe squares by recent preprints. Outside this
 
 | tier | positive | negative | open |
 |---|---|---|---|
-| 1: isolated bad points | monotone spiral arms | square-free non-LR arcs exist | nested or non-separated coils; a single odd sink (Part III) |
+| 1: isolated bad points | monotone spiral arms | square-free non-LR arcs exist | coils in resonant position; a single odd sink (Part IV) |
 | 2: measure zero, large bad set | the same, if one such arm occurs | square-free arcs with a Cantor set of bad points | coils that are not separated; curves that are bad everywhere |
 | 3: positive measure | all of them (Lebesgue density, known) | – | – |
 
@@ -127,6 +179,8 @@ python3 pinch_spirals.py && python3 coil_scan.py && python3 squarefree_coil.py &
 cd ../square_sink_lab                                  # Part III; see its README
 python3 verify_coil.py && python3 local_index.py && python3 sinks.py && python3 hugelmeyer_path.py && python3 fermat_rectangles.py
 python3 phase_diagram.py && python3 pinch_sink.py && python3 figures.py
+cd ../theta_index_lab                                  # Part IV; see its README
+python3 spectrum.py && python3 theta_index.py && python3 coil_sink.py && python3 hugelmeyer_paths.py && python3 figures.py
 cd ../../formal && lake exe cache get && lake build
 ```
 

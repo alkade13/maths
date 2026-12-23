@@ -143,7 +143,7 @@ The specific curves of Corollary 9.4 are no threat to the conjecture: they are u
 
 ## 18. Comparison with Hugelmeyer (2301.01340)
 - *Hope:* Theorem 9.1 or 9.2 disproves one of SC, SSC, MSC. **Refuted.** They are about sets without squares; the conjectures are about infinite paths of pairs that avoid each other's points at all pairs of times.
-- *Unexpected:* the last step of the proof of his Theorem 3 fails. Three explicit logarithmic paths avoid the relation and have odd winding (`hugelmeyer_path.py`; confirmed by a brute-force check). Neither SC nor Theorem 3 is disproved.
+- *Unexpected:* the last step of the proof of Theorem 3 in that paper fails. Three explicit logarithmic paths avoid the relation and have odd winding (`hugelmeyer_path.py`; confirmed by a brute-force check). Neither SC nor Theorem 3 is disproved.
 
 ## 19. Local index
 - **Works:** parity by type is independent of the cap and the radius; W ∈ ℤ gives it; the W of all bad points of a square-free curve sum to an odd number.
@@ -194,3 +194,82 @@ The specific curves of Corollary 9.4 are no threat to the conjecture: they are u
 3. **Theorem 14.1**: the passage from "up to multiples of π/2" to actual rectangles, by continuity along the zero set.
 4. **Theorem 13.8**: exact, but by one program; the enumerations of capped germs use the independent Rust finder and agree.
 5. **Proposition 13.10, second claim, and the spectral part of 14.3** rest on preprints I did not verify.
+
+# Part IV (Round 4)
+
+Labels from here on: [i] Lean, [ii] paper proof from published prerequisites, [ii-c] the same with a certified computation, [iii] conditional on preprints.
+
+## 25. What makes the exact sink odd
+- *Question:* does the sink of Theorem 13.8 already carry concentrated area? **No.** Its arms have length < 4.54, so it is rectifiable and LR. The odd index comes from the 143° angle between the arms, not from winding.
+- Lean now proves that it is square-free and counts the squares set free by a cut: 0 of type I and 3 of type III, for every level n ≥ 20 (`SinkFree.lean`, `SinkCount.lean`). [i]
+
+## 26. Construction attempts
+
+| attempt | outcome |
+|---|---|
+| coils on every edge of the sink, radius up to 0.02–0.03 of the scale, not separated | **works**: square-free, index 1, not LR (Theorem 16.2). Fails to be a counterexample, because the coils can be cut out |
+| larger coils | blocked at 0.0393 (first arm) and 0.0330 (second arm): explicit squares with three vertices on the sink |
+| coils around the bad point itself | **impossible** through thin round rings (Theorem 16.3, Lean) |
+| logarithmic spirals with pitch tending to 0 | no concentrated area if the length is finite, squares if it is infinite (Corollary 8.3) |
+
+**Exact obstruction to the construction:** a round coil contains all its shorter versions up to the tip. So a shorter coil can only create a square through its tip, and the tip can be put at any angle. To resist, a coil needs a square through *every* point of its outer circle, with other vertices elsewhere on the curve, at all small scales.
+
+## 27. Exclusion attempts
+- Splicing and trimming (16.4, 16.5): proved [ii]; the step from finite length to a square is [iii].
+- *Hope:* a full exclusion of odd non-LR points. **Not reached.** Resonant coils, coils that are not round, and arms with oscillating radius are left.
+- Theorem 16.10 lists what is excluded, item by item with its label.
+
+## 28. θ-index
+- *Premise of the task:* the parity law for squares extends to θ-rectangles. **Refuted.** For θ ≠ 90° the count on a smooth curve is even (an ellipse has 2). The count modulo 4 is no invariant either: 26 of 72 random cases against 46.
+- *Question:* constant near 90°, or a jump? **Constant in a window** of half-width 5.65°, and undefined beyond it, since rectangles then exist at every scale. No limits at 0° and 180°.
+- *Not expected:* two more windows, in which the index is odd. They force macroscopic rectangles for θ in [43.66°, 61.25°] (Corollary 16.8). [ii-c]
+- *Hope:* continuation in θ excludes a single odd sink. **No.** On both sides of 90° the number of macroscopic rectangles is even.
+
+## 29. Audit of Hugelmeyer's Theorem 3 (`paper/hugelmeyer_audit.md`)
+- I tried to defend the proof in six ways. **The gap survives**, so there is nothing to retract.
+- *My expectation:* only winding numbers (−1,−1) occur, so that orientation might save the argument. **Refuted** by the path (0.06, 3.13, −0.2279) with (1, 1).
+- The areas in the proof differ by exactly half the area of the initial square (Lean, `area_identity`).
+- Paths with different parities, (−1, 0) and (0, 1), show a second gap, in the proof of Lemma 2.
+- The manuscript had the wrong title for this paper. Corrected.
+
+## 30. Which prerequisites are published
+Checked in December 2026 by web search and the arXiv pages.
+
+| source | status | used for |
+|---|---|---|
+| Cantarella–Denne–McCleary 2103.07506 | Illinois J. Math. 66 (2022) | parity; replaces 1402.6174, which its authors will not publish |
+| Greene–Lobb 2005.09193 | Annals 194 (2021) | context only: existence without a bound for size or action |
+| Tao 1611.07441 | Forum Math. Sigma 5 (2017) | context only |
+| Greene–Lobb 2404.05179, 2604.17116 | no journal found | Theorem 6.2, second half of 14.3 [iii] |
+| Asano–Ike 2412.21057, 2609.11598 | no journal found | (N3), (N4), 10.3, part of 10.5, last claims of 13.10 and 16.5, two items of 16.10 [iii] |
+
+- Asano–Ike 2412.21057 had an error in Section 4, corrected in version 5 (10 December 2026). I compared the versions: my references are to Lemma 4.7 and (4.7) of version 5.
+- *Hope:* remove [iii] for curves that are smooth off one sink. **Not reached.** Parity cannot decide a single odd sink, and I found no elementary lower bound for the action.
+
+## 31. Lean in this round
+New: `RingCoil.lean`, `SinkCheck.lean`, `SinkFree.lean`, `SinkCount.lean`, `Insertions.lean`. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`. Large finite checks use `decide +kernel`, not `native_decide`.
+Hypotheses that are not in Mathlib: Leray–Schauder continuation in dimension 4 (`LeraySchauder4`).
+
+## 32. Phase 4: not run
+Grafting onto the 0.1547 polygon was to happen only for an odd sink whose area cannot be cut out. None was found. The sink without coils was tested there before (Section 22).
+
+## 33. Status of every open case
+
+| case | status |
+|---|---|
+| bad points of even index only | squares [ii] |
+| an even number of equal odd sinks | squares [ii-c], counting step [i] |
+| one odd point, LR | squares [iii] |
+| one odd point, not LR, coils in non-resonant position, rectifiable elsewhere | squares [iii] |
+| one odd point with an infinite monotone arm or a slow ring passage | squares [i] |
+| one odd point with resonant coils, coils that are not round, or arms with oscillating radius | **open** |
+| infinitely many bad points, apart from separated insertions in a C¹ curve | **open** |
+| Hugelmeyer's Theorem 3 and spiral conjectures | **open**; the argument given for Theorem 3 has two gaps |
+| σ* = 0 (arbitrarily small largest square relative to the inradius) | **open**; σ* ≤ 0.1547 |
+| Toeplitz's conjecture | **open** |
+
+## 34. Weak points to check first
+1. **Theorem 16.5**: short proof, not in Lean. The key step is that a shortened coil differs from the old one only in its tip.
+2. **Theorem 13.1 (2) and Lemma 16.6**: generic isotopies, quoted from standard transversality.
+3. **Proposition 16.7 (2)**: branch and bound in double precision with margin 1e-10. The end points of the windows are exact, by an independent script.
+4. **W = 1 for the sink**: exact by program; that it is odd also follows from the Lean count and Theorem 13.1 (3).
