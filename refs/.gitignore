@@ -1,0 +1,7 @@
+# Third-party LaTeX sources are NOT committed: most of these papers are under arXiv's
+# default licence, which does not allow redistribution. Run ./fetch.sh to get them.
+*
+!README.md
+!fetch.sh
+!.gitignore
+!LOCATIONS.md
