@@ -28,18 +28,20 @@ def area2(P): return sum(cross(P[i - 1], P[i]) for i in range(len(P)))
 
 
 def action(P, sq):
-    """The action of a square as an exact rational: the two loops v1->v2->c and v3->v4->c, along P, in units of the
-    area of P, reduced to [0, 1/2]."""
+    """The action of a square with vertices v1..v4, IN THE ORDER AROUND THE SQUARE, as an exact rational: the two loops
+    v1->v2->c and v3->v4->c, where v->w runs along P, in units of the area of P, reduced to [0, 1/2]."""
     n = len(P)
     A = F(area2(P))
-    v = sorted((e, F(t)) for e, t in zip(sq["edges"], sq["t"]))
+    v = [(e, F(t)) for e, t in zip(sq["edges"], sq["t"])]
     pt = lambda e, t: tuple(F(P[e][i]) + t * (P[(e + 1) % n][i] - P[e][i]) for i in (0, 1))
     w = [pt(e, t) for e, t in v]
+    assert all(w[0][i] + w[2][i] == w[1][i] + w[3][i] for i in (0, 1)), "vertices are not in the order around the square"
     c = tuple(sum(x[i] for x in w) / 4 for i in (0, 1))
 
     def loop(i, j):
-        (e0, _), (e1, _) = v[i], v[j]
-        path = [w[i]] + [P[k] for k in range(e0 + 1, e1 + 1)] + [w[j]]
+        e0, e1 = v[i][0], v[j][0]
+        if v[j] < v[i]: e1 += n
+        path = [w[i]] + [P[k % n] for k in range(e0 + 1, e1 + 1)] + [w[j]]
         q = [(x[0] - c[0], x[1] - c[1]) for x in path]
         return sum(cross(q[k], q[k + 1]) for k in range(len(q) - 1))
     a = (loop(0, 1) + loop(2, 3)) / A
