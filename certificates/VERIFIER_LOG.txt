@@ -682,5 +682,6 @@ PASS certificates/new/MS5_YxYXYY_equiv_AK5.json: AC certificate OK: 131 moves, f
 PASS certificates/new/MS5_yXyyyyxY_equiv_AK5.json: AC certificate OK: 163 moves, final generators 'xy', peak total length 38
 PASS certificates/new/MS5_yyXYxY_equiv_AK5.json: AC certificate OK: 211 moves, final generators 'xy', peak total length 39
 PASS certificates/new/MS6_XYYYYYxy_equiv_AK6.json: AC certificate OK: 195 moves, final generators 'xy', peak total length 45
+PASS certificates/new/MS6_YxYXYY_equiv_AK6.json: AC certificate OK: 141 moves, final generators 'xy', peak total length 46
 PASS certificates/reproductions/MS3_YxxY_equiv_AK3.json: AC certificate OK: 26 moves, final generators 'xy', peak total length 28
 PASS certificates/reproductions/MS3_yxxy_equiv_AK3.json: AC certificate OK: 111 moves, final generators 'xy', peak total length 28

@@ -197,8 +197,8 @@ $w^*=y^{-1}xyx^{-1}$ nor Carreras' $P_3$. We did not find this family in the lit
 reduction to $\MS(n,w_2)$ is short it may well be known to experts. Four further $n$-dependent words
 ($x^{-1}y^{n-1}xy^{-1}$, $x^{-1}y^{-(n-1)}xy$, $x^{-1}y^{-1}xy^n$, $yx^{-1}y^{n-1}xy^{-1}$) give presentations AC-equivalent to
 $\AK(n)$ for $n=3,4,5$ (verified certificates), and the path for $x^{-1}y^{-(n-1)}xy$ (at $n=5,6$) again runs down the $w_k$ chain;
-we have not extracted templates for them. FAMILY-N6-SENTENCE Two fixed words, $w=y^2x^{-1}y^{-1}xy^{-1}$ and
-$w=y^{-1}xy^{-1}x^{-1}y^{-2}$, give $\MS(n,w)\sim_{AC}\AK(n)$ for $n=3,4,5$ (verified), not via any $\MS(n,w_k)$ state on the
+we have not extracted templates for them. At $n=6$ the word $x^{-1}y^{-(n-1)}xy$ again gives a verified equivalence. Two fixed words, $w=y^2x^{-1}y^{-1}xy^{-1}$ and
+$w=y^{-1}xy^{-1}x^{-1}y^{-2}$, give $\MS(n,w)\sim_{AC}\AK(n)$ for $n=3,4,5$, the second also for $n=6$ (verified), not via any $\MS(n,w_k)$ state on the
 paths found.
 \end{remark}
 
@@ -260,7 +260,13 @@ decided mechanically (\texttt{sweep\_report.py}): an entry is covered if $x^{-1}
 $x^{-1}w^*$, or Carreras' $P_3$. ``Unresolved'' only means that our budgets were exhausted; $19$ unresolved entries are in fact
 known to be $\sim_{AC}\AK(n)$. Theorem~\ref{thm:F3} came from looking at the $n$-dependence of the uncovered entries.
 
-\paragraph{\texorpdfstring{$\AK(3)$, $\AK(4)$.}{AK(3), AK(4).}} AK-PARAGRAPH
+\paragraph{\texorpdfstring{$\AK(3)$, $\AK(4)$.}{AK(3), AK(4).}} We exhausted sublevel components in $\Gamma$ modulo signed
+generator permutations (legitimate for triviality questions, since AC-triviality is $\mathrm{Aut}(F_2)$-invariant), well
+inside the state budget. The component of $\AK(3)$ at total length $\le 28$ has $8{,}650{,}489$ states and contains no trivial
+presentation; that of $\AK(4)$ at $\le 29$ has $7{,}497{,}167$ states, likewise. Without the permutation quotient, the component
+of $\AK(4)$ at $\le 28$ ($16{,}528{,}836$ states) does not contain $\AK(3)$. Hence any rotation-product trivialisation of
+$\AK(3)$ (resp.\ $\AK(4)$) must reach total length $\ge 29$ (resp.\ $\ge 30$). As in Theorem~\ref{thm:sublevel}, this says
+nothing about AC paths using other conjugators, and nothing about sAC ($\AK(3)$ is stably AC-trivial \cite{SMF24,Lis25}).
 
 \section{Invariants (Track A): what was tested and why it fails}\label{sec:invariants}
 \begin{proposition}

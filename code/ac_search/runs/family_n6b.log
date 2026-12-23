@@ -1,0 +1,2 @@
+G2 n=6 w=YxYXYY cap=31 :: FOUND path with 36 canonical steps, bottleneck 31
+G1 n=6 w=yyXYxY cap=31 :: NOT FOUND (exhausted up to cap 31 or budget)

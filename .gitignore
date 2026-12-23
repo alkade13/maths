@@ -2,3 +2,6 @@ code/ac_search/target/
 formal/.lake/
 __pycache__/
 *.pyc
+paper/*.aux
+paper/*.log
+paper/*.out

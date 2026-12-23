@@ -155,7 +155,10 @@ more n-dependent words: F1 = Xy^{n-1}xY, F2 = XY^{n-1}xy, F4 = XYxyⁿ, F5 = yXy
 four are also AK(5)-equivalent (`runs/family_n5.log`: 37/35/35/41 canonical steps,
 bottlenecks 28/25/28/28); F1, F4, F5 paths pass through a common state (xyXY²Xyⁿ⁺², xyⁿXYⁿ⁺¹)
 and the F2 path through F3's relator, so they are probably reducible to F3/w₂ — **not**
-templated or proved for general n.  n = 6 runs: `runs/family_n6.log`.
+templated or proved for general n.  n = 6 runs (`runs/family_n6*.log`): F2 FOUND (43 steps,
+bottleneck 29, certificate `certificates/new/MS6_XYYYYYxy_equiv_AK6.json`); G2 = YxYXYY FOUND
+(36 steps, bottleneck 31; `MS6_YxYXYY_equiv_AK6.json`) — so G2 holds for n = 3..6; G1 = yyXYxY
+NOT found at cap 31 / 4·10⁷ states; F1, F4, F5 at n = 6 not run to completion (worker restart).
 
 *Did the mirror family generalise?*  MS(n, yx²y) ~ AK(n) holds for **n = 2, 3, 4**
 (certificates `certificates/new/MS2_yxxy_equiv_AK2.json`, `MS4_yxxy_equiv_AK4.json`: 58 and
@@ -193,7 +196,26 @@ question exactly and is far cheaper.
 
 ### B3. AK(3) and AK(4) unstabilised
 
-See §"B3 runs" below (filled in after the sweep).  No trivialisation found (expected).
+One-directional sublevel exhaustion (`runs/ak_ladder*.sh/.log`), states modulo
+rotation/inversion/swap **and** signed generator permutations (legitimate for the question
+"is a trivial presentation reachable", since AC-triviality is Aut(F₂)-invariant).  All runs
+exhausted the component well inside the state budget (so "not found" is exact for the
+rotation-product graph):
+
+| source | target | cap | component size | result |
+|---|---|---|---|---|
+| AK(3) | trivial | 23 / 25 / 26 / 27 / 28 | 111,069 / 691,947 / 1,284,411 / 4,646,370 / **8,650,489** | not reached |
+| AK(3) | trivial | 29 | — | run killed by a worker restart; not repeated |
+| AK(4) | trivial | 25 / 26 / 27 / 28 / 29 | 120,659 / 261,299 / 1,022,404 / 2,066,893 / **7,497,167** | not reached |
+| AK(4) | AK(3) (no aut quotient) | 23 / 25 / 26 / 27 / 28 | 57,024 / 963,824 / 2,088,260 / 8,174,660 / **16,528,836** | not reached |
+
+Greedy best-first (5M budget): AK(3) and AK(4) not trivialised (`runs/bench.txt`).
+**Meaning:** any unstabilised AC-trivialisation of AK(3) by rotation-product moves must pass
+through a presentation of total length ≥ 29 (AK(4): ≥ 30), and any AK(4)→AK(3) path through
+≥ 29.  Nothing about elementary AC paths with non-rotation conjugators, and nothing about sAC
+(AK(3) is known to be stably trivial).  This is consistent with, and modestly extends, the
+published negative searches (Havas–Ramsay, Shehper et al.: relator length ≤ 20 per relator).
+
 
 ### B4. Miller–Schupp sweep (n ≤ 7, |w| ≤ 7)
 
@@ -291,9 +313,12 @@ formulating it (open, recorded as next step).
 ## Next steps (if continuing)
 1. Push P1/P2 exhaustion to cap 32–34 with a disk-backed or Bloom-filtered state set
    (component growth ≈ ×2.4 per unit of length; cap 32 needs ≈ 250M states).
-2. Extend B1-style template extraction to every n-uniform pattern from the MS sweep;
-   formalise each in Lean via the generic-group method (proofs are short `simp` chains once
-   the template is known).
+2. Extract templates for F2 = XY^{n-1}xy (its paths at n = 5, 6 also run down the w_k
+   chain, so it should reduce like F3) and for the fixed word G2 = YxYXYY (n = 3..6), then
+   formalise them in Lean as in Family2/Family3.  Decide G1 = yyXYxY at n = 6 with a
+   larger budget.
+2′. Push the AK(3) trivialisation exhaustion to cap ≥ 29 (≈ 2× states per unit of length:
+   cap 30 ≈ 35M states — feasible on this hardware in one uninterrupted run).
 3. sAC: produce a fully explicit, verifier-checked rank-3 stabilised trivialisation of AK(3)
    (the published routes go through presentations whose stable triviality is cited, not
    written out as moves).

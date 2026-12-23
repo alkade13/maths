@@ -11,3 +11,4 @@ NOT FOUND (exhausted up to cap 27 or budget)
 final: states label0=8650489 label1=1 expanded=8650489 time=1174.1s
 NOT FOUND (exhausted up to cap 28 or budget)
 == AK(3) trivial? cap 29
+== (run killed by worker restart before completion)
