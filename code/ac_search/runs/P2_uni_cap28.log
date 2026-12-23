@@ -1,0 +1,31 @@
+level 0 exhausted: map 3 expanded 0 t=0.0s
+level 1 exhausted: map 3 expanded 0 t=0.0s
+level 2 exhausted: map 3 expanded 0 t=0.0s
+level 3 exhausted: map 3 expanded 0 t=0.0s
+level 4 exhausted: map 3 expanded 0 t=0.0s
+level 5 exhausted: map 3 expanded 0 t=0.0s
+level 6 exhausted: map 3 expanded 0 t=0.0s
+level 7 exhausted: map 3 expanded 0 t=0.0s
+level 8 exhausted: map 3 expanded 0 t=0.0s
+level 9 exhausted: map 3 expanded 0 t=0.0s
+level 10 exhausted: map 3 expanded 0 t=0.0s
+level 11 exhausted: map 3 expanded 0 t=0.0s
+level 12 exhausted: map 3 expanded 0 t=0.0s
+level 13 exhausted: map 3 expanded 0 t=0.0s
+level 14 exhausted: map 119 expanded 1 t=0.0s
+level 15 exhausted: map 119 expanded 1 t=0.0s
+level 16 exhausted: map 119 expanded 1 t=0.0s
+level 17 exhausted: map 1475 expanded 11 t=0.0s
+level 18 exhausted: map 5677 expanded 49 t=0.0s
+level 19 exhausted: map 23431 expanded 233 t=0.0s
+level 20 exhausted: map 46768 expanded 521 t=0.1s
+level 21 exhausted: map 217354 expanded 2826 t=0.2s
+level 22 exhausted: map 307082 expanded 6372 t=0.3s
+level 23 exhausted: map 2507922 expanded 78576 t=3.2s
+level 24 exhausted: map 3086194 expanded 174512 t=5.2s
+level 25 exhausted: map 4449034 expanded 434648 t=12.2s
+level 26 exhausted: map 12566490 expanded 2615296 t=59.2s
+level 27 exhausted: map 14534978 expanded 8689072 t=175.6s
+level 28 exhausted: map 15040330 expanded 15040328 t=288.7s
+final: states label0=15040328 label1=2 expanded=15040328 time=288.8s
+NOT FOUND (exhausted up to cap 28 or budget)

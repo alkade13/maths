@@ -101,7 +101,7 @@ def finish(rels, gens):
                 j = i + 1
                 b = rels[j]
                 moves += [["AC2", i, j, "R"], ["AC1", j], ["AC2", j, i, "R"], ["AC3", j, b],
-                          ["AC1", j], ["AC2", i, j, "R"], ["AC3", i, rels[i].upper()], ["AC1", j]]
+                          ["AC1", j], ["AC2", i, j, "R"], ["AC3", i, inv(rels[i])], ["AC1", j]]
                 rels[i], rels[j] = rels[j], rels[i]
     return moves
 

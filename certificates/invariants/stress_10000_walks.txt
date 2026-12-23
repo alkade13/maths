@@ -1,0 +1,2 @@
+walks=10000 steps<=25 states checked=203356
+drift counts (states for I1/I2, walks for C1): {'I1': 0, 'I2': 0, 'C1(total length, control)': 10000}
