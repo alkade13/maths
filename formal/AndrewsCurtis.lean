@@ -4,6 +4,7 @@ import AndrewsCurtis.Family
 import AndrewsCurtis.FreeGroup
 import AndrewsCurtis.Checker
 import AndrewsCurtis.Family2
+import AndrewsCurtis.Family3
 import AndrewsCurtis.Certificates
 import AndrewsCurtis.Stable
 import AndrewsCurtis.Invariants
@@ -25,6 +26,9 @@ Main contents (all checked by `lake build`; axioms used: `propext`, `Quot.sound`
   Both statements are known (Shehper et al. 2024, Thm. 6 with Myasnikov–Myasnikov–Shpilrain:
   the relators are cyclic permutations/inverses of x⁻¹w₀ and x⁻¹w₂, w_k = y⁻ᵏx⁻¹yxy);
   what is new here is the explicit uniform certificate and its formal verification.
+* `AC.msF3_equiv_ak_grp`, `AC.msF3_equiv_ak` — for every n ≥ 4, MS(n, x⁻¹yxy⁻ⁿ) is
+  AC-equivalent to AK(n) (found by the Miller–Schupp sweep; n = 3 is the kernel-checked
+  certificate `AC.Certificates.MS3_XyxYYY_equiv_AK3`).  Not an instance of the w_k family.
 * `AC.ms2_YxxY_trivial` — corollary: MS(2, y⁻¹x²y⁻¹) is AC-trivial.
 * `AC.Certificates.*` — kernel-checked certificates (AK(2) trivialisation, MS(3)–AK(3)
   equivalences reproducing Carreras 2026, family instances).
@@ -45,6 +49,8 @@ theorem ms2_YxxY_trivial : ACPath (InRank 2) ((msW 0).map mk) (pres ["x", "y"]) 
 
 /-- Sanity link between the uniform k = 2 theorem and the kernel-checked JSON certificate:
 at `n = 3` both have the same endpoints. -/
+example : (msF3W 0).map mk = pres ["XyyyyxYYYYY", "XXyxYYYY"] := rfl
+
 example : (msBW 0).map mk = pres ["XyyyxYYYY", "XyxyXYY"] ∧
     (akW3 0).map mk = pres ["xyxYXY", "xxxYYYY"] := ⟨rfl, rfl⟩
 

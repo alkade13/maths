@@ -13,4 +13,5 @@ python3 code/lean_export.py formal/AndrewsCurtis/Certificates.lean \
   MS3_yxyXYY_equiv_AK3=$C/family_msB/MS3_yxyXYY_equiv_AK3.json \
   MS4_yxyXYY_equiv_AK4=$C/family_msB/MS4_yxyXYY_equiv_AK4.json \
   MS2_yxxy_equiv_AK2=$C/new/MS2_yxxy_equiv_AK2.json \
-  MS4_yxxy_equiv_AK4=$C/new/MS4_yxxy_equiv_AK4.json
+  MS4_yxxy_equiv_AK4=$C/new/MS4_yxxy_equiv_AK4.json \
+  MS3_XyxYYY_equiv_AK3=$C/family_F3/MS3_XyxY3_equiv_AK3.json
