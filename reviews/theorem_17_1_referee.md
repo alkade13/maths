@@ -163,3 +163,74 @@ The sign is fixed by constant h. So A(x₊) ≥ A(x₋) + ∫κ, and only values
 - Whether 18.1(2) holds under weaker convergence than uniform convergence of parametrisations.
 - Statements that use Theorem 17.1 (17.4, 18.2, …) were not reviewed, except for the constant ε in F13. The Lean files and the authors' script `action_bound.py` were not run.
 - Numerics test necessary conditions only. They do not test (P1)–(P4).
+
+---
+
+# Second round
+
+- **Date:** 23 December 2026
+- **Reviewed:** `paper/manuscript.tex` at commit `4d3bdf01187a62f978ff18359c2bef85d6c3fd18`, all changes against `6128055`: Theorem 17.1 (l. 1153–1190), Lemma 17.2 (l. 1192–1203), Corollary 17.3 (l. 1205–1210), Theorem 18.1 (l. 1341–1353). Also the uses of ε in `cor:small`, `thm:verdict`, `thm:filter`, `cor:closed`, `thm:genfilter`, `cor:star`, `thm:endgame`.
+- Same referee, same limits: an AI, not a human specialist. I judged what is printed, not what was intended.
+
+## Verdicts
+
+| statement | verdict |
+|---|---|
+| Theorem 17.1 | **PASS.** Only cosmetic points remain (N3, N4, F3, F6). |
+| Lemma 17.2 | **PASS WITH MINOR REPAIRS.** The repair of F8 dropped a needed step (N1). |
+| Corollary 17.3 | **PASS** |
+| Theorem 18.1 | **PASS WITH MINOR REPAIRS.** Items (1) and (2) are fine. The concluding sentence lacks the hypothesis that (2) now has (N2). |
+
+No gap, nothing fatal.
+
+## F1–F19
+
+| # | status | remark |
+|---|---|---|
+| F1 | **resolved** | The energy identity in remark (5) is right, sign included: I rederived it from d/ds ψ_s^*λ = ψ_s^* d(λ(X_h) − h). The count is right: the chain homotopy counts pairs (r,u) with index u = −1. Its boundary relation uses pairs with index u = 0, where a bubble leaves index ≤ −2, so dimension ≤ −1. "Fixed ends" must mean fixed as branes; this holds in every use. |
+| F2 | **resolved** | v = (φ_H^t)⁻¹u maps to strips with v(s,0) ∈ T, v(s,1) ∈ L, for a t-dependent J. Every brane L arises. Sign: see N3. |
+| F3 | **partly** | The parenthesis "a grading and a primitive of the Liouville form on the cover of L" is a correct definition. The main clause is not equivalent to it: the constant Hamiltonians r·s, 0 ≤ r ≤ 1, are a homotopy of paths of Hamiltonians whose isotopies have fixed ends, and they join L to τ_sL. *My own suggested wording in round 1 had this defect.* Make the parenthesis the definition. |
+| F4 | **resolved** | Remark (6) is correct as worded: u with du = p dq\|_T is critical where p = 0, and F_L is constant on {p=0} up to the chart function. Compactness gives finitely many charts. Measure 0 and closed imply nowhere dense. |
+| F5 | **resolved** | A pointer to the quotient complexes in [LZ, §2] would help. |
+| F6 | **partly** | Remark (4) is now right. The label text (l. 69, "published standard properties … \cite{LZ}") and Table 1 (l. 109) are unchanged, although remarks (5) and (6) now prove what [LZ] does not contain. |
+| F7 | **resolved** | |
+| F8 | **not resolved** | See N1. |
+| F9 | **resolved** | The construction of F_n is correct. The pieces match on \|z\| = 1∓τ. Outside, (1+τ)k(z/(1+τ)) = z for large \|z\|, so compact support survives. The map is radial, hence smooth, across C₀. I could not confirm that [Mun] contains the *relative* statement. A. Hatcher, "The Kirby torus trick for surfaces" (arXiv:1312.3518), does, according to the text I saw through a web tool: the isotopy to a diffeomorphism can be fixed near the boundary if the map is already smooth there, and arbitrarily small. Apply it to the closed disc and to the outside. Cite it as well. |
+| F10 | **resolved** | "For every such φ" is also what `thm:filter` needs for χ_Fφ. |
+| F11 | **resolved** | Cosmetic remainder: a lattice disc with centre outside the unit disc may have no private spot *inside* it for κ_i. Add its ζ_i to that of a neighbour. |
+| F12 | **resolved** | Verified: Poisson average, Minkowski, interpolation between sup norm and p-variation, Young. The curves are analytic and embedded, and the scaling factor tends to 1. Use p-variation over cyclic partitions, since the average runs over rotations. |
+| F13 | **resolved** | See "Uses of ε". |
+| F14 | **resolved** | All steps hold. "A power of the twist" is joined to id by u ↦ e^{2πiNuχ}z. |
+| F15 | **resolved** | (h_u(z), h_u(−z)) = (h_u×h_u)(z,−z) lies over {m=0}, so the generator is 0. M^{h_u}_πT is T as a set, with action in πℤ, so constant in u. R^φ_π does not depend on u. (The degree is constant by continuity; not said.) |
+| F16 | **resolved** | Same curves γ_n for φ and φ′, then mixing. Correct, and covered by the new wording of the lemma. |
+| F17 | **partly** | Item (2) is repaired. The consequences are not, see N2. |
+| F18 | **resolved** | |
+| F19 | **resolved** | η < c(φ)/8 suffices in both directions: c(φ′) ≥ c(φ) − η > 7η, so a(φ′) > 3.5πη, and levels above 3πη are enough. |
+
+## New findings
+
+| # | severity | location | what is wrong | repair | what depends on it |
+|---|---|---|---|---|---|
+| N1 | minor | Lemma 17.2, l. 1196 | The new arcs have ν-null images, but nothing says that the arcs *themselves* have area 0. An arc ψ⁻¹(smooth arc) can have positive area, as ψ is only a homeomorphism. Oxtoby–Ulam needs *both* measures to vanish on the boundary of the cell. The old text used radial segments and a homeomorphism of the annulus; the homeomorphism has disappeared. Also "move one of them such that the areas of the cells agree" is no longer an intermediate-value argument, since moving an arc now changes both measures. | "Let S₁,S₂ be radial segments. Choose disjoint arcs A₁,A₂ with the same ends, with ψ(A_j) piecewise smooth inside and null, such that the ν-measure of each cell of A₁∪A₂ is the *area* of the corresponding cell of S₁∪S₂. (Moving a middle piece of ψ(A₂) changes the ν-measure continuously through all values between 0 and the total.) Let g be a homeomorphism of the annulus, the identity on its boundary, with g(S_j)=A_j. Apply Oxtoby–Ulam to the area and g^*ν on the cells of S₁∪S₂." | existence of φ |
+| N2 | minor | Theorem 18.1, last sentence (l. 1347); `thm:genfilter`(3); `cor:star`; `thm:endgame`(1) | They speak of *every* sequence of Liouville regular γ_n. (2) now needs \|γ_n\| = 0, and a*(γ_n) is defined only then. Liouville regularity does not give measure 0: `refs/2609.11598/main.tex:1759` "a Liouville regular Jordan arc of positive planar Lebesgue measure", with two different primitives. The last sentence of 18.1 also omits "area π". | Add "\|γ_n\| = 0, area π" in these places. Or argue directly: \|γ_n\| → 0 because \|γ\| = 0. Take smooth γ_{n,j} → γ_n whose primitives converge to U_n; their areas tend to U_n(1) → π. After scaling, (2) on a diagonal sequence gives the claim with the action computed from U_n. | the word "every" in `thm:endgame`(1) and `thm:genfilter`(3) |
+| N3 | cosmetic | l. 1165, "Generators, cappings and actions correspond" | They correspond with the *opposite sign*: our action is −𝒜_{H:T} + const and our degree is 2 − m_{H:T}. That is why their differential lowers the action and ours raises it. With this sign "their complex for one Lagrangian is ours for the pair" is literally true. | Add "with the opposite sign of the action". | – |
+| N4 | cosmetic | l. 1156 | "The present version was then read …" is not accurate: the version before these repairs was read. The findings were "minor or cosmetic". I read `theorem_17_1_audit.md` after forming my opinion, so "without access" should be "before seeing". | Reword, and mention the second round. | – |
+| N5 | cosmetic | Table 1, l. 110, 117 | Munkres (Lemma 17.2) and Smale (Theorem 18.1) are now used but not listed as prerequisites. | Add. | – |
+
+**Correction to my first report.** In Check 2, remark (3), I wrote "Dualising gives a map that raises action". No dualising is needed, and it would reverse the direction of the map. With the sign of N3 the map of [LZ] from H⁰ to H¹ itself raises our action by at least ∫min h_t − ε.
+
+## Uses of ε
+
+(N4) with every ε < (π/2)c(φ) is what its proof shows, for large k. The squares are the same for all these ε. Downstream:
+
+- **`thm:filter` (17.4).** It uses ε = (π/2)c(φ) with |𝒜(Q_n)| ≥ ε − o(1), from Theorem 17.1 and Lemma 17.2, not from (N4). ¼ε − o(1) ≥ ε/5. Correct.
+- **`cor:closed`(a), `cor:chain`.** Correct with the same ε.
+- **`thm:genfilter` (18.2).** (1), (2): four values below ε/5 would give less than ε − o(1). Correct. (3): with D = U_n − U_m, the differences D(t₂)−D(t₁) and D(t₄)−D(t₃) cannot both be below ε/5. Correct, up to N2.
+- **`cor:small`.** Correct for each ε < (π/2)c(φ), and also for ε = (π/2)c(φ), because c(t₀) ≥ ε′/2 for all ε′ < ε. "The constant of (N4)" is no longer one number; say "any constant as in (N4)".
+- **`cor:star`.** |𝒜| < ε/2 against ε − o(1). Correct, up to N2.
+- **`thm:verdict`(E5).** Asks only for some ε > 0. Correct.
+- **`thm:endgame`(1).** "at distance ≥ ε from πℤ" is a statement about a*(Γ), which lies in [ε, π−ε] exactly. Correct with ε = (π/2)c(φ). (2) as 17.4.
+
+## Not checked in this round
+
+The original of Munkres (1960); the PDF; whether the discs χ_F of Theorem 17.4 and 18.2 are constructed correctly. I did not repeat the numerical tests, since no formula changed.
