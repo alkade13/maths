@@ -15,3 +15,124 @@
 {"n": 4, "w": "XyxYY", "relators": ["XyyyyxYYYYY", "XXyxYY"], "length": 17, "status": "?"}
 {"n": 4, "w": "Xyyxy", "relators": ["XyyyyxYYYYY", "XXyyxy"], "length": 17, "status": "T", "moves": 107, "canonical_steps": 23}
 {"n": 4, "w": "XyyxY", "relators": ["XyyyyxYYYYY", "XXyyxY"], "length": 17, "status": "T", "moves": 66, "canonical_steps": 15}
+{"n": 4, "w": "XYxyy", "relators": ["XyyyyxYYYYY", "XXYxyy"], "length": 17, "status": "?"}
+{"n": 4, "w": "XYxYY", "relators": ["XyyyyxYYYYY", "XXYxYY"], "length": 17, "status": "?"}
+{"n": 4, "w": "XYYxy", "relators": ["XyyyyxYYYYY", "XXYYxy"], "length": 17, "status": "T", "moves": 60, "canonical_steps": 15}
+{"n": 4, "w": "XYYxY", "relators": ["XyyyyxYYYYY", "XXYYxY"], "length": 17, "status": "T", "moves": 97, "canonical_steps": 23}
+{"n": 4, "w": "yxyXy", "relators": ["XyyyyxYYYYY", "XyxyXy"], "length": 17, "status": "?"}
+{"n": 4, "w": "yxyXY", "relators": ["XyyyyxYYYYY", "XyxyXY"], "length": 17, "status": "AK", "moves": 27, "canonical_steps": 4}
+{"n": 4, "w": "yxYXy", "relators": ["XyyyyxYYYYY", "XyxYXy"], "length": 17, "status": "T", "moves": 222, "canonical_steps": 54}
+{"n": 4, "w": "yxYXY", "relators": ["XyyyyxYYYYY", "XyxYXY"], "length": 17, "status": "T", "moves": 210, "canonical_steps": 49}
+{"n": 4, "w": "yXYxy", "relators": ["XyyyyxYYYYY", "XyXYxy"], "length": 17, "status": "T", "moves": 214, "canonical_steps": 49}
+{"n": 4, "w": "yXYxY", "relators": ["XyyyyxYYYYY", "XyXYxY"], "length": 17, "status": "?"}
+{"n": 4, "w": "yyyyy", "relators": ["XyyyyxYYYYY", "Xyyyyy"], "length": 17, "status": "T", "moves": 23, "canonical_steps": 6}
+{"n": 4, "w": "YxyXY", "relators": ["XyyyyxYYYYY", "XYxyXY"], "length": 17, "status": "T", "moves": 223, "canonical_steps": 54}
+{"n": 4, "w": "YxYXY", "relators": ["XyyyyxYYYYY", "XYxYXY"], "length": 17, "status": "?"}
+{"n": 4, "w": "YYYYY", "relators": ["XyyyyxYYYYY", "XYYYYY"], "length": 17, "status": "T", "moves": 15, "canonical_steps": 6}
+{"n": 4, "w": "XXyxxy", "relators": ["XyyyyxYYYYY", "XXXyxxy"], "length": 18, "status": "?"}
+{"n": 4, "w": "XXyxxY", "relators": ["XyyyyxYYYYY", "XXXyxxY"], "length": 18, "status": "?"}
+{"n": 4, "w": "XXYxxy", "relators": ["XyyyyxYYYYY", "XXXYxxy"], "length": 18, "status": "?"}
+{"n": 4, "w": "XXYxxY", "relators": ["XyyyyxYYYYY", "XXXYxxY"], "length": 18, "status": "?"}
+{"n": 4, "w": "Xyxyyy", "relators": ["XyyyyxYYYYY", "XXyxyyy"], "length": 18, "status": "?"}
+{"n": 4, "w": "XyxYYY", "relators": ["XyyyyxYYYYY", "XXyxYYY"], "length": 18, "status": "?"}
+{"n": 4, "w": "Xyyxyy", "relators": ["XyyyyxYYYYY", "XXyyxyy"], "length": 18, "status": "T", "moves": 84, "canonical_steps": 21}
+{"n": 4, "w": "XyyxYY", "relators": ["XyyyyxYYYYY", "XXyyxYY"], "length": 18, "status": "T", "moves": 41, "canonical_steps": 9}
+{"n": 4, "w": "Xyyyxy", "relators": ["XyyyyxYYYYY", "XXyyyxy"], "length": 18, "status": "T", "moves": 333, "canonical_steps": 78}
+{"n": 4, "w": "XyyyxY", "relators": ["XyyyyxYYYYY", "XXyyyxY"], "length": 18, "status": "AK", "moves": 278, "canonical_steps": 65}
+{"n": 4, "w": "XYxyyy", "relators": ["XyyyyxYYYYY", "XXYxyyy"], "length": 18, "status": "?"}
+{"n": 4, "w": "XYxYYY", "relators": ["XyyyyxYYYYY", "XXYxYYY"], "length": 18, "status": "?"}
+{"n": 4, "w": "XYYxyy", "relators": ["XyyyyxYYYYY", "XXYYxyy"], "length": 18, "status": "T", "moves": 30, "canonical_steps": 9}
+{"n": 4, "w": "XYYxYY", "relators": ["XyyyyxYYYYY", "XXYYxYY"], "length": 18, "status": "T", "moves": 88, "canonical_steps": 21}
+{"n": 4, "w": "XYYYxy", "relators": ["XyyyyxYYYYY", "XXYYYxy"], "length": 18, "status": "AK", "moves": 114, "canonical_steps": 25}
+{"n": 4, "w": "XYYYxY", "relators": ["XyyyyxYYYYY", "XXYYYxY"], "length": 18, "status": "T", "moves": 344, "canonical_steps": 78}
+{"n": 4, "w": "yxyXyy", "relators": ["XyyyyxYYYYY", "XyxyXyy"], "length": 18, "status": "AK", "moves": 51, "canonical_steps": 12}
+{"n": 4, "w": "yxyXYY", "relators": ["XyyyyxYYYYY", "XyxyXYY"], "length": 18, "status": "AK", "moves": 76, "canonical_steps": 15}
+{"n": 4, "w": "yxyyXy", "relators": ["XyyyyxYYYYY", "XyxyyXy"], "length": 18, "status": "?"}
+{"n": 4, "w": "yxyyXY", "relators": ["XyyyyxYYYYY", "XyxyyXY"], "length": 18, "status": "?"}
+{"n": 4, "w": "yxYXyy", "relators": ["XyyyyxYYYYY", "XyxYXyy"], "length": 18, "status": "T", "moves": 291, "canonical_steps": 69}
+{"n": 4, "w": "yxYXYY", "relators": ["XyyyyxYYYYY", "XyxYXYY"], "length": 18, "status": "T", "moves": 232, "canonical_steps": 54}
+{"n": 4, "w": "yxYYXy", "relators": ["XyyyyxYYYYY", "XyxYYXy"], "length": 18, "status": "?"}
+{"n": 4, "w": "yxYYXY", "relators": ["XyyyyxYYYYY", "XyxYYXY"], "length": 18, "status": "?"}
+{"n": 4, "w": "yXyyxy", "relators": ["XyyyyxYYYYY", "XyXyyxy"], "length": 18, "status": "T", "moves": 97, "canonical_steps": 25}
+{"n": 4, "w": "yXyyxY", "relators": ["XyyyyxYYYYY", "XyXyyxY"], "length": 18, "status": "T", "moves": 93, "canonical_steps": 22}
+{"n": 4, "w": "yXYxyy", "relators": ["XyyyyxYYYYY", "XyXYxyy"], "length": 18, "status": "?"}
+{"n": 4, "w": "yXYxYY", "relators": ["XyyyyxYYYYY", "XyXYxYY"], "length": 18, "status": "?"}
+{"n": 4, "w": "yXYYxy", "relators": ["XyyyyxYYYYY", "XyXYYxy"], "length": 18, "status": "T", "moves": 57, "canonical_steps": 12}
+{"n": 4, "w": "yXYYxY", "relators": ["XyyyyxYYYYY", "XyXYYxY"], "length": 18, "status": "T", "moves": 87, "canonical_steps": 20}
+{"n": 4, "w": "yyxyXY", "relators": ["XyyyyxYYYYY", "XyyxyXY"], "length": 18, "status": "T", "moves": 93, "canonical_steps": 20}
+{"n": 4, "w": "yyxYXY", "relators": ["XyyyyxYYYYY", "XyyxYXY"], "length": 18, "status": "T", "moves": 58, "canonical_steps": 12}
+{"n": 4, "w": "yyXYxy", "relators": ["XyyyyxYYYYY", "XyyXYxy"], "length": 18, "status": "T", "moves": 246, "canonical_steps": 54}
+{"n": 4, "w": "yyXYxY", "relators": ["XyyyyxYYYYY", "XyyXYxY"], "length": 18, "status": "AK", "moves": 237, "canonical_steps": 55}
+{"n": 4, "w": "yyyyyy", "relators": ["XyyyyxYYYYY", "Xyyyyyy"], "length": 18, "status": "T", "moves": 28, "canonical_steps": 7}
+{"n": 4, "w": "YxyXYY", "relators": ["XyyyyxYYYYY", "XYxyXYY"], "length": 18, "status": "T", "moves": 309, "canonical_steps": 69}
+{"n": 4, "w": "YxyyXY", "relators": ["XyyyyxYYYYY", "XYxyyXY"], "length": 18, "status": "?"}
+{"n": 4, "w": "YxYXYY", "relators": ["XyyyyxYYYYY", "XYxYXYY"], "length": 18, "status": "AK", "moves": 130, "canonical_steps": 29}
+{"n": 4, "w": "YxYYXY", "relators": ["XyyyyxYYYYY", "XYxYYXY"], "length": 18, "status": "?"}
+{"n": 4, "w": "YXYYxy", "relators": ["XyyyyxYYYYY", "XYXYYxy"], "length": 18, "status": "T", "moves": 98, "canonical_steps": 22}
+{"n": 4, "w": "YXYYxY", "relators": ["XyyyyxYYYYY", "XYXYYxY"], "length": 18, "status": "T", "moves": 98, "canonical_steps": 25}
+{"n": 4, "w": "YYYYYY", "relators": ["XyyyyxYYYYY", "XYYYYYY"], "length": 18, "status": "T", "moves": 18, "canonical_steps": 7}
+{"n": 4, "w": "XXyxxyy", "relators": ["XyyyyxYYYYY", "XXXyxxyy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyxxYY", "relators": ["XyyyyxYYYYY", "XXXyxxYY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyxyxy", "relators": ["XyyyyxYYYYY", "XXXyxyxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyxyxY", "relators": ["XyyyyxYYYYY", "XXXyxyxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyxYxy", "relators": ["XyyyyxYYYYY", "XXXyxYxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyxYxY", "relators": ["XyyyyxYYYYY", "XXXyxYxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyyxxy", "relators": ["XyyyyxYYYYY", "XXXyyxxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXyyxxY", "relators": ["XyyyyxYYYYY", "XXXyyxxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYxxyy", "relators": ["XyyyyxYYYYY", "XXXYxxyy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYxxYY", "relators": ["XyyyyxYYYYY", "XXXYxxYY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYxyxy", "relators": ["XyyyyxYYYYY", "XXXYxyxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYxyxY", "relators": ["XyyyyxYYYYY", "XXXYxyxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYxYxy", "relators": ["XyyyyxYYYYY", "XXXYxYxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYxYxY", "relators": ["XyyyyxYYYYY", "XXXYxYxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYYxxy", "relators": ["XyyyyxYYYYY", "XXXYYxxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XXYYxxY", "relators": ["XyyyyxYYYYY", "XXXYYxxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyxxyXy", "relators": ["XyyyyxYYYYY", "XXyxxyXy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyxxyXY", "relators": ["XyyyyxYYYYY", "XXyxxyXY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyxxYXy", "relators": ["XyyyyxYYYYY", "XXyxxYXy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyxxYXY", "relators": ["XyyyyxYYYYY", "XXyxxYXY"], "length": 19, "status": "?"}
+{"n": 4, "w": "Xyxyyyy", "relators": ["XyyyyxYYYYY", "XXyxyyyy"], "length": 19, "status": "T", "moves": 321, "canonical_steps": 77}
+{"n": 4, "w": "XyxYYYY", "relators": ["XyyyyxYYYYY", "XXyxYYYY"], "length": 19, "status": "AK", "moves": 109, "canonical_steps": 24}
+{"n": 4, "w": "XyXyxxy", "relators": ["XyyyyxYYYYY", "XXyXyxxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyXyxxY", "relators": ["XyyyyxYYYYY", "XXyXyxxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyXYxxy", "relators": ["XyyyyxYYYYY", "XXyXYxxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyXYxxY", "relators": ["XyyyyxYYYYY", "XXyXYxxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "Xyyxyyy", "relators": ["XyyyyxYYYYY", "XXyyxyyy"], "length": 19, "status": "T", "moves": 96, "canonical_steps": 23}
+{"n": 4, "w": "XyyxYYY", "relators": ["XyyyyxYYYYY", "XXyyxYYY"], "length": 19, "status": "T", "moves": 49, "canonical_steps": 9}
+{"n": 4, "w": "Xyyyxyy", "relators": ["XyyyyxYYYYY", "XXyyyxyy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XyyyxYY", "relators": ["XyyyyxYYYYY", "XXyyyxYY"], "length": 19, "status": "?"}
+{"n": 4, "w": "Xyyyyxy", "relators": ["XyyyyxYYYYY", "XXyyyyxy"], "length": 19, "status": "T", "moves": 41, "canonical_steps": 9}
+{"n": 4, "w": "XyyyyxY", "relators": ["XyyyyxYYYYY", "XXyyyyxY"], "length": 19, "status": "T", "moves": 24, "canonical_steps": 6}
+{"n": 4, "w": "XYxxyXy", "relators": ["XyyyyxYYYYY", "XXYxxyXy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYxxyXY", "relators": ["XyyyyxYYYYY", "XXYxxyXY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYxxYXy", "relators": ["XyyyyxYYYYY", "XXYxxYXy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYxxYXY", "relators": ["XyyyyxYYYYY", "XXYxxYXY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYxyyyy", "relators": ["XyyyyxYYYYY", "XXYxyyyy"], "length": 19, "status": "AK", "moves": 274, "canonical_steps": 64}
+{"n": 4, "w": "XYxYYYY", "relators": ["XyyyyxYYYYY", "XXYxYYYY"], "length": 19, "status": "T", "moves": 330, "canonical_steps": 77}
+{"n": 4, "w": "XYXyxxy", "relators": ["XyyyyxYYYYY", "XXYXyxxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYXyxxY", "relators": ["XyyyyxYYYYY", "XXYXyxxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYXYxxy", "relators": ["XyyyyxYYYYY", "XXYXYxxy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYXYxxY", "relators": ["XyyyyxYYYYY", "XXYXYxxY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYYxyyy", "relators": ["XyyyyxYYYYY", "XXYYxyyy"], "length": 19, "status": "T", "moves": 38, "canonical_steps": 9}
+{"n": 4, "w": "XYYxYYY", "relators": ["XyyyyxYYYYY", "XXYYxYYY"], "length": 19, "status": "T", "moves": 105, "canonical_steps": 23}
+{"n": 4, "w": "XYYYxyy", "relators": ["XyyyyxYYYYY", "XXYYYxyy"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYYYxYY", "relators": ["XyyyyxYYYYY", "XXYYYxYY"], "length": 19, "status": "?"}
+{"n": 4, "w": "XYYYYxy", "relators": ["XyyyyxYYYYY", "XXYYYYxy"], "length": 19, "status": "T", "moves": 14, "canonical_steps": 6}
+{"n": 4, "w": "XYYYYxY", "relators": ["XyyyyxYYYYY", "XXYYYYxY"], "length": 19, "status": "T", "moves": 41, "canonical_steps": 9}
+{"n": 4, "w": "yxyXyyy", "relators": ["XyyyyxYYYYY", "XyxyXyyy"], "length": 19, "status": "AK", "moves": 62, "canonical_steps": 15}
+{"n": 4, "w": "yxyXYYY", "relators": ["XyyyyxYYYYY", "XyxyXYYY"], "length": 19, "status": "AK", "moves": 88, "canonical_steps": 18}
+{"n": 4, "w": "yxyyXyy", "relators": ["XyyyyxYYYYY", "XyxyyXyy"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxyyXYY", "relators": ["XyyyyxYYYYY", "XyxyyXYY"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxyyyXy", "relators": ["XyyyyxYYYYY", "XyxyyyXy"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxyyyXY", "relators": ["XyyyyxYYYYY", "XyxyyyXY"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxYXyyy", "relators": ["XyyyyxYYYYY", "XyxYXyyy"], "length": 19, "status": "T", "moves": 324, "canonical_steps": 71}
+{"n": 4, "w": "yxYXYYY", "relators": ["XyyyyxYYYYY", "XyxYXYYY"], "length": 19, "status": "T", "moves": 310, "canonical_steps": 71}
+{"n": 4, "w": "yxYYXyy", "relators": ["XyyyyxYYYYY", "XyxYYXyy"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxYYXYY", "relators": ["XyyyyxYYYYY", "XyxYYXYY"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxYYYXy", "relators": ["XyyyyxYYYYY", "XyxYYYXy"], "length": 19, "status": "?"}
+{"n": 4, "w": "yxYYYXY", "relators": ["XyyyyxYYYYY", "XyxYYYXY"], "length": 19, "status": "?"}
+{"n": 4, "w": "yXyyxyy", "relators": ["XyyyyxYYYYY", "XyXyyxyy"], "length": 19, "status": "T", "moves": 95, "canonical_steps": 24}
+{"n": 4, "w": "yXyyxYY", "relators": ["XyyyyxYYYYY", "XyXyyxYY"], "length": 19, "status": "T", "moves": 40, "canonical_steps": 10}
+{"n": 4, "w": "yXyyyxy", "relators": ["XyyyyxYYYYY", "XyXyyyxy"], "length": 19, "status": "T", "moves": 342, "canonical_steps": 81}
+{"n": 4, "w": "yXyyyxY", "relators": ["XyyyyxYYYYY", "XyXyyyxY"], "length": 19, "status": "AK", "moves": 290, "canonical_steps": 68}
+{"n": 4, "w": "yXYxyyy", "relators": ["XyyyyxYYYYY", "XyXYxyyy"], "length": 19, "status": "?"}

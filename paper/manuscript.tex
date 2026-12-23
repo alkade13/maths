@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\AK}{\mathrm{AK}}
+\newcommand{\MS}{\mathrm{MS}}
+\newcommand{\X}{x^{-1}}
+\newcommand{\Y}{y^{-1}}
+\title{A parametric Andrews--Curtis family, sublevel exhaustion at the\\
+length-14 Miller--Schupp frontier, and a verified toolchain}
+\author{Research notes (computer-assisted; see disclosure)}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We do \emph{not} resolve the Andrews--Curtis conjecture (AC) or its stable version (sAC).
+We report three kinds of results, each separated by its epistemic status.
+\textbf{(Proved, formalised in Lean 4.)} For every $n\ge 2$ the Miller--Schupp presentation
+$\MS(n,y^{-1}x^2y^{-1})=\langle x,y\mid x^{-1}y^nxy^{-(n+1)},\ x^{-1}y^{-1}x^2y^{-1}\rangle$ is
+AC-equivalent to the Akbulut--Kirby presentation $\AK(n)=\langle x,y\mid xyxy^{-1}x^{-1}y^{-1},\ x^ny^{-(n+1)}\rangle$,
+by an explicit sequence of $4n+14$ elementary AC moves; in particular $\MS(2,y^{-1}x^2y^{-1})$ is
+AC-trivial. The case $n=3$ was certified by Carreras (2026); the uniform statement is, to our knowledge, new.
+\textbf{(Computer-assisted, engine-relative.)} In the graph whose vertices are pairs of cyclic
+words and whose edges are all ``rotation products'' (a superset of the GS substitution moves),
+the sublevel component of $P_1=\MS(2,x^{-2}y^{-1}x^2y)$ at total length $\le 30$ has
+$42{,}453{,}812$ states and contains neither $\AK(3)$ nor $P_2=\MS(2,x^{-2}y^{-1}x^2y^{-1})$; that
+of $P_2$ at length $\le 28$ has $15{,}040{,}328$ states and contains neither $\AK(3)$ nor $P_1$.
+This raises the published bottleneck bound (GS graph, $\ge 27$) to $\ge 31$ and $\ge 29$.
+\textbf{(Negative results.)} Every candidate AC-invariant we implemented passes a
+10{,}000-walk invariance stress test and \emph{collapses} on all trivial-group benchmarks; we
+record precise reasons. All move claims ship as certificates checked by an independent
+195-line verifier, and the main theorem, the checker, and several certificates are verified by the
+Lean kernel without \texttt{sorry}, \texttt{native\_decide}, or axioms beyond
+\texttt{propext} and \texttt{Quot.sound}.
+\end{abstract}
+
+\section{Introduction}
+Let $F_n$ be free on $x_1,\dots,x_n$. A balanced presentation $R=(r_1,\dots,r_n)$ of the trivial
+group is \emph{AC-trivial} if it can be carried to $(x_1,\dots,x_n)$ by the moves
+AC1 $r_i\mapsto r_i^{-1}$, AC2 $r_i\mapsto r_ir_j$ or $r_jr_i$ ($i\ne j$), AC3 $r_i\mapsto gr_ig^{-1}$.
+The Andrews--Curtis conjecture \cite{AC65} asserts that all such $R$ are AC-trivial; the stable
+version allows in addition AC4 (adding/removing a generator $x_{n+1}$ together with the relator
+$x_{n+1}$). $Q^{**}$-equivalence allows in addition Nielsen automorphisms of $F_n$. Throughout we
+keep the three relations strictly apart: every statement below concerns plain AC unless it says
+otherwise, and none uses AC4 or Nielsen moves.
+
+\paragraph{State of the art (as of December 2026).}
+All rank-2 presentations of total length $\le 12$ are AC-trivial \cite{MM03}; at length $13$
+every presentation is AC-trivial or AC-equivalent to $\AK(3)$ \cite{HR03}. $\AK(2)$ is AC-trivial
+\cite{MM03}; $\AK(3)$ is stably AC-trivial \cite{SMF24,Lis25} but its unstabilised status is open.
+Shehper et al.\ \cite{SMF24} trivialised large parts of the Miller--Schupp series \cite{MS99},
+proved $\MS(n,y^{-k}x^{-1}yxy)\sim_{AC}\AK(n)$ for all $k$, and left six length-14 presentations
+$P_1,\dots,P_6$ (listed in \S\ref{sec:frontier}) unsolved by greedy search. Carreras \cite{Car26}
+connected them into three blocks $\{P_3,P_4,\AK(3)\}$, $\{P_1,P_6\}$, $\{P_2,P_5\}$ by explicit
+certificates and proved that in the GS-substitution graph any path joining $P_1$ or $P_2$ to $\AK(3)$
+or to each other has bottleneck $\ge 27$.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item Theorem~\ref{thm:family}: an infinite family $\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\AK(n)$, with a
+uniform $4n+14$-move proof, formalised for all $n$ in Lean 4 (\S\ref{sec:family}).
+\item Theorem~\ref{thm:sublevel}: sublevel exhaustion bounds for the two open MS(2) blocks in a strictly
+larger move graph (\S\ref{sec:frontier}); certificates for $\MS(n,yx^2y)\sim_{AC}\AK(n)$, $n=2,3,4$;
+a classification sweep of the Miller--Schupp series $n\le 7$, $|w|\le 7$.
+\item A verified toolchain: independent verifier, a Rust search engine, and a self-contained Lean 4
+development (free group, AC/sAC/$Q^{**}$ relations, sound certificate checker).
+\item Track A negative results: invariants tested, why they collapse, and what a working obstruction
+would have to avoid (\S\ref{sec:invariants}).
+\end{enumerate}
+
+\section{Conventions and verification}\label{sec:conv}
+Words are written with capitals for inverses ($X=x^{-1}$, $Y=y^{-1}$) when convenient.
+$\MS(n,w)=\langle x,y\mid Xy^nxY^{n+1},\ Xw\rangle$ (the mission's form $xw^{-1}$ differs by AC1 and AC3).
+A \emph{certificate} is a JSON list of elementary moves (AC1, AC2 with side, AC3 with an arbitrary
+conjugating word); the verifier \texttt{code/verifier.py} freely reduces after every move, checks
+indices, the exact final state, and recomputes the move class (AC, sAC, $Q^{**}$) from the moves
+actually used, rejecting mislabelled certificates. Its test-suite includes adversarial corruptions.
+
+\paragraph{Lean.} \texttt{formal/} (Lean 4.15, no Mathlib) defines a group class, the free group on
+$\mathbb N$ as words modulo one-step cancellation, AC moves on relator tuples in an arbitrary group
+(with a predicate restricting conjugators, e.g.\ to $F_n$), and separately sAC and $Q^{**}$. It proves
+reversibility of moves, transport along homomorphisms, the retraction $F_\mathbb{N}\to F_n$ showing that
+unrestricted conjugators add nothing, and soundness of a computable checker, which the kernel then runs
+on concrete certificates (\texttt{by decide}).
+
+\section{The family $\MS(n,y^{-1}x^2y^{-1})$}\label{sec:family}
+\begin{theorem}\label{thm:family}
+For every $n\ge 2$, $\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\AK(n)$, by $4n+14$ elementary moves of types AC1--AC3
+with all conjugators in $F_2$.
+\end{theorem}
+\begin{proof}
+Write $B=yxyXYX$ (a cyclic permutation of the inverse of the braid relator $xyxYXY$). We list the states
+after each block of moves; ``$r_i\leftarrow r_i r_j^{-1}$'' abbreviates AC1$_j$, AC2, AC1$_j$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+block & moves & state $(r_0,\ r_1)$\\
+\midrule
+start & & $(Xy^nxY^{n+1},\ XYx^2Y)$\\
+M1 & $r_0^{XY^nx}$, $r_1\leftarrow r_1r_0$, $r_1^{yx}$ & $(Y^{n+1}Xy^nx,\ x^2Y^{n+2}Xy^{n-1})$\\
+M2 & $r_1^{X}$, $r_0^{Y^nxy^{n+1}}$, $r_1\leftarrow r_1r_0^{-1}$, $r_1^{y^{n+1}X}$ & $(xY^{n+1}Xy^n,\ YXy^{n-1}xY^nx)$\\
+M3 & $r_1^{Y^{n-1}xy}$, $r_0\leftarrow r_0r_1^{-1}$, $r_0^{y^nX}$ & $(YXyxyX,\ xY^nxYXy^{n-1})$\\
+M4 & $r_1^{Xy^nX}$, $r_1\leftarrow r_1r_0^{-1}$, $r_1^{Yxy}$, $r_0^{xy}$ & $(B,\ y^{n-2}xY^nx^2YX)$\\
+walk ($n-2$ times) & $r_1\leftarrow r_1B^{-1}$, $r_1^{Y}$ & $(B,\ y^mxY^nx^kYX)\mapsto(B,\ y^{m-1}xY^nx^{k+1}YX)$\\
+finish & $r_1^{y^nX}$, AC1$_0$ & $(xyxYXY,\ x^nY^{n+1})=\AK(n)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $r^g$ denotes $grg^{-1}$. Each row is a free-group identity; e.g.\ for M1
+\begin{gather*}(XY^nx)(Xy^nxY^{n+1})(Xy^nx)=Y^{n+1}Xy^nx,\\ (yx)\,(XYx^2Y)(Y^{n+1}Xy^nx)\,(XY)=x^2Y^{n+2}Xy^{n-1},\end{gather*}
+and the walk identity is, for any $Z$,
+\[y^{-1}\bigl(y^{m}xZx^{k}YX\bigr)\bigl(xyxYXY\bigr)y=y^{m-1}xZx^{k+1}YX .\]
+After $n-2$ walk steps $r_1=xY^nx^nYX$, and $(y^nX)(xY^nx^nYX)(xY^n)=x^nY^{n+1}$.
+Counting: $3+6+5+6+4(n-2)+2=4n+14$. All identities were machine-checked: in Lean for all $n$ in an
+arbitrary group (\texttt{AC.ms\_equiv\_ak\_grp}) and in $F_2$ with conjugators in $F_2$
+(\texttt{AC.ms\_equiv\_ak}); the concrete certificates pass the verifier for $2\le n\le 60$.
+\end{proof}
+
+\begin{corollary}
+$\MS(2,y^{-1}x^2y^{-1})$ is AC-trivial (Lean: \texttt{AC.ms2\_YxxY\_trivial}, combining Theorem~\ref{thm:family}
+with a kernel-checked 29-move trivialisation of $\AK(2)$).
+\end{corollary}
+
+\begin{remark}
+The template was extracted from shortest engine paths for $n=2,\dots,6$, which had $n+2$ canonical steps
+each. For the sign-mirror $\MS(n,yx^2y)$ we found certificates of AC-equivalence to $\AK(n)$ for $n=2,3,4$
+(58, 111 and 176 elementary moves; engine bottlenecks $15,19,24$) but no uniform pattern
+(13, 18, 41 canonical steps), and for $n=5$ a sublevel search exhausted a $6\cdot 10^7$-state budget at
+cap 32 without a connection. Whether $\MS(n,yx^2y)\sim_{AC}\AK(n)$ for all $n$ is open.
+\end{remark}
+
+\section{The length-14 frontier}\label{sec:frontier}
+Let $P_1=\MS(2,x^{-2}y^{-1}x^2y)$, $P_2=\MS(2,x^{-2}y^{-1}x^2y^{-1})$, $P_3=\MS(3,yx^2y)$,
+$P_4=\MS(3,y^{-1}x^2y^{-1})$, $P_5=\MS(2,yx^2yx^{-2})$, $P_6=\MS(2,yx^2y^{-1}x^{-2})$.
+
+\begin{definition}
+The \emph{rotation-product graph} $\Gamma$ has as vertices unordered pairs of nontrivial cyclic words
+modulo inversion, and an edge from $\{r_0,r_1\}$ to $\{w,r_j\}$ whenever $w$ is the cyclic reduction of
+$\mathrm{rot}(r_i,a)\cdot\mathrm{rot}(r_j^{\pm1},b)$ for some rotations $a,b$. Every edge is a composite of
+AC moves. The \emph{energy} is the total length; the sublevel component $C_{\le L}(P)$ is the set of vertices
+reachable from $P$ through vertices of energy $\le L$.
+\end{definition}
+
+\begin{theorem}[computer-assisted]\label{thm:sublevel}
+$|C_{\le 30}(P_1)|=42{,}453{,}812$ and $C_{\le 30}(P_1)\not\ni \AK(3),P_2$;
+$|C_{\le 28}(P_2)|=15{,}040{,}328$ and $C_{\le 28}(P_2)\not\ni \AK(3),P_1$.
+Hence every path in $\Gamma$ from $P_1$ to $\AK(3)$ or $P_2$ has bottleneck $\ge 31$, and from $P_2$ to
+$\AK(3)$ or $P_1$ bottleneck $\ge 29$.
+\end{theorem}
+Intermediate sizes for $P_1$ at $L=24,\dots,29$: $140{,}796$; $366{,}604$; $864{,}908$; $2{,}350{,}516$;
+$5{,}445{,}188$; $18{,}008{,}264$ (growth $\approx\times 2.3$--$3.3$ per unit). At $L=24$ Carreras reports
+$135{,}892$ ($P_1$) and $168{,}304$ ($P_2$) in the GS graph; we find $140{,}796$ and $174{,}512$ --- larger, as
+expected for a superset of edges. The same engine reproduces $d(P_3,\AK(3))=19$, matching Carreras' exact GS
+minimax value.
+\emph{Scope:} these are statements about $\Gamma$, not about AC-equivalence: elementary AC paths may use
+conjugators that are not rotations and may pass through arbitrarily long relators.
+
+\paragraph{Miller--Schupp sweep.} SWEEP-PARAGRAPH
+
+\paragraph{$\AK(3)$, $\AK(4)$.} AK-PARAGRAPH
+
+\section{Invariants (Track A): what was tested and why it fails}\label{sec:invariants}
+\begin{proposition}
+$|\det E(R)|$, with $E$ the exponent-sum matrix, is invariant under AC1--AC3 (Lean: \texttt{AC.detAbs\_path}) and equals
+$1$ on every presentation of a perfect group; in particular on $\AK(3)$ and the trivial presentation.
+\end{proposition}
+\paragraph{Finite quotients.} For a finite group $G$ we computed the AC-orbits of $G\times G$ and the invariant
+$I_G(R)=\#\{\varphi\in\mathrm{Hom}(F_2,G):\ (\varphi r_0,\varphi r_1)\not\sim_{AC}(\varphi x,\varphi y)\}$, which vanishes on
+AC-trivial $R$. For $G\in\{S_3,A_4,S_4,\mathrm{SL}(2,3),A_5,S_5,\mathrm{SL}(2,5),\mathrm{PSL}(2,7),\mathrm{PSL}(2,11)\}$,
+$I_G=0$ on all trivial-group benchmarks ($\AK(2..5)$, $P_1$--$P_6$, members of the family above), while non-trivial
+controls are detected (e.g.\ $I_{A_5}=120$ for a balanced presentation of $\mathrm{SL}(2,5)$). This is forced by the
+Borovik--Lubotzky--Myasnikov theory \cite{BLM05}. Both invariants showed zero drift over $203{,}356$ states of
+$10{,}000$ random AC walks, whereas a deliberately non-invariant control (total length) drifted on every walk.
+\paragraph{No-go remarks.} Invariants of the normal closure, of the (simple) homotopy type of the presentation complex,
+of the relation module, of free nilpotent quotients, or of finite quotients cannot separate a balanced trivial-group
+presentation from the trivial one. A viable obstruction must see the \emph{tuple} through an infinite, non-nilpotent
+quotient (e.g.\ AC-orbits in the braid group $B_3$, in which $\AK(n)$ maps to $(1,x^ny^{-(n+1)})$); we formulate but do
+not solve this.
+
+\section{Open problems and next steps}
+(1) Push Theorem~\ref{thm:sublevel} to $L\ge 32$ with external-memory search. (2) Decide whether
+$\MS(n,yx^2y)\sim_{AC}\AK(n)$ for all $n$. (3) A fully explicit, verifier-checked rank-3 stable trivialisation of
+$\AK(3)$. (4) AC-orbit invariants in infinite quotients such as $B_3$ or $\mathrm{PSL}(2,\mathbb Z[1/p])$.
+
+\paragraph{Disclosure.} This work was produced with an AI system operating a search engine, a proof assistant,
+and an independent verifier; all claims are reproducible from the accompanying repository.
+
+\begin{thebibliography}{99}
+\bibitem{AC65} J.~J.~Andrews, M.~L.~Curtis, Free groups and handlebodies, Proc.\ AMS 16 (1965).
+\bibitem{AK85} S.~Akbulut, R.~Kirby, A potential smooth counterexample in dimension 4 to the Poincar\'e conjecture,
+the Schoenflies conjecture, and the Andrews--Curtis conjecture, Topology 24 (1985).
+\bibitem{MS99} C.~F.~Miller III, P.~E.~Schupp, Some presentations of the trivial group, Contemp.\ Math.\ 250 (1999).
+\bibitem{MM03} A.~D.~Miasnikov, A.~G.~Myasnikov, Balanced presentations of the trivial group on two generators and the
+Andrews--Curtis conjecture, arXiv:math/0304305.
+\bibitem{HR03} G.~Havas, C.~Ramsay, Breadth-first search and the Andrews--Curtis conjecture, IJAC 13 (2003).
+\bibitem{BLM05} A.~V.~Borovik, A.~Lubotzky, A.~G.~Myasnikov, The finitary Andrews--Curtis conjecture, in: Infinite groups:
+geometric, combinatorial and dynamical aspects, Birkh\"auser (2005).
+\bibitem{SMF24} A.~Shehper et al., What makes math problems hard for reinforcement learning: a case study,
+arXiv:2408.15332.
+\bibitem{Lis25} A.~Lisitsa, Stable Andrews--Curtis trivialization of AK(3) revisited, arXiv:2501.18601.
+\bibitem{Car26} J.~Carreras, Machine-checkable equivalence certificates at the length-14 Andrews--Curtis frontier,
+arXiv:2607.23611.
+\end{thebibliography}
+\end{document}
