@@ -24,6 +24,7 @@ public import Mathlib.Tactic.FinCases
 * `gap_max`, `gap_min`: a strand over a straight strand whose gap has a local maximum or minimum inscribes a square of
   side equal to the gap.
 * `gap_extremum`: the same for curved strands, for an extremum with a margin.
+* `margin_needed`: without a margin this fails, for strands of arbitrarily small curvature.
 * `ring_gap_max`: the same over a round strand.
 * `cap_square`: closing a strip that widens towards its end by a straight cut creates a square.
 
@@ -284,15 +285,16 @@ theorem shift_min {g h : ℝ → ℝ} {x₀ H : ℝ} (hg : ContinuousOn g (Icc (
 
 /-- **Gap-Extremum Lemma, maximum.**  Two strands `y = 0` and `y = g x`.  If the gap `g` has a local maximum at `x₀`,
 over the interval of radius `g x₀` around `x₀`, the two strands inscribe a square of side `g x`, `x` near `x₀`.
-There is no condition on the curvature. -/
+There is no condition on the curvature.  To the right of `x₀` the strands may meet (`g = 0`): so a strip that has
+become wider cannot be closed by strands of this form without creating a square. -/
 theorem gap_max {g : ℝ → ℝ} {x₀ : ℝ} (hg : ContinuousOn g (Icc (x₀ - g x₀) (x₀ + g x₀)))
-    (hpos : ∀ x ∈ Icc (x₀ - g x₀) (x₀ + g x₀), 0 < g x) (h0 : 0 < g x₀)
+    (h0 : 0 ≤ g x₀) (hnn : ∀ x ∈ Icc (x₀ - g x₀) (x₀ + g x₀), 0 ≤ g x) (hpos : ∀ x ∈ Icc (x₀ - g x₀) x₀, 0 < g x)
     (hmax : ∀ x ∈ Icc (x₀ - g x₀) (x₀ + g x₀), g x ≤ g x₀) :
     ∃ x ∈ Icc (x₀ - g x₀) x₀, x₀ ≤ x + g x ∧ IsSquare4 (x, 0) (x + g x, 0) (x + g x, g (x + g x)) (x, g x) := by
   obtain ⟨x, h1, h2, h3, h4⟩ := shift_max (h := id) hg continuous_id
-    (fun x hx => ⟨(hpos x hx).le, hmax x hx⟩) hmax h0.le
+    (fun x hx => ⟨hnn x hx, hmax x hx⟩) hmax h0
   simp only [id] at h3 h4
-  have := hpos x ⟨h1, by linarith⟩
+  have := hpos x ⟨h1, h2⟩
   refine ⟨x, ⟨h1, h2⟩, h3, g x, 0, ?_, ?_, ?_, ?_⟩
   · intro h; exact this.ne' (congrArg Prod.fst h)
   · simp
@@ -439,6 +441,22 @@ theorem gap_extremum (hB : BrouwerBox 2) {f g : ℝ → ℝ} {L x₀ s₀ s₁ :
   · have hd : Δz z = f (xz z + sz z) - f (xz z) := rfl
     exact Prod.ext rfl (by dsimp only; linarith)
   · exact Prod.ext rfl (by dsimp only; linarith)
+
+/-- **A margin is needed.**  The strands `y = f x = x/10 + x²/200` and `y = f x + 1 - x²/10⁵` have curvature at most `1/100`
+and (vertical) gap about `1`, with a strict maximum at `0`; but no square whose lower side has
+horizontal extent at least `1/2` has two adjacent vertices on the lower strand, the first one with `|x| ≤ 5`, and the other two on the upper strand. -/
+theorem margin_needed {f g : ℝ → ℝ} (hf : ∀ x, f x = x / 10 + x ^ 2 / 200) (hg : ∀ x, g x = 1 - x ^ 2 / 100000)
+    {x s Δ : ℝ} (hx : |x| ≤ 5) (hs : 1 / 2 ≤ s) (hΔ : Δ = f (x + s) - f x)
+    (h1 : f (x - Δ) + g (x - Δ) = f x + s) (h2 : f (x + s - Δ) + g (x + s - Δ) = f (x + s) + s) : False := by
+  obtain ⟨hx1, hx2⟩ := abs_le.1 hx
+  rw [hf, hf] at hΔ
+  rw [hf, hf, hg] at h1 h2
+  have e : s * (2 * x + s + 998 * Δ) = 0 := by linear_combination 100000 * h1 - 100000 * h2
+  have e' := (mul_eq_zero.1 e).resolve_left (by linarith : (0:ℝ) < s).ne'
+  have e2 : Δ = s * (1 / 10 + (2 * x + s) / 200) := by rw [hΔ]; ring
+  have e3 : 1 / 2 * (1 / 20) ≤ s * (1 / 10 + (2 * x + s) / 200) :=
+    mul_le_mul hs (by linarith) (by norm_num) (by linarith)
+  linarith
 
 /-- **A widening strip cannot be closed by a straight cut.**  Lower strand `y = 0`, upper strand `y = g x` for `x ≤ L`,
 cut `{L} × [0, g L]`.  If the gap is largest at the cut, there is a square with one side on the lower strand, one vertex
