@@ -39,7 +39,9 @@ Liouville regular at one point or on a Cantor set, and non-regular Jordan curves
 enumeration of all squares on polygonal models of non-regular curves shows no decay of the largest square.
 \textbf{Part III} asks how many squares can disappear in an isolated bad point. (v) We define a local index and prove that it does not depend on how the point is cut off. It vanishes at points that look like a corner at one small scale and is even at symmetric points, which gives a new unconditional existence theorem beyond Liouville regularity; curves on which separated square-free coils accumulate also inscribe squares. (vi) There are square-free germs of odd index, \emph{square sinks}: every way of cutting them off creates an odd number of squares, which collapse. An even number of equal sinks still forces a square; for one sink no degree argument can decide. (vii) Fermat's spiral inscribes rectangles of every shape except the square, while the coils of (ii) contain no rectangle with side ratio in $[\frac35,\frac53]$ (checked in Lean). So the family of rectangles does not slip into such points as the angle tends to a right angle. (viii) We compare with Hugelmeyer's spiral conjecture and certify a gap in the argument that derives the case of finitely many singular points from it.
 \textbf{Part IV} asks whether a point of odd index can also carry concentrated area. (ix) The sink of (vi) carries none. We insert coils with arbitrarily many turns at every scale; the germ stays square-free, with index $1$ (square-freeness checked in Lean), and is not Liouville regular. (x) But these coils can be cut out. We prove that arms cannot pass slowly through a round ring without creating squares (Lean), a splicing principle, and a trimming theorem for coils in non-resonant position, and so exclude large classes of odd points (Lean, given that rectifiable curves inscribe squares). (xi) For angles $\theta\ne\frac\pi2$ the number of inscribed $\theta$-rectangles of a smooth curve is even. The local index exists for the sink only in three windows of angles, and in two of them it forces macroscopic rectangles; continuation in $\theta$ gives nothing at the right angle. 
-\textbf{Part V} closes what remains as far as we can. (xii) We prove an explicit lower bound for the action of some inscribed square, $\frac\pi2c(\varphi)$ for the image of the unit circle under an area-preserving map $\varphi$, from standard properties of Floer cohomology of the torus $S^1\times S^1$. So squares in rectifiable and Liouville regular curves no longer depend on preprints. (xiii) An \emph{action filter} for arbitrary closed sets of bad points: coils of any shape, in disjoint discs with summable radii, can be cut out unless infinitely many of them are linked by squares across all scales. (xiv) Lean proofs that thin non-round strips, strips with an extremal gap, and slowly varying coils near a resonance contain squares. (xv) A table of the closed cases and of the three mechanisms that remain open.
+\textbf{Part V} closes what remains as far as we can. (xii) We prove an explicit lower bound for the action of some inscribed square, $\frac\pi2c(\varphi)$ for the image of the unit circle under an area-preserving map $\varphi$, from standard properties of Floer cohomology of the torus $S^1\times S^1$. So squares in rectifiable and Liouville regular curves no longer depend on preprints. (xiii) An \emph{action filter} for arbitrary closed sets of bad points: coils of any shape, in disjoint discs with summable radii, can be cut out unless infinitely many of them are linked by squares across all scales. (xiv) Lean proofs that thin non-round strips, strips with an extremal gap, and slowly varying coils near a resonance contain squares. (xv) A table of the closed cases and of three mechanisms that remained open.
+\textbf{Part VI} audits the action bound and attacks these three. (xvi) An adversarial reading of our proof found ten defects; the proof is rewritten, the theorem and its constant stand. The new proof attaches to every Jordan curve of measure zero a \emph{canonical action} $a^*$: on every approximation by Liouville regular curves there are squares whose actions converge to it. (xvii) The filter needs no discs, for any bad set, and what is missing is isolated as one lemma on approximations (Lean, from the action bound). (xviii) Regular coils linked by exact squares always contain a square through an end cap (Lean), but there is an infinite chain of linked square-free coils across all scales without a square between them. It is harmless, since all its coils can be shortened together. (xix) Dense strands of a square-free curve that converge to a smooth family are parallel lines, rays, concentric circles or logarithmic spirals. Arms cannot pass slowly through a thin fourfold symmetric ring (Lean).
+The conjecture remains open.
 All statements are labelled as verified in Lean, proved from published results, or conditional on preprints.
 \end{abstract}
 
@@ -64,14 +66,14 @@ smooth curves \cite{Mat,Cha}. The open territory is therefore the curves that ar
 \item[\bI] \emph{Verified in Lean}~4 with Mathlib: no \lean{sorry}, standard axioms only (Section~\ref{sec:lean}). Fixed point theorems that Mathlib does not contain (Brouwer, Leray--Schauder) appear as explicit hypotheses in the formal statement.
 \item[\bII] \emph{Unconditional proof on paper.} It uses only statements with label \bI\ and published, refereed theorems: Carath\'eodory's extension theorem, Schoenflies' theorem and the Alexander trick, transversality, Brouwer's theorem, the Leray--Schauder theorem \cite{Br}, and the parity of the number of squares on generic smooth curves \cite{CDM}. We use parity for squares by type, and prove it in Step~3 of the proof of Theorem~\ref{thm:A} and in the Parity Lemma of Section~\ref{sec:index}. No preprint is used.
 \item[\bIIc] The same, but the proof contains a \emph{certified computation} in rational or interval arithmetic by a program in the repository.
-\item[\bIIs] \emph{Unconditional, with symplectic input.} The proof uses the action bound of Theorem~\ref{thm:action}, which we prove from the published standard properties of Floer cohomology of monotone tori. No preprint is used. This proof is new and has not been refereed; readers may treat \bIIs\ as a separate category until it has been checked.
+\item[\bIIs] \emph{Unconditional, with symplectic input.} The proof uses the action bound of Theorem~\ref{thm:action}, which we prove from the published standard properties of filtered Floer complexes of a monotone torus \cite{LZ}. No preprint is used. We audited and rewrote this proof (\lean{paper/theorem\_17\_1\_audit.md}), but it has not been refereed by a specialist; readers may treat \bIIs\ as a separate category until it has been checked.
 \item[\bIII] \emph{Conditional on preprints} for which we found no journal publication in December 2026, and which we did not verify: Greene--Lobb \cite{GL1,GL3} and Asano--Ike \cite{AI1,AI2}. The step used is named in each case.
 \end{itemize}
 Numerical experiments are reported as such and support no statement. Open questions are in Section~\ref{sec:open}. The preprint \cite{Hug} is discussed, but no result here depends on it.
 
 \emph{Which statements still depend on preprints.} The published theorem of Greene and Lobb \cite{GLA} gives rectangles of all shapes on smooth curves, but no lower bound for a size or an action. So it does not survive a limit. The lower bound for the action in \cite{GL1,AI1} does, and for a single point of odd index, where parity is exhausted (Remark~\ref{rem:signed}), it is the only known way to a macroscopic square. For squares we prove such a bound in Section~\ref{sec:end} without these preprints. So the statements that were conditional on \cite{AI1,AI2} in earlier versions now have the label \bIIs. Only Theorem~\ref{thm:C} and the second paragraph of Proposition~\ref{prop:gap}, which use finer properties of the invariants in \cite{GL1,GL3}, remain conditional.
 
-\begin{table}[p]\centering\footnotesize
+\begin{table}[p]\centering\scriptsize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\textwidth}l>{\raggedright\arraybackslash}p{.42\textwidth}@{}}\toprule
 statement & label & prerequisites that are not proved here\\\midrule
 Lemmas \ref{lem:limit}, \ref{lem:trap} & \bI & ---\\
@@ -104,7 +106,7 @@ Theorem \ref{thm:trim} & \bI, \bIIs & last sentence \bIIs\ (in Lean: hypothesis 
 Lemma \ref{lem:even}, Proposition \ref{prop:thetacoil} & \bII & transversality\\
 Proposition \ref{prop:windows}, Corollary \ref{cor:forced} & \bIIc & transversality\\
 Theorem \ref{thm:verdict} & \bI, \bII, \bIIs & label at each item\\
-Theorem \ref{thm:action}, Corollary \ref{cor:LR} & \bIIs & (P1)--(P4): Floer cohomology of a monotone torus \cite{Oh,BC,LZ,Cho,Poz}\\
+Theorem \ref{thm:action}, Corollary \ref{cor:LR} & \bIIs & (P1)--(P4): filtered Floer complexes of a monotone torus \cite{LZ}\\
 Lemma \ref{lem:approx} & \bII & Oxtoby--Ulam, Rad\'o, Moser\\
 Theorem \ref{thm:filter}, Corollaries \ref{cor:closed}, \ref{cor:chain} & \bIIs & Theorem \ref{thm:action}; geometric part of \ref{cor:closed}(c) \bI\\
 Propositions \ref{prop:shortcut}, \ref{prop:ladder} & \bIIc & ---\\
@@ -112,6 +114,16 @@ Theorem \ref{thm:strip} & \bI & Brouwer in dimension $4$ (hypothesis)\\
 Theorem \ref{thm:sweep}, Corollary \ref{cor:shapes} & \bII & Theorem \ref{thm:A}; limit step \bI\\
 Theorem \ref{thm:gapext} & \bI & (2): Brouwer in dimension $2$ (hypothesis)\\
 Theorem \ref{thm:rescross} & \bI & Brouwer in dimension $3$ (hypothesis)\\
+Theorem \ref{thm:canon} & \bIIs & (P1)--(P4), Lemma \ref{lem:approx}\\
+Theorem \ref{thm:genfilter}, Corollary \ref{cor:star} & \bIIs & in Lean from Theorem \ref{thm:action} (hypothesis), except \ref{thm:genfilter}(2)\\
+Proposition \ref{prop:cover} & \bII & Schoenflies\\
+Theorem \ref{thm:cap} & \bI, \bII & (1): Brouwer in dimension $3$ (hypothesis); (2) \bII\\
+Corollary \ref{cor:fermatcap} & \bII, \bIIc & Theorem \ref{thm:cap}(2)\\
+Lemma \ref{lem:families}, Theorem \ref{thm:chain} & \bIIc & Theorem \ref{thm:O} \bI\\
+Corollary \ref{cor:simul} & \bIIc, \bIIs & second part Theorem \ref{thm:filter}\\
+Theorem \ref{thm:rigid} & \bII, \bIIc & Theorem \ref{thm:strip} \bI; determinant \bIIc\\
+Theorem \ref{thm:fourfold} & \bI & Leray--Schauder in dimension $7$ (hypothesis)\\
+Proposition \ref{prop:irregular} & \bII & Corollary \ref{cor:shapes}\\
 Theorem \ref{thm:endgame} & \bII, \bIIs & label at each item\\\bottomrule
 \end{tabular}
 \caption{Status of all numbered statements. \bI\ Lean, \bII\ paper proof from published prerequisites, \bIIc\ the same with a certified computation, \bIIs\ paper proof through the action bound of Section~\ref{sec:end}, \bIII\ conditional on preprints.}\label{tab:status}
@@ -119,7 +131,7 @@ Theorem \ref{thm:endgame} & \bII, \bIIs & label at each item\\\bottomrule
 
 On novelty: Theorem~\ref{thm:A} sharpens a known criterion, Theorems~\ref{thm:B}--\ref{thm:gap} are standard degree
 arguments made effective, and Theorem~\ref{thm:C} rests on the work of Greene and Lobb. The explicit constants, the certificates, the
-defect inequality, the pinching data and the results of Parts II--V (Sections~\ref{sec:nonlr}--\ref{sec:nonlrlab}, \ref{sec:index}--\ref{sec:end}) are new as far as we know; we did not carry out an exhaustive search.
+defect inequality, the pinching data and the results of Parts II--VI (Sections~\ref{sec:nonlr}--\ref{sec:nonlrlab}, \ref{sec:index}--\ref{sec:six}) are new as far as we know; we did not carry out an exhaustive search.
 
 \section{Why existing methods stall when $s\to0$}\label{sec:diag}
 
@@ -1130,7 +1142,7 @@ What is left is the subject of Section~\ref{sec:end}: coils whose every shorteni
 
 \section{Endgame: what a counterexample must still look like}\label{sec:end}
 
-This section is Part V. Section~\ref{sec:oddsink} left three ways out for a curve with one bad point: coils whose every shortening creates a new square, coils that are not round, and arms with oscillating radius. We first prove the lower bound for the action, the only step for which we used preprints. Then we use it to pass from ``no new square'' to ``no new square \emph{with large action}''. This closes the first two cases, and the third for coils inside small discs, unless infinitely many coils are linked with each other by squares across all scales. It works for any set of bad points. The last subsection has a table of what is closed and what is not.
+This section is Part V. Section~\ref{sec:oddsink} left three ways out for a curve with one bad point: coils whose every shortening creates a new square, coils that are not round, and arms with oscillating radius. We first prove the lower bound for the action, the only step for which we used preprints. Then we use it to pass from ``no new square'' to ``no new square \emph{with large action}''. This closes the first two cases, and the third for coils inside small discs, unless infinitely many coils are linked with each other by squares across all scales. It works for any set of bad points. Section~\ref{sec:six} continues with the cases that are left and has a table of what is closed and what is not.
 
 \subsection*{A lower bound for the action from published results}
 
@@ -1141,44 +1153,51 @@ This is positive: if $m=0$, then $|d|=1$ and $\varphi(d)\ne\varphi(-d)$. If $\va
 \begin{theorem}[action bound; \bIIs]\label{thm:action}
 Let $\varphi$ be a compactly supported area-preserving diffeomorphism of $\R^2$ and $\gamma=\varphi(C_0)$. Then $\gamma$ inscribes a square $Q$ with $|\mathcal A(Q)|\ge\frac\pi2\,c(\varphi)$.
 \end{theorem}
-(Such a $\varphi$ is Hamiltonian.) The bound is sharp for $\varphi=\mathrm{id}$: $c=1$, and every square in the circle has $|\mathcal A|=\frac\pi2$. The first bound of this kind is in \cite{GL1}; \cite[Lemma~4.7]{AI1} is the version for rectifiable limits, with a constant that is not explicit. The proof below uses neither. It needs only the standard properties of filtered Floer cohomology of one monotone torus, or equivalently of its sheaf quantisation. The label \bIIs\ marks results that depend on this proof. It has not been refereed, and it is the part of this paper for which an independent check would be most valuable.
+(Such a $\varphi$ is Hamiltonian.) The bound is sharp for $\varphi=\mathrm{id}$: $c=1$, and every square in the circle has $|\mathcal A|=\frac\pi2$. The first bound of this kind is in \cite{GL1}; \cite[Lemma~4.7]{AI1} is the version for rectifiable limits, with a constant that is not explicit. The proof below uses neither. It needs only filtered Floer complexes and continuation maps for one monotone torus in $\C^2$. The label \bIIs\ marks results that depend on this proof. We audited an earlier version of it line by line, found ten defects, and rewrote it; the theorem and its constant did not change (\lean{paper/theorem\_17\_1\_audit.md}). No specialist has refereed it, and an independent check would still be most valuable.
 
-\paragraph{The package.} Let $T=C_0\times C_0\subset\C^2$, with the sum of the two area forms. This torus is monotone: discs of Maslov index $2$ have area $\pi$. A \emph{brane} is an image of $T$ under a Hamiltonian isotopy, together with the homotopy class of the isotopy; this fixes degrees and actions. (The Hamiltonians may be changed far away from the moving torus, so that they have compact support.) $L[1]$ denotes the shift of degree, and $\tau_sL$ the shift of action by $s$, which is generated by the constant Hamiltonian $s$. For branes $L,L'$ let $\operatorname{Hom}_a(L,L')$ be the cohomology with coefficients in $\mathbb F_2$ of the subcomplex of action $\ge a$ in the Floer complex of $(L,L')$ \cite{Oh,BC,LZ}. The number of discs of index $2$ through a point of $T$ is $2$, so the differential has square $0$. With the sheaf quantisation $F_L$ of \cite{GKS,AIp} one has $\operatorname{Hom}_a(L,L')=\operatorname{Hom}(F_L,F_{\tau_{-a}L'})$. We use the following facts.
+\paragraph{The setting.} Let $T=C_0\times C_0\subset\C^2$, with the sum of the two area forms. Loops of index $\mu$ have area $\frac\pi2\mu$, so $T$ is monotone with minimal Maslov number $2$. A \emph{brane} $L$ is an image of $T$ under a Hamiltonian isotopy together with the homotopy class of the isotopy; this fixes degrees and actions. $L[1]$ is the shift of degree, and $\tau_sL$ the shift of action by $s$, generated by the constant $s$. Let $CF(T,L)$ be the Floer complex over $\mathbb F_2$, with a differential that raises action. Its generators are the points of $T\cap L$ with a choice of capping; another capping changes degree and action by a multiple of $(2,\pi)$. $\operatorname{Spec}L$ is the set of actions. For $a\notin\operatorname{Spec}L$ (a \emph{regular} level) let $HF_a(L)$ be the cohomology of the subcomplex of action $\ge a$, after a small perturbation of $L$ if the intersection is not transverse. So $HF_a(\tau_sL)=HF_{a-s}(L)$ and $HF^j_a(L[1])=HF_a^{j+1}(L)$. The first argument is always $T$. We use:
 \begin{itemize}\itemsep1pt
-\item[(P1)] There are restriction maps $\operatorname{Hom}_a\to\operatorname{Hom}_b$ for $b\le a$. They are isomorphisms if no point of $L\cap L'$ has an action in $[b,a)$. If during a non-negative isotopy $L'_s$ (see (P3)) the level $a$ is crossed once, by a circle of clean intersection, then the map $\operatorname{Hom}_a(L,L'_0)\to\operatorname{Hom}_a(L,L'_1)$ has a cone of total rank $2$ \cite{Poz}.
-\item[(P2)] There is a composition $\operatorname{Hom}_a(L,L')\otimes\operatorname{Hom}_b(L',L'')\to\operatorname{Hom}_{a+b}(L,L'')$, compatible with restriction.
-\item[(P3)] An isotopy $L_s$, $0\le s\le1$, with generator $h_s\ge\kappa(s)\ge0$ along $L_s$ defines an element of degree $0$ in $\operatorname{Hom}_a(L_0,L_1)$, $a=\int\kappa$. It is compatible with restriction and concatenation, and it does not change in a homotopy with fixed ends through such isotopies, if $a$ is fixed.
-\item[(P4)] For $(n-1)\pi<a\le n\pi$, $\operatorname{Hom}_a(T,T)$ has rank $1$ in the degrees $2n$ and $2n+1$, and is $0$ in all others. Moreover $\tau_\pi T=T[2]$.
+\item[(P1)] $\operatorname{Spec}L$ is closed and nowhere dense. For regular $b\le a$ there is a restriction map $HF_a(L)\to HF_b(L)$, an isomorphism if $[b,a]\cap\operatorname{Spec}L=\emptyset$.
+\item[(P2)] Let $L_s$, $0\le s\le1$, be a path of branes with a generator that is $\ge\kappa(s)$ \emph{on $L_s$} ($\kappa$ of any sign). For regular $a$ and $b\le a+\int\kappa$ it induces a map $HF_a(L_0)\to HF_b(L_1)$ of degree $0$, compatible with restriction and concatenation. Two paths that are homotopic with fixed ends through paths with $\int\kappa\ge b-a$ induce the same map. If $L_s=\tau_{f(s)}L_0$, the map is the evident one. If $\int\kappa\ge0$ and $a=b$ is regular for all $L_s$, the map is an isomorphism.
+\item[(P3)] Let the generator be $\ge0$ on $L_s$, and let the level $a$ be crossed once during the path, by a clean circle of intersections. Then the kernel and the cokernel of $HF_a(L_0)\to HF_a(L_1)$ have together rank at most $2$.
+\item[(P4)] For $(n-1)\pi<a<n\pi$ the space $HF_a(T)$ has rank $1$ in the degrees $2n$ and $2n+1$, and is $0$ in all others. Moreover $\tau_\pi T=T[2]$.
 \end{itemize}
-For (P4) use the pearl complex $H^*(T;\mathbb F_2)\otimes\mathbb F_2[t^{\pm1}]$, where $t$ has degree $2$ and action $\pi$. For reasons of degree its differential is $t\,\delta$ with $\delta:H^j\to H^{j-1}$. Through every point there is one disc of index $2$ in each of the two factors \cite{Cho}. So $\delta$ is the contraction with the class $e_1+e_2\ne0$ of their boundaries, and $\ker\delta=\operatorname{im}\delta$ has rank $1$ in the degrees $0$ and $1$. In the subcomplex $\bigoplus_{k\ge n}t^kH^*(T)$ only $t^n\ker\delta$ survives.
+The reference is Leclercq and Zapolsky \cite[Sections~2, 3.1, 3.2]{LZ}, who treat monotone Lagrangians with minimal Maslov number $\ge2$. Four remarks are needed. \emph{(1)} They assume that the manifold is closed. Here all branes are in one ball; we cut off the Hamiltonians and take the standard complex structure outside it, so $|z|^2$ is subharmonic on strips, and there are no spheres. \emph{(2)} In the boundary of a two-dimensional moduli space there can be discs of index $2$ on $T$ or on $L$. Their numbers are equal, as $L$ is an image of $T$. So they cancel, and the differential has square $0$. \emph{(3)} They bound the change of action by the extrema of the generator $h_s$ over the whole space. For $\kappa'<\kappa$ replace $h_s$ by $\kappa'+\chi_s(h_s-\kappa')$ with a cut-off $\chi_s$ that is $1$ near $L_s$ and $0$ where $h_s<\kappa'$. This generates the same path and is $\ge\kappa'$ everywhere. \emph{(4)} They define spectral invariants if the quantum homology of $L$ does not vanish. For $T\subset\C^2$ it vanishes. We use only the filtered groups.
+
+For (P3) move only near the level: the groups at levels slightly above and slightly below do not change, so the map is, up to isomorphisms, the restriction between two such levels, and the quotient complex is generated by the circle. After a perturbation this gives two generators. For (P4) perturb $T$ to $C'\times C'$ with a small translate $C'$ of $C_0$. In the plane $CF(C_0,C')$ has generators $x,y$ of degrees $0,1$ and nearly equal action. The strips are two crescents from $x$ to $y$, which cancel, and one lens from $y$ to $x$. So $dx=0$ and $dy=tx$, where $t$ has degree $2$ and action $\pi$. Holomorphic strips in the plane are regular, and the ones that are not constant have positive index. So the complex of $T$ is the tensor square: $d(xx)=0$, $d(xy)=d(yx)=t\,xx$, $d(yy)=t(xy+yx)$. In the subcomplex of the $t^k$ with $k\ge n$ the classes $t^nxx$ and $t^n(xy+yx)$ survive, and nothing else.
 
 \begin{proof}[Proof of Theorem~\ref{thm:action}]
-Write $z_1=m+d$, $z_2=m-d$ on $\C^2$. On $T$ we have $|m|^2+|d|^2=\frac12(|z_1|^2+|z_2|^2)=1$. The rotation $R_\theta(m,d)=(m,e^{i\theta}d)$ is generated by $|d|^2=\frac14|z_1-z_2|^2$, up to a sign that we absorb in the conventions, and the rotation $M_\theta(m,d)=(e^{i\theta}m,d)$ by $|m|^2$. Both keep $|m|$ and $|d|$ fixed. The product $R_\theta M_\theta$ turns both circles, so it preserves $T$, and its generator is $1$ on $T$. Hence $R_\theta M_\theta T=\tau_\theta T$. For $\theta=\pi$ both maps preserve $T$, and they are exchanged by the symmetry $(z_1,z_2)\mapsto(z_1,-z_2)$ of $T$. The points of $T$ with $d=0$ are fixed by $R_\theta$ with action $0$. So $R_\pi T=T[j]$, $M_\pi T=T[j]$, and $T[2j]=\tau_\pi T=T[2]$ gives $j=1$.
+\emph{Step 1: rotations.} Write $z_1=m+d$, $z_2=m-d$. A point $(m,d)$ is on $T$ if and only if $|m|^2+|d|^2=1$ and $\operatorname{Re}m\bar d=0$. The rotation $R_\theta(m,d)=(m,e^{i\theta}d)$ is generated by $|d|^2=\frac14|z_1-z_2|^2$, up to a sign that we absorb in the conventions, and $M_\theta(m,d)=(e^{i\theta}m,d)$ by $|m|^2$. Both keep $|m|$ and $|d|$ fixed. $R_\theta M_\theta$ turns both circles, and its generator is $1$ on $T$. So $R_\theta M_\theta T=\tau_\theta T$. The maps $R_\pi$ and $M_\pi$ preserve $T$. They are exchanged by the symmetry $(z_1,z_2)\mapsto(z_1,-z_2)$ of $T$, and $R_\theta$ fixes the points of $T$ with $d=0$, with action $0$. Hence $R_\pi T=M_\pi T=T[j]$, and $T[2j]=\tau_\pi T=T[2]$ gives $j=1$.
 
-Let $R^\varphi_\theta=(\varphi\times\varphi)^{-1}R_\theta(\varphi\times\varphi)$. Its generator is $H^\varphi(z_1,z_2)=\frac14|\varphi(z_1)-\varphi(z_2)|^2$. As $R_\pi$ exchanges $z_1$ and $z_2$, $R^\varphi_\pi=R_\pi$, also as homotopy classes (deform $\varphi$ to the identity; the diagonal is fixed with action $0$).
+Let $R^\varphi_\theta=(\varphi\times\varphi)^{-1}R_\theta(\varphi\times\varphi)$. Its generator is $H^\varphi(z_1,z_2)=\frac14|\varphi(z_1)-\varphi(z_2)|^2$, which is $0$ on the diagonal, and preserved by the flow. $R_\pi$ exchanges $z_1$ and $z_2$, so $R^\varphi_\pi=R_\pi$, also as homotopy classes: deform $\varphi$ to the identity; the diagonal is fixed with action $0$.
 
-\emph{Step 1: a morphism $\beta$.} Consider $\beta:T[-1]=M_{-\pi}T\to T\to R^\varphi_{\pi/2}T$, the composition of the morphisms of two non-negative isotopies. Deform the path $M_{-\pi}\to\mathrm{id}\to R^\varphi_{\pi/2}$ to the diagonal path $L_x=R^\varphi_xM_{-(\pi-2x)}T$, $0\le x\le\frac\pi2$, through paths with non-negative generators. A point of $L_x$ is $R^\varphi_x(p)$ with $p\in M_{-(\pi-2x)}T$, and the generator there is $H^\varphi(p)+2|m(p)|^2$, because $H^\varphi$ is preserved by its flow. As $p$ is on the sphere $|m|^2+|d|^2=1$, this is $\ge c:=c(\varphi)$. So by (P3) $\beta$ lifts to an element $\tilde\beta\in\operatorname{Hom}_{c\pi/2}(T[-1],R^\varphi_{\pi/2}T)$.
+\emph{Step 2: a path from $T[-1]$ to $T[2]$.} Consider the path of branes
+\[ L_x=R^\varphi_xM_{2x-\pi}T,\quad 0\le x\le\pi,\qquad L_0=M_{-\pi}T=T[-1],\quad L_{\pi/2}=R^\varphi_{\pi/2}T,\quad L_\pi=R_\pi M_\pi T=T[2]. \]
+A point of $L_x$ is $R^\varphi_x(p)$ with $p=(m,d)\in M_{2x-\pi}T$, and the generator there is $H^\varphi(p)+2|m|^2\ge c:=c(\varphi)$, because $|m|^2+|d|^2=1$. So each half of the path raises the action by at least $\frac\pi2c$.
 
-\emph{Step 2: a morphism $\beta'$.} In the same way the path $R^\varphi_{\pi/2+x}M_{2x}T$, $0\le x\le\frac\pi2$, leads from $R^\varphi_{\pi/2}T$ to $R_\pi M_\pi T=T[2]$, has generator $\ge c$, and defines $\beta'\in\operatorname{Hom}_{c\pi/2}(R^\varphi_{\pi/2}T,T[2])$.
+\emph{Step 3: the path acts non-trivially.} Let $0<\delta<\pi$. By (P4) $HF^1_{-\delta}(T[-1])=HF^0_{-\delta}(T)$ has rank $1$; let $e$ be its generator. We claim that for small $\delta$ the image of $e$ in $HF^1_\delta(T[2])=HF^3_\delta(T)$ is not $0$. Let $\varphi_u$ be an isotopy from $\varphi$ to the identity and $2\delta<\pi\min_uc(\varphi_u)$. The paths of Step~2 for the $\varphi_u$ have the same ends and raise the action by more than $2\delta$. So by (P2) we may assume $\varphi=\mathrm{id}$. In that case consider all paths $R_{r(x)}M_{\mu(x)}T$ from $(r,\mu)=(0,-\pi)$ to $(\pi,\pi)$ with $r',\mu'\ge0$. They raise the action by $\int\min(r',\mu')$, which is concave in $(r,\mu)$. For the path of Step~2, and for the path that goes first to $(0,0)$ and then along the diagonal, this is $\pi$. So we may take the latter. Its second part is $\tau_yT$, $0\le y\le\pi$, which gives an isomorphism $HF_{-\delta}(T)\to HF_{\pi-\delta}(\tau_\pi T)\to HF_\delta(\tau_\pi T)$ by (P4). Its first part gives a map $A:HF_{-\delta}(T[-1])\to HF_{-\delta}(T)$. For $-\pi<\theta<0$ the intersection $T\cap M_\theta T$ consists of the clean circles $\{m=0\}$, with actions in $\pi\Z$, and $\{d=0\}$, with actions in $\theta+\pi\Z$. The level $-\delta$ is crossed once, at $\theta=-\delta$. Both spaces have rank $2$, so by (P3) $A\ne0$. The left side has the degrees $1,2$ and the right side the degrees $0,1$. So $A\ne0$ in degree $1$, that is, $A(e)\ne0$.
 
-\emph{Step 3: the composition is not zero at small positive levels.} Let $\varphi_u$ be an isotopy from $\varphi$ to the identity, and $0<\eps\le\pi\min_uc(\varphi_u)$. The paths of Steps 1 and 2 for $\varphi_u$ form a homotopy with fixed ends $T[-1]$, $T[2]$ and generators $\ge\frac\eps\pi$. So the image of $\beta'\tilde\beta$ in $\operatorname{Hom}_\eps(T[-1],T[2])$ is the same as for $\varphi=\mathrm{id}$. In that case we may deform further: first $M_{-\pi}\to\mathrm{id}$, then $R_yM_y$, $0\le y\le\pi$, where the generator is $1$. So the image is the composition of $\kappa'\in\operatorname{Hom}_0(T[-1],T)$, the morphism of the first path, with the canonical element of $\operatorname{Hom}_\eps(T,\tau_\pi T)$. By (P4) composition with the latter is the restriction $\operatorname{Hom}_0(T,T)\to\operatorname{Hom}_{\eps-\pi}(T,T)$, which is an isomorphism for $\eps>0$. It remains to show $\kappa'\ne0$.
-
-By the symmetry this is the same as $\kappa\ne0$ for the morphism $\kappa\in\operatorname{Hom}_0(T,R_\pi T)$ of the path $R_\theta$, $0\le\theta\le\pi$. Let $0<\theta<\pi$. A point $(m,d)$ is on $T$ if and only if $|m|^2+|d|^2=1$ and $\operatorname{Re}m\bar d=0$. So $T\cap R_\theta T$ consists of the circles $\{d=0\}$, with actions in $\pi\Z$, and $\{m=0\}$, with actions in $\theta+\pi\Z$, and the intersection is clean. For small $\eps>0$ the level $-\eps$ is crossed exactly once, at $\theta=\pi-\eps$. The map $\operatorname{Hom}_{-\eps}(T,T)\to\operatorname{Hom}_{-\eps}(T,R_\pi T)$ given by composition with $\kappa$ goes between spaces of total rank $2$, and its cone has total rank $2$ by (P1). So its rank is $1$, and $\kappa\ne0$.
-
-\emph{Step 4: the spectral number.} Let $\beta_+$ be the image of $\tilde\beta$ in $\operatorname{Hom}_\eps(T[-1],R^\varphi_{\pi/2}T)$ for a small $\eps>0$ such that there are no actions in $(0,\eps]$. Let $a(\varphi)$ be the supremum of all $a$ such that $\beta_+$ is in the image of $\operatorname{Hom}_a$. By Step~1, $a(\varphi)\ge\frac\pi2c$. Suppose that $\beta_+$ lifts to a level $a$ with $a+\frac\pi2c>\pi$; we may take $a\le\pi$. Composing with $\beta'$ we get an element of $\operatorname{Hom}_{a+c\pi/2}(T[-1],T[2])=\operatorname{Hom}^{3}_{a+c\pi/2}(T,T)$, which is $0$ by (P4), since $\pi<a+\frac\pi2c\le2\pi$ and only the degrees $4$, $5$ occur. (If $c$ were $>1$, then $a=\frac\pi2c$ would do. So $c\le1$, and all levels in question are $\le2\pi$ after restriction.) But by Step~3 its image in $\operatorname{Hom}_{\eps'}(T[-1],T[2])$ is not $0$ for small $\eps'$. So
+\emph{Step 4: the spectral number.} Let $a(\varphi)$ be the supremum of all regular levels $a>0$ such that the second half of the path induces a map $HF^1_a(L_{\pi/2})\to HF^3_\delta(T)$ that is not $0$, for some $\delta<a$; it does not matter which, since $HF^3_\delta(T)$ is the same for all $0<\delta<\pi$. By Steps 2 and 3 the image of $e$ under the first half shows $a(\varphi)\ge\frac\pi2c$. If $a+\frac\pi2c>\pi$ for such an $a$, the map factors through $HF^3_{a'}(T)$ with $\pi<a'<2\pi$, which is $0$ by (P4). So
 \[ \tfrac\pi2c(\varphi)\le a(\varphi)\le\pi-\tfrac\pi2c(\varphi) . \]
-By (P1) the number $a(\varphi)$ is the action of a point $q\in T\cap R^\varphi_{\pi/2}T$. Points on the diagonal have actions in $\pi\Z$. So $q$ is not on the diagonal. If $(\varphi\times\varphi)(q)=(p_2,p_4)$, and $(p_1,p_3)$ is its preimage under $R_{\pi/2}$, then $p_1,\dots,p_4\in\gamma$ are the vertices of a square with diagonals $p_1p_3$, $p_2p_4$. Its action is $\frac\pi2|d|^2$ minus the areas between the arcs of $\gamma$ from $p_1$ to $p_2$ and from $p_3$ to $p_4$ and the circular arcs about the centre. The two circular sectors have total area $\frac\pi2|d|^2$. So modulo $\pi$ and up to sign we obtain the areas of the two loops through the centre, which is $\mathcal A(Q)$.
+By (P1), $a(\varphi)\in\operatorname{Spec}L_{\pi/2}$.
+
+\emph{Step 5: the square.} So $a(\varphi)$ is the action of a point $q\in T\cap R^\varphi_{\pi/2}T$. Points on the diagonal are fixed by $R^\varphi$ with action in $\pi\Z$. So $q$ is not on the diagonal. Let $(\varphi\times\varphi)(q)=(p_2,p_4)$, and let $(p_1,p_3)$ be its preimage under $R_{\pi/2}$. Then $p_1,\dots,p_4\in\gamma$ are the vertices of a square with diagonals $p_1p_3$ and $p_2p_4$. Its action is $\frac\pi2|d|^2$, with half the diagonal $|d|$, minus the areas between the arcs of $\gamma$ from $p_1$ to $p_2$ and from $p_3$ to $p_4$ and the circular arcs about the centre. The two circular sectors have total area $\frac\pi2|d|^2$. So modulo $\pi$ and up to sign we obtain the areas of the two loops through the centre, which is $\mathcal A(Q)$.
 \end{proof}
+Nothing in this proof depends on derivatives of $\varphi$ or on the length of $\gamma$: all levels are integrals of values of $H^\varphi$ and $|m|^2$.
 
 We checked the bound numerically on $59$ curves with known $\varphi$ (exact enumeration of the squares; $\max_Q|\mathcal A(Q)|/\frac\pi2c(\varphi)$ is between $1.014$ and $12.8$; \lean{action\_bound.py}). A tempting stronger form, $|\mathcal A|\ge\frac\pi8w^2$ with a sweep-out width $w$ of the curve, is false: the same script finds curves with ratio $0.73$.
 
 \begin{lemma}[approximation; \bII]\label{lem:approx}
-Let $\gamma$ be a Jordan curve with $|\gamma|=0$ that encloses area $\pi$. There is a compactly supported area-preserving homeomorphism $\varphi$ of the plane with $\varphi(C_0)=\gamma$. If $\gamma_n\to\gamma$ uniformly, $\gamma_n$ smooth and enclosing area $\pi$, there are compactly supported area-preserving diffeomorphisms $\varphi_n$ with $\varphi_n(C_0)=\gamma_n$ and $\varphi_n\to\varphi$ uniformly. In particular $\liminf c(\varphi_n)=c(\varphi)>0$.
+Let $\gamma$ be a Jordan curve with $|\gamma|=0$ that encloses area $\pi$. There is a compactly supported area-preserving homeomorphism $\varphi$ of the plane with $\varphi(C_0)=\gamma$. If $\gamma_n\to\gamma$ uniformly, $\gamma_n$ smooth and enclosing area $\pi$, there are compactly supported area-preserving diffeomorphisms $\varphi_n$ with $\varphi_n(C_0)=\gamma_n$ and $\varphi_n\to\varphi$ uniformly. In particular $c(\varphi_n)\to c(\varphi)>0$.
 \end{lemma}
 \begin{proof}
-By Schoenflies' theorem $\gamma=\psi(C_0)$ with a homeomorphism $\psi$ of compact support. The pull-back of the area under $\psi$ has no atoms, is positive on open sets, and gives $C_0$ measure $0$ and the unit disc measure $\pi$. By the theorem of Oxtoby and Ulam \cite{OU}, applied to the disc and to an annulus around it, there is a homeomorphism $h$ that fixes $C_0$ and takes the area to this measure. Put $\varphi=\psi h$.
+\emph{The map $\varphi$.} By Schoenflies' theorem $\gamma=\psi(C_0)$ with a homeomorphism $\psi$ of compact support. Let $\nu$ be the pull-back of the area under $\psi$. It has no atoms, is positive on open sets, and gives $C_0$ measure $0$ and the unit disc measure $\pi$. A theorem of Oxtoby and Ulam \cite{OU} says that two such measures of the same total mass on a closed disc, both zero on the boundary, are related by a homeomorphism of the disc that is the identity on the boundary. We apply it to the unit disc, and to two cells into which a wide annulus around it is divided by two radial $\nu$-null segments; first move one of the segments by a homeomorphism of the annulus such that the areas of the cells agree. This gives $h$ that takes the area to $\nu$ and preserves $C_0$. Put $\varphi=\psi h$.
 
-By Rad\'o's theorem on the conformal maps of converging Jordan domains \cite{Rad}, inside and outside, there are homeomorphisms $\chi_n\to\mathrm{id}$ of compact support with $\chi_n(\gamma)=\gamma_n$. Let a finite graph that contains $C_0$ divide a large disc into cells of diameter $\le\eta$. Images of its edges under $\varphi$ are null sets. So the areas of the images of the cells under $\chi_n\varphi$ tend to the areas of the cells. In dimension two $\chi_n\varphi$ can be smoothed, with a small uniform error and without changing the image of $C_0$. Correct the areas of the cells by moving a small amount of area between neighbouring cells on the same side of $C_0$, and then correct the density inside each cell by Moser's method \cite{Mos}. This moves points by at most a multiple of $\eta$. Let $\eta\to0$ slowly.
+\emph{Homeomorphisms $\chi_n\to\mathrm{id}$ with $\chi_n(\gamma)=\gamma_n$.} Inside take $\chi_n=f_nf^{-1}$ with the conformal maps of the disc, normalised in the same way. They converge uniformly by Rad\'o's theorem \cite{Rad}. Outside use the exterior conformal maps $g_n$, with a radial correction for the homeomorphism $g_n^{-1}f_nf^{-1}g\to\mathrm{id}$ of the circle, and interpolate to the identity near infinity.
+
+\emph{Diffeomorphisms.} In dimension two $\chi_n\varphi$ can be approximated by diffeomorphisms $F_n$ with $F_n(C_0)=\gamma_n$ and $|F_n-\chi_n\varphi|\to0$. Let $\omega$ be the area form and $\rho_n=F_n^*\omega$. Since $F_n\to\varphi$ uniformly and $\varphi$ preserves area, $\int f\rho_n\to\int f\omega$ for continuous $f$. A diffeomorphism supported in a thin collar of $C_0$, which moves points by at most the width of the collar, makes $\rho_n=\omega$ near $C_0$. Fix $\eta>0$, and cover the closed unit disc by finitely many discs of diameter $\le\eta$, with multiplicity bounded independently of $\eta$, and take a partition of unity $\zeta_i$, such that $\zeta_i=1$ on a small disc that carries a bump form $\kappa_i\ge0$ with $\int\kappa_i=1$. Put $a_i=\int\zeta_i(\omega-\rho_n)$. For fixed $\eta$ we have $a_i\to0$ as $n\to\infty$, and $\sum a_i=0$ since $\gamma_n$ encloses area $\pi$. So
+\[ \omega-\rho_n=\sum_i\bigl(\zeta_i(\omega-\rho_n)-a_i\kappa_i\bigr)+\sum_ec_e(\kappa_{i(e)}-\kappa_{j(e)}) , \]
+where $e$ runs through the edges of a tree of overlapping pairs of discs and $c_e\to0$. Each summand has integral $0$ and support in a disc of diameter $\le2\eta$. Add the summands one after the other to $\rho_n$. All forms on the way are positive: they are convex combinations of $\rho_n$ and $\omega$ off the bumps, and close to $\omega$ or equal to $\rho_n$ on them. So Moser's method \cite{Mos} realises each step by a diffeomorphism supported in a disc of diameter $\le2\eta$. This holds no matter how large or small the density of $\rho_n$ is. The summands can be divided into a bounded number of classes with disjoint supports. So the composition moves points by at most $C\eta$ with an absolute constant $C$. Do the same outside $C_0$. If $\eta=\eta_n\to0$ slowly, the resulting $\varphi_n=F_ng_n$ have all the properties.
 \end{proof}
 
 \begin{corollary}[\bIIs]\label{cor:LR}
@@ -1263,7 +1282,7 @@ Call $\Gamma$ \emph{square-swept} if each of its points is a vertex of an inscri
 \begin{corollary}[limit shapes; \bII]\label{cor:shapes}
 If a square-free curve contains arcs that, after rescaling, converge uniformly to a Jordan curve $\Gamma$ run through twice, and $\Gamma$ satisfies \eqref{eq:turn} with strict inequality, then $\Gamma$ is square-swept.
 \end{corollary}
-Circles are square-swept, and so is every curve with fourfold rotational symmetry. An ellipse or a generic oval is not. \lean{coils.py} illustrates this: coils onto an ellipse and an oval have between $36$ and $400$ large squares after $1$ to $2$ turns, coils onto a circle and onto a curve with fourfold symmetry have none of side $>0.1$. We do not know whether the latter can be square-free with any number of turns.
+Circles are square-swept, and so is every curve with fourfold rotational symmetry. An ellipse or a generic oval is not. \lean{coils.py} illustrates this: coils onto an ellipse and an oval have between $36$ and $400$ large squares after $1$ to $2$ turns, coils onto a circle and onto a curve with fourfold symmetry have none of side $>0.1$. If the turns of the latter become dense, there are squares nevertheless, by Theorem~\ref{thm:rigid}.
 
 \begin{theorem}[extremal gaps; \bI]\label{thm:gapext}
 In Lean: \lean{gap\_max}, \lean{gap\_min}, \lean{ring\_gap\_max} for (1), \lean{gap\_extremum} for (2), \lean{margin\_needed}, \lean{cap\_square}.
@@ -1302,11 +1321,177 @@ There are a set $P\subset\Z[e^{i\pi/4}]\setminus\{0\}$ and $r>0$ such that the c
 \begin{proof}
 The last statement holds for all squares, since multiplication by $1+re^{i\phi}$ is a similarity. For the others let $x^*$ be the conjugate of $x$ under $\sqrt2\mapsto-\sqrt2$. Multiplication by the unit $\sqrt2-1$ preserves $N(x)=|x|^2|x^*|^2$. \lean{resonance.py} starts with the finitely many orbits of this multiplication that contain elements with $N\le64$ and small coefficients. It removes orbits without a square as required until nothing changes, in integer arithmetic. $248$ orbits remain. Their union $P$ is discrete off $0$. For example, with $\zeta=e^{i\pi/4}$, $-4+2\zeta-2\zeta^3$ is the fourth vertex of the square with the other vertices $-2+2\zeta-2\zeta^2+\zeta^3$, $-\zeta+\zeta^3$, $-2-\zeta+2\zeta^2-2\zeta^3$. Distinct points $x,y\in P$ have distance $\ge0.08\max(|x|,|y|)$ (checked for a fundamental domain), so $r=\frac1{40}$ will do.
 \end{proof}
-Every disc near $0$ is linked with one farther out, and so on. So discs at arbitrarily small scales are linked, through chains of squares, with the finitely many ones at scale $1$, and an infinite connected component accumulates at $0$, as in Corollary~\ref{cor:chain} (Figure~\ref{fig:end}c). Linkage across all scales cannot be excluded by looking at the discs alone. We do not know whether coils in these discs can be chosen such that a curve through them is square-free. We tried to show that such a chain can still be trimmed, by shortening all coils at once by the same motion in the parameter $\phi$, and did not succeed.
+Every disc near $0$ is linked with one farther out, and so on. So discs at arbitrarily small scales are linked, through chains of squares, with the finitely many ones at scale $1$, and an infinite connected component accumulates at $0$, as in Corollary~\ref{cor:chain} (Figure~\ref{fig:end}c). Linkage across all scales cannot be excluded by looking at the discs alone. Regular coils cannot be put into these discs without a square between them, by Corollary~\ref{cor:fermatcap}. For a simpler chain of discs and the coils of Theorem~\ref{thm:O} it is possible, and then all coils can be shortened at once (Section~\ref{sec:six}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\textwidth]{endgame.png}
 \caption{(a) Fermat's coil (grey: removed part) with a shortcut (black) and the small square behind it, Proposition~\ref{prop:shortcut}. (b) A coil onto an ellipse, Theorem~\ref{thm:sweep}. (c) The discs of Proposition~\ref{prop:ladder} with one square at three scales. In each such square the four discs are linked at every angle.}\label{fig:end}
+\end{figure}
+
+\section{The last three obstructions}\label{sec:six}
+
+This section is Part VI. After Section~\ref{sec:end} three mechanisms were left for a counterexample: (O1) infinitely many coils in disjoint discs that are linked by squares across all scales, (O2) arms that wind around the bad point with turns that are not round, and (O3) bad sets without a summable family of discs. We take them in the order (O3), (O1), (O2). In short: (O3) is not an obstruction of its own; the known exact form of (O1) is harmless; and in (O2) dense turns must be round. What remains is one missing lemma, \eqref{eq:star}.
+
+\subsection*{A canonical action, and the filter without discs}
+
+The proof of Theorem~\ref{thm:action} gives more than a bound. For an area-preserving homeomorphism $\varphi$ let $H^\varphi(z_1,z_2)=\frac14|\varphi(z_1)-\varphi(z_2)|^2$.
+
+\begin{theorem}[canonical action; \bIIs]\label{thm:canon}
+Every Jordan curve $\gamma$ with $|\gamma|=0$ and enclosed area $\pi$ has a number $a^*(\gamma)$ with $\frac\pi2c(\varphi)\le a^*(\gamma)\le\pi-\frac\pi2c(\varphi)$, $\varphi$ as in Lemma~\ref{lem:approx}, such that:
+\begin{itemize}\itemsep1pt
+\item[(1)] If $\gamma$ is Liouville regular, it inscribes a square of action $\pm a^*(\gamma)$ modulo $\pi$.
+\item[(2)] If $\gamma_n\to\gamma$ uniformly and the $\gamma_n$ enclose area $\pi$, then $a^*(\gamma_n)\to a^*(\gamma)$.
+\end{itemize}
+So on every sequence of Liouville regular curves $\gamma_n\to\gamma$ there are squares whose actions converge to the same number $\pm a^*(\gamma)$.
+\end{theorem}
+\begin{proof}
+Let first $\varphi,\varphi'$ be smooth, $a(\varphi)$ the number of Step~4 in the proof of Theorem~\ref{thm:action}, and $\eta=\max|H^\varphi-H^{\varphi'}|$ on a large ball. We claim $|a(\varphi)-a(\varphi')|\le\frac\pi2\eta$ if $\eta$ is small compared with $c(\varphi)$. Consider the branes $R^\varphi_\alpha R^{\varphi'}_\beta M_\mu T$ with $(\alpha,\beta,\mu)\in\R^3$. Along a path in this space the generator at the point $R^\varphi_\alpha R^{\varphi'}_\beta(p)$, $p\in M_\mu T$, is $\ge(\alpha'+\beta')H^{\varphi'}(p)+\mu'|m(p)|^2-|\alpha'|\eta$, because $H^\varphi$ and $H^{\varphi'}$ are preserved by their own flows. Let $P$ be the second half of the path for $\varphi$, from $(\frac\pi2,0,0)$ to $(\pi,0,\pi)$. Let $P'$ go from $(\frac\pi2,0,0)$ straight to $(0,\frac\pi2,0)$, lowering actions by at most $\frac\pi2\eta$, and then along the second half for $\varphi'$ to $(0,\pi,\pi)$. The segment from $(\pi,0,\pi)$ to $(0,\pi,\pi)$ is a loop $\rho$ of branes, as both ends are $R_\pi M_\pi T=T[2]$. It lowers actions by at most $\pi\eta$. Going along $\rho$ and back is homotopic to standing still through paths of the same kind. So $\rho$ induces an isomorphism of $HF^3_\delta(T)$, which is the same space for all $0<\delta<\pi$. The linear homotopy from $P'$ to $P$ followed by $\rho$ consists of paths with $\alpha'+\beta'\ge0$ and $\mu'\ge0$, which lower actions by at most $2\pi\eta$. Hence the map of $P$ at a level $a$ is non-zero if and only if the one of $P'$ is, and $a(\varphi')\ge a(\varphi)-\frac\pi2\eta$. Exchange the roles of $\varphi$ and $\varphi'$.
+
+If $h$ is a diffeomorphism of the same kind that preserves $C_0$, then $a(\varphi h)=a(\varphi)$. Indeed $h\times h$ preserves $T$ and conjugates the path for $\varphi h$ into the one for $\varphi$, with $M_\mu$ replaced by its conjugate; join $h$ to the identity by such maps, which keeps all generators non-negative and the ends fixed. So $a(\varphi)$ depends only on $\varphi(C_0)$. Now let $\varphi_n\to\varphi$ be as in Lemma~\ref{lem:approx}. By the claim $a(\varphi_n)$ converges, and the limit depends only on $\gamma$. This proves (2), first for smooth $\gamma_n$ and then in general by a diagonal argument. (1) follows as in the proof of Corollary~\ref{cor:LR}: the squares $Q_n$ on smooth $\gamma_n$ with action $\pm a(\varphi_n)$ do not collapse, and actions converge with the primitives.
+\end{proof}
+
+The next theorem removes from Theorem~\ref{thm:filter} the hypotheses that the discs are round, that their radii are summable, and that the rest of the curve and the coils have finite length. The proof of Theorem~\ref{thm:filter} used $\sum\rho_k<\infty$ and finite length only to bound the area of loops outside the last coil. If one works with primitives instead of areas this is not needed.
+
+\begin{theorem}[action filter, general form; \bIIs; in Lean from Theorem~\ref{thm:action}: \lean{action\_filter}, \lean{universal\_filter}]\label{thm:genfilter}
+Let $\gamma$ be a square-free Jordan curve with $|\gamma|=0$ and enclosed area $\pi$, and $\eps=\frac\pi2c(\varphi)$.
+\begin{itemize}\itemsep1pt
+\item[(1)] Theorem~\ref{thm:filter} and Corollaries~\ref{cor:closed}(a),(b) and \ref{cor:chain} hold for pairwise disjoint closed topological discs $D_k$ with $\diam D_k\to0$, if each arc $\sigma_k=\gamma\cap D_k$ has finite $p_k$-variation for some $p_k<2$, and the curve in which all $\sigma_k$ are replaced by short arcs $\tau_k$ has finite $p$-variation for some $p<2$. No bound for $\sum\diam D_k$ is needed.
+\item[(2)] They also hold for nested families, coils on coils, of any finite depth $d$, with $\frac\eps{5d}$ instead of $\frac\eps5$; the finite sets $F$ have to contain with a disc all discs around it.
+\item[(3)] Let $\gamma_n\to\gamma$ be any sequence of Liouville regular curves of area $\pi$, with primitives $U_n$. For every $m$ and all $n\ge n(m)$ there is a square $Q_n$ on $\gamma_n$ of action $|\mathcal A(Q_n)|\ge\frac\eps2$ such that $U_n-U_m$ differs by at least $\frac\eps5$ at two of its vertices; and $\diam Q_n\to0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) Let $\Gamma_\emptyset$ be the curve with all $\sigma_k$ replaced, $W$ its primitive, and $S_k$ the difference of the primitives along $\sigma_k$ and $\tau_k$. It is $0$ at both ends of $\sigma_k$, because the two arcs divide $D_k$ in the same way. $\Gamma_F$ has finite $p$-variation for some $p<2$, so it is Liouville regular, with primitive $W+\sum_{k\in F}S_k$. The square of Corollary~\ref{cor:LR} on $\Gamma_{F_n}$ is small. In its action $W$ contributes $o(1)$, and so do the $S_k$ of any fixed finite set. At each vertex at most one other $S_k$ is not zero. So one of the four values is $\ge\frac\eps5$. This is the Lean theorem \lean{action\_filter}. (2) is the same, with at most $d$ non-zero terms at each vertex. (3) $\mathcal A(Q_n)$ is the alternating sum of $U_n$ at the vertices. The contribution of $U_m$ tends to $0$, since $U_m$ is continuous and $Q_n$ collapses.
+\end{proof}
+
+\begin{proposition}[any small bad set; \bII]\label{prop:cover}
+Let $\Sigma(\gamma)$ be totally disconnected. For every $\eta>0$ there are finitely many pairwise disjoint closed topological discs of diameter $\le\eta$ whose interiors cover $\Sigma(\gamma)$ and which meet $\gamma$ in one arc each. Replacing these arcs by short ones gives Liouville regular curves $\gamma_\eta\to\gamma$.
+\end{proposition}
+\begin{proof}
+The parameters of $\Sigma(\gamma)$ form a compact totally disconnected set. Cover it by finitely many disjoint short open intervals. By Schoenflies' theorem $\gamma=\psi(C_0)$; take the images under $\psi$ of thin lenses around these intervals.
+\end{proof}
+
+So (O3) needs no family of discs with finite length. For every $\gamma$, whatever $\Sigma(\gamma)$ is, Theorem~\ref{thm:genfilter}(3) says that the only squares that matter have a definite action, and carry area that was added at late stages. The exact lemma that is still missing is this:
+\begin{equation}\label{eq:star}\tag{$\star$}
+\parbox{.80\textwidth}{\emph{Quiet approximation.} Every Jordan curve $\gamma$ of measure zero and area $\pi$ is a uniform limit of Liouville regular curves $\gamma_n$ of area $\pi$ for which the squares in $\gamma_n$ of diameter $\le\delta$, for some fixed $\delta>0$, have actions that stay away from $\pm a^*(\gamma)$ modulo $\pi$.}
+\end{equation}
+\begin{corollary}[\bIIs]\label{cor:star}
+{\rm(\ref{eq:star})} implies Toeplitz's conjecture. For a single curve it is enough to have $\gamma_n$ whose squares of diameter $\le\delta$ have $|\mathcal A|<\frac\eps2$ for infinitely many $n$ (Lean, from Theorem~\ref{thm:action}: \lean{square\_of\_quiet\_approximation}).
+\end{corollary}
+\begin{proof}
+If $|\gamma|>0$ use Proposition~\ref{prop:osgood}. Otherwise apply Theorem~\ref{thm:canon} to $\gamma_n$: the squares with action $\pm a^*(\gamma_n)$ have diameter $>\delta$ for large $n$. Use Lemma~\ref{lem:limit}.
+\end{proof}
+A tempting way to prove (\ref{eq:star}) is to tune the approximation, by varying the depth at which a coil is cut, until the dangerous squares miss the value $a^*$. This fails. Along a continuous family of squares that stay on $\gamma$, with only the cut moving elsewhere, the action is constant, since $d\mathcal A=0$ along squares on a fixed curve. The squares must be removed, or they must be shown to have the wrong action.
+
+\subsection*{Linked coils: caps, and an infinite chain}
+
+Let $x_k=X+i^kY$, $0\le k\le3$, be the vertices of a square, let discs of radius $r|x_k|$ be centred there, and let $v_k=x_k(1+re_k)$ be points near their boundaries, $|e_k|\approx1$. If the $v_k$ form a square too, \eqref{eq:alt4} gives
+\begin{equation}\label{eq:weights} \sum_{k=0}^3(-1)^k|x_k|^2|e_k|^2=0 . \end{equation}
+
+\begin{theorem}[squares through a cap; (1) \bI, Lean: \lean{resonant\_cap}, Brouwer as hypothesis; (2) \bII]\label{thm:cap}
+Three strands and a radial segment across the fourth disc contain a square if the sum in \eqref{eq:weights} changes sign on the segment. Precisely:
+\begin{itemize}\itemsep1pt
+\item[(1)] Let $c_0,\dots,c_3$ be the vertices of a square of side $\ge3$. For $k=1,2,3$ let $c_k+r_k(\phi)e^{i\phi}$ be strands with continuous $r_k$, $|r_k-1|\le\delta\le\frac1{40}$, and let $J$ be the radial segment $c_0+\rho e^{i\phi_0}$, $\rho_0\le\rho\le\rho_1$, where $1-\delta\le\rho_0\le\rho_1\le1+\delta$. If
+\[ \rho_0^2\le r_1(u_1)^2-r_2(u_2)^2+r_3(u_3)^2\le\rho_1^2\quad\text{for all $u_k$ within $7\delta$ of $\phi_0$,} \]
+there is a square with one vertex on $J$ and one on each strand.
+\item[(2)] The same holds for discs of radii $r|x_k|$ about the vertices of a square whose circumscribed circle does not contain $0$, with weights $|x_k|^2$ as in \eqref{eq:weights}, if $\delta$ is small enough for the shape.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) is the crossing argument of Theorem~\ref{thm:rescross} with the radial segment in the place of the first strand (Lean: \lean{resonant\_path}). (2) At $e_k=e^{i\phi}$ consider variations $e^{i\phi}(\rho_k+i\tau_k)$. They preserve the square to first order if $x_k(\rho_k+i\tau_k)=M+i^kD$ for some $M,D\in\C$. For $\rho_k=0$ this says $M+uD\in i\R(X+uY)$ for $u=\pm1,\pm i$. Comparing the coefficients of $1$, $u$, $\bar u$ gives $D=-\bar MY/\bar X$ and $\operatorname{Re}(M\bar X)(|X|^2-|Y|^2)=0$. So if $|X|\ne|Y|$, only $\tau_0=\dots=\tau_3$ is possible. Hence for a prescribed angle of $v_0$ and prescribed $\rho_1,\rho_2,\rho_3$ there is one solution, with $\rho_0$ determined by \eqref{eq:weights}. The rest is as in (1).
+\end{proof}
+
+A \emph{regular} coil in the disc about $x$ is the double coil $x(1+r\sqrt R\,e^{i\phi})$, $R=1-\frac\beta\pi(\phi-\alpha)$ on one arm and with $\phi$ replaced by $\phi+\pi$ on the other, up to some depth, where a radial cap joins the arms. This is a piece of Fermat's spiral. Neighbouring strands differ by $\beta$ in $R$.
+
+\begin{corollary}[Fermat coils cannot be linked exactly; \bII; \bIIc\ for the cases below]\label{cor:fermatcap}
+Let regular coils with the same pitch $\beta$ sit in the discs about the vertices of a square as in Theorem~\ref{thm:cap}(2). If $\beta$ is small enough for the shape and each coil has at least $C$ turns, $C$ depending on the shape, there is a square with one vertex on the cap of the least deep one and the others on the arms of the other three, whatever the phases and depths are.
+\end{corollary}
+\begin{proof}
+Let $x_m$ carry the least deep coil and $W_k=|x_k|^2$. The cap covers an interval of length $\beta$ in $R$. By \eqref{eq:weights} we need strands with $W_mR_m=W_jR_j+W_{j'}R_{j'}-W_oR_o$ in this interval, where $o$ is opposite to $m$. Start with any strands near the cap that are less deep than it. Moving only the strand $o$ outwards lowers the right side by $W_o\beta$ each time. Moving all three outwards by one raises it by $(W_j+W_{j'}-W_o)\beta=W_m\beta$, exactly the length of the cap. So after a bounded number of moves we hit the cap. Apply Theorem~\ref{thm:cap}(2).
+\end{proof}
+\lean{fermat\_cap.py} finds and certifies such squares with Krawczyk's test for random phases and depths and $r=\frac1{40}$: $120$ of $120$ cases for the square in \eqref{eq:chain}, and $252$ of $252$ for $21$ squares of the arrangement of Proposition~\ref{prop:ladder}. If the other three coils end above the cap, or the radii are detuned, it finds none ($0$ of $164$). \emph{So the discs of Proposition~\ref{prop:ladder} cannot be filled with regular coils.} The obstruction is the end cap: a regular coil without end contains its centre, and the centres form squares already. There is a second problem with that arrangement: $56$ of its $248$ orbits contain a triple $x$, $ix$, $(1+i)x$. The fourth vertex of this square is the bad point $0$. So three coils there are linked with \emph{all} small discs.
+
+For the coils $\Gamma_T$ of Theorem~\ref{thm:O}, with $|v|^2=1+d(t)$ and $d(t)=100^{-2^t}$, the situation is different. Sums of such numbers are dominated by one term. We now use a simpler chain. For $n\ge0$ let
+\begin{equation}\label{eq:chain} z_n=3^{-n},\qquad a_n=3^{-n}\,\tfrac{2+i}3,\qquad b_n=3^{-n}\,\tfrac{2-i}3 . \end{equation}
+$Q_n=(z_n,a_n,z_{n+1},b_n)$ is a square, and $Q_n$ and $Q_{n+1}$ have the vertex $z_{n+1}$ in common (Figure~\ref{fig:six}a). Put $r=\frac1{100}$, $\vartheta=\arctan\frac34$, and let $C_x(T)=x(1+re^{i\alpha_x}\Gamma_T)$ inside the disc of radius $r\sqrt{1.02}\,|x|$ about $x$, with phases
+\[ \alpha_{z_n}=\tfrac\pi2,\qquad\alpha_{a_n}=\tfrac\vartheta2,\qquad\alpha_{b_n}=\pi-\tfrac\vartheta2 . \]
+
+\begin{lemma}[two families; \bIIc]\label{lem:families}
+If a square has its vertices in these discs, not all in one disc, then after relabelling $v_k=x_k(1+re_k)$ with $(x_0,\dots,x_3)=Q_n$ for some $n$. Up to an error $E<0.12$ in each difference, $(\arg e_k)_k-\arg e_0$ is $(0,0,0,0)$ or $(0,\vartheta,\pi,-\vartheta)$.
+\end{lemma}
+\begin{proof}
+The first claim is a finite check in exact arithmetic (\lean{chain.py}). For the second write $x_k=X+i^kY$ with $|X|=2|Y|$ and $x_ke_k=M+i^kD$. Since $1\le|e_k|^2\le1.02$, the numbers $|M|^2+|D|^2$ and $M\bar D$ are close to $|X|^2+|Y|^2$ and $X\bar Y$. So $\{|M|^2,|D|^2\}$ is close to $\{|X|^2,|Y|^2\}$, in one of the two orders. In the first case $(M,D)\approx e^{i\phi}(X,Y)$ and all $e_k\approx e^{i\phi}$. In the second $(M,D)\approx e^{i\phi}|Y||X|^{-1}(X,\,4Y)$, and $e_k\approx e^{i\phi}(1,\frac{4+3i}5,-1,\frac{4-3i}5)$. Interval arithmetic gives $E\le0.0859$.
+\end{proof}
+In Section~\ref{sec:end} we had overlooked the second family.
+
+\begin{theorem}[an infinite linked chain without squares; \bIIc]\label{thm:chain}
+Let $\tau_n\ge2$ be arbitrary, $T_{a_n}=T_{b_n}=\tau_n$ and $T_{z_n}\ge\max(\tau_{n-1},\tau_n)+2\pi$. Then no square has its four vertices on the coils $C_x(T_x)$, $x\in\{z_n,a_n,b_n:n\ge0\}$.
+\end{theorem}
+\begin{proof}
+If all vertices are in one disc, this is Theorem~\ref{thm:O}. Otherwise use the lemma, and write $z,a,z',b$ for the vertices of $Q_n$ and for the vertices of the square near them, and $\tau=\tau_n$. Let $|e_x|^2=1+d_x$. By \eqref{eq:weights}
+\begin{equation}\label{eq:chainsum} d_z+\tfrac19d_{z'}=\tfrac59(d_a+d_b). \end{equation}
+As in the proof of Theorem~\ref{thm:O} a vertex has a time $t_x$, with $\arg e_x-\alpha_x\equiv t_x$ modulo $\pi$. We have $d_x=d(t_x)$ on the arms, $d_x\ge\frac1{100}$ and $t_x=0$ on the rays, and $d(T_x+\pi)\le d_x\le d(T_x)$, $t_x=T_x$ on the cap. In both families the times of $z,z'$ differ modulo $\pi$ from those of $a,b$ by at least $s-E$, $s=\frac\pi2-\frac\vartheta2>1.249$.
+
+(I) \emph{If the largest $d_m$ is not on a cap, some vertex $j$ on the other side of \eqref{eq:chainsum} is on a cap and has $d_j\ge\frac1{10}d_m$.} By \eqref{eq:chainsum} there is $j$ on the other side with $d_j\ge\frac1{10}d_m$. Suppose that $j$ is on an arm or a ray. If $m$ is on an arm, then $t_j\ge t_m$ because $d_j\le d_m$, so $t_j\ge t_m+s-E$ and $d_j\le100^{-(2^{s-E}-1)}d_m<\frac1{10}d_m$. If $m$ is on a ray, then $d_j\le d(s-E)<\frac1{1000}$. Both are impossible.
+
+(II) \emph{Neither $a$ nor $b$ is on its cap.} The phases are chosen such that not both can be: their arguments would differ by $\pi\pm\vartheta$ from those in the lemma. Let $a$ be on its cap; the case of $b$ is symmetric. The lemma gives the argument of $e_b$, not only modulo $\pi$. One finds that $b$ is on a ray or has $t_b\le\tau+\vartheta+E$. The times of $z$ and $z'$ are $\ge\tau+s-E$ or $\le\tau-s+E$. If $d_z$ and $d_{z'}$ are both $\le d(\tau+s-E)$, then \eqref{eq:chainsum} gives $\frac59d(\tau+\vartheta+E)\le\frac59d_b\le\frac{10}9d(\tau+s-E)$, which is false for $\tau\ge2$, since $\vartheta+E<s-E$. Otherwise one of them, say $z$, is on an arm or a ray at a time $\le\tau-s+E$, and $d_a\le d(\tau)<\frac1{10}d_z$. A cap of $z$ or $z'$ has $d\le d(\tau+2\pi)$, which is even smaller. So the largest $d_m$ is not on a cap, and no vertex $j$ on a cap has $d_j\ge\frac1{10}d_m$. This contradicts (I).
+
+(III) \emph{Neither $z$ nor $z'$ is on its cap.} Every point of $C_a$ has $d_a\ge d(\tau+\pi)>10\,d(\tau+2\pi)$. So the $d$ of a cap at $z$ or $z'$ is less than $\frac1{10}\max d$. By (II) no other vertex is on a cap, except possibly the other one of $z,z'$, to which the same applies. This contradicts (I) again.
+
+So no vertex is on a cap, and (I) is violated in any case. The numerical inequalities are checked in interval arithmetic in \lean{chain.py}.
+\end{proof}
+
+If $T_x|x|^2$ is bounded below, the coils carry a definite amount of area at every scale. They are arcs in disjoint discs that accumulate only at $0$, so they are contained in a Jordan curve with $0$ as only bad point. \emph{So an infinite chain of coils, linked across all scales at every angle, exists without squares between the coils.} This was left open in Section~\ref{sec:end}. The coils are really linked: \lean{chain.py} certifies that shortening one $a_n$ alone to depth $2$, $2.5$ or $3.1$ creates a square on its new cap, and so does choosing equal phases for $a_n$ and $b_n$. (The rule we found by enumeration is this: if the least deep coil of a square is not the one opposite to another equally deep one, with separated phases of the neighbours, its cap is hit.) But this chain does not lead to a counterexample:
+
+\begin{corollary}[simultaneous trimming; \bIIc, second part \bIIs]\label{cor:simul}
+Let $\gamma$ be a Jordan curve of measure zero that contains the coils of Theorem~\ref{thm:chain} for $n\ge n_0$, meets their discs only there, and has finite length outside these discs. For $N>n_0$ let $\gamma_N$ be $\gamma$ with $\tau_n$ replaced by $2$ for all $n\ge N$, $T_{z_n}$ by $2+2\pi$ for $n>N$, and everything else unchanged. Then $\gamma_N$ has finite length, and none of its squares has all vertices in the discs. If $\gamma$ inscribes no square, then for large $N$ there is a tiny square on $\gamma_N$ with a vertex on a shortened coil, a deep vertex on an unchanged coil, and a vertex \emph{outside all discs}.
+\end{corollary}
+\begin{proof}
+The new depths satisfy the hypotheses of Theorem~\ref{thm:chain}. Use Theorem~\ref{thm:filter}. The new coils divide their discs a little differently from the old ones; this changes the area of $\gamma_N$ by an amount that tends to $0$ and is removed by rescaling.
+\end{proof}
+So squares between the coils are not the problem, provided that they are trimmed together. For infinite linkage of this exact kind (O1) reduces to squares that use the arcs \emph{between} the discs.
+
+\subsection*{Arms around the bad point: dense strands are round}
+
+Consider strands that are close to the leaves of a foliation of an open set, with direction $e^{i\psi}$, $\psi\in C^2$. Write $\psi_z=\frac12(\psi_x-i\psi_y)$. For a small square with centre $z$ and half-diagonals $d,id$ consider the linear problem of Theorem~\ref{thm:strip}, whose lines are the tangents of the leaves at the vertices.
+
+\begin{theorem}[rigidity of dense strands; \bII, determinant \bIIc]\label{thm:rigid}
+Let $\psi$ be as above.
+\begin{itemize}\itemsep1pt
+\item[(1)] The determinant of the linear problem is
+\[ 8|d|^2\operatorname{Re}\bigl((\psi_{zz}+2i\psi_z^2)\,d^2\bigr)+o(|d|^4). \]
+\item[(2)] $\psi_{zz}+2i\psi_z^2=0$ on a connected open set if and only if the leaves are parallel lines, or the images of one leaf under the similarities that fix a point $p$: concentric circles about $p$, rays from $p$, or logarithmic spirals about $p$.
+\item[(3)] Let $\gamma$ be a square-free Jordan curve, $S_n$ similarities and $U$ an open set. Suppose that for every compact piece $\ell$ of a leaf in $U$ and every $\eta>0$, for infinitely many $n$, $S_n(\gamma)$ contains an arc in the $\eta$-neighbourhood of $\ell$ that runs from one end of $\ell$ to the other. Then the foliation is one of those in {\rm(2)}. In particular, if arms wind around a point with turns that become dense, after rescaling, and converge to a $C^2$ family of closed curves, these are concentric circles.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) is a polynomial identity in the Taylor coefficients of $\psi$, checked in exact arithmetic (\lean{dense\_strands.py}).
+
+(2) The equation says $u_{zz}=0$ for $u=e^{2i\psi}$. So $u=\alpha z+\beta$, where $\alpha,\beta$ depend on $\bar z$ only and are antiholomorphic. As $|u|=1$, also $\frac1u=\bar u$ is affine in $\bar z$, with holomorphic coefficients. So $u$ extends to a function $u(z,w)$ of two independent variables near the points $w=\bar z$, for which $u(\cdot,w)$ and $\frac1{u(z,\cdot)}$ are affine. Fix $w_1\ne w_2$ close together, and let $L_i=u(\cdot,w_i)$. For every $w$ there is $\lambda$ with $\frac1{u(\cdot,w)}=\frac{1-\lambda}{L_1}+\frac\lambda{L_2}$, that is, $L_1L_2=u(\cdot,w)\bigl((1-\lambda)L_2+\lambda L_1\bigr)$. If $L_1$ and $L_2$ are not proportional, unique factorisation makes $u(\cdot,w)$ proportional to $L_1$ or to $L_2$ for every $w$, and by continuity to the same one for all $w$, a contradiction. So $u(z,w)=g(w)L(z)$ with one affine function $L$. If $L$ is constant, $|u|=1$ gives a constant $u$. Otherwise $L=z-p$, and $|g(\bar z)(\bar z-\bar p)|=1$. An antiholomorphic function of modulus $1$ is constant. So $e^{2i\psi}=e^{ic}\frac{z-p}{\bar z-\bar p}$, and $\psi=\arg(z-p)+\frac c2$: the leaves make a constant angle with the rays from $p$. The converse is a direct computation.
+
+(3) Otherwise there are $z$ and arbitrarily small $d$ for which the determinant is not $0$, and we may take the four vertices on different leaves. In boxes of length $a$ about the vertices the leaves are within $O(a^2)$ of their tangents. So for small $a$ and then small $\eta$ arcs of $S_n(\gamma)$ cross the boxes of Theorem~\ref{thm:strip} with $K\delta\le a$, and they are disjoint. The theorem gives a square on $S_n(\gamma)$.
+\end{proof}
+So ``coils of elliptic or other shape'' with dense regular turns are impossible in a square-free curve, for (O1) as for (O2), even if the limit shape is square-swept. It does not help to choose the shape cleverly: \lean{dense\_strands.py} certifies squares on arms with eccentric elliptic, fourfold symmetric and asymmetric turns and on arms whose turns alternate between these shapes, for $24$ to $96$ turns, with constant and with shrinking gaps (Figure~\ref{fig:six}b,c). The same search finds nothing on Fermat's spiral and on a logarithmic spiral.
+
+\begin{theorem}[slow passage through a ring; \bI; Lean: \lean{fourfold\_ring}, \lean{swept\_ring}, Leray--Schauder in dimension $7$ as hypothesis]\label{thm:fourfold}
+Let $\varrho$ be a $C^1$ function with $\varrho(\theta+\frac\pi2)=\varrho(\theta)$ and $\Gamma(\theta)=e^{\varrho(\theta)}e^{i\theta}$. There is $s_0>0$ such that the following holds for $0<s\le s_0$. Let a path $e^{\sigma(t)}\Gamma(\theta(t))$ enter the ring $|\sigma|\le s$ on one side and leave it on the other. Suppose that $\theta$ never runs backwards by more than $\omega\le\pi N$, that $|\sigma|\le\frac s4$ during a middle part in which $\theta$ gains at least $7\pi N+10$, and that $\theta$ advances by at most $\omega$ before and after it. Then the path contains the vertices of a square.
+\end{theorem}
+\begin{proof}[Idea of the proof]
+Near the squares $\Gamma(\phi+k\frac\pi2)$ there is a family of squares with four parameters, the base angle and the levels of three vertices. The level of the fourth is a mean $w_0x_0-w_1x_1+w_2x_2$ of the others with positive weights, up to a small error. The proof of Theorem~\ref{thm:ring} uses only this. In Lean, \lean{swept\_ring} is this step for any family of squares with these properties.
+\end{proof}
+Theorem~\ref{thm:ring} is the case $\varrho=0$. Smooth curves that are not fourfold symmetric and have no transverse square exist: the curves $\{m(\phi)+i^kd(\phi)\}$ traced by a square that moves, with $m(\phi+\frac\pi2)=m(\phi)$ and $d(\phi+\frac\pi2)=i\,d(\phi)$. These are the smooth square-swept curves of this type; \lean{swept\_ring} applies to them if the family is non-degenerate. Two cases are not covered: arms that cross the ring at constant speed, without a middle part that is slower; and curves $\Gamma$ that are not smooth.
+
+\begin{proposition}[irregular turns; \bII]\label{prop:irregular}
+Let a square-free curve contain, for infinitely many $n$, arms with $m_n\to\infty$ consecutive nested turns $r=R_{n,1}(\theta)>R_{n,2}(\theta)>\dots$, which after rescaling are in a fixed ring and satisfy $|\log R_{n,j}(\theta)-\log R_{n,j}(\theta')|\le L|\theta-\theta'|$. Then for a subsequence two consecutive turns converge to one closed curve $\Gamma^*$, and if $\Gamma^*$ satisfies \eqref{eq:turn} strictly, it is square-swept.
+\end{proposition}
+\begin{proof}
+The areas between consecutive turns have a bounded sum. So for some $j$ the area between the turns $j$ and $j+2$ is $O(1/m_n)$. As the turns are uniformly Lipschitz, the gaps there tend to $0$ uniformly. Use the theorem of Arzel\`a and Ascoli and Corollary~\ref{cor:shapes}.
+\end{proof}
+In particular the shapes of the turns cannot alternate if the gaps shrink: consecutive nested turns at distance $h$ have shapes that differ by at most $h$. Irregular turns can only occur if their number per scale is bounded, for example if the radii decrease geometrically, or if the turns are not uniformly Lipschitz.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{round6.png}
+\caption{(a) The chain \eqref{eq:chain}, with schematic coils that are drawn too large. (b), (c) Certified squares on arms with $24$ fourfold symmetric turns, and with turns that alternate between an ellipse, a fourfold symmetric and an asymmetric shape.}\label{fig:six}
 \end{figure}
 
 \subsection*{Endgame roadmap}
@@ -1319,25 +1504,31 @@ structure of the curve & state & reference and label\\\midrule
 \multicolumn{3}{@{}l}{\emph{No concentrated area}}\\
 rectifiable, finite $p$-variation $p<2$, Liouville regular & closed & Cor.\ \ref{cor:LR} \bIIs; first in \cite{AI1,AI2}\\
 \addlinespace
-\multicolumn{3}{@{}l}{\emph{Coils in disjoint discs $D_k$ with $\sum\rho_k<\infty$; the rest of the curve has finite length; any set of bad points}}\\
+\multicolumn{3}{@{}l}{\emph{(O1): coils in disjoint discs; the rest of the curve has finite length}}\\
 round coils $\Gamma_{T_k}$, no resonance & closed & Thm.\ \ref{thm:trim} \bI, with rectifiable curves \bIIs\\
-(i) every shortening creates tiny squares & harmless & Prop.\ \ref{prop:shortcut} \bIIc, Thm.\ \ref{thm:filter} \bIIs\\
-(ii) coils of any shape, linked in finite blocks & closed & Cor.\ \ref{cor:closed}(b) \bIIs\\
-(iii) oscillating radius inside the discs, linked in finite blocks & closed & Cor.\ \ref{cor:closed}(b) \bIIs\\
+every shortening creates tiny squares & harmless & Prop.\ \ref{prop:shortcut} \bIIc, Thm.\ \ref{thm:filter} \bIIs\\
+coils of any shape, linked in finite blocks & closed & Cor.\ \ref{cor:closed}(b), Thm.\ \ref{thm:genfilter}(1) \bIIs\\
 coils of any shape, lacunary in a double cone & closed & Cor.\ \ref{cor:closed}(c) \bIIs, \bI\\
 partial areas eventually below $\frac\eps5$ & closed & Cor.\ \ref{cor:closed}(a) \bIIs\\
 four deep coils in near-resonance, slow radii & closed & Thm.\ \ref{thm:rescross} \bI\\
-\textbf{(O1) infinitely many coils linked across all scales} & \textbf{open} & Cor.\ \ref{cor:chain}; discs: Prop.\ \ref{prop:ladder}\\
+regular (Fermat) coils of equal pitch in exact resonance & closed & Cor.\ \ref{cor:fermatcap} \bII, \bIIc; Thm.\ \ref{thm:cap} \bI\\
+dense coils of regular shape that is not round & closed & Thm.\ \ref{thm:rigid} \bII\\
+the infinite chain \eqref{eq:chain}, squares between coils only & closed & Thm.\ \ref{thm:chain}, Cor.\ \ref{cor:simul} \bIIc, \bIIs\\
+\textbf{(O1$'$) infinite linkage through the arcs between the discs, or of round coils in no exact pattern} & \textbf{open} & Cor.\ \ref{cor:chain}, \ref{cor:simul}\\
 \addlinespace
-\multicolumn{3}{@{}l}{\emph{Arms that wind around the bad point itself}}\\
+\multicolumn{3}{@{}l}{\emph{(O2): arms that wind around the bad point itself}}\\
 monotone arms of infinite length & closed & Cor.\ \ref{cor:dich} \bI\\
-slow passage through a thin round ring & closed & Thm.\ \ref{thm:ring} \bI\\
+slow passage through a thin round or fourfold symmetric ring & closed & Thms.\ \ref{thm:ring}, \ref{thm:fourfold} \bI\\
 turns converging to a regular curve that is not square-swept & closed & Cor.\ \ref{cor:shapes} \bII; Thm.\ \ref{thm:strip} \bI\\
+dense turns converging to a $C^2$ family that is not round & closed & Thm.\ \ref{thm:rigid} \bII\\
 strip with an extremal gap (with margin if curved) & closed & Thm.\ \ref{thm:gapext} \bI\\
-\textbf{(O2) turns of square-swept shape that is not round, or without a regular limit shape} & \textbf{open} & Cor.\ \ref{cor:shapes}\\
+many Lipschitz turns per scale & one shape & Prop.\ \ref{prop:irregular} \bII\\
+\textbf{(O2$'$) boundedly many turns per scale with changing shape; turns that are not Lipschitz; passage of a non-round square-swept ring at constant speed} & \textbf{open} & Prop.\ \ref{prop:irregular}\\
 \addlinespace
-\multicolumn{3}{@{}l}{\emph{Other bad sets}}\\
-\textbf{(O3) concentrated area not organised in a summable family of discs} & \textbf{open} & (N1)--(N4)\\\bottomrule
+\multicolumn{3}{@{}l}{\emph{(O3): other bad sets}}\\
+discs without summable radii, topological discs, nested coils of finite depth & as (O1) & Thm.\ \ref{thm:genfilter}(1),(2) \bIIs\\
+any bad set & see (\ref{eq:star}) & Thm.\ \ref{thm:genfilter}(3), Cor.\ \ref{cor:star} \bIIs, \bI\\
+\textbf{quiet approximation (\ref{eq:star})} & \textbf{open} & implies the conjecture\\\bottomrule
 \end{tabular}
 \caption{Endgame roadmap. Theorems quoted from the literature as hypotheses in Lean: Brouwer, Leray--Schauder.}\label{tab:road}
 \end{table}
@@ -1345,15 +1536,15 @@ strip with an extremal gap (with margin if curved) & closed & Thm.\ \ref{thm:gap
 \begin{theorem}[minimal counter-mechanism; label at each item]\label{thm:endgame}
 Let $\Gamma$ be a Jordan curve without inscribed squares, $|\Gamma|=0$, with enclosed area $\pi$ and $\eps=\frac\pi2c(\varphi)$. Then:
 \begin{itemize}\itemsep1pt
-\item[(1)] \bIIs\ $\Gamma$ is not Liouville regular. Every admissible sequence of smooth curves has squares that collapse to points $t_0$ with concentration $c(t_0)\ge\frac\eps2$.
-\item[(2)] \bIIs\ If $\Gamma$ has an inscribed family of discs as in Theorem~\ref{thm:filter}, then the discs contain an infinite chain of coils that are linked by squares across all scales. At every division of the family into a finite part $F$ and the rest there are, for every choice of the short arcs, squares from a deep point $v$, $|S_k(v)|\ge\frac\eps5$, of a coil in $F$ to a shortened coil outside $F$. This holds at arbitrarily small scales.
-\item[(3)] \bII\ If arms of $\Gamma$ wind around a bad point such that their turns converge, after rescaling, to a Jordan curve that satisfies \eqref{eq:turn} strictly, this curve is square-swept.
+\item[(1)] \bIIs\ $\Gamma$ is not Liouville regular. On \emph{every} sequence of Liouville regular curves $\Gamma_n\to\Gamma$ of area $\pi$ there are squares that shrink to points while their actions converge to the fixed number $\pm a^*(\Gamma)$, which is at distance $\ge\eps$ from $\pi\Z$.
+\item[(2)] \bIIs\ If $\Gamma$ has an inscribed family of discs as in Theorem~\ref{thm:filter} or \ref{thm:genfilter}(1), the discs contain an infinite chain of coils that are linked by squares across all scales. At every division of the family into a finite part $F$ and the rest there are, for every choice of the short arcs, squares from a deep point $v$, $|S_k(v)|\ge\frac\eps5$, of a coil in $F$ to a shortened coil outside $F$. This holds at arbitrarily small scales.
+\item[(3)] \bII\ If arms of $\Gamma$ wind around a bad point such that their turns converge, after rescaling, to a Jordan curve that satisfies \eqref{eq:turn} strictly, this curve is square-swept. If the turns become dense and converge to a $C^2$ family, they are concentric circles.
 \end{itemize}
 \end{theorem}
 \begin{proof}
-(1) is Corollary~\ref{cor:LR}, (2) is Theorem~\ref{thm:filter} with Corollary~\ref{cor:chain}, and (3) is Corollary~\ref{cor:shapes}.
+(1) is Theorem~\ref{thm:canon} with Lemma~\ref{lem:limit}, (2) is Theorem~\ref{thm:genfilter} with Corollary~\ref{cor:chain}, and (3) is Corollary~\ref{cor:shapes} and Theorem~\ref{thm:rigid}.
 \end{proof}
-A counterexample therefore needs infinitely many coils, or infinitely many turns, whose squares are coordinated exactly at all scales. We found no curve that does this. In particular no square-free germ that is not Liouville regular and whose area resists trimming has emerged, so there was nothing to graft onto the pinching polygons of Section~\ref{sec:B}, and we ran no falsification test beyond those of Sections~\ref{sec:nonlrlab} and~\ref{sec:pinchsink}. Toeplitz's conjecture stays open: we can neither exclude (O1)--(O3) nor realise one of them.
+A counterexample therefore needs squares of one fixed action that follow every approximation, whatever its choice, down to scale zero. We found no curve that does this, and no proof that there is none. Toeplitz's conjecture stays open.
 
 \section{Formal verification and reproducibility}\label{sec:lean}
 
@@ -1379,7 +1570,14 @@ The files for Part IV are the following.
 
 The files for Part V are \lean{StripGap.lean} (Theorems~\ref{thm:strip}, \ref{thm:gapext}, the limit step of Theorem~\ref{thm:sweep}, and the Poincar\'e--Miranda theorem from Brouwer's) and \lean{Resonance.lean} (Theorem~\ref{thm:rescross}, the identity \eqref{eq:alt4}, and the inequality in Corollary~\ref{cor:closed}(c)). The computations are in \lean{code/endgame\_lab}.
 
-\emph{Not} formalised: the transversality and parity arguments of Theorem~\ref{thm:A} and of the Parity Lemma, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, the corollaries of Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, the topological part of Theorem~\ref{thm:index} (independence of the cap and the index $W$), (F) of Theorem~\ref{thm:van}, Theorem~\ref{thm:insert}(1), Theorem~\ref{thm:fermatrect}, the index in Theorem~\ref{thm:coilsink}, everything about rectangles in Section~\ref{sec:oddsink}, everything with the label \bIIs\ (in particular Theorems~\ref{thm:action} and~\ref{thm:filter}), and the correctness of the programs. That the Lean statement \lean{sink\_index\_odd} computes the index of Section~\ref{sec:index} is Theorem~\ref{thm:index}(3), a proof on paper.
+The files for Part VI are the following. The computations are in \lean{code/round6\_lab}; every script has positive controls.
+\begin{itemize}\itemsep1pt
+\item \lean{ActionFilter.lean}: Theorem~\ref{thm:action} is stated as the hypothesis \lean{ActionBound}, with area-preserving diffeomorphisms, the number $c(\varphi)$ (\lean{spread}), primitives and the alternating sum. From it follow the bound for limits (\lean{limit\_square}), the action filter (\lean{action\_filter}, \lean{finite\_linkage}, \lean{small\_areas}), Theorem~\ref{thm:genfilter}(3) (\lean{universal\_filter}) and the second sentence of Corollary~\ref{cor:star} (\lean{square\_of\_quiet\_approximation}).
+\item \lean{CoilCap.lean}: Theorem~\ref{thm:cap}(1) (\lean{resonant\_path}, \lean{resonant\_cap}).
+\item \lean{FourfoldRing.lean}, \lean{FourfoldCurve.lean}: Theorem~\ref{thm:fourfold} (\lean{swept\_ring}, \lean{fourfold\_ring}).
+\end{itemize}
+
+\emph{Not} formalised: the transversality and parity arguments of Theorem~\ref{thm:A} and of the Parity Lemma, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, the corollaries of Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, the topological part of Theorem~\ref{thm:index} (independence of the cap and the index $W$), (F) of Theorem~\ref{thm:van}, Theorem~\ref{thm:insert}(1), Theorem~\ref{thm:fermatrect}, the index in Theorem~\ref{thm:coilsink}, everything about rectangles in Section~\ref{sec:oddsink}, Theorems~\ref{thm:action} and~\ref{thm:canon} and Lemma~\ref{lem:approx} (what is derived from Theorem~\ref{thm:action} in \lean{ActionFilter.lean} has it as a hypothesis, and that the approximations there exist is proved on paper only), Theorems~\ref{thm:cap}(2), \ref{thm:chain} and~\ref{thm:rigid}, and the correctness of the programs. That the Lean statement \lean{sink\_index\_odd} computes the index of Section~\ref{sec:index} is Theorem~\ref{thm:index}(3), a proof on paper.
 
 The computations of Part III are in \lean{code/square\_sink\_lab}, those of Part IV and of Proposition~\ref{prop:path} in \lean{code/theta\_index\_lab}; each script ends with PASS or FAIL, or writes a table, and has a control in which it must find what it looks for.
 
@@ -1390,10 +1588,11 @@ The Rust finder uses $128$-bit integers with overflow checks. Its tests include 
 \begin{enumerate}\itemsep2pt
 \item \textbf{Toeplitz's conjecture} itself. Nothing here decides it.
 \item \textbf{Beyond $\sqrt2$.} The trapezoid count breaks exactly when trapezoids of size $\eps$ exist in odd number. By the proof of Theorem~\ref{thm:A}, a square-free Jordan curve inscribes a special trapezoid with $k<1$ of \emph{every} size $\eps\le\frac12$. Can this be contradicted, or realised?
-\item \textbf{Infinite linkage, (O1).} Is there a square-free Jordan curve with coils in disjoint discs, $\sum\rho_k<\infty$, that are linked by squares across all scales as in Corollary~\ref{cor:chain}? The discs can be linked for all angles (Proposition~\ref{prop:ladder}). For the coils one needs in addition that no cut $F$ admits a choice of short arcs without a square of large action. Conversely: can all coils of such a chain be shortened at once by the same motion in the angle, without creating new squares? This would close (O1) for discs in exact resonance.
-\item \textbf{Arms around the bad point, (O2).} Can a square-free arm wind many times in a thin tube around a square-swept curve that is not round, for example a curve with fourfold symmetry, and cross the tube? For circles Theorem~\ref{thm:ring} says no. What if the turns have no regular limit shape?
-\item \textbf{Bad sets without discs, (O3).} The action filter needs a family of discs with summable radii. Is there a version for a curve all of whose subarcs fail to be Liouville regular? One would have to replace single coils by a cut-off at a scale that depends on the point. By \cite[Remarks~4.2, 5.7]{AI1} the vanishing of one cohomology class on the diagonal would be enough for all curves of measure zero.
-\item \textbf{Checking the action bound.} Theorem~\ref{thm:action} carries all statements with the label \bIIs. A formal proof would need Floer cohomology of one torus in $\C^2$. Is there an elementary proof, at least for curves that are $C^1$ without cusps off one copy of the sink of Theorem~\ref{thm:sink}? There only the rectangles of Corollary~\ref{cor:forced} are known by elementary means.
+\item \textbf{Quiet approximation, (\ref{eq:star}).} Does every Jordan curve of measure zero have Liouville regular approximants without tiny squares of action near $\pm a^*(\gamma)$? This would prove the conjecture. All attempts so far fail at the same place: we can remove area from the curve, but we cannot control the squares that use the new pieces, except in special positions.
+\item \textbf{Infinite linkage, (O1$'$).} Is there a square-free Jordan curve with coils in disjoint discs that are linked across all scales as in Corollary~\ref{cor:chain}? Between the coils this is possible (Theorem~\ref{thm:chain}), but then they can be trimmed together. The linkage would have to use the arcs between the discs, or coils without an exact pattern. Which families of round coils can be trimmed simultaneously?
+\item \textbf{Arms around the bad point, (O2$'$).} Can a square-free arm pass a thin ring around a square-swept curve that is not round at constant speed, that is, without the middle part of Theorem~\ref{thm:fourfold}? Can it have boundedly many turns per scale with changing shapes, and infinite length?
+\item \textbf{The value $a^*(\gamma)$.} Compute it for a curve that is not Liouville regular. Does every Jordan curve of measure zero inscribe a square of action $\pm a^*(\gamma)$, in the sense of a limit of actions? By \cite[Remarks~4.2, 5.7]{AI1} the vanishing of one cohomology class on the diagonal would be enough for all curves of measure zero.
+\item \textbf{Checking the action bound.} Theorem~\ref{thm:action} carries all statements with the label \bIIs. Our own audit replaces no referee. A formal proof would need filtered Floer complexes of one torus in $\C^2$. Is there an elementary proof, at least for curves that are $C^1$ without cusps off one copy of the sink of Theorem~\ref{thm:sink}? There only the rectangles of Corollary~\ref{cor:forced} are known by elementary means.
 \item \textbf{Logarithmic paths.} Can the pure logarithmic relation avoiding paths with odd winding (Proposition~\ref{prop:path}) be excluded for envelopes of Jordan curves? This is needed to derive Theorem~3 of \cite{Hug} from the spiral conjecture.
 \item \textbf{The plateau.} In the second case of Proposition~\ref{prop:gap} one action value is carried by collapsing rectangles of all angles near $\frac\pi2$. Is this possible?
 \item \textbf{Defect.} Theorem~\ref{thm:C} loses when $2\Lambda$ exceeds the spectral gap. Is there an invariant that sees the \emph{sign} of the concentrated area?
@@ -1404,25 +1603,19 @@ The Rust finder uses $128$-bit integers with overflow checks. Its tests include 
 \begin{thebibliography}{99}\small\itemsep1pt
 \bibitem{AI1} T.~Asano, Y.~Ike, \emph{The rectifiable rectangular peg problem}, preprint, arXiv:2412.21057v5 (10 December 2026).
 \bibitem{AI2} T.~Asano, Y.~Ike, \emph{Liouville regular Jordan curves}, preprint, arXiv:2609.11598.
-\bibitem{AIp} T.~Asano, Y.~Ike, \emph{Persistence-like distance on Tamarkin's category and symplectic displacement energy}, J.\ Symplectic Geom.\ 18 (2020), no.~3, 613--649.
-\bibitem{BC} P.~Biran, O.~Cornea, \emph{Rigidity and uniruling for Lagrangian submanifolds}, Geom.\ Topol.\ 13 (2009), 2881--2989.
 \bibitem{Br} F.~E.~Browder, \emph{On continuity of fixed points under deformations of continuous mappings}, Summa Brasil.\ Math.\ 4 (1960), 183--191.
 \bibitem{CDM} J.~Cantarella, E.~Denne, J.~McCleary, \emph{Configuration spaces, multijet transversality, and the square-peg problem}, Illinois J.\ Math.\ 66 (2022), no.~3, 385--420, arXiv:2103.07506.
 \bibitem{Cha} G.~R.~Chambers, \emph{On the square peg problem}, preprint, arXiv:2203.02613.
-\bibitem{Cho} C.-H.~Cho, \emph{Holomorphic discs, spin structures, and Floer cohomology of the Clifford torus}, Int.\ Math.\ Res.\ Not.\ 2004, no.~35, 1803--1843.
 \bibitem{GL1} J.~E.~Greene, A.~Lobb, \emph{Floer homology and square pegs}, preprint, arXiv:2404.05179.
 \bibitem{GL2} J.~E.~Greene, A.~Lobb, \emph{Square pegs between two graphs}, preprint, arXiv:2407.07798.
 \bibitem{GL3} J.~E.~Greene, A.~Lobb, \emph{Jordan curves inscribe a positive measure of rectangles}, preprint, arXiv:2604.17116.
 \bibitem{GLA} J.~E.~Greene, A.~Lobb, \emph{The rectangular peg problem}, Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517, arXiv:2005.09193.
-\bibitem{GKS} S.~Guillermou, M.~Kashiwara, P.~Schapira, \emph{Sheaf quantization of Hamiltonian isotopies and applications to nondisplaceability problems}, Duke Math.\ J.\ 161 (2012), 201--245.
 \bibitem{Hug} C.~Hugelmeyer, \emph{Inscribed squares and relation avoiding paths}, preprint, arXiv:2301.01340.
 \bibitem{LZ} R.~Leclercq, F.~Zapolsky, \emph{Spectral invariants for monotone Lagrangians}, J.\ Topol.\ Anal.\ 10 (2018), 627--700, arXiv:1505.07430.
 \bibitem{LP} X.~Li, Y.~Pan, \emph{Rectangular pegs on Jordan curves of finite $p$-variation}, preprint, arXiv:2609.04918.
 \bibitem{Mat} B.~Matschke, \emph{On the square peg problem and some relatives}, arXiv:1001.0186.
 \bibitem{Mos} J.~Moser, \emph{On the volume elements on a manifold}, Trans.\ Amer.\ Math.\ Soc.\ 120 (1965), 286--294.
-\bibitem{Oh} Y.-G.~Oh, \emph{Floer cohomology of Lagrangian intersections and pseudo-holomorphic disks, I}, Comm.\ Pure Appl.\ Math.\ 46 (1993), 949--993.
 \bibitem{OU} J.~C.~Oxtoby, S.~M.~Ulam, \emph{Measure-preserving homeomorphisms and metrical transitivity}, Ann.\ of Math.\ (2) 42 (1941), 874--920.
-\bibitem{Poz} M.~Po\'zniak, \emph{Floer homology, Novikov rings and clean intersections}, Northern California Symplectic Geometry Seminar, Amer.\ Math.\ Soc.\ Transl.\ (2) 196 (1999), 119--181.
 \bibitem{Rad} T.~Rad\'o, \emph{Sur la repr\'esentation conforme de domaines variables}, Acta Sci.\ Math.\ (Szeged) 1 (1923), 180--186.
 \bibitem{Tao} T.~Tao, \emph{An integration approach to the Toeplitz square peg problem}, Forum Math.\ Sigma 5 (2017), e30, arXiv:1611.07441.
 \bibitem{You} L.~C.~Young, \emph{An inequality of the H\"older type, connected with Stieltjes integration}, Acta Math.\ 67 (1936), 251--282.

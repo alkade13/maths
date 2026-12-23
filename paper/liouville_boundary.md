@@ -6,6 +6,8 @@ and 2609.11598v3. I read these preprints but did not verify them independently.
 
 **Update (Round 5).** For squares, what is used from [AI1] now has a proof of its own in Section 17 of the manuscript (Theorem 17.1, Corollary 17.3; label [ii-s]: from published Floer theory, not refereed). So "conditionally on [AI1]" below can be read as "by Corollary 17.3". New for non-LR curves: coils of any shape in small disjoint discs, at any closed set of bad points, can be cut out unless infinitely many of them are linked by squares across all scales (Theorem 17.4, Corollary 17.5). The current list of open cases is Table 7 of the manuscript.
 
+**Update (Round 6).** The proof of Theorem 17.1 was audited and rewritten (`theorem_17_1_audit.md`). The discs in Theorem 17.4 need not be round or have summable radii, and for an arbitrary non-regular set the filter holds in the form of Theorem 18.2(3). Every curve of measure zero has a canonical action a\*(γ) (Theorem 18.1). What is missing for the conjecture is one statement on approximations, (⋆) in Section 18.
+
 ## 1. The collapse mechanism found so far
 
 1. Approximate a Jordan curve γ uniformly by smooth curves γₙ. Each γₙ has an odd number of squares (generic case).
@@ -109,7 +111,7 @@ Cut a square-free germ off at radius r and close it by any arc in the disc. Then
 - Counting only squares of positive action does not help either. That number changes with the cap (Remark 13.3).
 - This particular sink has finite length, so [AI1] gives a square. Sinks that are not LR exist too; the ones I can build still have squares, by excision and [AI1] (Proposition 13.10).
 
-**What is left at an isolated point:** odd index, not flat, not symmetric at any small scale, and concentrated area that cannot be trimmed (Theorem 16.10). After Round 5 this leaves infinitely linked coils, and arms that wind around the point itself with turns of a square-swept non-round shape or without a regular limit shape (Theorem 17.15). I know neither an example nor a way to exclude one.
+**What is left at an isolated point:** odd index, not flat, not symmetric at any small scale, and concentrated area that cannot be trimmed (Theorem 16.10). After Round 6 this leaves coils that are linked infinitely through the arcs between them or without an exact pattern, and arms that wind around the point itself with boundedly many turns of changing shape per scale, with turns that are not Lipschitz, or at constant speed through a non-round square-swept ring (Theorem 18.13, Table 7). I know neither an example nor a way to exclude one.
 
 What would suffice to exclude it: the vanishing in Remark 4.2 of [AI1], or an invariant that still sees a square when area c(x₀) ≥ ε/2 concentrates at x₀.
 Below ε/2 the argument of [AI1] survives (Corollary 10.3, conditional). The constant is ε = (π/2)c(φ) for area π (Theorem 17.1); it is explicit in the area-preserving map φ with γ = φ(circle), not in the curve.

@@ -1,4 +1,4 @@
-"""Fermat-type coils cannot be linked by exact squares (Theorem 18.3 and Corollary 18.4).
+"""Fermat-type coils cannot be linked by exact squares (Theorem 18.5 and Corollary 18.6).
 
 In the discs about the vertices x_k of a square sit double coils of Fermat type: v = x_k (1 + r sqrt(R) e^{i phi}) with
 R = 1 - beta (phi - alpha_k)/pi mod beta (two arms, normalised area beta pi per half turn), ended by a radial cap.

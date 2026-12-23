@@ -1,4 +1,4 @@
-"""An infinite chain of linked coils without squares across discs (Theorem 18.6), and its simultaneous trimming.
+"""An infinite chain of linked coils without squares across discs (Theorem 18.8), and its simultaneous trimming.
 
 Discs: centres P = {3^-n x : x in {1, (2+i)/3, (2-i)/3}}.  z_n = 3^-n, a_n = 3^-n (2+i)/3, b_n = 3^-n (2-i)/3, and
 Q_n = (z_n, a_n, z_{n+1}, b_n) is a square.  Q_n and Q_{n+1} share the vertex z_{n+1}: the chain links all scales.
@@ -6,7 +6,7 @@ In the disc about x sits x + r x e^{i alpha_x} Gamma_T, Gamma_T the coil of Theo
 
  1. exact arithmetic: Q_n is a square, the discs are disjoint, and four of them (or three and a neighbourhood of 0) can hold
     one vertex each of a square only if their centres are the vertices of some Q_n;
- 2. interval arithmetic: the constant E of Lemma 18.5, and the inequalities used in the proof;
+ 2. interval arithmetic: the constant E of Lemma 18.7, and the inequalities used in the proof;
  3. positive controls: if one coil is shortened alone, or if the phases of a_n and b_n are equal, there ARE squares (certified)."""
 import itertools, os, sys
 from fractions import Fraction as F

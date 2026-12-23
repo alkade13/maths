@@ -1,4 +1,4 @@
-"""Dense strands must be round (Theorem 18.8), and a stress test on coils with irregular turns.
+"""Dense strands must be round (Theorem 18.10), and a stress test on coils with irregular turns.
 
  1. exact: for a direction field with angle psi the determinant of the linearised square problem at a small square with centre z
     and half-diagonal d is 8 |d|^2 Re((psi_zz + 2i psi_z^2) d^2) + O(|d|^5) (polynomial identity over Q, terms up to third order in psi);
@@ -6,8 +6,8 @@
     rounded triangles, and all three alternating.  Random squares near the arm are moved onto it by Newton's method and
     CERTIFIED by Krawczyk's test.  The gap between the turns is 1/T, or tightens like 1/theta^2;
  3. controls: Fermat's spiral (R^2 linear in theta, square-free by Theorem 9.1) and the logarithmic spiral, the rigid cases of
-    Theorem 18.8, give no square from the same starts; the interval test rejects a box without a root.
-    (Round turns with UNEVEN gaps are printed for information: they can have squares, by resonance, Theorem 9.3.)"""
+    Theorem 18.10, give no square from the same starts; the interval test rejects a box without a root.
+    (Round turns with UNEVEN gaps are printed for information; no theorem excludes squares there, and a few are found.)"""
 import cmath, itertools, math, random, sys
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as Q

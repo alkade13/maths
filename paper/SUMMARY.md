@@ -1,7 +1,7 @@
 # Inscribed squares: summary
 
 **Toeplitz's conjecture is not resolved here, in either direction.** No square-free Jordan curve was found and no proof for
-all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–V are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340.
+all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–VI are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound.
 
 **Labels.** Every theorem in the manuscript has one of these, and Table 1 there lists all of them with their prerequisites.
 
@@ -10,10 +10,44 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 | [i] | verified in Lean 4: no `sorry`, standard axioms; Brouwer and Leray–Schauder appear as explicit hypotheses | (a) |
 | [ii] | unconditional paper proof; uses only [i] and refereed publications | (b) |
 | [ii-c] | the same, with a certified computation inside the proof | (c) |
-| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of Floer cohomology of one torus. No preprint. The proof is new and **not refereed** | – |
+| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was audited and rewritten in Round 6, and is **not refereed by a specialist** | – |
 | [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). After Round 5 only Theorem 6.2 and half of Proposition 14.3 | (b′) |
 
+# Part VI: the audit, and the last three obstructions
+
+## Verdict
+
+**Toeplitz's conjecture stays open.** The action bound survives the audit. (O3) is not an obstruction of its own. The known exact form of (O1) is harmless. In (O2) dense turns must be round. What is missing is now one lemma:
+
+> **(⋆) Quiet approximation.** Every Jordan curve γ of measure zero is a limit of Liouville regular curves whose *tiny* squares have actions that stay away from one fixed number a\*(γ).
+
+(⋆) implies the conjecture. I can neither prove it nor find a curve for which it fails.
+
+## Results
+
+1. **Audit of Theorem 17.1.** The theorem and its constant stand. The Round 5 proof did not pass as written: ten findings, among them two citations outside their hypotheses (one needs exact Lagrangians, one minimal Maslov number ≥ 3). The proof and Lemma 17.2 are rewritten, from one reference (Leclercq–Zapolsky) with four explicit adjustments. No bound on curvature, slope or length is hidden: only values of φ enter. Details: `theorem_17_1_audit.md`.
+2. **Canonical action** [ii-s] (Theorem 18.1). Every Jordan curve of measure zero and area π has a number a\*(γ), at distance ≥ (π/2)c(φ) from πℤ. On *every* approximation by Liouville regular curves there are squares whose actions converge to ±a\*(γ). It depends continuously on γ.
+3. **The filter without discs** [ii-s]; from Theorem 17.1 in Lean (Theorem 18.2). Σrᵢ < ∞, round discs and finite outer length are not needed. Nested coils of finite depth are allowed. For an arbitrary bad set: the action of the dangerous squares is always carried by area that was added at late stages.
+4. **Fermat coils cannot be wired through the Round 5 discs.** (Theorem 18.5 [i]; Corollary 18.6 [ii], [ii-c]). The obstruction is the end cap: whatever the phases and depths, a square passes through the cap of the least deep coil. Certified in 372 of 372 random cases.
+5. **An infinite linked chain without squares between its coils exists** [ii-c] (Theorem 18.8). It uses the coils of Theorem 9.2 and a simpler set of discs. The coils may carry a definite area at every scale. Shortening one coil alone creates a square, so they are really linked.
+6. **But the chain is harmless** [ii-c], [ii-s] (Corollary 18.9). All its coils can be shortened at once without a square between them. A counterexample would need squares that also use the arcs *between* the discs. This is a statement about this chain, not about all infinite linkages.
+7. **Dense strands are round** [ii], determinant [ii-c] (Theorem 18.10). If strands of a square-free curve become dense and converge to a C² family, this family consists of parallel lines, rays, concentric circles or logarithmic spirals. So dense elliptic, fourfold or other coils always have squares, even if the limit shape is square-swept.
+8. **Fourfold rings** [i] (Theorem 18.11, `fourfold_ring`). An arc that passes a thin ring around a C¹ curve with fourfold symmetry slowly, with many turns in the middle, contains a square. Passage at constant speed is not covered.
+9. **Irregular turns** [ii] (Proposition 18.12). Many Lipschitz turns per scale converge to one shape, so shapes cannot alternate while the gaps shrink. Certified squares on all test arms with elliptic, fourfold, asymmetric and alternating turns.
+
+## What is still open
+
+| | closed in Part VI | open |
+|---|---|---|
+| (O1) | Fermat coils in exact resonance; dense non-round coils; the infinite chain, as far as squares between coils are concerned | infinite linkage through the arcs between the discs, or without an exact pattern |
+| (O2) | slow passage of fourfold rings; dense turns of any non-round C² shape | boundedly many turns per scale with changing shape; turns that are not Lipschitz; passage of a non-round square-swept ring at constant speed |
+| (O3) | reduced to (O1), or to (⋆) | (⋆) |
+
+**What to check first:** Section 17, Steps 3 and 4, and the audit file. Everything with the label [ii-s] rests on Theorem 17.1.
+
 # Part V: endgame
+
+*Written after Round 5. Part VI above has the present state of (O1)–(O3).*
 
 Part IV left three ways out for a curve with one bad point: (i) coils whose every shortening creates a new square, (ii) coils that are not round, (iii) arms with oscillating radius. Part V attacks these, the dependence on preprints, and arbitrary sets of bad points.
 

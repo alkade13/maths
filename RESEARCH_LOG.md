@@ -345,3 +345,68 @@ Not in Lean: Theorems 17.1 and 17.4 and everything else with the label [ii-s].
 2. **Lemma 17.2**: area-preserving maps with uniform control and a prescribed image of the circle. Standard tools, short proof.
 3. **Theorem 17.4**: the estimate of the action, in particular when a bad point lies on the boundary of a disc.
 4. **Proposition 17.7**: the certificate covers existence and index of the tiny squares, not that there are no others.
+
+# Part VI (Round 6)
+
+Plan: Stage 0 (hostile audit of Theorem 17.1, gate), Stages 1–3 (obstructions O1, O2, O3), Stage 4 (deliverables).
+
+## 45. Stage 0: audit of Theorem 17.1 (gate passed after repairs)
+- Verdict: theorem and constant stand; the Round 5 proof did not pass as written. Ten findings F1–F10 in `paper/theorem_17_1_audit.md`.
+- Most serious: (F1) sheaf quantisation was cited for exact Lagrangians, but the torus is not exact; (F2) Oh 1993 was cited for minimal Maslov number 2, where as far as I know it needs 3 (I could not get the text); (F4) the spectral invariants of Leclercq–Zapolsky need non-zero quantum homology, which is 0 for a torus in ℂ²; (F5) the change of action was estimated on the moving Lagrangian, but the reference has the maximum over the whole space; (F10) the lemma on area-preserving approximation was only sketched.
+- Repair: new proof. The first argument is always the torus; only filtered complexes and continuation maps; no products, no sheaves, no clean-intersection theorem. New proof of Lemma 17.2.
+- The new proof gives a number a\*(γ) for every null curve (Theorem 18.1). This was not planned.
+- Hidden bounds on curvature, slope or length: none found. Only values of φ on the disc of radius √2 enter.
+- Limits: the audit has the same author as the proof. A specialist in Floer theory should read it.
+- Lean: `ActionFilter.lean`. Theorem 17.1 is the hypothesis `ActionBound`; from it `limit_square`, `action_filter`, `finite_linkage`, `small_areas`, `universal_filter`, `square_of_quiet_approximation`.
+
+## 46. Stage 3: (O3)
+- Where Σrᵢ < ∞ and finite outer length were used: only to bound the area of loops outside the coil in which a vertex sits. With primitives instead of areas neither is needed (Theorem 18.2(1)). Nested coils of finite depth: also fine, with ε/(5d).
+- Totally disconnected bad set: finitely many small disjoint topological discs cover it (Proposition 18.3).
+- Arbitrary bad set: Theorem 18.2(3), in Lean `universal_filter`. No discs at all.
+- *Failed attempt, action tuning:* vary the depth of a cut until the dangerous squares have another action than a\*. Fails, because the action is constant along squares that stay on the unchanged part of the curve.
+- **The missing lemma** is (⋆), quiet approximation. (⋆) implies the conjecture (Lean, from Theorem 17.1, for a single curve).
+
+## 47. Stage 1: (O1)
+- *Overlooked in Round 5:* if four discs of radii r|x_k| sit at the vertices of a square, there are **two** families of linked squares, not one. In the second the angles are shifted by fixed amounts.
+- *Failed idea:* rigidity of the pitch of resonant coils, and "resonant crystals" of complete Fermat coils. A complete Fermat coil contains its centre, and the centres are squares already. Superseded by the cap theorem.
+- **Cap theorem** (Theorem 18.5; Lean for equal radii). Regular coils of the same pitch in exact resonance always have a square through the cap of the least deep coil. This is the exact obstruction to wiring Fermat coils through the 248-orbit arrangement (`fermat_cap.py`: 120/120 and 252/252 certified, controls 0/164).
+- *Another problem of that arrangement:* 56 of the 248 orbits contain triples x, ix, (1+i)x. The fourth vertex is the bad point, so three coils there are linked with all small discs.
+- *Inconclusive:* a SAT search for depths and phases of Theorem 9.2 coils on a part of the 248 orbits. Without the condition that the other three vertices lie farther out it returns a trivial configuration of 4 orbits. With the condition it did not finish within 110 seconds. No statement.
+- **New chain** (Theorem 18.8, `chain.py`): squares (z_n, a_n, z_{n+1}, b_n) with ratio 1/3, coils of Theorem 9.2, a_n and b_n equally deep with shifted phases, z_n deeper by a full turn. No square between coils.
+- *Failed attempt:* shortening the coils of this chain one after the other. Each single shortening creates a square on the new cap (certified for three depths).
+- **Shortening all at once works** (Corollary 18.9), so this chain gives no counterexample. The question of the plan, whether simultaneous trimming always works, is **not** answered: for this chain yes, in general unknown.
+- side(Q_k) → 0 along the approximations: yes, by compactness, but without a contradiction by itself.
+- Generic perturbation of the cuts: not used. An odd number of squares on a cap survives perturbation.
+- The curve through the chain: the coils lie on one injective Jordan curve. I did **not** show that the connecting arcs can be chosen without squares.
+
+## 48. Stage 2: (O2)
+- 2.1: Lean `fourfold_ring` for every C¹ curve with fourfold symmetry; `swept_ring` for any non-degenerate family of squares. Needs a slower middle part. *Failed attempt:* passage at constant speed. The averaging argument then has no plateau to stand on.
+- Classification: smooth curves without a transverse square that are not fourfold symmetric exist: curves traced by a moving square, {m(φ) + iᵏd(φ)}.
+- 2.2, new: **rigidity** (Theorem 18.10). The linearised square problem on a smooth field of strands degenerates for all small squares only if (e^{2iψ})_zz = 0, and this forces lines, rays, circles or logarithmic spirals. So dense strands that converge to a C² family must be round. A quantitative version (how dense?) is only heuristic: gaps of order s⁴ at distance s from the limit curve seem to suffice. Not claimed.
+- Many Lipschitz turns per scale converge to one shape (Proposition 18.12). So "alternating shapes at tightening spacing" does not exist as a limit object: shapes at distance h differ by at most h.
+- The planned Lean lemma on extremal gaps under Hausdorff convergence was not written: the gap lemmas of Round 5 and `thin_strip` already give the compactness step, and rigidity made it unnecessary.
+- Stress test `dense_strands.py`: certified squares for all shapes, 24, 48, 96 turns, constant and shrinking gaps.
+- *Wrong control:* I first required that round arms with uneven gaps have no square. They have a few (4 of 90 starts on a spiral with shrinking gaps). No theorem says otherwise; the control is now Fermat's and the logarithmic spiral with regular gaps.
+
+## 49. Status of every open case
+
+| case | status |
+|---|---|
+| rectifiable, finite p-variation (p < 2), LR | squares [ii-s] |
+| coils of any shape in disjoint discs, finite linkage, no summability | squares [ii-s] |
+| Fermat coils in exact resonance | squares [ii], cap theorem [i] |
+| dense coils or arms of non-round C² shape | squares [ii] |
+| the infinite chain of Theorem 18.8 | exists; squares between its coils avoidable [ii-c]; harmless [ii-s] |
+| **(O1′)** infinite linkage through the arcs between the discs, or without an exact pattern | **open** |
+| slow passage of a round or fourfold ring | squares [i] |
+| **(O2′)** boundedly many turns per scale with changing shape; non-Lipschitz turns; constant speed through a non-round square-swept ring | **open** |
+| (O3) arbitrary bad sets | reduced to (⋆) [ii-s] |
+| **(⋆)** quiet approximation | **open**, implies the conjecture |
+| Toeplitz's conjecture | **open** |
+
+## 50. Weak points to check first
+1. **Section 17**, Step 3 (the path from T[−1] to T[2] acts non-trivially) and the four remarks on the use of Leclercq–Zapolsky.
+2. **Theorem 18.1**: the loop of branes in the comparison of two maps φ, φ′.
+3. **Theorem 18.8**, part (II): the bookkeeping of the two families and the two arms.
+4. **Theorem 18.10(2)**: the polarisation argument.
+
