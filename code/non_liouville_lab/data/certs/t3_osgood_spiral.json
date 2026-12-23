@@ -1,0 +1,33 @@
+{
+ "kind": "robust_square",
+ "segments": [
+  [
+   43662799,
+   57354152,
+   40933887,
+   56538411
+  ],
+  [
+   31832390,
+   48008758,
+   31512829,
+   51972635
+  ],
+  [
+   37945167,
+   39937756,
+   35274437,
+   41825862
+  ],
+  [
+   47689049,
+   45360546,
+   48307226,
+   46724386
+  ]
+ ],
+ "delta": "2",
+ "side_lower": "12244654",
+ "family": "t3_osgood_spiral",
+ "note": "edges unchanged in all later stages; the limit curve inscribes this square up to rounding"
+}

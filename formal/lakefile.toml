@@ -1,5 +1,5 @@
 name = "InscribedSquare"
-defaultTargets = ["InscribedSquare"]
+defaultTargets = ["InscribedSquare", "NonLiouville"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "InscribedSquare"
+
+[[lean_lib]]
+name = "NonLiouville"

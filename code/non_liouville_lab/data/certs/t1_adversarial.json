@@ -1,0 +1,33 @@
+{
+ "kind": "robust_square",
+ "segments": [
+  [
+   39646720,
+   32684208,
+   38964323,
+   31085599
+  ],
+  [
+   -32520439,
+   41434127,
+   -34741841,
+   41360667
+  ],
+  [
+   -45571610,
+   -29557707,
+   -42735671,
+   -31572185
+  ],
+  [
+   28118665,
+   -39498014,
+   30249504,
+   -40821436
+  ]
+ ],
+ "delta": "2",
+ "side_lower": "73536747",
+ "family": "t1_adversarial",
+ "note": "edges unchanged in all later stages; the limit curve inscribes this square up to rounding"
+}

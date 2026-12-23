@@ -1,0 +1,33 @@
+{
+ "kind": "robust_square",
+ "segments": [
+  [
+   28678992,
+   -15005062,
+   33554432,
+   -15067236
+  ],
+  [
+   67108864,
+   0,
+   18790482,
+   55700357
+  ],
+  [
+   67108864,
+   0,
+   18790482,
+   55700357
+  ],
+  [
+   18790482,
+   55700357,
+   0,
+   0
+  ]
+ ],
+ "delta": "2",
+ "side_lower": "38140012",
+ "family": "t1_spiral",
+ "note": "edges unchanged in all later stages; the limit curve inscribes this square up to rounding"
+}

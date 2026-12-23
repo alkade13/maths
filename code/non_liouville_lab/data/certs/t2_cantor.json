@@ -1,0 +1,33 @@
+{
+ "kind": "robust_square",
+ "segments": [
+  [
+   33554432,
+   -5765556,
+   35908210,
+   -4076863
+  ],
+  [
+   67108864,
+   0,
+   18790482,
+   55700357
+  ],
+  [
+   18790482,
+   55700357,
+   0,
+   0
+  ],
+  [
+   18790482,
+   55700357,
+   0,
+   0
+  ]
+ ],
+ "delta": "2",
+ "side_lower": "33682719",
+ "family": "t2_cantor",
+ "note": "edges unchanged in all later stages; the limit curve inscribes this square up to rounding"
+}
