@@ -114,7 +114,7 @@ so short arcs in discs of radius r must carry signed area ≥ ε/2, which takes 
 | Osgood arc (LR unknown) | 3 | .580 .580 .580 .580 .580 | – – .001 .001 .011 |
 | control: LR, dimension 1.79 | 2 | .460 .386 .583 .585 .601 | – – – .003 .008 |
 
-- **s_max does not decay.** Macroscopic squares persist. Their vertices are away from the bad set or on outer turns. For the first five families certificates cover the limit curves.
+- **s_max does not decay.** Macroscopic squares persist. Their vertices are away from the bad set or on outer turns. For the first five families certificates show that the limit curves have squares too (side ≥ .517, .125, .547, .456, .138 of the diameter).
 - Small squares near the bad set gain action with depth, as predicted by (N4) and Proposition 10.4.
 - Spirals placed on the vertices of the largest square of the best pinching polygon, three rounds: 0.0235 → 0.0278 → 0.0293 → 0.0294 of the diameter. Up, not down.
 - At `t2_cantor` stage 2 only squares above a cut-off side were enumerated.
