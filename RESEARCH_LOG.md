@@ -121,12 +121,76 @@ so short arcs in discs of radius r must carry signed area ≥ ε/2, which takes 
 - Cross-check: on the ten stages with at most 70 vertices an independent Python enumeration gives the same rational s_max². The counts agree, except that for `control_dim1.79`, k = 2, the Python program also lists an end member of a sliding family.
 
 ## 15. Sharpest remaining obstruction
+*(Superseded: this case is settled in section 19.)*
 A Jordan curve, smooth off **one** point x₀, where coils like those of Corollary 9.3 accumulate, with radii R → 0 and about c/R² turns. Near x₀ there may be no square at all, and with concentrated area ≥ ε/2 the known invariant cannot tell
 a collapsed square from a real one. Needed: the vanishing asked for in Remark 4.2 of arXiv 2412.21057, or a global invariant that survives the concentration.
 The specific curves of Corollary 9.4 are no threat to the conjecture: they are uniformly close to a triangle and have large squares.
 
 ## 16. Weak points to check first
-1. **Theorem 9.2** (square-free coils): paper proof by cases, not formalised. The search supporting it does not cover corners and tip.
+1. **Theorem 9.2** (square-free coils): paper proof by cases, not formalised. The search supporting it does not cover corners and tip. *(Done in section 17: Lean.)*
 2. **Theorem 7.3**: the bound for the Blaschke factor.
 3. **(N4)**: uses Lemma 4.7 and (4.7) of arXiv 2412.21057v5; an earlier version of that paper had an error in this part.
 4. **Leray–Schauder**: classical, but an assumption in Lean.
+
+---
+
+# Part III: cutting off a bad point
+
+## 17. Audit of Theorem 9.2
+- Every case was reworked, with the corners, the segment J at the tip, and the rays. **No error found.**
+- `verify_coil.py`: small squares, all T at once, by rescaling with the height of the top vertex. 702 boxes, none undecided. Six planted squares (corners, tip, arm, ray) are all found.
+- **Lean:** `Coil.lean`, 1,229 lines, no `sorry`, three standard axioms. The formal proof works for all side ratios in [3/5, 5/3], which I had not aimed for. That became Theorem 14.2.
+
+## 18. Comparison with Hugelmeyer (2301.01340)
+- *Hope:* Theorem 9.1 or 9.2 disproves one of SC, SSC, MSC. **Refuted.** They are about sets without squares; the conjectures are about infinite paths of pairs that avoid each other's points at all pairs of times.
+- *Unexpected:* the last step of the proof of his Theorem 3 fails. Three explicit logarithmic paths avoid the relation and have odd winding (`hugelmeyer_path.py`; confirmed by a brute-force check). Neither SC nor Theorem 3 is disproved.
+
+## 19. Local index
+- **Works:** parity by type is independent of the cap and the radius; W ∈ ℤ gives it; the W of all bad points of a square-free curve sum to an odd number.
+- **Fermat and Theorem 9.2 coils, all angles and turns tested:** all counts even. Proof: coils in a line can be straightened inside their discs.
+- **Round 2's "sharpest obstruction" is gone.** Straightening the coils nearest to the bad point gives curves with squares, and the small ones among them already lie on the original curve. I had missed this three-line argument.
+- *First belief: the index is 0 for all two-armed spirals.* **Refuted** by the phase diagram of W for logarithmic spirals, which shows regions with W = ±1, ±2, ±3. Exact rational examples followed (`sinks.py`).
+
+## 20. Can a finer count exclude a single sink?
+
+| idea | outcome |
+|---|---|
+| signed count, or ℤ/4-equivariant degree | **no**: relabelling the vertices reverses orientation, so the obstruction group is ℤ/2 |
+| squares of positive action only | **no**: an explicit cap with six squares changes this number by 5 |
+| symmetry | yes: a germ with a type-reversing similarity has even index |
+| flatness at one scale | yes, in the C¹ sense; C⁰ is not enough |
+| Asano–Ike's invariant | yes for LR sinks and for the non-LR sinks I can build; open in general |
+
+## 21. Rectangles as θ → 90° (`fermat_rectangles.py`)
+- *Question:* is only 90° missing, or an interval? **Both occur:** only 90° for Fermat's spiral, [61.93°, 118.07°] at least for the coil of Theorem 9.2.
+- *Failed attempts on the way:* a plain interval test did not reach ratios near 1, because the rectangles grow without bound. Two sign conditions on a strip replaced it there. Near ratio 0 a division by the ratio had to be removed by a Taylor form.
+- Control: the test stops at the square, as it must.
+- At a sink rectangles exist at every small scale for ratios 0.9 and 1.15, but not for the six tested ratios between 0.95 and 1.1.
+- *Hope:* following rectangles to 90° forces a square. **Only half true:** either a square, or no rectangle near 90° at all (Proposition 14.3).
+
+## 22. Pinching with germs (`pinch_sink.py`)
+- 78 exact enumerations: total parity odd in every case; the parity near the cut is as predicted; squares near the cut have almost no action.
+- The largest square does not shrink with the cut-off radius.
+- *Hope or fear:* one sink allows better pinching. **Not seen.** 0.160 with a sink, 0.155 without, in equal time. Three starts each, so this is weak evidence.
+- By-product: pinching record 0.184 → 0.1547, with 9 squares.
+
+## 23. Verdict after Part III
+
+| hypothesis | verdict |
+|---|---|
+| Theorem 9.2 is correct in all cases | **confirmed** (Lean) |
+| it disproves a spiral conjecture | **refuted**; a gap in a related proof was found instead |
+| Fermat coils and Theorem 9.2 coils have index 0 | **confirmed** |
+| every isolated bad point has index 0 (Case 1 only) | **refuted**: square sinks |
+| curves with flat or symmetric bad points have squares | **proved**, without LR |
+| an even number of equal sinks forces a square | **proved** (Lean for the counting step) |
+| signed or equivariant index excludes one sink | **refuted** |
+| the limit θ → 90° forces a macroscopic square | **open**; the alternative is described precisely |
+| Toeplitz's conjecture | **open** |
+
+## 24. Weak points to check first
+1. **Theorem 13.1 (2)**: generic isotopy of caps, with corners, quoted from standard transversality.
+2. **Theorem 13.4 (S)**, reflection case: the only symmetry case without a Lean counterpart.
+3. **Theorem 14.1**: the passage from "up to multiples of π/2" to actual rectangles, by continuity along the zero set.
+4. **Theorem 13.8**: exact, but by one program; the enumerations of capped germs use the independent Rust finder and agree.
+5. **Proposition 13.10, second claim, and the spectral part of 14.3** rest on preprints I did not verify.

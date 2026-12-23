@@ -121,7 +121,7 @@ A *relation avoiding origin path* is a path p(t) → 0, t ≥ 0, such that p(t�
 | MSC | every path to 0 can be deformed to such a sum without creating new relations | no |
 
 **Why not.** Square-free means: S₁ and S₂ are never *both* on the curve when a and b are. Relation avoiding means: *neither* point ever meets the traces of a and b, even at another time, along an infinite path to 0.
-The coils of Theorem 9.2 have finitely many turns. The curves on which they accumulate have squares, so they have no square envelope and give no such path. Fermat's spiral is smooth at its centre.
+The coils of Theorem 9.2 have finitely many turns. The curves on which they accumulate have squares, and his square envelope is only constructed for square-free curves, so they give no such path. Fermat's spiral is smooth at its centre.
 So **the distinguishing hypothesis is relation avoidance across all pairs of scales on an infinite path**.
 
 **What I did find: a gap in the proof of his Theorem 3** (SC implies the case of finitely many singular points). The last step says that a pure logarithmic path x·e^{at} cannot avoid the relation and have odd winding around S₁(0) and S₂(0),
