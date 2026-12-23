@@ -1,7 +1,7 @@
 # The boundary of Liouville regularity
 
 What the existing proofs need, where they stop, and what lies beyond. Full proofs of the new statements are in
-`manuscript.tex`, Sections 7–10; theorem numbers refer to the compiled PDF. Statements marked **[AI1]**, **[AI2]** are quoted from Asano–Ike, arXiv 2412.21057v5
+`manuscript.tex`, Sections 7–10 and 13–15; theorem numbers refer to the compiled PDF. Statements marked **[AI1]**, **[AI2]** are quoted from Asano–Ike, arXiv 2412.21057v5
 and 2609.11598v3. I read these preprints but did not verify them independently.
 
 ## 1. The collapse mechanism found so far
@@ -70,22 +70,75 @@ action a for every R > 0 (Proposition 10.4). Liouville regularity is exactly wha
 | monotone spiral arm of infinite length, such as r = θ^(−α), α ≤ ½, in an arbitrary Jordan curve | **has squares** (Theorem 8.2, Corollary 8.3; Lean, with Leray–Schauder as hypothesis) |
 | finite monotone arms: a fast part, then a long flat part, then a further loss of radius | **has squares** (Theorem 8.2) |
 | Fermat coils ±√(cu)·e^{iu} | **no squares inside the coil** (Theorem 9.1; Lean) |
-| coils in a straight line that wind onto a circle very fast | **no squares inside**, any number of turns (Theorem 9.2) |
+| coils in a straight line that wind onto a circle very fast | **no squares inside**, any number of turns (Theorem 9.2; Lean, all corners and the tip included) |
+| the same coils, separated, accumulating at a point of a C¹ curve | **the curve has squares** (Theorem 13.6) |
+| arms that look like a corner at one arbitrarily small scale, in the C¹ sense | index 0; **squares** if all bad points are of this or the next kind (Theorem 13.4, Corollary 13.5) |
+| germs with a central symmetry, or any similarity that exchanges the two arms or reflects each of them | even index; **squares**, as above |
+| two-armed logarithmic spirals, arms not opposite | can be **square sinks**: square-free with odd index (Theorem 13.8) |
 | bounded oscillation of the primitive with one-sided limits at an isolated point | removable: the arcs on both sides are LR, so the curve is LR |
 
 ### Tier 2: Σ uncountable, measure zero
 
-Corollary 9.3 gives square-free arcs that fail LR at every point of a prescribed Cantor set. One monotone spiral arm of infinite length anywhere forces a square. I have no general theorem for coil-only curves, whether Σ is a Cantor set or everything.
+Corollary 9.3 gives square-free arcs that fail LR at every point of a prescribed Cantor set. One monotone spiral arm of infinite length anywhere forces a square. If the coils are separated and sit on a C¹ curve, as in Corollary 9.3, the closed curve has squares (Theorem 13.6). I have no theorem for coils that are nested or not separated.
 
 ### Tier 3: positive measure
 
 Settled by Lebesgue density: squares of every orientation at arbitrarily small scale (Proposition 7.1; also [AI1, 5.5]). Regularity plays no role. So the hard class is **non-LR curves of measure zero**.
 
-## 5. What is needed to go further
+## 5. Cutting off a bad point: the local index
 
-Squares near Σ(γ) need not exist (Corollaries 9.3 and 9.4), so excision and local arguments cannot suffice, even for one bad point. What would suffice:
+*This section replaces an earlier one, which called separated square-free coils at one point the sharpest obstruction. That was wrong: such curves have squares (Theorem 13.6).*
 
-- the vanishing in Remark 4.2 of [AI1] for coil-only curves, or
-- an invariant that still sees a square when area c(x₀) ≥ ε/2 concentrates at x₀.
+Cut a square-free germ off at radius r and close it by any arc in the disc. Then (Theorem 13.1):
 
+- All squares that appear lie near x₀. The parity of their number, for each of the three types, does not depend on the arc or on r.
+- An integer W, computed on the germ itself, gives the parity of (type I + type III). It is the local version of Hugelmeyer's wrapping number.
+- If the whole curve has no square, the W of all bad points add up to an odd number.
+
+**Index 0 or even** for flat points, symmetric points, and all coils inserted in a line. So curves with only such bad points have squares, whatever area concentrates there.
+
+**Odd index exists.** The polygonal logarithmic spiral with ratio μ = (15+5i)/17 and second arm at (−4+3i)/5 is square-free and has W = 1 (exact arithmetic). However it is cut off, an odd number of squares appears and collapses into the point.
+
+- Two equal sinks cancel: the curve then has a square.
+- For one sink neither parity, nor signs, nor a ℤ/4-equivariant degree can help. On a closed curve the obstruction group is ℤ/2 (Remark 13.2).
+- Counting only squares of positive action does not help either. That number changes with the cap (Remark 13.3).
+- This particular sink has finite length, so [AI1] gives a square. Sinks that are not LR exist too; the ones I can build still have squares, by excision and [AI1] (Proposition 13.10).
+
+**What is left at an isolated point:** odd index, not flat, not symmetric at any small scale, and concentrated area that cannot be excised. I know neither an example nor a way to exclude one.
+
+What would suffice to exclude it: the vanishing in Remark 4.2 of [AI1], or an invariant that still sees a square when area c(x₀) ≥ ε/2 concentrates at x₀.
 Below ε/2 the argument of [AI1] survives (Corollary 10.3, conditional). The constant ε there depends on the curve and is not explicit.
+
+## 6. Exact comparison with Hugelmeyer's spiral conjectures
+
+Source: arXiv 2301.01340v1. Two pairs p = (a,b), q = (a′,b′) are *related* if a coordinate of one of them equals one of the points S₁ = a + i(b−a), S₂ = b + i(b−a) formed from p or from q.
+A *relation avoiding origin path* is a path p(t) → 0, t ≥ 0, such that p(t₁), p(t₂) are not related for **any** two times.
+
+| version | claim | touched by Theorems 9.1, 9.2? |
+|---|---|---|
+| SC | every such path is weakly homotopic to some Σ xⱼ e^{aⱼt} | no |
+| SSC | the same, through relation avoiding paths | no |
+| MSC | every path to 0 can be deformed to such a sum without creating new relations | no |
+
+**Why not.** Square-free means: S₁ and S₂ are never *both* on the curve when a and b are. Relation avoiding means: *neither* point ever meets the traces of a and b, even at another time, along an infinite path to 0.
+The coils of Theorem 9.2 have finitely many turns. The curves on which they accumulate have squares, so they have no square envelope and give no such path. Fermat's spiral is smooth at its centre.
+So **the distinguishing hypothesis is relation avoidance across all pairs of scales on an infinite path**.
+
+**What I did find: a gap in the proof of his Theorem 3** (SC implies the case of finitely many singular points). The last step says that a pure logarithmic path x·e^{at} cannot avoid the relation and have odd winding around S₁(0) and S₂(0),
+because one swept region would strictly contain another of the same area. Three explicit paths do both; they are certified in interval arithmetic (Proposition 13.11, `code/square_sink_lab/hugelmeyer_path.py`), and a second program confirms the winding numbers.
+
+- This does **not** disprove SC: the paths already have the form that SC asks for.
+- It does **not** disprove the statement of Theorem 3.
+- It does mean that SC alone does not give Theorem 3 by this route. The sinks above are actual curves with this local behaviour.
+- For rectifiable curves [AI1] supplies the missing step. The author may know a repair; I have not contacted them.
+
+## 7. Rectangles near the right angle
+
+Could a family of θ-rectangles escape into the bad point as θ → 90°?
+
+- **Fermat's spiral** has a rectangle for every θ except 90° (Theorem 14.1). As θ → 90° the rectangles grow and leave outwards, not into the centre.
+- **The coil of Theorem 9.2** has none for θ between 61.93° and 118.07°, for any number of turns (Theorem 14.2, Lean).
+- **The sink above** has none near 90°, but rectangles of side ratio 0.9 and 1.15 exist in it at every small scale.
+
+So at all these points an interval around 90° is free of rectangles. Then either the curve has a square, or it has **no** θ-rectangle at all for θ close to 90° (Proposition 14.3). In the second case the family
+ends at some angle before 90°, and (conditionally on Greene–Lobb) the spectral invariant is constant on an interval of angles. I see no contradiction in that yet.

@@ -34,6 +34,7 @@ an inequality between area and the signed area that concentrates at points.
 checked in Lean (with the Leray--Schauder theorem as hypothesis). (ii) Winding does not create squares: Fermat's spiral is square-free (checked in Lean), and there are square-free coils with arbitrarily many turns that can be inserted into a straight line. Hence there are square-free arcs that fail to be
 Liouville regular at one point or on a Cantor set, and non-regular Jordan curves whose approximants have concentrating area but no small squares. So no argument confined to neighbourhoods of the singular points can prove the conjecture. (iii) We collect necessary conditions for collapse; some of them are conditional on recent preprints and marked as such. (iv) Exact
 enumeration of all squares on polygonal models of non-regular curves shows no decay of the largest square.
+\textbf{Part III} asks how many squares can disappear in an isolated bad point. (v) We define a local index and prove that it does not depend on how the point is cut off. It vanishes at points that look like a corner at one small scale and is even at symmetric points, which gives a new unconditional existence theorem beyond Liouville regularity; curves on which separated square-free coils accumulate also inscribe squares. (vi) There are square-free germs of odd index, \emph{square sinks}: every way of cutting them off creates an odd number of squares, which collapse. An even number of equal sinks still forces a square; for one sink no degree argument can decide. (vii) Fermat's spiral inscribes rectangles of every shape except the square, while the coils of (ii) contain no rectangle with side ratio in $[\frac35,\frac53]$ (checked in Lean). So the family of rectangles does not slip into such points as the angle tends to a right angle. (viii) We compare with Hugelmeyer's spiral conjecture and certify a gap in the argument that derives the case of finitely many singular points from it.
 \end{abstract}
 
 \section{Introduction}
@@ -55,15 +56,15 @@ smooth curves \cite{Mat,Cha}. The open territory is therefore the curves that ar
 \paragraph{Results and their status.} Every claim carries one of these labels.
 \begin{itemize}\itemsep1pt
 \item[\textbf{(a)}] \emph{Formally verified} in Lean~4 with Mathlib, no \lean{sorry}, standard axioms only (Section~\ref{sec:lean}).
-Part II: Theorem~\ref{thm:F}; Theorem~\ref{thm:S} and Corollary~\ref{cor:dich}, with Leray--Schauder continuation as an explicit hypothesis; part (N1) of Theorem~\ref{thm:N} except the parity statement.
-\item[\textbf{(b)}] \emph{Proved on paper}: Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:gap}, Proposition~\ref{prop:sector}, Theorems~\ref{thm:W}, \ref{thm:O} and their corollaries, parts (N1), (N2) of Theorem~\ref{thm:N}, Proposition~\ref{prop:pos}.
-\item[\textbf{(b$'$)}] \emph{Conditional on cited preprints}: Theorem~\ref{thm:C} (Greene--Lobb); (N3), (N4), Corollary~\ref{cor:small} and one case of Corollary~\ref{cor:onesided} (Asano--Ike).
-\item[\textbf{(c)}] \emph{Exactly certified computation}: rational arithmetic, checked by a second, independent program.
+Part II: Theorem~\ref{thm:F}; Theorem~\ref{thm:S} and Corollary~\ref{cor:dich}, with Leray--Schauder continuation as an explicit hypothesis; part (N1) of Theorem~\ref{thm:N} except the parity statement. Part III: Theorems~\ref{thm:O} and~\ref{thm:coilrect}; the excision principle; the counting steps of Theorem~\ref{thm:index}(4) and Corollary~\ref{cor:sinks}; the exchange of types in Theorem~\ref{thm:van}(S).
+\item[\textbf{(b)}] \emph{Proved on paper}: Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:gap}, Proposition~\ref{prop:sector}, Theorem~\ref{thm:W}, the corollaries of Theorems~\ref{thm:W} and~\ref{thm:O}, parts (N1), (N2) of Theorem~\ref{thm:N}, Proposition~\ref{prop:pos}; in Part III, Theorems~\ref{thm:index}, \ref{thm:van}, \ref{thm:insert}, Corollaries~\ref{cor:case1}, \ref{cor:sinks}, the first part of Proposition~\ref{prop:badsink} (given Theorem~\ref{thm:sink}) and of Proposition~\ref{prop:gap}.
+\item[\textbf{(b$'$)}] \emph{Conditional on cited preprints}: Theorem~\ref{thm:C} (Greene--Lobb); (N3), (N4), Corollary~\ref{cor:small} and one case of Corollary~\ref{cor:onesided} (Asano--Ike); the last claims of Propositions~\ref{prop:badsink} and~\ref{prop:gap}.
+\item[\textbf{(c)}] \emph{Exactly certified computation}: rational arithmetic, checked by a second, independent program; in Part III, rational or interval arithmetic (Theorem~\ref{thm:sink}, Proposition~\ref{prop:path}, parts of Theorem~\ref{thm:fermatrect}).
 \item[\textbf{(d)}] \emph{Open}, or supported only numerically (Section~\ref{sec:open}).
 \end{itemize}
 On novelty: Theorem~\ref{thm:A} sharpens a known criterion, Theorems~\ref{thm:B}--\ref{thm:gap} are standard degree
 arguments made effective, and Theorem~\ref{thm:C} rests on the work of Greene and Lobb. The explicit constants, the certificates, the
-defect inequality, the pinching data and the results of Part II (Sections~\ref{sec:nonlr}--\ref{sec:nonlrlab}) are new as far as we know; we did not carry out an exhaustive search.
+defect inequality, the pinching data and the results of Parts II and III (Sections~\ref{sec:nonlr}--\ref{sec:nonlrlab}, \ref{sec:index}--\ref{sec:pinchsink}) are new as far as we know; we did not carry out an exhaustive search.
 
 \section{Why existing methods stall when $s\to0$}\label{sec:diag}
 
@@ -467,7 +468,7 @@ $|v_1|=|v_3|$. Then $v_1=\pm v_3$ by the equation of the curve, so $v_1=-v_3$ an
 
 The first condition of Theorem~\ref{thm:S} fails here: the arms are flattest at the outside. By Theorem~\ref{thm:S} an arc that arrives from far away cannot continue monotonically into such a coil, if the coil has many turns, without creating a square. It can, however, wind onto a circle.
 
-\begin{theorem}[square-free coils on a line]\label{thm:O}
+\begin{theorem}[square-free coils on a line; Lean: \lean{coil\_square\_free}]\label{thm:O}
 Let $\kappa=\frac1{100}$, $d(t)=\kappa^{2^t}$, $r(t)=\sqrt{1+d(t)}$ and $T>0$. Let $\Gamma_T$ be the union of the rays $\{\pm x:x\ge\sqrt{1+\kappa}\}$, the arms
 \[ A=\{r(t)e^{it}:0\le t\le T\},\qquad B=\{-r(t)e^{it}:0\le t\le T+\pi\}, \]
 and the radial segment $J$ from $r(T)e^{iT}$ to $r(T+\pi)e^{iT}$. Then $\Gamma_T$ is an embedded line that agrees with the $x$-axis outside a disc, and it contains no four vertices of a square.
@@ -522,7 +523,11 @@ Let $E\subset[\frac14,\frac34]$, and replace the base $[0,1]$ of a triangle with
 contains no square by Corollary~\ref{cor:arc}, whose proof applies to finitely many coils as well. Two segments forming an angle contain no square: one of them would contain two vertices; if these are opposite, the other two lie on opposite sides of its line; if they are adjacent, the other two would have to lie on a parallel line.
 \end{proof}
 
-So blow-up of winding, concentration of area and failure of Liouville regularity at a point $x_0$ do not force any square near $x_0$, and they do not force the squares of approximating curves to collapse. In particular no argument that looks for a square \emph{near} $\Sigma(\gamma)$ can prove the conjecture, already for a single singular point. Any such proof has to use the curve globally.
+\begin{remark}[audit]\label{rem:audit}
+The proof of Theorem~\ref{thm:O} was checked in two ways. The Lean proof covers all vertices on the rays, the arms, the corners $r(0),r(T)e^{iT},r(T+\pi)e^{iT}$ and the segment $J$, for every $T>0$; it shows more, namely that there are no rectangles of side ratio between $\frac35$ and $\frac53$ (Theorem~\ref{thm:coilrect}). Independently, \lean{verify\_coil.py} treats Case~II in interval arithmetic for all $T$ at once, after rescaling by $d(t_{v_1})$: no box remains undecided. The same program finds each of six squares planted at corners, tip, arms and ray.
+\end{remark}
+
+So blow-up of winding, concentration of area and failure of Liouville regularity at a point $x_0$ do not force any square near $x_0$, and they do not force the squares of approximating curves to collapse. In particular no argument that looks for a square \emph{near} $\Sigma(\gamma)$ can prove the conjecture, already for a single singular point. Any such proof has to use the curve globally. For the curves of this section the global argument is Theorem~\ref{thm:insert}: they all inscribe squares.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\textwidth]{nonlr_coils.png}
@@ -582,8 +587,7 @@ If an arm has infinite length use Corollary~\ref{cor:dich}. Otherwise $\gamma$ i
 \end{proof}
 
 \begin{remark}[relation to Hugelmeyer's work]
-Hugelmeyer \cite{Hug} shows that a square-free Jordan curve carries a one-parameter family of squares (an \emph{envelope}), winding once around the curve, with two vertices inside, two outside, and side tending to $0$ at both ends. He deduces from a \emph{spiral conjecture} on paths to the origin that Jordan curves smooth off finitely many points inscribe squares. We know of neither a proof nor a counterexample of that conjecture. Corollary~\ref{cor:dich} proves the conclusion unconditionally for monotone arms and places no condition on the rest of the curve. It does not prove the spiral conjecture.
-Theorem~\ref{thm:F} and Corollary~\ref{cor:arc} show that a square cannot always be found inside the coils.
+Hugelmeyer \cite{Hug} shows that a square-free Jordan curve carries a one-parameter family of squares (an \emph{envelope}), winding once around the curve, with two vertices inside, two outside, and side tending to $0$ at both ends, and proposes a \emph{spiral conjecture} on such families. Corollary~\ref{cor:dich} is unconditional for monotone arms and places no condition on the rest of the curve; it does not prove the spiral conjecture. A detailed comparison is in Section~\ref{sec:index}.
 \end{remark}
 
 \section{Exact experiments on curves that are not Liouville regular}\label{sec:nonlrlab}
@@ -654,7 +658,7 @@ Let $\sigma^*$ be the infimum of $s_{\max}(P)/\operatorname{inradius}(P)$ over s
 \begin{proof}
 Approximate $\gamma$ uniformly by simple polygons that all enclose a fixed disc, and apply Lemma~\ref{lem:limit}.
 \end{proof}
-The data give $\sigma^*\le0.18404$ rigorously and show no sign of a positive limit. We expect $\sigma^*=0$. That would mean that no lower bound for squares in terms of the inradius alone exists, and that a quantitative proof of the conjecture must use the modulus of
+The data give $\sigma^*\le0.18404$ (improved to $0.1547$ in Section~\ref{sec:pinchsink}) and show no sign of a positive limit. We expect $\sigma^*=0$. That would mean that no lower bound for squares in terms of the inradius alone exists, and that a quantitative proof of the conjecture must use the modulus of
 injectivity $m_\gamma$, as Theorem~\ref{thm:A} does. We could not prove $\sigma^*=0$. We tried to assemble exact lobes, whose only square has a vertex at the common corner, into a wedge without other squares; about $45{,}000$ random combinations and a local search failed, always leaving squares spread over
 several lobes.
 
@@ -676,6 +680,219 @@ Lipschitz graphs, $L=5$ & .233 & .190 & .224 & .282 & .402 & 214\\\bottomrule
 \caption{$s_{\max}/\diam$, from exact enumeration (class (c)). The Lipschitz rows use a new random sample at each depth, with twice as many breakpoints; they are not refinements of one curve.}\label{tab:lab}
 \end{table}
 
+\section{A local index at isolated bad points}\label{sec:index}
+
+This section and the next form Part III. Near a bad point there may be no square at all (Section~\ref{sec:coils}). We ask how many squares appear there when the point is cut off, and whether that number can be controlled.
+
+\paragraph{Germs and types.} A \emph{germ} is an injective continuous $\gamma:(-\delta,\delta)\to\R^2$, $\gamma(0)=x_0$, whose two \emph{arms} $\gamma|_{(-\delta,0)}$, $\gamma|_{(0,\delta)}$ are locally finite unions of $C^1$ immersed arcs without cusps. It is \emph{square-free} if it contains no four vertices of a square. Let $f$ be continuous near $x_0$, with $f=0$ on $\gamma$, $f<0$ on the left and $f>0$ on the right. For $a=\gamma(s)$, $b=\gamma(t)$, $s<t$, put
+\[ S_1=a+i(b-a),\quad S_2=b+i(b-a),\qquad g(s,t)=(f(S_1),f(S_2)) . \]
+So $g(s,t)=0$ exactly if $a,b,S_2,S_1$ is a square on the curve. A square on an arc, with vertices $v_1,\dots,v_4$ in counterclockwise order, has $3$, $2$ or $1$ sides $v_jv_{j+1}$ along which the parameter increases (indices modulo $4$). We say that it has type I, II or III. It gives that many zeros of $g$. On a generic $C^1$ Jordan curve oriented counterclockwise, the number of squares of type I is odd, and the numbers of types II and III are even \cite{CDM,Hug}.
+
+\paragraph{The index $W$.} Near a regular point $g(s,t)$ lies in the quadrant $Q=\{x,y<0\}$ if $t-s$ is small. For a square-free germ let $W(\gamma,x_0)\in\Z$ be the winding number of $g$ along a path $(s_0,s_0^+)\to(s_0,t_0)\to(t_0^-,t_0)$, $s_0<0<t_0$ small and regular. The pairs $s<t$ form a contractible set, on which $g\neq0$, and both ends of the path lie in $Q$. Hence $W$ is an integer and does not depend on $s_0,t_0$ or $f$. (A corner on an arm contributes nothing: see the proof of Theorem~\ref{thm:van}(F).) If all bad points $x_j$ of a square-free Jordan curve have such germs, $\sum_jW(\gamma,x_j)$ is the bad wrapping number $b_\gamma$ of \cite{Hug}. So $W$ is its local version.
+
+\paragraph{Caps.} For small $r$ let $t_r^-<0<t_r^+$ be the parameters closest to $0$ with $|\gamma-x_0|=r$. A \emph{cap} is an arc $c\subset\overline B(x_0,r)$ which replaces $\gamma([t_r^-,t_r^+])$, runs in the component of $x_0$ in $B(x_0,r)\setminus\gamma(\{t<t^-_r\}\cup\{t>t_r^+\})$, and makes the new curve $\gamma_c$ a $C^1$ curve without cusps near $x_0$.
+
+\begin{theorem}[local square index]\label{thm:index}
+Let $\gamma$ be a square-free germ.
+\begin{itemize}\itemsep1pt
+\item[(1)] For each $\eps>0$ and $r\le r(\eps)$, every square of $\gamma_c$ near $x_0$ has a vertex on $c$ and lies in $B(x_0,\eps)$.
+\item[(2)] After a generic $C^1$-small perturbation of $\gamma_c$ let $n_{\rm I},n_{\rm II},n_{\rm III}$ be the numbers of these squares by type. Their parities $\operatorname{ind}_{\rm I},\operatorname{ind}_{\rm II},\operatorname{ind}_{\rm III}$ do not depend on the cap, on $r\le r(\eps)$, or on the perturbation.
+\item[(3)] The local degrees of $g$ at these squares add up to $-W(\gamma,x_0)$. So $W\equiv\operatorname{ind}_{\rm I}+\operatorname{ind}_{\rm III}\pmod2$.
+\item[(4)] \emph{(Global law.)} Let $\gamma$ be a Jordan curve that is a finite union of $C^1$ arcs without cusps off finitely many points $x_j$ with square-free germs. If $\gamma$ inscribes no square, then $\sum_j\operatorname{ind}_{\rm I}(x_j)=1$, $\sum_j\operatorname{ind}_{\rm II}(x_j)=\sum_j\operatorname{ind}_{\rm III}(x_j)=0$, and $\sum_jW(x_j)$ is odd.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) A square without a vertex on $c$ lies on $\gamma$. If there were squares with a vertex on $c_n$, $r_n\to0$, and diameter $\ge\eps$, a limit would be a square on $\gamma$ with vertex $x_0$. The argument is uniform over all caps in $\overline B(x_0,r)$.
+
+(2) For fixed $r$ two caps are arcs in an open disc with common ends on its boundary. So they are isotopic there with fixed ends, through caps. By (1) the squares stay near $x_0$. The curves of the isotopy are uniformly $C^1$, or uniformly close to a wedge at the corners, and so have no tiny squares. In a generic isotopy squares are therefore born and die in pairs. The two squares of a pair have the same type, because the type can change only when two parameters coincide. The same argument applies to two small perturbations. A cap for $r'<r$ gives one for $r$, by adding the pieces of $\gamma$ in between.
+
+(3) The path in the definition of $W$, closed up near the diagonal where $g\in Q$, is the boundary of the triangle $s_0\le s<t\le t_0$, traversed clockwise. For small $r$ the map $g$ of $\gamma_c$ has the same winding number along it as that of $\gamma$: if $t$ is on the cap, then $b$ is close to $x_0$, while $S_1,S_2$ stay away from $x_0$. The second claim follows by reduction modulo $2$, since types I, II, III give $3$, $2$, $1$ zeros.
+
+(4) Cut off all $x_j$ at scale $r\to0$. The resulting $C^1$ curves without cusps have an odd number of squares of type I and even numbers of types II and III after a small perturbation. If $\gamma$ has no square, all these squares collapse as $r\to0$. Off the $x_j$ the curves do not change and have no tiny squares. So all squares lie near the $x_j$, and we add up.
+\end{proof}
+The counting step in (4) is checked in Lean in a form that takes the parities as hypotheses (\lean{sink\_law}): if uniform approximants agree with $\gamma$ off shrinking neighbourhoods of the $x_j$, have an odd number of squares, and the local parities add up to $0$, then $\gamma$ inscribes a square.
+
+\begin{remark}[signs give no more than parity]\label{rem:signed}
+On a closed curve only the parity of $n_{\rm I}$ is an invariant. The cyclic shift $(t_1,t_2,t_3,t_4)\mapsto(t_2,t_3,t_4,t_1)$ is an odd permutation and reverses the orientation of the parameter space, while it preserves the orientation of the target of the test map $(v_1-v_2+v_3-v_4,\ |v_1-v_3|^2-|v_2-v_4|^2,\ \langle v_1-v_3,v_2-v_4\rangle)$. So the obstruction to removing all squares lies in $H_0$ with twisted integer coefficients, which is $\Z/2$. Hence neither an integral nor a $\Z/4$-equivariant degree excludes a single point with $W=\pm1$. Near a bad point the integer $W$ is defined, but the global law sees it only modulo $2$.
+\end{remark}
+
+\begin{remark}[action-weighted counts are not local invariants]\label{rem:actioncount}
+The number of small squares of type I with \emph{positive} action depends on the cap, even modulo $2$. A straight segment has no squares. Replace its middle part by the polygonal arc through $(-.2,.7),(-.2,-.7),(.9,-.5),(0,.6),(.1,1),(1,.2)$ between $(\pm1.2,0)$. This arc has $6$ squares of type I (exact enumeration), with actions $-0.018$, $0.031$, $0.033$, $0.306$, $0.353$, $0.360$. Five are positive. In an isotopy the action of a square can pass through $0$ unless the square is large.
+\end{remark}
+
+\subsection*{Case 1: points of index zero}
+
+\begin{theorem}\label{thm:van}
+Let $\gamma$ be a square-free germ at $x_0=0$.
+\begin{itemize}\itemsep1pt
+\item[(F)] Suppose that for every $\eta>0$ there is a $\rho>0$ such that $\rho^{-1}\gamma$ meets the annulus $\eta\le|z|\le\eta^{-1}$ in exactly two arcs, one on each arm, which are $\eta$-close in $C^1$ to segments of two distinct fixed rays from $0$. Then $W=0$.
+\item[(S)] Suppose that $\gamma$ is invariant under $z\mapsto\mu z$ exchanging the arms, or under $z\mapsto\mu\bar z$ preserving each arm, for some $\mu\in\C\setminus\{0\}$. Then $\operatorname{ind}_{\rm I}=\operatorname{ind}_{\rm III}$. In this case, and also if $\gamma$ is invariant under a reflection exchanging the arms, $W$ is even.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(F) Two distinct rays $V$ from $0$ contain no four vertices of a square: if one ray contains two adjacent vertices, the other two lie on a parallel line; if it contains two opposite ones, the other two lie on different sides of its line. So $W(V)$ is defined and locally constant in the angle, and it is $0$ for a straight line, where $g\in Q$ always. Take $s_0,t_0$ with $|\gamma(s_0)|=|\gamma(t_0)|=\rho$ and let $f$ be the signed distance. As $\eta\to0$, the rescaled curves converge to $V$, so $g$ converges to that of $V$ uniformly along the path, with values in $Q$ near its ends. Hence $W(\gamma)=W(V)=0$.
+
+(S) Let $T$ be the similarity. It maps $\gamma_c$ to a curve $\gamma_{T(c)}$, again with a cap. In the first case $T$ preserves the orientation of the plane and reverses the order of the parameters; in the second it is the other way round. Either way $T$ exchanges types I and III (Lean: \lean{typeI\_equiv\_typeIII}, \lean{typeI\_equiv\_typeIII\_reflect}). By Theorem~\ref{thm:index}(2), $\operatorname{ind}_{\rm I}=\operatorname{ind}_{\rm III}$.
+
+Now let $\gamma$ be invariant under $\sigma(x+iy)=-x+iy$, exchanging the arms, parametrised so that $\sigma\gamma(t)=\gamma(-t)$. The curve meets the axis $x=0$ only in $0$. So one arm $\beta$ lies in $x>0$, and after a reflection $y\mapsto-y$ with reversed parameter, we may assume that $\gamma$ runs from left to right and that ``left'' is the side of the positive $y$-axis. For $s<t$ the reflection takes the pair $(a,b)$ to $(\sigma b,\sigma a)$ and $S_1,S_2$ to $S_2,S_1$. So $g(-t,-s)$ is $g(s,t)$ with exchanged coordinates. On a symmetric pair $(-t,t)$ both coordinates of $g$ are equal. The second half of a symmetric path contributes as much as the first, since both the direction of the path and the orientation of the target are reversed. Hence $W$ is even if $g(-t,t)\in Q$ for small $t$.
+The symmetric pair has $S_2=\varphi(\gamma(t))$ with $\varphi(x,y)=(x,y+2x)$. As $\gamma$ is square-free, $\varphi(\beta)$ does not meet $\beta$, so it lies above or below $\beta$. For small $c$ let $(c,y)$ be the highest point of $\beta$ on the line $x=c$. The part of this line above $(c,y)$ does not meet $\beta$ and leads to points above $\beta$. It contains $(c,y+2c)\in\varphi(\beta)$. So $\varphi(\beta)$ is above $\beta$, that is, on the left, and $g(-t,t)\in Q$.
+\end{proof}
+The hypothesis in (F) is on $C^1$ closeness; being flat in the $C^0$ sense at one scale is not enough. Theorem~\ref{thm:van}(S) covers all similarities that can preserve a germ, except $z\mapsto\mu z$ preserving the arms and glide-type maps $z\mapsto\mu\bar z$, $|\mu|\ne1$, exchanging them. The first exception is essential (Theorem~\ref{thm:sink}).
+
+\begin{corollary}[positive theorem]\label{cor:case1}
+Let $\gamma$ be a Jordan curve that is a finite union of $C^1$ arcs without cusps off finitely many points. Suppose that at each of these points one of the following holds: $\gamma$ satisfies {\rm(F)}; $\gamma$ is locally invariant under a similarity as in {\rm(S)}; $\gamma$ contains a monotone arm of infinite length there. Then $\gamma$ inscribes a square.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{cor:dich} if there is an infinite monotone arm. Otherwise, if some germ is not square-free, there is nothing to prove. If all are, $\sum_jW(x_j)$ is even; apply Theorem~\ref{thm:index}(4).
+\end{proof}
+This is unconditional and does not assume Liouville regularity. For example, the bad point may carry any centrally symmetric pair of arms, with any amount of winding and any concentration of area. In particular Fermat coils have equal indices of types I and III, whatever their number of turns.
+
+\paragraph{Coils on a curve.} The coils of Section~\ref{sec:coils} accumulate at a point along a straight line. This case can be settled without an index.
+
+\begin{theorem}[insertions]\label{thm:insert}
+Let $\beta$ be a regular $C^1$ Jordan curve, and let $D_k$ be finitely or infinitely many closed discs of radius $\rho_k$ centred on $\beta$ such that the discs $10D_k$ are pairwise disjoint. Let $\gamma$ be a Jordan curve obtained by replacing each arc $\beta\cap D_k$ by an arc in $D_k$ with the same ends.
+\begin{itemize}\itemsep1pt
+\item[(1)] There are $\rho_0,c>0$, depending only on $\beta$, such that $\gamma$ inscribes a square of diameter $\ge c$ if all $\rho_k\le\rho_0$. The arcs in $D_k$ are arbitrary.
+\item[(2)] Without a bound on the $\rho_k$: if for every $N$ the curve $\beta_N$ with only the first $N$ insertions inscribes a square, so does $\gamma$. This applies if every inserted arc is a finite union of $C^1$ arcs and all $\beta_N$ are without cusps.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\emph{Width argument.} Suppose that in a disc $B$ the curve $\beta$ is a graph of slope $\le\frac1{100}$ over a line, and a square $Q$ of side $s$ lies in $B$ on $\beta$ with some insertions. If no vertex lies in an inserted disc, $Q$ is on a graph of slope $\le\frac1{100}$, which contains no square. Otherwise let $D_k$ be the largest disc containing a vertex. All vertices have distance $\le\rho_k(1+\frac1{50})$ from the graph. So the width of $Q$ in the normal direction is at most $2.04\rho_k+\frac1{50}s$, and at least $s$. Hence $s\le2.1\rho_k$, the diameter is $\le3\rho_k$, and $Q\subset4D_k$. No other inserted disc meets $4D_k$.
+
+(1) Choose $\lambda$ such that $\beta\cap B(p,\lambda)$ is such a graph for all $p\in\beta$, and put $\rho_0=\lambda/100$, $c=\lambda/4$. By the width argument every square on a curve of this kind has diameter $\le3\rho_0$ or $\ge c$. First let there be finitely many insertions by smooth arcs. An isotopy inside the discs connects $\gamma$ with $\beta$. During it, no square passes from diameter $\ge c$ to $\le3\rho_0$. So after a small perturbation the number of squares of type I and diameter $\ge c$ stays odd. The general case follows by approximation and Lemma~\ref{lem:limit}.
+
+(2) Note $\rho_k\to0$. If $\gamma$ is square-free, then squares $Q_N$ on $\beta_N$ collapse to a point $p$ for a subsequence. If $p$ has a neighbourhood that meets finitely many $D_k$, then $\beta_N=\gamma$ there for large $N$, and $Q_N$ lies on $\gamma$. Otherwise $p\in\beta$, no $5D_k$ contains $p$, and near $p$ the width argument applies: $Q_N\subset4D_k$ with $k\le N$, where $\beta_N=\gamma$. So $Q_N$ lies on $\gamma$, a contradiction.
+\end{proof}
+Part (2) is an instance of an \emph{excision principle} that is checked in Lean (\lean{excision}): if approximants agree with $\gamma$ off shrinking neighbourhoods of a compact set $K$, each of them has a square, and none of their squares lies in a fixed neighbourhood of $K$, then $\gamma$ inscribes a square.
+
+\begin{remark}[a correction to Part II]\label{rem:correct}
+In an earlier version we called curves that are smooth off one point, where separated square-free coils on a smooth curve accumulate, the sharpest remaining obstruction. Theorem~\ref{thm:insert} shows that they inscribe squares, for any number of turns and any concentration of area. We had overlooked this. For $\rho_k\to0$ it can also be derived from the version of Theorem~\ref{thm:A} with variable scale. The real local obstruction is in Theorem~\ref{thm:sink}.
+\end{remark}
+
+\subsection*{Case 2: square sinks}
+
+For $\mu,\omega\in\C$, $0<|\mu|<1$, let $\gamma_{\mu,\omega}$ be the polygonal germ through $0$ with vertices $\mu^k$ on the incoming arm and $\omega\mu^k$ on the outgoing arm. Multiplication by $\mu$ preserves it. So whether it is simple and square-free, and its index $W$, are decided by finitely many inequalities between rational numbers if $\mu,\omega\in\mathbb Q(i)$.
+
+\begin{theorem}[square sinks exist; exact computation]\label{thm:sink}
+For $\mu=\frac{15+5i}{17}$, $\omega=\frac{-4+3i}5$ the germ $\gamma_{\mu,\omega}$ is simple and square-free and has $W=1$. Consequently, however it is cut off near $0$, an odd number of squares of type I or III appears near $0$, and these squares collapse as the cut-off radius tends to $0$.
+\end{theorem}
+Table~\ref{tab:sinks} lists more germs. For smooth pairs of logarithmic spirals $r=e^{-a\phi}$ with angle $\psi$ between the arms, Figure~\ref{fig:phase} shows $W$ in floating point (class (d)). There are open regions with $W=\pm1,\pm2,\pm3$; $W$ changes sign under $\psi\mapsto2\pi-\psi$ and vanishes for $\psi=\pi$, in accordance with Theorem~\ref{thm:van}(S), and for all resolved $a\ge0.51$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{sink_phase.png}
+\caption{Left: the index of two-armed logarithmic spirals. Middle: the polygonal germ of Theorem~\ref{thm:sink}, cut off by a chord. Right: the squares near the cut, all of type III.}\label{fig:phase}
+\end{figure}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+$\mu$ & $\omega$ & $a$ & $\psi$ & $W$\\\midrule
+$(15+5i)/17$ & $(-4+3i)/5$ & $.225$ & $143.1^\circ$ & $1$\\
+$(14+3i)/15$ & $(-4+3i)/5$ & $.221$ & $143.1^\circ$ & $1$\\
+$(15+5i)/17$ & $(-4-3i)/5$ & $.225$ & $216.9^\circ$ & $-1$\\
+$(15+5i)/17$ & $-1$ & $.225$ & $180^\circ$ & $0$\\
+$(2+i)/4$ & $(-4+3i)/5$ & $1.254$ & $143.1^\circ$ & $0$\\\bottomrule
+\end{tabular}
+\caption{Self-similar polygonal germs; all are simple and square-free (exact arithmetic).}\label{tab:sinks}
+\end{table}
+
+As a cross-check we enumerated all squares of closed polygons containing the first germ, cut off after $30$ and $44$ vertices with three different caps. In all cases exactly three squares lie near the cut. They have type III, or type I if the polygon is closed on the other side, and local degree sum $\mp1$, as Theorem~\ref{thm:index} predicts. For the centrally symmetric germ the numbers of types I, II, III near the cut are $(4,0,4)$ or $(2,0,10)$, with degree sum $0$. For $28$ coils in a straight line (Fermat and linear arms at angles from $60^\circ$ to $180^\circ$, up to $6$ turns and almost $20{,}000$ squares) the number of squares of each type is even.
+
+\begin{corollary}\label{cor:sinks}
+Let $\gamma$ be a Jordan curve that is a finite union of $C^1$ arcs without cusps off finitely many points.
+\begin{itemize}\itemsep1pt
+\item[(1)] If $\gamma$ is square-free, the number of points with odd $W$ is odd. So a curve with an even number of copies of the sink of Theorem~\ref{thm:sink}, and otherwise only points of even index, inscribes a square (Lean, counting step: \lean{even\_sinks}).
+\item[(2)] For a single sink neither parity nor degree theory excludes that all squares of the approximants collapse into the sink (Remark~\ref{rem:signed}).
+\end{itemize}
+\end{corollary}
+The sink of Theorem~\ref{thm:sink} has arms of finite length. So a rectifiable curve with one such sink inscribes a square by \cite{AI1}: the collapsing squares have action tending to $0$, and the spectral invariant selects another one. The next statement shows that a sink need not be Liouville regular.
+
+\begin{proposition}[sinks that are not LR]\label{prop:badsink}
+There is a square-free germ with $W=1$ that is not LR at $x_0$. Its arms are locally finite unions of smooth arcs. A Jordan curve that is rectifiable off every neighbourhood of $x_0$ and has this germ at $x_0$ inscribes a square, conditionally on \cite{AI1}.
+\end{proposition}
+\begin{proof}
+Start with the germ $\gamma_0$ of Theorem~\ref{thm:sink}. For a small $\kappa$ replace the segment of length $2\kappa|m|$ around the midpoint $m$ of each edge by a scaled copy of the coil of Theorem~\ref{thm:O} with radius $R$ and at least $R^{-2}$ turns. Since $\gamma_0$ is square-free and self-similar, there is $c>0$ such that any four points $p_j\in\gamma_0$ are at distance $\ge c'\max|p_j|$ from the vertices of any square of side $\ge c\max|p_j|$, where $c'=c'(c)>0$. Here $c$ can be taken so small that squares of side $<c\max|p_j|$ near $\gamma_0$ see at most two consecutive edges. If $\kappa\ll c'$, the new germ has no square of the first kind. A square of the second kind lies near a corner without coils, where there is none, or near one edge, where the width argument puts it into $4D$ for the disc $D$ of one coil, against Theorem~\ref{thm:O}. So the new germ is square-free. By the same estimate $g$ changes little along a path in general position, so $W=1$ remains. The germ is not LR by the argument in Corollary~\ref{cor:arc}.
+
+Now let $\gamma$ be a curve as in the last claim, and let $\gamma_N$ be $\gamma$ with the coils nearer to $x_0$ than the first $N$ removed. Then $\gamma_N$ is rectifiable and inscribes a square by \cite{AI1}. Its germ at $x_0$ is square-free in a neighbourhood that does not depend on $N$. So the excision principle applies.
+\end{proof}
+
+\paragraph{What remains.} For an isolated bad point the obstruction can now be stated as follows. \emph{The point has odd index, and at every small scale the germ is neither close to two rays, nor symmetric in the sense of {\rm(S)}, nor can its concentrated area be excised as in Proposition~\ref{prop:badsink}.} We do not know an example, and we do not know how to exclude one.
+
+\subsection*{Relation to Hugelmeyer's spiral conjectures}
+
+Write $S_1(p),S_2(p)$ for the points $S_1,S_2$ above if $p=(a,b)\in\C^2$. Hugelmeyer \cite{Hug} calls $p,q\in\C^2$ \emph{related} if one of the coordinates of $p$ or $q$ equals one of $S_1(p),S_2(p),S_1(q),S_2(q)$. A \emph{relation avoiding origin path} is a path $p:[0,\infty)\to\C^2$, $p(t)\to0$, such that $p(t_1),p(t_2)$ are not related for \emph{any} $t_1,t_2$. The spiral conjecture (SC) says that every such path can be deformed, in a weak sense, to one of the form $\sum x_je^{a_jt}$; the strong (SSC) and monotonic (MSC) versions restrict the deformation, and MSC $\Rightarrow$ SSC $\Rightarrow$ SC. A square-free Jordan curve produces such a path from its square envelope, and Theorem~3 of \cite{Hug} derives from SC that Jordan curves smooth off finitely many points inscribe squares.
+
+\begin{itemize}\itemsep1pt
+\item \emph{Theorems~\ref{thm:F} and~\ref{thm:O} refute none of the three versions.} They say that a set contains no square, that is, $S_1(p)$ and $S_2(p)$ are never \emph{both} on the curve when $a,b$ are. The conjectures concern a path of pairs which runs through infinitely many scales to $0$ and for which \emph{neither} point ever meets the traces of $a$ and $b$, also at different times. The coils of Theorem~\ref{thm:O} have finitely many turns, and the curves on which they accumulate as in Theorem~\ref{thm:insert} have squares, hence no envelope. The Fermat spiral is smooth at its centre. In none of the cases does a relation avoiding path arise. So the distinguishing hypothesis is relation avoidance across all pairs of scales on an infinite path.
+\item \emph{The step from SC to Theorem~3 has a gap.} The last step of the proof claims that no pure logarithmic spiral $p(t)=xe^{at}$ is a relation avoiding origin path for which the loop $0\to b(0)\to a(0)\to0$ along the traces has odd winding number about $S_1(p(0))$ and $S_2(p(0))$. The argument given is that one swept region would strictly contain another one of the same area. This is not so:
+\end{itemize}
+
+\begin{proposition}[interval arithmetic]\label{prop:path}
+Let $\alpha=\frac15$, $\psi=2.37$, $u=0.2972$ and
+$p(t)=\bigl(e^{-u+iu/\alpha},\,e^{i\psi}\bigr)e^{(i-\alpha)t}$.
+Then $p$ is a relation avoiding origin path, and the loop above winds $-1$ times around both $S_1(p(0))$ and $S_2(p(0))$. The same holds for $(\alpha,\psi,u)=(0.25,2.37,0.4256)$ and $(0.2,2.89,0.4556)$.
+\end{proposition}
+\begin{proof}
+The function $h(v)=\arg v+\frac1\alpha\ln|v|$ modulo $2\pi$ is constant on each of the four spirals traced by $a,b,S_1,S_2$. So relation avoidance means that the two values of $h$ for $a,b$ differ from the two values for $S_1,S_2$. In the first example they are $0,\,2.37$ and $1.307\ldots,\,1.326\ldots$. The winding numbers are found by certified counts of crossings with a ray (\lean{hugelmeyer\_path.py}).
+\end{proof}
+A second program without interval arithmetic confirms the winding numbers and finds the traces of $a,b$ and of $S_1,S_2$ at relative distance at least $0.09$. The proposition does not disprove SC, since these paths have the form that SC asks for, and it does not disprove the statement of Theorem~3. It shows that SC cannot give Theorem~3 by this route: the logarithmic paths with odd winding would have to be excluded by a different argument. Theorem~\ref{thm:sink} shows that the local situation occurs on actual square-free germs. For rectifiable curves the missing argument is supplied by \cite{AI1}.
+
+\section{Rectangles near the right angle}\label{sec:rect}
+
+A \emph{$\theta$-rectangle} is a rectangle whose diagonals meet at the angle $\theta\in(0,\pi)$; its side ratio is $\tan\frac\theta2$. If a family of $\theta$-rectangles on $\gamma$ can be followed to $\theta\to\frac\pi2$ without shrinking, it ends in a square. We ask whether the family can escape into a coil or a sink.
+
+\begin{theorem}[Fermat spiral; partly computer-assisted]\label{thm:fermatrect}
+The Fermat spiral $\{se^{is^2}:s\in\R\}$ inscribes a $\theta$-rectangle for every $\theta\in(0,\pi)$ except $\theta=\frac\pi2$.
+\end{theorem}
+\begin{proof}
+There is no square by Theorem~\ref{thm:F}. As a $\theta$-rectangle is also a $(\pi-\theta)$-rectangle, let $\theta=\frac\pi2+\eps$ with $0<\eps<\frac\pi2$.
+
+\emph{Equations.} Let the vertices be $z\pm m$, $z\pm me^{i\theta}$. A point $v$ is on the spiral if and only if $\arg v\equiv|v|^2$ modulo $\pi$. Write $|m|^2=M$, $|z||m|=P$, $D=M-P^2/M>0$, and let $\chi/2$ be the angle from $z$ to $m$. Taking sums and differences of the two conditions on each diagonal, as in the proof of Theorem~\ref{thm:F}, and using the freedom to rotate the rectangle, one finds: with $\chi=2(\beta-\eps)$, the conditions hold up to multiples of $\frac\pi2$ if
+\begin{gather*}
+\tan\eps=\frac{\sin2\beta}{M^2/P^2+\cos2\beta},\qquad D\sin A=2P\cos\beta\cos A,\quad A=4P\sin\beta,\\
+G(P,M):=D\sin q+2P\sin(\beta-\eps)\cos q=0,\qquad q=4P\cos(\beta-\eps).
+\end{gather*}
+For $0.65\le P\le0.85$ and $M\ge1.1$ the second equation has exactly one solution $\beta$ with $0<A<\frac\pi2$, because the difference of its sides increases in $\beta$ and changes sign. So $\beta,\eps$ and $G$ are continuous functions of $(P,M)$, and $0<\eps<\beta$.
+
+\emph{Large rectangles.} We claim $G(0.65,M)>0>G(0.85,M)$ for $M\ge1.1$. For $M\ge3$ we have $D\ge2.75$ and $\tan A\le2P/D$, so $\sin\beta\le\frac1{2D}<0.182$ and $\cos(\beta-\eps)>0.983$. For $P=0.65$, $q\in[2.55,2.6]$ and $G>2.75\cdot0.515-1.3\cdot0.182\cdot0.86>0$. For $P=0.85$, $q\in[3.34,3.4]$ and both terms are negative. For $1.1\le M\le3$ the claim is checked in interval arithmetic. Hence the zero set of $G$ contains a connected set $Z$ that meets $\{M=1.1\}$ and $\{M=M_1\}$ for every $M_1$ (and stays in the strip). At the zeros of $G$ the four conditions hold up to multiples of $\frac\pi2$. The multiples are continuous on $Z$, and they are multiples of $\pi$ for $M\to\infty$, where $\beta,\eps\to0$ and $P\to\frac\pi4$. So all points of $Z$ give rectangles on the spiral. On $Z$, $\eps$ tends to $0$ as $M\to\infty$, and at $M=1.1$ we have $\tan\eps\ge0.203$, again by interval arithmetic. By continuity all $\eps$ with $0<\tan\eps\le0.203$ occur. These are the side ratios from $0.83$ (even $0.818$) to $1$.
+
+\emph{Other side ratios.} For the ratios in $(0,0.83]$ the rectangle equations, divided by the ratio, extend smoothly to the ratio $0$, where they describe a double normal of the spiral. An interval Krawczyk test on $136$ intervals that cover $[0,0.83]$ proves the existence of a solution for every ratio.
+\end{proof}
+On this family $M^3|\theta-\frac\pi2|\to\frac{\pi^2}{16}$. So as $\theta\to\frac\pi2$ the rectangles grow and leave every bounded part of the spiral \emph{outwards}, not towards the centre. For a coil with finitely many turns, the spectrum of angles is closed in $(0,\pi)$ and omits $\frac\pi2$; so it omits an interval around $\frac\pi2$. Its half-width is at most of the order $U^{-3}$ for the coil $s^2\le U$.
+
+\begin{theorem}[coils of Theorem~\ref{thm:O}; Lean: \lean{coil\_rectangle\_free}]\label{thm:coilrect}
+For every $T>0$ the line $\Gamma_T$ contains no vertices of a rectangle with side ratio between $\frac35$ and $\frac53$, that is, with $61.93^\circ\le\theta\le118.07^\circ$.
+\end{theorem}
+So the two examples behave differently: for the Fermat spiral only the right angle is missing, for $\Gamma_T$ a whole interval, independent of the number of turns.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.68\textwidth]{sink_rectangle_angles.png}
+\caption{Size of the rectangles of Theorem~\ref{thm:fermatrect} against the angle, and the interval of Theorem~\ref{thm:coilrect}.}\label{fig:angles}
+\end{figure}
+
+For the first sink of Table~\ref{tab:sinks} exact enumeration modulo $\mu$ gives rectangles of side ratio $\frac45,\frac{17}{20},\frac9{10},\frac{23}{20},\frac65$ (between two and four per period, hence at every small scale) and none of ratio $\frac{19}{20},\frac{97}{100},1,\frac{103}{100},\frac{21}{20},\frac{11}{10}$. In general, a square-free germ $\gamma_{\mu,\omega}$ has no $\theta$-rectangles for $\theta$ in a neighbourhood of $\frac\pi2$, by compactness modulo $\mu$. (Small rectangles far from $0$ would lie near an edge or a corner, which contain none.)
+
+\begin{proposition}[the rectangle family does not end in a coil]\label{prop:gap}
+Let $\gamma$ be a Jordan curve each point of which has a neighbourhood $N$ and an $\eta>0$ such that $\gamma\cap N$ contains no $\theta$-rectangle with $|\theta-\frac\pi2|<\eta$. Then either $\gamma$ inscribes a square, or there is an $\eta'>0$ such that $\gamma$ inscribes no $\theta$-rectangle at all with $|\theta-\frac\pi2|<\eta'$.
+
+Suppose that the second case holds, let $A$ be the enclosed area and $2R$ the diameter. Conditionally on \cite{GL3}, $\eta'\le\frac12(\pi-A/R^2)$; and for generic smooth $\gamma_n\to\gamma$ enclosing area $A$, the spectral invariants $\ell(\gamma_n,\theta)$ of \cite{GL3} have limits that are constant for $|\theta-\frac\pi2|<\eta'$, with a value in $[\frac A2,A]$.
+\end{proposition}
+\begin{proof}
+If $\gamma$ inscribes $\theta_n$-rectangles with $\theta_n\to\frac\pi2$, a subsequence converges to a square or to a point $p$. The latter contradicts the hypothesis at $p$.
+
+In the second case all $\theta$-rectangles of $\gamma_n$ with $|\theta-\frac\pi2|\le\eta''<\eta'$ shrink uniformly as $n\to\infty$. By the Derivative Property of \cite{GL3}, $\ell(\gamma_n,\cdot)$ is Lipschitz with constant $R(\gamma_n)^2$ and for almost all $\theta$ its derivative is the square of the half diagonal of some $\theta$-rectangle on $\gamma_n$. So the limits are constant on the interval. By the triangle inequality $A=\ell(\gamma_n,\pi)\le2\ell(\gamma_n,\frac\pi2)$. Finally $\frac A2\le\lim\ell(\gamma_n,\frac\pi2-\eta'')\le R^2(\frac\pi2-\eta'')$.
+\end{proof}
+The hypothesis holds at $C^1$ points and corners, at square-free self-similar sinks, and where separated coils $\Gamma_T$ accumulate on a $C^1$ arc (width argument and Theorem~\ref{thm:coilrect}). At such points, following rectangles to $\theta\to\frac\pi2$ either forces a macroscopic square, or no rectangle with angle near $\frac\pi2$ is left on $\gamma$ to be followed. The family disappears at some angle $\theta_1\ne\frac\pi2$ and does not slip into the coil at $\frac\pi2$. For approximating curves the action of the small rectangles that take over is the same for all angles in the interval. We do not see a contradiction in this.
+
+\section{Pinching with coils and sinks}\label{sec:pinchsink}
+
+We inserted germs into the best pinching polygon of Section~\ref{sec:B} ($s_{\max}=0.0235\diam$, $13$ squares). There were seven places: next to the four vertices of the largest square and in the middle of three edges. The germs were the sink of Theorem~\ref{thm:sink}, its mirror image, the centrally symmetric germ, a Fermat coil, and a polygonal coil that winds onto a circle. Each was resolved down to two or three radii $r$. All squares were enumerated exactly ($78$ polygons, class (c)).
+\begin{itemize}\itemsep1pt
+\item \emph{$s_{\max}$ does not go to $0$ as $r\to0$.} For the sinks and the symmetric germ $s_{\max}/\diam$ is the same with $12$ and with $48$ vertices per arm, with one exception ($.178$ and $.183$). For the two coils it changes by less than $5\%$ with the number of turns. The smallest value is $0.02325$, against $0.02348$ without a germ; most insertions increase it, up to $0.36$.
+\item \emph{Parity splits as predicted.} Always the total number of squares of type I is odd. Inside $B(x_0,\sqrt{rR})$, where $R$ is the radius of the insertion, this number is odd for the sink with $W=-1$ and even for all others. For that sink the number outside is therefore even.
+\item \emph{Action compensates.} No square inside this disc has action $\ge0.05$ of the area, apart from two squares on coils that are not small. Squares of type I with action $\ge0.05$ lie outside, and for all sinks and symmetric germs their number is odd. So for these regular germs parity of the squares outside is restored by the action. This is the mechanism of \cite{AI1} at work.
+\item \emph{A single sink does not help to pinch.} We minimised $s_{\max}$ by simulated annealing over polygons containing one germ, $40$ seconds from each of three starts. The best values of $s_{\max}$ divided by the radius of the enclosed disc were $0.160$ with the sink, $0.167$ with its mirror image, $0.163$ with the symmetric germ, and $0.155$ with no germ. The differences between starts are as large ($0.155$ to $0.165$ without a germ). In the best run with a sink, the sink had shrunk to a radius of $0.0002$.
+\end{itemize}
+The control run gives a new best pinching polygon ($42$ vertices, $9$ squares, checked by the independent program). So $\sigma^*\le0.1547$ for the constant of Proposition~\ref{prop:sigma}.
+
 \section{Formal verification and reproducibility}\label{sec:lean}
 
 The file \lean{formal/InscribedSquare.lean} builds with \lean{lake build} against Mathlib v4.37.1. It contains no \lean{sorry}; every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. It states Toeplitz's conjecture (as a definition) and proves:
@@ -685,7 +902,13 @@ has uniform approximants with non-collapsing squares; the two bounds of Proposit
 The file \lean{formal/NonLiouville.lean} belongs to Part II. It proves Theorem~\ref{thm:S} (\lean{coil\_inscribes}), Corollary~\ref{cor:dich} (\lean{spiral\_dichotomy} and \lean{inscribes\_of\_spiral}), Theorem~\ref{thm:F} and the collapse statements in (N1), namely \lean{squares\_collapse} and \lean{parameters\_collapse}. Leray--Schauder continuation in dimension $3$ is not in Mathlib; it enters Theorem~\ref{thm:S} as the
 explicit hypothesis \lean{LeraySchauder}. The averaging in Step~3 is done there with finite sums on a grid instead of integrals, with other constants.
 
-\emph{Not} formalised: the transversality and parity argument of Theorem~\ref{thm:A}, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, and the correctness of the programs.
+The file \lean{formal/Coil.lean} proves Theorem~\ref{thm:coilrect} (\lean{coil\_rectangle\_free}) and its special case Theorem~\ref{thm:O} (\lean{coil\_square\_free}) for the set $\Gamma_T$ as defined there. The proof differs from the one in the text: it uses polar coordinates and explicit estimates for all side ratios in $[\frac35,\frac53]$, without the reduction to a claim about classes.
+
+The file \lean{formal/LocalIndex.lean} proves the excision principle (\lean{excision}, \lean{inscribes\_of\_escaping}), the counting steps \lean{sink\_law} and \lean{even\_sinks}, and the bijections between squares of types I and III on symmetric germs (\lean{typeI\_equiv\_typeIII}, \lean{typeI\_equiv\_typeIII\_reflect}, \lean{symmetric\_even}). The parity law for generic smooth curves and the local parities are hypotheses there.
+
+\emph{Not} formalised: the transversality and parity argument of Theorem~\ref{thm:A}, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, the corollaries of Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, the topological part of Theorem~\ref{thm:index} (independence of the cap and the index $W$), Theorem~\ref{thm:insert}, Theorem~\ref{thm:fermatrect}, and the correctness of the programs.
+
+The computations of Part III are in \lean{code/square\_sink\_lab}; each script ends with PASS or FAIL, or writes a table, and has a control in which it must find what it looks for.
 
 The Rust finder uses $128$-bit integers with overflow checks. Its tests include agreement with unpruned enumeration on random polygons and the parity law. On five family polygons and on the best pinching polygon its value of $s_{\max}^2$ was compared, as a rational number, with a separate Python enumeration based on a different parametrisation.
 
@@ -694,8 +917,10 @@ The Rust finder uses $128$-bit integers with overflow checks. Its tests include 
 \begin{enumerate}\itemsep2pt
 \item \textbf{Toeplitz's conjecture} itself. Nothing here decides it.
 \item \textbf{Beyond $\sqrt2$.} The trapezoid count breaks exactly when trapezoids of size $\eps$ exist in odd number. By the proof of Theorem~\ref{thm:A}, a square-free Jordan curve inscribes a special trapezoid with $k<1$ of \emph{every} size $\eps\le\frac12$. Can this be contradicted, or realised?
-\item \textbf{Coils that are square-free.} This is the sharpest remaining case, and it already occurs with a single singular point. Let $\gamma$ be a Jordan curve that is smooth off $x_0$, where coils as in Corollary~\ref{cor:arc}, or coils of other shapes without monotone arms, accumulate. Near $x_0$ there may be no squares at all, so the square has to come from a global argument. Is there an invariant that survives a concentration of area $c(x_0)\ge\frac\eps2$? By \cite[Remarks~4.2, 5.7]{AI1} the vanishing of one cohomology
-class on the diagonal would be enough for all curves of measure zero. The curves of Corollary~\ref{cor:nocollapse} do inscribe squares, for a trivial reason: they are uniformly close to a triangle.
+\item \textbf{A single odd sink that is not regular.} This is the sharpest remaining case with one singular point. By Section~\ref{sec:index} such a point has odd index, is not flat and not symmetric at any small scale, and its concentrated area cannot be excised without destroying the structure. Does such a germ exist? If it does, is there an invariant that survives a concentration of area $c(x_0)\ge\frac\eps2$? By \cite[Remarks~4.2, 5.7]{AI1} the vanishing of one cohomology class on the diagonal would be enough for all curves of measure zero.
+\item \textbf{Infinitely many bad points.} The index is defined for isolated points. For a Cantor set of bad points Theorem~\ref{thm:insert} covers separated insertions on a $C^1$ curve only.
+\item \textbf{Logarithmic paths.} Can the pure logarithmic relation avoiding paths with odd winding (Proposition~\ref{prop:path}) be excluded for envelopes of Jordan curves? This is needed to derive Theorem~3 of \cite{Hug} from the spiral conjecture.
+\item \textbf{The plateau.} In the second case of Proposition~\ref{prop:gap} one action value is carried by collapsing rectangles of all angles near $\frac\pi2$. Is this possible?
 \item \textbf{Arms that are not monotone.} Does Theorem~\ref{thm:S} hold for spiral arms whose radius oscillates, or that wind around a non-round shape?
 \item \textbf{Defect.} Theorem~\ref{thm:C} loses when $2\Lambda$ exceeds the spectral gap. Is there an invariant that sees the \emph{sign} of the concentrated area? \item \textbf{$\sigma^*=0$.} Prove it by a wedge of lobes in which every square contains the common point, or find a positive lower bound, which would prove the conjecture by Proposition~\ref{prop:sigma}.
 \item \textbf{Hub versus injectivity.} In the best pinching polygons found, the largest square sits in the hub and has about its width. An inequality $s_{\max}(\gamma)\ge c\,m_\gamma(\delta_0)$ with a universal $\delta_0>0$ and $c>0$, for a suitable normalised parametrisation, would imply the conjecture and is consistent with all our data.

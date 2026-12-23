@@ -6,7 +6,7 @@ and closed by a chord: "sink" (index W = 1), "sink-" (its mirror image, W = -1),
 "flat" (a polygonal coil that winds onto a circle, the
 shape of the square-free coil of Theorem 9.2, whose double exponential distances cannot be resolved by integer polygons).  Recorded: s_max/diam and s_max/inradius, the numbers of squares
 of type I inside and outside B(x0, sqrt(r R)), their parities, and how many of them have action >= 0.05 area (|a| in [0, 1/2]).
-Part B.  Simulated annealing of s_max/inradius over the vertices of the polygon and position, size and direction of ONE macroscopic
+Part B.  Simulated annealing of s_max, with the unit disc about 0 enclosed, over the vertices of the polygon and position, size and direction of ONE macroscopic
 germ (sink, its mirror image, symmetric germ, or none as a control), same time and same start for all.
 
     python3 pinch_sink.py [seconds]        -> data/pinch_sink.csv, data/pinch_anneal.json
@@ -112,9 +112,9 @@ def anneal(a):
         if v is not None and (v < cur or rnd.random() < math.exp((cur - v) / T)):
             z, c, s, cur = z2, c2, s2, v
             if v < best: best, state = v, (z, c, s)
-    z, c, s = state
-    return dict(germ=kind, seed=seed, start=round(start, 5), best=round(best, 5), steps=n, germ_radius=round(abs(s), 4) if ch else None,
-                polygon=[list(p) for p in to_int(z[:e + 1] + [c + s * x for x in ch] + z[e + 1:])], unit=UNIT)
+    z, c, s = state; w = z[:e + 1] + [c + s * x for x in ch] + z[e + 1:]
+    return dict(germ=kind, seed=seed, start=round(start, 5), best=round(best, 5), best_over_inradius=round(best / encloses(w), 5), steps=n, germ_radius=round(abs(s), 4) if ch else None,
+                polygon=[list(p) for p in to_int(w)], unit=UNIT)
 
 
 if __name__ == "__main__":
