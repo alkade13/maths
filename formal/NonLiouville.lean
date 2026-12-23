@@ -735,7 +735,7 @@ def LeraySchauder (d : ℝ) : Prop :=
 
 section Geometry
 /-! Unit-normalised near-concentric square: given `|v₁|² = 1, |v₂|² = p, |v₃|² = q` with
-`p, q ∈ [9/10, 1]`, vertices `v_j = i^(j-1) ζ_j` with `ζ_j` close to the positive real axis. -/
+`p, q ∈ [9/10, 11/10]`, vertices `v_j = i^(j-1) ζ_j` with `ζ_j` close to the positive real axis. -/
 
 noncomputable def ga (q : ℝ) : ℝ := (1 - q)/4
 noncomputable def gb (p q : ℝ) : ℝ := (2*p - 1 - q)/4
@@ -750,24 +750,24 @@ noncomputable def ζ₄ (p q : ℝ) : ℂ := ⟨gh p q - gy p q, gx p q⟩
 
 variable {p q : ℝ}
 
-theorem geom_bounds (hp : p ∈ Icc (9/10:ℝ) 1) (hq : q ∈ Icc (9/10:ℝ) 1) :
-    94/100 ≤ gh p q ∧ |gx p q| ≤ 54/1000 ∧ |gy p q| ≤ 54/1000 ∧
+theorem geom_bounds (hp : p ∈ Icc (9/10:ℝ) (11/10)) (hq : q ∈ Icc (9/10:ℝ) (11/10)) :
+    96/100 ≤ gh p q ∧ |gx p q| ≤ 79/1000 ∧ |gy p q| ≤ 79/1000 ∧
       gh p q ^ 2 + gx p q ^ 2 + gy p q ^ 2 = gS q ∧ gh p q * gx p q = ga q ∧
       gh p q * gy p q = gb p q := by
   obtain ⟨hp1, hp2⟩ := hp
   obtain ⟨hq1, hq2⟩ := hq
-  have ha : 0 ≤ ga q ∧ ga q ≤ 1/40 := by unfold ga; constructor <;> linarith
-  have hb : -(1/20) ≤ gb p q ∧ gb p q ≤ 1/20 := by unfold gb; constructor <;> linarith
-  have hS : 95/100 ≤ gS q := by unfold gS; linarith
-  have hK : ga q ^ 2 + gb p q ^ 2 ≤ 1/320 := by nlinarith
+  have ha : -(1/40) ≤ ga q ∧ ga q ≤ 1/40 := by unfold ga; constructor <;> linarith
+  have hb : -(3/40) ≤ gb p q ∧ gb p q ≤ 3/40 := by unfold gb; constructor <;> linarith
+  have hS : 95/100 ≤ gS q ∧ gS q ≤ 105/100 := by unfold gS; constructor <;> linarith
+  have hK : ga q ^ 2 + gb p q ^ 2 ≤ 1/160 := by nlinarith
   have hK0 : 0 ≤ ga q ^ 2 + gb p q ^ 2 := by positivity
   obtain ⟨D, hD⟩ : ∃ D, D = gS q ^ 2 - 4*(ga q ^ 2 + gb p q ^ 2) := ⟨_, rfl⟩
-  have hD1 : (94/100:ℝ)^2 ≤ D := by rw [hD]; nlinarith
-  have hs : 94/100 ≤ √D := Real.le_sqrt_of_sq_le hD1
-  have hsD : √D ^ 2 = D := Real.sq_sqrt (by linarith [sq_nonneg (94/100:ℝ)])
+  have hD1 : (93/100:ℝ)^2 ≤ D := by rw [hD]; nlinarith
+  have hs : 93/100 ≤ √D := Real.le_sqrt_of_sq_le hD1
+  have hsD : √D ^ 2 = D := Real.sq_sqrt (by linarith [sq_nonneg (93/100:ℝ)])
   have hh2 : gh p q ^ 2 = (gS q + √D)/2 := by
     unfold gh; rw [← hD]; exact Real.sq_sqrt (by linarith)
-  have hh : 94/100 ≤ gh p q := by
+  have hh : 96/100 ≤ gh p q := by
     unfold gh; rw [← hD]; exact Real.le_sqrt_of_sq_le (by nlinarith)
   have hh0 : 0 < gh p q := by linarith
   have hx : gh p q * gx p q = ga q := by unfold gx; field_simp
@@ -784,7 +784,7 @@ theorem geom_bounds (hp : p ∈ Icc (9/10:ℝ) 1) (hq : q ∈ Icc (9/10:ℝ) 1) 
     · exact absurd h (by positivity)
     · linarith
 
-theorem arg_small {z : ℂ} (hre : 88/100 ≤ z.re) (him : |z.im| ≤ 54/1000) : |z.arg| ≤ 1/10 := by
+theorem arg_small {z : ℂ} (hre : 88/100 ≤ z.re) (him : |z.im| ≤ 79/1000) : |z.arg| ≤ 1/10 := by
   have hz : |z.arg| < Real.pi/2 := Complex.abs_arg_lt_pi_div_two_iff.2 (Or.inl (by linarith))
   by_contra hcon
   have hcon := lt_of_not_ge hcon
@@ -801,28 +801,28 @@ theorem arg_small {z : ℂ} (hre : 88/100 ≤ z.re) (him : |z.im| ≤ 54/1000) :
   rw [← h2, Complex.sin_arg, abs_div, abs_norm, lt_div_iff₀ (by linarith)] at h1
   nlinarith
 
-theorem ζ_bounds (hp : p ∈ Icc (9/10:ℝ) 1) (hq : q ∈ Icc (9/10:ℝ) 1) :
-    (88/100 ≤ (ζ₁ p q).re ∧ |(ζ₁ p q).im| ≤ 54/1000) ∧ (88/100 ≤ (ζ₂ p q).re ∧ |(ζ₂ p q).im| ≤ 54/1000) ∧
-    (88/100 ≤ (ζ₃ p q).re ∧ |(ζ₃ p q).im| ≤ 54/1000) ∧ (88/100 ≤ (ζ₄ p q).re ∧ |(ζ₄ p q).im| ≤ 54/1000) := by
+theorem ζ_bounds (hp : p ∈ Icc (9/10:ℝ) (11/10)) (hq : q ∈ Icc (9/10:ℝ) (11/10)) :
+    (88/100 ≤ (ζ₁ p q).re ∧ |(ζ₁ p q).im| ≤ 79/1000) ∧ (88/100 ≤ (ζ₂ p q).re ∧ |(ζ₂ p q).im| ≤ 79/1000) ∧
+    (88/100 ≤ (ζ₃ p q).re ∧ |(ζ₃ p q).im| ≤ 79/1000) ∧ (88/100 ≤ (ζ₄ p q).re ∧ |(ζ₄ p q).im| ≤ 79/1000) := by
   obtain ⟨h, hx, hy, -⟩ := geom_bounds hp hq
   have hx' := abs_le.1 hx
   have hy' := abs_le.1 hy
   simp only [ζ₁, ζ₂, ζ₃, ζ₄, abs_neg]
   refine ⟨⟨?_, hy⟩, ⟨?_, hx⟩, ⟨?_, hy⟩, ⟨?_, hx⟩⟩ <;> linarith
 
-theorem ζ_norm (hp : p ∈ Icc (9/10:ℝ) 1) (hq : q ∈ Icc (9/10:ℝ) 1) :
+theorem ζ_norm (hp : p ∈ Icc (9/10:ℝ) (11/10)) (hq : q ∈ Icc (9/10:ℝ) (11/10)) :
     ‖ζ₁ p q‖^2 = 1 ∧ ‖ζ₂ p q‖^2 = p ∧ ‖ζ₃ p q‖^2 = q ∧ ‖ζ₄ p q‖^2 = 1 - p + q := by
   obtain ⟨h, -, -, h1, h2, h3⟩ := geom_bounds hp hq
   simp only [Complex.sq_norm, Complex.normSq_apply, ζ₁, ζ₂, ζ₃, ζ₄]
   unfold gS at h1; unfold ga at h2; unfold gb at h3
   refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith
 
-/-- Clamp to `[9/10, 1]`. -/
-noncomputable def cl (t : ℝ) : ℝ := min 1 (max (9/10) t)
-theorem cl_mem (t : ℝ) : cl t ∈ Icc (9/10:ℝ) 1 :=
+/-- Clamp to `[9/10, 11/10]`. -/
+noncomputable def cl (t : ℝ) : ℝ := min (11/10) (max (9/10) t)
+theorem cl_mem (t : ℝ) : cl t ∈ Icc (9/10:ℝ) (11/10) :=
   ⟨le_min (by norm_num) (le_max_left _ _), min_le_left _ _⟩
 theorem continuous_cl : Continuous cl := by unfold cl; fun_prop
-theorem cl_eq {t : ℝ} (h1 : 9/10 ≤ t) (h2 : t ≤ 1) : cl t = t := by
+theorem cl_eq {t : ℝ} (h1 : 9/10 ≤ t) (h2 : t ≤ 11/10) : cl t = t := by
   unfold cl; rw [max_eq_right h1, min_eq_right h2]
 
 noncomputable def δ (ζ : ℝ → ℝ → ℂ) (s : ℝ × ℝ) : ℝ := (ζ (cl s.1) (cl s.2)).arg
@@ -916,7 +916,7 @@ theorem exp4 (φ d : ℝ) (c : ℕ) :
 
 /-- Four points of a spiral whose angles and radii match a near-concentric square form a square. -/
 theorem polar_square {φ p q r₁ r₂ r₃ r₄ d₁ d₂ d₃ d₄ : ℝ} {a c : ℕ}
-    (hp : p ∈ Icc (9/10:ℝ) 1) (hq : q ∈ Icc (9/10:ℝ) 1) (h1 : 0 < r₁) (h2 : 0 < r₂) (h3 : 0 < r₃)
+    (hp : p ∈ Icc (9/10:ℝ) (11/10)) (hq : q ∈ Icc (9/10:ℝ) (11/10)) (h1 : 0 < r₁) (h2 : 0 < r₂) (h3 : 0 < r₃)
     (h4 : 0 < r₄) (e2 : r₂^2 = p * r₁^2) (e3 : r₃^2 = q * r₁^2) (e4 : r₄^2 = (1 - p + q) * r₁^2)
     (hd1 : d₁ = (ζ₁ p q).arg) (hd2 : d₂ = (ζ₂ p q).arg) (hd3 : d₃ = (ζ₃ p q).arg)
     (hd4 : d₄ = (ζ₄ p q).arg) :
@@ -1036,8 +1036,8 @@ theorem continua_of_leraySchauder (hLS : LeraySchauder (1/10)) {r : ℝ → ℝ}
       have p1 := pow_pos (hpos (x.1 + x.2.1)) 2
       have m2 := hρa (x.1 + x.2.1) (x.1 + (2*Real.pi*a + Real.pi/2) + x.2.2.1) (by rw [f1, f2]; linarith)
       have m3 := hρa (x.1 + x.2.1) (x.1 + (2*Real.pi*(a+c) + Real.pi) + x.2.2.2) (by rw [f1, f3]; linarith)
-      have q2 : cl (s x).1 = (s x).1 := cl_eq ((le_div_iff₀ p1).2 h2) ((div_le_one p1).2 m2)
-      have q3 : cl (s x).2 = (s x).2 := cl_eq ((le_div_iff₀ p1).2 h3) ((div_le_one p1).2 m3)
+      have q2 : cl (s x).1 = (s x).1 := cl_eq ((le_div_iff₀ p1).2 h2) (((div_le_one p1).2 m2).trans (by norm_num))
+      have q3 : cl (s x).2 = (s x).2 := cl_eq ((le_div_iff₀ p1).2 h3) (((div_le_one p1).2 m3).trans (by norm_num))
       have r2 : (s x).1 * r (x.1 + x.2.1) ^ 2 = r (x.1 + (2*Real.pi*a + Real.pi/2) + x.2.2.1) ^ 2 :=
         div_mul_cancel₀ _ p1.ne'
       have r3 : (s x).2 * r (x.1 + x.2.1) ^ 2 = r (x.1 + (2*Real.pi*(a+c) + Real.pi) + x.2.2.2) ^ 2 :=

@@ -1,5 +1,5 @@
 name = "InscribedSquare"
-defaultTargets = ["InscribedSquare", "NonLiouville", "Coil", "LocalIndex"]
+defaultTargets = ["InscribedSquare", "NonLiouville", "Coil", "LocalIndex", "RingCoil", "SinkCheck", "SinkFree", "SinkCount", "Insertions"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,18 @@ name = "Coil"
 
 [[lean_lib]]
 name = "LocalIndex"
+
+[[lean_lib]]
+name = "RingCoil"
+
+[[lean_lib]]
+name = "SinkCheck"
+
+[[lean_lib]]
+name = "SinkFree"
+
+[[lean_lib]]
+name = "SinkCount"
+
+[[lean_lib]]
+name = "Insertions"
