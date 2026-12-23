@@ -1,0 +1,9 @@
+case,n,isolated_squares,degenerate_families,s_max,expected,rel_error,ok
+"unit circle, 401-gon",401,401,0,47452133.525,47453132.812,2.1e-05,True
+octagon with exact 4-fold symmetry,8,0,2,4472135.955,4472135.955,2.2e-16,True
+"ellipse 1 : 0.6, 400-gon",400,1,0,34526585.231,34527225.680,1.9e-05,True
+"ellipse 1 : 0.02, 400-gon",400,1,0,1341886.512,1341908.925,1.7e-05,True
+acute triangle,3,3,0,15905109.486,15905109.436,3.1e-09,True
+obtuse triangle,3,1,0,7743330.698,7743330.462,3.1e-08,True
+"near-degenerate triangle, height 1e-3",3,1,0,33520.480,33520.911,1.3e-05,True
+"near-degenerate quadrilateral, height 1e-4",4,1,2,3355.000,3355.443,1.3e-04,True

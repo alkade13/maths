@@ -1,0 +1,32 @@
+[package]
+name = "square_finder"
+version = "0.1.0"
+edition = "2021"
+description = "Exact enumeration of all squares inscribed in a planar polygon"
+
+[lib]
+name = "square_finder"
+path = "src/lib.rs"
+
+[[bin]]
+name = "square_finder"
+path = "src/main.rs"
+
+[[bin]]
+name = "pinch"
+path = "src/bin/pinch.rs"
+
+[dependencies]
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+
+[profile.release]
+opt-level = 3
+debug-assertions = false
+overflow-checks = true
+
+[[bin]]
+name = "gap"
+path = "src/bin/gap.rs"
