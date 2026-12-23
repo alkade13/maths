@@ -28,6 +28,7 @@ No `sorry`; only the axioms `propext`, `Classical.choice`, `Quot.sound`.
 @[expose] public section
 
 open Filter Topology Set
+open scoped ContDiff
 
 namespace InscribedSquare.Action
 
@@ -50,10 +51,11 @@ noncomputable def spread (φ : ℂ → ℂ) : ℝ := sInf (cost φ '' sph)
 def IsPrim (Γ : ℝ → ℂ) (U : ℝ → ℝ) : Prop :=
   U 0 = 0 ∧ ∀ t, HasDerivAt U (((Γ t).re * (deriv Γ t).im - (Γ t).im * (deriv Γ t).re) / 2) t
 
-/-- Compactly supported diffeomorphisms of the plane with Jacobian determinant `1`. -/
+/-- Compactly supported `C^∞` diffeomorphisms of the plane with Jacobian determinant `1`.  (An earlier version had
+`ContDiff ℝ ⊤`, which means *analytic* in this version of Mathlib and is satisfied only by `φ = id`.) -/
 structure IsAreaDiffeo (φ : ℂ → ℂ) : Prop where
-  smooth : ContDiff ℝ ⊤ φ
-  inv : ∃ ψ : ℂ → ℂ, ContDiff ℝ ⊤ ψ ∧ Function.LeftInverse ψ φ ∧ Function.RightInverse ψ φ
+  smooth : ContDiff ℝ ∞ φ
+  inv : ∃ ψ : ℂ → ℂ, ContDiff ℝ ∞ ψ ∧ Function.LeftInverse ψ φ ∧ Function.RightInverse ψ φ
   area : ∀ z, LinearMap.det (fderiv ℝ φ z : ℂ →ₗ[ℝ] ℂ) = 1
   supp : ∃ R : ℝ, ∀ z, R ≤ ‖z‖ → φ z = z
 
