@@ -27,6 +27,18 @@ moves and `../verifier.py` checks the certificate independently:
     python3 emit_cert.py ak2.path --initial xyxYXY,xxYYY --trivial --aut --out ak2.json
     python3 ../verifier.py ak2.json
 
-Other scripts: `bench.sh` (benchmarks), `family_ms_ak.py` (parametric certificates for
-MS(n, y⁻¹x²y⁻¹) ~ AK(n)), `ms_sweep.py` (Miller–Schupp classification sweep),
-`pysearch.py` (independent pure-Python reference search), `runs/` (logs of frontier runs).
+Other scripts:
+
+* `bench.sh` — benchmark/regression suite (AK(2) must be FOUND; AK(3), AK(4), P1, P2 are
+  frontier instances).  Results of the last run: `runs/bench.txt`.
+* `family_ms_ak.py N`, `family_msB.py N`, `family_F3.py N` — uniform certificates for
+  MS(n, y⁻¹x²y⁻¹), MS(n, yxyx⁻¹y⁻²) and MS(n, x⁻¹yxy⁻ⁿ) ~ AK(n) (4n+14, 12n+28, 28n+6 moves).
+* `ms_sweep.py run N0 N1 OUT.jsonl CERTDIR` — Miller–Schupp sweep (n ≤ 7, |w| ≤ 7); every
+  claimed result is verified before it is written.  `sweep_report.py` summarises the
+  `runs/sweep/*.jsonl` files and flags entries covered by published theorems.
+* `pysearch.py` — independent pure-Python reference search (also used by `emit_cert.py`).
+* `runs/` — logs: frontier exhaustion (`P1_uni_cap30.log`, `P2_uni_cap28.log`), AK(3)/AK(4)
+  ladder (`ak_ladder.sh/.log`), family tests (`family_n5/n6.*`, `famtest.sh`), canonical
+  paths (`paths/`), the sweep (`sweep/`).
+
+Hardware for all logged timings: 4 cores, 15 GB RAM.

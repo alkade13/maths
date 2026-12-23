@@ -115,7 +115,40 @@ length ≈ 6n+9.  Verifier: **PASS for every n = 3..80**; certificates n = 3..8,
 `certificates/family_msB/`; n = 3, 4 kernel-checked ★.  The template has one irregular
 conjugator (last step of phase E) which a first draft got wrong — the verifier rejected all
 78 generated certificates until fixed (logged as a failure; the engine-derived certificates
-were correct).  Not formalised for all n in Lean (would follow the B1 method; not done).
+were correct).  **Lean**: `AC.msB_equiv_ak_grp` / `AC.msB_equiv_ak`
+(`formal/AndrewsCurtis/Family2.lean`) prove the template for all n ≥ 3 (three induction lemmas
+`loopB`, `loopD`, `loopE` for the three n-dependent loops; consecutive conjugations merged).
+
+### B1″. A family found by the sweep: MS(n, x⁻¹yxy⁻ⁿ) ~_AC AK(n) for all n ≥ 3  (PROVED; new as far as I know)
+
+`MS(n, x⁻¹yxy⁻ⁿ) = ⟨x,y | x⁻¹yⁿxy⁻⁽ⁿ⁺¹⁾, x⁻²yxy⁻ⁿ⟩`; the word w = XyxYⁿ depends on n.
+
+*How it was found.*  The sweep (B4) reported MS(3, XyxYYY) ~ AK(3) and MS(4, XyxYYYY) ~ AK(4).
+A direct search at n = 5 (`runs/family_n5.log`) also succeeded.  The engine paths for
+n = 3, 4, 5 have 6n canonical steps (18, 24, 30), bottleneck 4n+5, and — this is the key
+observation — they pass **exactly** through MS(n, w₂) after 3n − 3 steps, then follow the
+B1′ path.  I wrote the 3n − 3-step prefix for general n (`family_F3.prefix_states`), expanded it
+with the bridge for n = 3..33, and read off a uniform elementary prefix template of 16n − 22
+moves (`family_F3.prefix_moves`, identical to the bridge output for all n = 3..33).
+Full certificate: prefix + B1′ = **28n + 6 moves**; verifier **PASS for every n = 3..80**;
+`certificates/family_F3/` holds n = 3..8, 10, 20.
+
+*Lean.*  `AC.msF3_equiv_ak_grp` (any group) and `AC.msF3_equiv_ak` (F₂, conjugators in F₂)
+prove the statement for **all n ≥ 4** (`formal/AndrewsCurtis/Family3.lean`; loop lemma
+`iterF`/`loopF` treats y^d, y^i, y as commuting atoms); n = 3 is the kernel-checked certificate
+`AC.Certificates.MS3_XyxYYY_equiv_AK3`.  Axioms: propext, Quot.sound.
+
+*Novelty.*  w = x⁻¹yxy⁻ⁿ is not, up to rotation/inversion of x⁻¹w, any w_k or w*, nor Carreras'
+P3; `sweep_report.py` checks this mechanically.  I found no statement of this family in the
+sources I could read (Shehper et al. 2024, Carreras 2026, Lisitsa 2025); the reduction to w₂
+is short enough (3n − 3 rotation-product steps) that it may be known to experts.
+
+*Other n-dependent words.*  The sweep's AK-equivalences at both n = 3 and n = 4 include four
+more n-dependent words: F1 = Xy^{n-1}xY, F2 = XY^{n-1}xy, F4 = XYxyⁿ, F5 = yXy^{n-1}xY.  All
+four are also AK(5)-equivalent (`runs/family_n5.log`: 37/35/35/41 canonical steps,
+bottlenecks 28/25/28/28); F1, F4, F5 paths pass through a common state (xyXY²Xyⁿ⁺², xyⁿXYⁿ⁺¹)
+and the F2 path through F3's relator, so they are probably reducible to F3/w₂ — **not**
+templated or proved for general n.  n = 6 runs: `runs/family_n6.log`.
 
 *Did the mirror family generalise?*  MS(n, yx²y) ~ AK(n) holds for **n = 2, 3, 4**
 (certificates `certificates/new/MS2_yxxy_equiv_AK2.json`, `MS4_yxxy_equiv_AK4.json`: 58 and

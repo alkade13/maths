@@ -3,3 +3,5 @@ F2 n=5 w=XYYYYxy cap=30 :: FOUND path with 35 canonical steps, bottleneck 25
 F3 n=5 w=XyxYYYYY cap=30 :: FOUND path with 30 canonical steps, bottleneck 25
 F4 n=5 w=XYxyyyyy cap=30 :: FOUND path with 35 canonical steps, bottleneck 28
 F5 n=5 w=yXyyyyxY cap=30 :: FOUND path with 41 canonical steps, bottleneck 28
+G1 n=5 w=yyXYxY cap=30 :: FOUND path with 44 canonical steps, bottleneck 28
+G2 n=5 w=YxYXYY cap=30 :: FOUND path with 33 canonical steps, bottleneck 27

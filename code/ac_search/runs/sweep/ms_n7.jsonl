@@ -143,3 +143,7 @@
 {"n": 7, "w": "yXYYYxY", "relators": ["XyyyyyyyxYYYYYYYY", "XyXYYYxY"], "length": 25, "status": "?"}
 {"n": 7, "w": "yyxyXyy", "relators": ["XyyyyyyyxYYYYYYYY", "XyyxyXyy"], "length": 25, "status": "?"}
 {"n": 7, "w": "yyxyXYY", "relators": ["XyyyyyyyxYYYYYYYY", "XyyxyXYY"], "length": 25, "status": "?"}
+{"n": 7, "w": "yyxyyXY", "relators": ["XyyyyyyyxYYYYYYYY", "XyyxyyXY"], "length": 25, "status": "?"}
+{"n": 7, "w": "yyxYXyy", "relators": ["XyyyyyyyxYYYYYYYY", "XyyxYXyy"], "length": 25, "status": "?"}
+{"n": 7, "w": "yyxYXYY", "relators": ["XyyyyyyyxYYYYYYYY", "XyyxYXYY"], "length": 25, "status": "?"}
+{"n": 7, "w": "yyxYYXY", "relators": ["XyyyyyyyxYYYYYYYY", "XyyxYYXY"], "length": 25, "status": "?"}
