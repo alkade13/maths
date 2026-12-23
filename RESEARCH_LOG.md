@@ -273,3 +273,75 @@ Grafting onto the 0.1547 polygon was to happen only for an odd sink whose area c
 2. **Theorem 13.1 (2) and Lemma 16.6**: generic isotopies, quoted from standard transversality.
 3. **Proposition 16.7 (2)**: branch and bound in double precision with margin 1e-10. The end points of the windows are exact, by an independent script.
 4. **W = 1 for the sink**: exact by program; that it is odd also follows from the Lean count and Theorem 13.1 (3).
+
+# Part V (Round 5)
+
+Plan: Stage 0 (audit and Lean of 16.5), Stage 1 (the three isolated-point cases, removal of the preprints), Stage 2 (arbitrary bad sets), Stage 3 (falsification, only if a counter-mechanism emerges), Stage 4 (deliverables). Labels as before, and [ii-s] for paper proofs that go through the action bound of Theorem 17.1.
+
+## 35. Stage 0: Theorem 16.5 (gate passed)
+- Audit: one hypothesis was too weak. The curve must have finite length outside the discs B(p_k, 2R_k), not only outside the larger discs D_k. Corrected. No circularity. Injectivity of the curves with infinitely many replaced arcs was only asserted before.
+- Now fully in Lean: `Trimming.lean` (no new square), `TrimCurve.lean` (the trimmed curves are Jordan curves and converge), `TrimmingTheorem.lean` (finite length, final theorem `trimming`). Hypothesis: curves of finite length inscribe squares (`RectifiableToeplitz`).
+
+## 36. Stage 1C: the action bound without preprints
+- Lemma used so far: Lemma 4.7 and (4.7) in Asano–Ike v5. It is about rectifiable limits and its constant is not explicit.
+- *First idea:* |action| ≥ (π/8) w², w = sweep-out width of the curve. I had a sketch of a proof. **Refuted** by my own test: ratio 0.729 on a curve made of three shears (`action_bound.py`). So the sketch was wrong.
+- *Second version:* |action| ≥ (π/2) c(φ), Theorem 17.1. Proof in the paper from four standard facts about filtered Floer cohomology of the torus S¹ × S¹ in C². It does not use Section 4 of Asano–Ike. Test: 59 curves, ratio between 1.014 and 12.8.
+- *Error found while writing:* the definition of the action in Section 10 used the order of the vertices along the curve. For squares that are not of type I one needs the order around the square. Corrected in the paper and in `common.py`; the test was run again and its numbers did not change. The scripts of earlier rounds already used the right order.
+- Consequence: (N3), (N4), 10.3, 10.5, 13.10, 16.5, (E4), (E5) are no longer conditional on Asano–Ike. **They now rest on my proof of 17.1, which nobody has refereed.** Label [ii-s].
+- Not covered: Theorem 6.2 and half of Proposition 14.3 (they need monotonicity and subadditivity in the angle, Greene–Lobb), and rectangles other than squares.
+
+## 37. Stage 1A: Case (i)
+- Compactness trap: proved (Lean, `squares_collapse`). New squares shrink with the shortcut.
+- Test (`shortcut.py`): Fermat's coil, 10 cuts from 2 to 500 turns. One certified tiny square each time, side 0.906 to 0.930 times the shortcut, index +1, action 0.41 to 0.43 ℓ². None for the coil of Theorem 9.2.
+- *Question of the plan:* does a family of tiny squares that follows every shortening force a real square? **No.** Fermat's coil is square-free (Lean). The local index of the tiny squares can be odd.
+- So the case cannot be closed by index or continuity. It is closed by the size of the action (Section 39).
+
+## 38. Stage 1B: Cases (ii) and (iii)
+- *Non-round thin strips:* proved in Lean (`thin_strip`) for any four arcs that cross four boxes around a transverse square. No slow crossing is needed.
+- *Premise of the plan:* a smooth curve that is not a circle has a transverse square. **False** as a general statement. Curves with fourfold symmetry have a one-parameter family of squares through every point.
+- *Replacement:* vertex sweep (Theorem 17.9). If some point of the limit curve is not a vertex of an inscribed square, there is a square. No transversality needed.
+- *Gap extremum:* proved in Lean for straight strands and over a round strand, without any curvature condition. For curved strands the proposed condition κg < c₀ is **not sufficient**: Lean counterexample `margin_needed`. With a margin 2L²s it is true (`gap_extremum`).
+- *Failed attempt:* the first version of `gap_threshold.py` used interval arithmetic with Taylor remainders. It was too crude and did not finish. The script now uses 50-digit floating point, and the exact statement is the Lean counterexample.
+- *Question of the plan:* does avoiding extrema bound the area? **No.** The coils of Theorem 9.2 have monotone gaps and any area.
+- `coils.py`: my first expectation, no squares at all for round and fourfold limit shapes, **failed**: with exponentially shrinking offsets there are 1 to 3 tiny squares of side 0.007 to 0.008 between three strands. The check now asks for squares of side > 0.1. This is an experiment, not a proof. The control needed squares in all other cases (3 to 400 found).
+
+## 39. Stage 2A: arbitrary sets of bad points
+- Theorem 17.4 (action filter) and Corollary 17.5. The set Σ of bad points can be anything. All four vertices of a collapsing square converge to one point, so a finite cover of Σ adds nothing to the local analysis, and the theorem is stated for a family of discs.
+- Key fact: an embedded arc through a disc of radius ρ encloses net area at most πρ², however often it winds. So only coils in which a vertex sits contribute to the action.
+- Obstruction: infinitely many coils linked by squares across all scales, at every division into a finite part and the rest.
+- *Hope:* exact resonance is impossible across infinitely many scales. **Refuted** for the discs: a self-similar ladder in Z[ζ₈] with 248 orbits (`resonance.py`, integers).
+- *Earlier claim in my notes:* four equal coils with a tiny mismatch of the radii are square-free for every length. **Wrong.** Theorem 17.13 (Lean): if they are deeper than the mismatch and vary slowly, they have a square.
+- *Attempt:* shorten all coils of a resonant chain at once by the same motion in the angle. I have only a heuristic argument that this creates no new squares. Not used, listed as an open problem.
+- First version of the cone condition needed a half-angle below 22.5°. 45° is enough (Lean, `cone_separation`).
+
+## 40. Stage 2B: local square-free area
+- A_sf(r) = ∞ for every r by Theorem 9.2. With "not trimmable" added, the filter says that only infinitely linked chains can carry area. I found no such curve and no bound that excludes it.
+
+## 41. Stage 3: not triggered
+The gate was a square-free, non-LR germ whose area resists trimming. None emerged. The ladder of Proposition 17.14 is a position of discs, not a curve. Nothing was grafted onto the 0.1547 polygon.
+
+## 42. Status of every open case
+
+| case | status |
+|---|---|
+| rectifiable, finite p-variation (p < 2), LR | squares [ii-s] |
+| (i) every shortening creates tiny squares, finite linkage | squares [ii-s] |
+| (ii) coils of any shape in discs, finite linkage | squares [ii-s] |
+| (iii) oscillating radius in discs, finite linkage | squares [ii-s] |
+| coils of any shape at lacunary positions in a double cone with opening < 90° | squares [ii-s], geometric step [i] |
+| four deep coils near a resonance | squares [i] |
+| arms around the point: monotone; slow round ring; limit shape not square-swept; extremal gap | squares [i], [i], [ii], [i] |
+| **(O1)** infinite linkage across all scales | **open** |
+| **(O2)** arms around the point with square-swept non-round turns, or without a regular limit shape | **open** |
+| **(O3)** concentrated area not organised in summable discs | **open** |
+| Toeplitz's conjecture | **open** |
+
+## 43. Lean in this round
+New: `Trimming.lean`, `TrimCurve.lean`, `TrimmingTheorem.lean`, `StripGap.lean`, `Resonance.lean`. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`. Hypotheses that are not in Mathlib: Brouwer for boxes (`BrouwerBox n`, n = 2, 3, 4), and `RectifiableToeplitz` in `trimming`.
+Not in Lean: Theorems 17.1 and 17.4 and everything else with the label [ii-s].
+
+## 44. Weak points to check first
+1. **Theorem 17.1**, above all Step 3 (the composition is not zero) and the use of filtered Floer cohomology for a torus in the non-compact space C².
+2. **Lemma 17.2**: area-preserving maps with uniform control and a prescribed image of the circle. Standard tools, short proof.
+3. **Theorem 17.4**: the estimate of the action, in particular when a bad point lies on the boundary of a disc.
+4. **Proposition 17.7**: the certificate covers existence and index of the tiny squares, not that there are no others.

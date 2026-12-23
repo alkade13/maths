@@ -1,7 +1,7 @@
 # Inscribed squares: summary
 
 **Toeplitz's conjecture is not resolved here, in either direction.** No square-free Jordan curve was found and no proof for
-all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–IV are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340.
+all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–V are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340.
 
 **Labels.** Every theorem in the manuscript has one of these, and Table 1 there lists all of them with their prerequisites.
 
@@ -10,7 +10,38 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 | [i] | verified in Lean 4: no `sorry`, standard axioms; Brouwer and Leray–Schauder appear as explicit hypotheses | (a) |
 | [ii] | unconditional paper proof; uses only [i] and refereed publications | (b) |
 | [ii-c] | the same, with a certified computation inside the proof | (c) |
-| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598) | (b′) |
+| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of Floer cohomology of one torus. No preprint. The proof is new and **not refereed** | – |
+| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). After Round 5 only Theorem 6.2 and half of Proposition 14.3 | (b′) |
+
+# Part V: endgame
+
+Part IV left three ways out for a curve with one bad point: (i) coils whose every shortening creates a new square, (ii) coils that are not round, (iii) arms with oscillating radius. Part V attacks these, the dependence on preprints, and arbitrary sets of bad points.
+
+## Verdict
+
+**Not finished.** Cases (i) and (ii), and (iii) inside discs, are closed whenever only finitely many coils are linked with each other. Three mechanisms remain open:
+
+- **(O1)** infinitely many coils that are linked by squares across all scales;
+- **(O2)** arms that wind around the bad point itself with turns of a special non-round shape ("square-swept"), or without a regular limit shape;
+- **(O3)** concentrated area that is not organised in small discs with summable radii.
+
+I found no curve that realises one of them, and no proof that excludes one.
+
+## Results
+
+1. **Trimming (Theorem 16.5) is now in Lean** [i]. The audit found one hypothesis that was slightly too weak (finite length outside the discs of radius 2R, not only outside the larger ones). It is corrected. The rest of the proof was right.
+2. **Action bound** [ii-s] (Theorem 17.1). If φ preserves area and γ = φ(unit circle), some inscribed square has action at least (π/2)·c(φ), where c(φ) = min of |φ(m+d) − φ(m−d)|²/4 + 2|m|² over |m|² + |d|² = 1. Sharp for the circle. This replaces the lemma of Asano–Ike. So squares in rectifiable and Liouville regular curves no longer depend on preprints (Corollary 17.3).
+3. **Action filter** [ii-s] (Theorem 17.4), for **any** closed set of bad points. Coils of any shape sit in disjoint discs with summable radii, and the rest has finite length. If the curve has no square, then cutting out all but finitely many coils always creates a tiny square with one vertex deep in a kept coil and one on a cut coil. So coils linked only in finite groups cannot occur (Corollary 17.5). The same holds for coils of any shape in a double cone with opening less than 90° at lacunary positions; the geometric step is in Lean.
+4. **Case (i)** [ii-c] (Proposition 17.7). On Fermat's coil a tiny square of index +1 follows every shortcut, although the coil has no square. So following squares force nothing. They are also harmless, since their action tends to 0.
+5. **Case (ii)** [i], [ii] (Theorems 17.8, 17.9). A thin strip around a curve with a transverse square contains a square. More generally a square-free coil can only wind onto a curve *each* point of which is a vertex of an inscribed square. The premise "every non-circular curve has a transverse square" is **false**: curves with fourfold symmetry behave like circles to first order.
+6. **Case (iii)** [i] (Theorem 17.11). Two straight strands, or a round one and another, whose gap has a local maximum contain a square. For curved strands the condition "curvature × gap small" is **not enough** (Lean counterexample); a margin is needed, and with it the lemma holds. A monotone gap does not bound the area.
+7. **Resonance** [i] (Theorem 17.13). Four slowly varying coils whose radii are *nearly* resonant contain a real square if they are deeper than the mismatch. Exact resonance across all scales is possible for the discs [ii-c] (Proposition 17.14); whether it is possible for a square-free curve is (O1).
+8. **Square-free area.** The proposed quantity A_sf(r) is infinite for every r, so A_sf(r) → 0 is false. The correct replacement is result 3.
+9. **Falsification gate (Stage 3): not triggered.** No square-free germ whose area resists trimming came up, so nothing was grafted onto the 0.1547 polygon.
+
+The table "Endgame roadmap" (Table 7) in the manuscript lists every case with its label.
+
+**What to check first:** the proof of Theorem 17.1. Everything with the label [ii-s] rests on it.
 
 # Part IV: can an odd sink carry concentrated area?
 
@@ -18,7 +49,7 @@ Part III left one local case: an isolated bad point of odd index, neither flat n
 
 ## Verdict
 
-**Neither is complete.** A non-LR square sink of odd index exists, with large coils at every scale that are not separated. But its area *can* be cut out, so it cannot give a counterexample that is rectifiable elsewhere (this last step is conditional on Asano–Ike). A sink whose area cannot be cut out was not found and not excluded.
+**Neither is complete.** A non-LR square sink of odd index exists, with large coils at every scale that are not separated. But its area *can* be cut out, so it cannot give a counterexample that is rectifiable elsewhere (this last step was conditional on Asano–Ike; since Part V it is [ii-s]). A sink whose area cannot be cut out was not found and not excluded.
 
 ## Results
 
@@ -43,11 +74,13 @@ Part III left one local case: an isolated bad point of odd index, neither flat n
 
 ## Which results need preprints
 
+*Superseded by Part V: the statements marked [iii] in Parts II–IV below and in this part are now [ii-s], except Theorem 6.2 and half of Proposition 14.3.*
+
 The parity results need only published theorems (Cantarella–Denne–McCleary, Illinois J. Math. 2022) and proofs given in the text. A curve with a *single* odd sink needs a lower bound for the action of some square. The published theorem of Greene–Lobb (Annals 2021) has no such bound, and I found no direct proof. So these statements stay [iii].
 
 Asano–Ike 2412.21057 was corrected on 10 December 2026, in the section that is used here. The references are to the corrected version 5.
 
-## Sharpest remaining obstruction
+## Sharpest remaining obstruction after Part IV (see Part V for the present state)
 
 One isolated bad point of odd index whose area cannot be trimmed. Three forms are left:
 

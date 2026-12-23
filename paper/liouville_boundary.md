@@ -4,6 +4,8 @@ What the existing proofs need, where they stop, and what lies beyond. Full proof
 `manuscript.tex`, Sections 7–10 and 13–15; theorem numbers refer to the compiled PDF. Statements marked **[AI1]**, **[AI2]** are quoted from Asano–Ike, arXiv 2412.21057v5
 and 2609.11598v3. I read these preprints but did not verify them independently.
 
+**Update (Round 5).** For squares, what is used from [AI1] now has a proof of its own in Section 17 of the manuscript (Theorem 17.1, Corollary 17.3; label [ii-s]: from published Floer theory, not refereed). So "conditionally on [AI1]" below can be read as "by Corollary 17.3". New for non-LR curves: coils of any shape in small disjoint discs, at any closed set of bad points, can be cut out unless infinitely many of them are linked by squares across all scales (Theorem 17.4, Corollary 17.5). The current list of open cases is Table 7 of the manuscript.
+
 ## 1. The collapse mechanism found so far
 
 1. Approximate a Jordan curve γ uniformly by smooth curves γₙ. Each γₙ has an odd number of squares (generic case).
@@ -82,7 +84,7 @@ action a for every R > 0 (Proposition 10.4). Liouville regularity is exactly wha
 
 ### Tier 2: Σ uncountable, measure zero
 
-Corollary 9.3 gives square-free arcs that fail LR at every point of a prescribed Cantor set. One monotone spiral arm of infinite length anywhere forces a square. If the coils are separated and sit on a C¹ curve, as in Corollary 9.3, the closed curve has squares (Theorem 13.6). For coils that are not separated I have results at a single point only (Theorem 16.5).
+Corollary 9.3 gives square-free arcs that fail LR at every point of a prescribed Cantor set. One monotone spiral arm of infinite length anywhere forces a square. If the coils are separated and sit on a C¹ curve, as in Corollary 9.3, the closed curve has squares (Theorem 13.6). For coils that are not separated, in disjoint discs with summable radii and otherwise finite length, squares exist if the coils are linked in finite groups only (Corollary 17.5 [ii-s]).
 
 ### Tier 3: positive measure
 
@@ -107,10 +109,10 @@ Cut a square-free germ off at radius r and close it by any arc in the disc. Then
 - Counting only squares of positive action does not help either. That number changes with the cap (Remark 13.3).
 - This particular sink has finite length, so [AI1] gives a square. Sinks that are not LR exist too; the ones I can build still have squares, by excision and [AI1] (Proposition 13.10).
 
-**What is left at an isolated point:** odd index, not flat, not symmetric at any small scale, and concentrated area that cannot be trimmed (Theorem 16.10). That leaves coils whose shortening always creates squares, coils that are not round, and arms with oscillating radius. I know neither an example nor a way to exclude one.
+**What is left at an isolated point:** odd index, not flat, not symmetric at any small scale, and concentrated area that cannot be trimmed (Theorem 16.10). After Round 5 this leaves infinitely linked coils, and arms that wind around the point itself with turns of a square-swept non-round shape or without a regular limit shape (Theorem 17.15). I know neither an example nor a way to exclude one.
 
 What would suffice to exclude it: the vanishing in Remark 4.2 of [AI1], or an invariant that still sees a square when area c(x₀) ≥ ε/2 concentrates at x₀.
-Below ε/2 the argument of [AI1] survives (Corollary 10.3, conditional). The constant ε there depends on the curve and is not explicit.
+Below ε/2 the argument of [AI1] survives (Corollary 10.3, conditional). The constant is ε = (π/2)c(φ) for area π (Theorem 17.1); it is explicit in the area-preserving map φ with γ = φ(circle), not in the curve.
 
 ## 6. Exact comparison with Hugelmeyer's spiral conjectures
 
