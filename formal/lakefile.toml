@@ -1,5 +1,5 @@
 name = "InscribedSquare"
-defaultTargets = ["InscribedSquare", "NonLiouville", "Coil", "LocalIndex", "RingCoil", "SinkCheck", "SinkFree", "SinkCount", "Insertions", "Trimming", "TrimCurve", "TrimmingTheorem", "StripGap", "Resonance", "ActionFilter", "FourfoldRing", "FourfoldCurve", "CoilCap", "Packets", "BoundedJump", "ManyTurns"]
+defaultTargets = ["InscribedSquare", "NonLiouville", "Coil", "LocalIndex", "RingCoil", "SinkCheck", "SinkFree", "SinkCount", "Insertions", "Trimming", "TrimCurve", "TrimmingTheorem", "StripGap", "Resonance", "ActionFilter", "FourfoldRing", "FourfoldCurve", "CoilCap", "Packets", "BoundedJump", "ManyTurns", "NonVacuous", "NonRoundRing"]
 
 [[require]]
 name = "mathlib"
@@ -68,3 +68,9 @@ name = "BoundedJump"
 
 [[lean_lib]]
 name = "ManyTurns"
+
+[[lean_lib]]
+name = "NonVacuous"
+
+[[lean_lib]]
+name = "NonRoundRing"
