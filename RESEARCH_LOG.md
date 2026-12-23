@@ -65,7 +65,17 @@ Modes: greedy best-first; multi-source bottleneck (minimax) search; one-directio
 
 ## Track B — frontier trivialisation and structure
 
-### B1. A new parametric family: MS(n, y⁻¹x²y⁻¹) ~_AC AK(n) for all n ≥ 2  (PROVED)
+### B1. Uniform certificates: MS(n, y⁻¹x²y⁻¹) ~_AC AK(n) for all n ≥ 2  (PROVED; KNOWN RESULT)
+
+**Correction (Day 1).**  I first logged this as a new family.  It is not: the relator
+x⁻¹·y⁻¹x²y⁻¹ = XYxxY is, after inversion and a cyclic permutation (one AC1 and one AC3),
+equal to x⁻¹·w₀ = XXyxy with w₀ = x⁻¹yxy, i.e. the k = 0 member of the family
+w_k = y⁻ᵏx⁻¹yxy of Shehper et al. (arXiv:2408.15332, Theorem 6 + Prop. 5 [MMS02]:
+MS(n, w_k) ~_AC AK(n) for all n, k).  I had read that theorem but compared words without
+reducing modulo rotation+inversion.  `code/ac_search/sweep_report.py` now performs this
+check mechanically for every sweep entry.  What remains genuinely ours is the *form* of the
+proof: an explicit, uniform, elementary 4n+14-move certificate (Shehper et al. argue by
+relator substitution), checked by the verifier for n = 2..60 and formalised for all n in Lean.
 
 *How it was found.*  The engine's shortest paths MS(n,YxxY) → AK(n) for n = 2..6 had
 n+2 canonical steps with visibly uniform shape (the AK braid relator xyxYXY appears after 3
@@ -91,12 +101,21 @@ n = 2..60**; certificates for n = 2..8, 10, 20 are stored in `certificates/famil
 with all conjugators in F₂ (`Checker.lean`).  Axioms: `propext`, `Quot.sound` only.
 (iii) Kernel-checked concrete instances n = 2, 3, 4, 8 ★.
 
-*Corollary* (Lean `AC.ms2_YxxY_trivial`): MS(2, y⁻¹x²y⁻¹) is AC-trivial.
+*Corollary* (Lean `AC.ms2_YxxY_trivial`): MS(2, y⁻¹x²y⁻¹) is AC-trivial — again known
+(Shehper et al. Theorem B(iii), k = 0); here with a kernel-checked certificate.
 
-*Novelty caveat.*  n = 3 is Carreras' Theorem 4 (13 packaged moves).  The w-family of
-Shehper et al. is y⁻ᵏx⁻¹yxy, which does not contain y⁻¹x²y⁻¹; I found no uniform-in-n
-statement for this w in the sources I could read.  Unpublished work (e.g. SAIR challenge
-submissions) may contain it.
+### B1′. Uniform certificates for the k = 2 member: MS(n, yxyx⁻¹y⁻²) ~_AC AK(n), n ≥ 3  (KNOWN RESULT)
+
+Found by the sweep (B4): MS(n, yxyXYY) ~ AK(n) for n = 3..6 with 3n+3 canonical steps and
+bottleneck 4n+5.  The relator XyxyXYY is a rotation of XYYXyxy = x⁻¹·w₂, so this is again
+Shehper et al.'s family (k = 2).  I wrote the canonical path down for general n
+(a 3n+3-state list, one line per phase), expanded it with `emit_cert.bridge`, and read off a
+uniform elementary template: `code/ac_search/family_msB.py`, **12n + 28 moves**, peak total
+length ≈ 6n+9.  Verifier: **PASS for every n = 3..80**; certificates n = 3..8, 10, 20 in
+`certificates/family_msB/`; n = 3, 4 kernel-checked ★.  The template has one irregular
+conjugator (last step of phase E) which a first draft got wrong — the verifier rejected all
+78 generated certificates until fixed (logged as a failure; the engine-derived certificates
+were correct).  Not formalised for all n in Lean (would follow the B1 method; not done).
 
 *Did the mirror family generalise?*  MS(n, yx²y) ~ AK(n) holds for **n = 2, 3, 4**
 (certificates `certificates/new/MS2_yxxy_equiv_AK2.json`, `MS4_yxxy_equiv_AK4.json`: 58 and

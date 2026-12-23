@@ -1,0 +1,7 @@
+== AK(3) trivial? cap 25
+final: states label0=691947 label1=1 expanded=691947 time=84.4s
+NOT FOUND (exhausted up to cap 25 or budget)
+== AK(3) trivial? cap 26
+final: states label0=1284411 label1=1 expanded=1284411 time=167.7s
+NOT FOUND (exhausted up to cap 26 or budget)
+== AK(3) trivial? cap 27

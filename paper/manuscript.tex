@@ -14,8 +14,8 @@
 \newcommand{\MS}{\mathrm{MS}}
 \newcommand{\X}{x^{-1}}
 \newcommand{\Y}{y^{-1}}
-\title{A parametric Andrews--Curtis family, sublevel exhaustion at the\\
-length-14 Miller--Schupp frontier, and a verified toolchain}
+\title{Uniform AC certificates for Miller--Schupp families, sublevel exhaustion at the\\
+length-14 frontier, and a verified toolchain}
 \author{Research notes (computer-assisted; see disclosure)}
 \date{December 2026}
 \begin{document}
@@ -24,11 +24,18 @@ length-14 Miller--Schupp frontier, and a verified toolchain}
 \begin{abstract}
 We do \emph{not} resolve the Andrews--Curtis conjecture (AC) or its stable version (sAC).
 We report three kinds of results, each separated by its epistemic status.
-\textbf{(Proved, formalised in Lean 4.)} For every $n\ge 2$ the Miller--Schupp presentation
-$\MS(n,y^{-1}x^2y^{-1})=\langle x,y\mid x^{-1}y^nxy^{-(n+1)},\ x^{-1}y^{-1}x^2y^{-1}\rangle$ is
-AC-equivalent to the Akbulut--Kirby presentation $\AK(n)=\langle x,y\mid xyxy^{-1}x^{-1}y^{-1},\ x^ny^{-(n+1)}\rangle$,
-by an explicit sequence of $4n+14$ elementary AC moves; in particular $\MS(2,y^{-1}x^2y^{-1})$ is
-AC-trivial. The case $n=3$ was certified by Carreras (2026); the uniform statement is, to our knowledge, new.
+\textbf{(Proved, formalised in Lean 4; the statements are known.)} For every $n\ge 2$ we give a uniform
+sequence of $4n+14$ elementary AC moves carrying the Miller--Schupp presentation
+$\MS(n,y^{-1}x^2y^{-1})=\langle x,y\mid x^{-1}y^nxy^{-(n+1)},\ x^{-1}y^{-1}x^2y^{-1}\rangle$ to the Akbulut--Kirby
+presentation $\AK(n)=\langle x,y\mid xyxy^{-1}x^{-1}y^{-1},\ x^ny^{-(n+1)}\rangle$, and verify it for all $n$ in Lean~4.
+Up to an inversion and a cyclic permutation of the second relator this is the case $k=0$ of the family
+$\MS(n,y^{-k}x^{-1}yxy)\sim_{AC}\AK(n)$ of Shehper et al.\ (proved there by relator substitution); a second uniform
+template ($12n+28$ moves) covers $k=2$. We stress that these are new \emph{certificates and formal proofs} of known
+equivalences, not new equivalences.
+\textbf{(Computer-assisted, verified certificates.)} A sweep of the Miller--Schupp series ($n\le 7$, $|w|\le 7$)
+produced verifier-checked certificates of AC-triviality or of AC-equivalence to $\AK(n)$; among the latter,
+SWEEP-ABSTRACT-COUNT equivalences $\MS(n,w)\sim_{AC}\AK(n)$ ($n=3,4$) are not instances of the families of
+Shehper et al.\ (we found no published certificate for them, but cannot exclude unpublished ones).
 \textbf{(Computer-assisted, engine-relative.)} In the graph whose vertices are pairs of cyclic
 words and whose edges are all ``rotation products'' (a superset of the GS substitution moves),
 the sublevel component of $P_1=\MS(2,x^{-2}y^{-1}x^2y)$ at total length $\le 30$ has
@@ -66,8 +73,9 @@ or to each other has bottleneck $\ge 27$.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item Theorem~\ref{thm:family}: an infinite family $\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\AK(n)$, with a
-uniform $4n+14$-move proof, formalised for all $n$ in Lean 4 (\S\ref{sec:family}).
+\item Theorem~\ref{thm:family}: a uniform $4n+14$-move AC certificate for the known equivalence
+$\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\AK(n)$ (the $k=0$ case of \cite[Thm.~6]{SMF24} with \cite{MMS02}), formalised for all
+$n$ in Lean~4, and a $12n+28$-move template for $k=2$ (\S\ref{sec:family}).
 \item Theorem~\ref{thm:sublevel}: sublevel exhaustion bounds for the two open MS(2) blocks in a strictly
 larger move graph (\S\ref{sec:frontier}); certificates for $\MS(n,yx^2y)\sim_{AC}\AK(n)$, $n=2,3,4$;
 a classification sweep of the Miller--Schupp series $n\le 7$, $|w|\le 7$.
@@ -92,7 +100,14 @@ reversibility of moves, transport along homomorphisms, the retraction $F_\mathbb
 unrestricted conjugators add nothing, and soundness of a computable checker, which the kernel then runs
 on concrete certificates (\texttt{by decide}).
 
-\section{The family $\MS(n,y^{-1}x^2y^{-1})$}\label{sec:family}
+\section{Uniform certificates for the families $\MS(n,w_k)$}\label{sec:family}
+Let $w_k=y^{-k}x^{-1}yxy$. Shehper et al.\ \cite[Thm.~6]{SMF24} show that $\MS(n,w_k)\sim_{AC}\MS(n,w_{k+1})$ for all
+$n,k$, and $\MS(n,w_1)\sim_{AC}\AK(n)$ by \cite{MMS02}. The second relator of $\MS(n,y^{-1}x^2y^{-1})$ is $XYx^2Y$, whose
+inverse $yX^2yx$ is a cyclic permutation of $X^2yxy=x^{-1}w_0$; so $\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\MS(n,w_0)$ by one
+AC1 and one AC3 move. (We initially overlooked this identification; it is now checked mechanically for every
+presentation we report, see \S\ref{sec:frontier}.) The content of the following theorem is therefore not the
+equivalence but its \emph{form}: a single elementary template, uniform in $n$, found by machine and verified for all
+$n$ by a proof assistant.
 \begin{theorem}\label{thm:family}
 For every $n\ge 2$, $\MS(n,y^{-1}x^2y^{-1})\sim_{AC}\AK(n)$, by $4n+14$ elementary moves of types AC1--AC3
 with all conjugators in $F_2$.
@@ -126,9 +141,20 @@ arbitrary group (\texttt{AC.ms\_equiv\_ak\_grp}) and in $F_2$ with conjugators i
 \end{proof}
 
 \begin{corollary}
-$\MS(2,y^{-1}x^2y^{-1})$ is AC-trivial (Lean: \texttt{AC.ms2\_YxxY\_trivial}, combining Theorem~\ref{thm:family}
-with a kernel-checked 29-move trivialisation of $\AK(2)$).
+$\MS(2,y^{-1}x^2y^{-1})$ is AC-trivial (known: \cite[Thm.~B(iii)]{SMF24}; Lean: \texttt{AC.ms2\_YxxY\_trivial}, combining
+Theorem~\ref{thm:family} with a kernel-checked 29-move trivialisation of $\AK(2)$).
 \end{corollary}
+
+\begin{proposition}[the case $k=2$]\label{prop:k2}
+For every $n\ge 3$ there is an explicit sequence of $12n+28$ elementary AC moves from
+$\MS(n,yxyx^{-1}y^{-2})$ (second relator $XyxyXY^2$, a cyclic permutation of $x^{-1}w_2$) to $\AK(n)$.
+\end{proposition}
+The sublevel engine found, for $n=3,\dots,6$, paths with $3n+3$ canonical steps and bottleneck (maximal total
+length) $4n+5$. We wrote down the general canonical path by hand, expanded it to elementary moves with the
+independent bridge, and read off a uniform template (\texttt{code/ac\_search/family\_msB.py}). The certificates
+pass the verifier for every $3\le n\le 80$ and are kernel-checked in Lean for $n=3,4$. We have not formalised this
+template for all $n$; the proposition as stated for all $n$ rests on the uniformity of the template (and is in any
+case implied by \cite{SMF24}).
 
 \begin{remark}
 The template was extracted from shortest engine paths for $n=2,\dots,6$, which had $n+2$ canonical steps
@@ -187,7 +213,8 @@ quotient (e.g.\ AC-orbits in the braid group $B_3$, in which $\AK(n)$ maps to $(
 not solve this.
 
 \section{Open problems and next steps}
-(1) Push Theorem~\ref{thm:sublevel} to $L\ge 32$ with external-memory search. (2) Decide whether
+(0) Formalise Proposition~\ref{prop:k2} for all $n$ and extract templates for the equivalences found by the
+sweep that are not covered by \cite{SMF24}. (1) Push Theorem~\ref{thm:sublevel} to $L\ge 32$ with external-memory search. (2) Decide whether
 $\MS(n,yx^2y)\sim_{AC}\AK(n)$ for all $n$. (3) A fully explicit, verifier-checked rank-3 stable trivialisation of
 $\AK(3)$. (4) AC-orbit invariants in infinite quotients such as $B_3$ or $\mathrm{PSL}(2,\mathbb Z[1/p])$.
 
@@ -199,6 +226,8 @@ and an independent verifier; all claims are reproducible from the accompanying r
 \bibitem{AK85} S.~Akbulut, R.~Kirby, A potential smooth counterexample in dimension 4 to the Poincar\'e conjecture,
 the Schoenflies conjecture, and the Andrews--Curtis conjecture, Topology 24 (1985).
 \bibitem{MS99} C.~F.~Miller III, P.~E.~Schupp, Some presentations of the trivial group, Contemp.\ Math.\ 250 (1999).
+\bibitem{MMS02} A.~D.~Myasnikov, A.~G.~Myasnikov, V.~Shpilrain, On the Andrews--Curtis equivalence, Contemp.\ Math.\
+296 (2002).
 \bibitem{MM03} A.~D.~Miasnikov, A.~G.~Myasnikov, Balanced presentations of the trivial group on two generators and the
 Andrews--Curtis conjecture, arXiv:math/0304305.
 \bibitem{HR03} G.~Havas, C.~Ramsay, Breadth-first search and the Andrews--Curtis conjecture, IJAC 13 (2003).

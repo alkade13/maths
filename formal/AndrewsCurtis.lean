@@ -3,6 +3,7 @@ import AndrewsCurtis.Moves
 import AndrewsCurtis.Family
 import AndrewsCurtis.FreeGroup
 import AndrewsCurtis.Checker
+import AndrewsCurtis.Family2
 import AndrewsCurtis.Certificates
 import AndrewsCurtis.Stable
 import AndrewsCurtis.Invariants
@@ -17,8 +18,13 @@ Main contents (all checked by `lake build`; axioms used: `propext`, `Quot.sound`
   `ACEquiv.toRank` (arbitrary conjugators can be replaced by conjugators in `F_n`).
 * `AC.SACPath` (AC4 stabilisation, separate), `AC.QPath` (Nielsen / Q**, separate).
 * `AC.check_sound` — soundness of the certificate checker used for all move certificates.
-* `AC.ms_equiv_ak_grp`, `AC.ms_equiv_ak` — **for every n ≥ 2, MS(n, y⁻¹x²y⁻¹) is
-  AC-equivalent to AK(n)** (parametric family theorem).
+* `AC.ms_equiv_ak_grp`, `AC.ms_equiv_ak` — for every n ≥ 2, MS(n, y⁻¹x²y⁻¹) is
+  AC-equivalent to AK(n), by a uniform 4n+14-move template.
+* `AC.msB_equiv_ak_grp`, `AC.msB_equiv_ak` — for every n ≥ 3, MS(n, yxyx⁻¹y⁻²) is
+  AC-equivalent to AK(n), by the uniform 12n+28-move template.
+  Both statements are known (Shehper et al. 2024, Thm. 6 with Myasnikov–Myasnikov–Shpilrain:
+  the relators are cyclic permutations/inverses of x⁻¹w₀ and x⁻¹w₂, w_k = y⁻ᵏx⁻¹yxy);
+  what is new here is the explicit uniform certificate and its formal verification.
 * `AC.ms2_YxxY_trivial` — corollary: MS(2, y⁻¹x²y⁻¹) is AC-trivial.
 * `AC.Certificates.*` — kernel-checked certificates (AK(2) trivialisation, MS(3)–AK(3)
   equivalences reproducing Carreras 2026, family instances).
@@ -36,5 +42,10 @@ theorem akW_zero : (akW 0).map mk = pres ["xyxYXY", "xxYYY"] := rfl
 (conjugators in `F₂`): combine the family theorem at `n = 2` with the AK(2) certificate. -/
 theorem ms2_YxxY_trivial : ACPath (InRank 2) ((msW 0).map mk) (pres ["x", "y"]) :=
   (ms_equiv_ak 0).trans (akW_zero ▸ Certificates.AK2_trivial)
+
+/-- Sanity link between the uniform k = 2 theorem and the kernel-checked JSON certificate:
+at `n = 3` both have the same endpoints. -/
+example : (msBW 0).map mk = pres ["XyyyxYYYY", "XyxyXYY"] ∧
+    (akW3 0).map mk = pres ["xyxYXY", "xxxYYYY"] := ⟨rfl, rfl⟩
 
 end AC

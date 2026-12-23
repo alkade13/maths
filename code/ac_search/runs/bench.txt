@@ -1,0 +1,11 @@
+AK(2) trivialise [greedy, aut]                     0.02s  FOUND after 12 expansions, 555 states, 0.0s, path 7 steps 
+AK(2) trivialise [sublevel, aut]                   0.12s  final: states label0=309 label1=11768 expanded=1063 time=0.1s FOUND path with 7 canonical steps, bottleneck 13 
+MS(3,y^-1x^2y^-1) ~ AK(3) [sublevel]               1.84s  final: states label0=1350104 label1=1 expanded=20006 time=1.8s FOUND path with 5 canonical steps, bottleneck 19 
+MS(3,yx^2y) ~ AK(3) [sublevel]                     2.27s  final: states label0=1350104 label1=1 expanded=20006 time=2.2s FOUND path with 18 canonical steps, bottleneck 19 
+AK(3) trivialise? [greedy, aut, 5M]              116.88s  NOT FOUND: expanded 691947, states 691947, 116.9s 
+AK(3) trivialise? [sublevel, aut, cap 23]          6.59s  final: states label0=111069 label1=1 expanded=111069 time=6.6s NOT FOUND (exhausted up to cap 23 or budget) 
+AK(4) trivialise? [greedy, aut, 5M]              196.14s  NOT FOUND: expanded 1022404, states 1022404, 196.1s 
+AK(4) ~ AK(3)? [sublevel, cap 23]                  1.57s  final: states label0=57024 label1=1 expanded=57024 time=1.6s NOT FOUND (exhausted up to cap 23 or budget) 
+P1 -> {AK(3),P2}? [sublevel, cap 24]               4.28s  final: states label0=140796 label1=2 expanded=140796 time=4.3s NOT FOUND (exhausted up to cap 24 or budget) 
+P2 -> {AK(3),P1}? [sublevel, cap 24]               5.34s  final: states label0=174512 label1=2 expanded=174512 time=5.3s NOT FOUND (exhausted up to cap 24 or budget) 
+DONE
