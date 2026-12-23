@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../visuals/}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}\DeclareMathOperator{\Rad}{Rad}\DeclareMathOperator{\Area}{Area}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title{Controlling square collapse in the inscribed square problem:\\
+one-scale criteria, exact certificates, and a Liouville defect}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Toeplitz's conjecture, that every planar Jordan curve inscribes a square, remains open, and this paper does not
+settle it in either direction. We study the one obstruction to passing from smooth to continuous curves:
+the inscribed squares of approximating curves may shrink to a point. We prove (i) a refinement of a criterion of Matschke:
+if at a \emph{single} parameter scale $\eps\le\frac12$ every arc $\gamma[t,t+\eps]$ has diameter at most $\sqrt2$ times its
+chord, then $\gamma$ inscribes a square of explicitly bounded size, and $\sqrt2$ is the exact barrier of the method; (ii) two
+finite, exactly checkable certificates which force a square of definite size in \emph{every} curve of an explicit $C^0$-tube,
+with verified instances around Koch-type snowflakes and for spirals that are not Liouville regular; (iii) conditionally on
+published properties of the Greene--Lobb spectral invariants, that a curve of area $A$ and diameter $2R$ inscribes a square as soon
+as $A>\frac{\pi}{2}R^2+2\Lambda$, where the \emph{Liouville defect} $\Lambda$ measures signed area concentrating at points and
+vanishes exactly in the Liouville regular case. On the constructive side, an exact search produced polygons whose largest
+inscribed square is $0.184$ times the radius of an enclosed disc; we explain why the search has to cross a barrier at
+$\sqrt2$, and why the mechanism found does not converge to a Jordan curve.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{Jordan curve} is a continuous injective map $\gamma:\R/\Z\to\R^2$. It \emph{inscribes a square} if four of its
+points are the vertices of a non-degenerate square. Toeplitz asked in 1911 whether this is always so.
+Let $\gamma_n\to\gamma$ uniformly with $\gamma_n$ smooth or polygonal, and let $s_n$ be the side of some square inscribed in
+$\gamma_n$. If $\limsup s_n>0$, compactness gives a square in $\gamma$ (Lemma~\ref{lem:limit}). The entire difficulty is the
+case $s_n\to0$, which we call \emph{collapse}.
+
+\paragraph{Status of the literature (December 2026).} Several natural intermediate targets are already claimed.
+Rectifiable and locally monotone curves inscribe rectangles of every aspect ratio by Asano--Ike \cite{AI1}; the same holds for
+curves of finite $p$-variation with $p<2$ (Li--Pan \cite{LP}, Asano--Ike \cite{AI2}) and for \emph{all quasicircles}
+\cite{AI2}. The case of two graphs with Lipschitz constant below $1$ is due to Tao \cite{Tao}, extended to $1+\sqrt2$ by
+Greene--Lobb \cite{GL2}. Every Jordan curve inscribes rectangles for a set of angles of positive measure \cite{GL3}.
+Several of these are recent preprints; we have read them but not verified them independently. All curve classes just listed for squares consist of \emph{Liouville regular} curves in the sense of \cite{AI1,AI2}. Beyond them, squares are known in $C^0$-neighbourhoods of
+smooth curves \cite{Mat,Cha}. The open territory is therefore the curves that are not Liouville regular, and this is where the results below are aimed.
+
+\paragraph{Results and their status.} Every claim carries one of four labels.
+\begin{itemize}\itemsep1pt
+\item[\textbf{(a)}] \emph{Formally verified} in Lean~4 with Mathlib, no \lean{sorry}, standard axioms only (Section~\ref{sec:lean}).
+\item[\textbf{(b)}] \emph{Proved on paper}: Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:gap}, Proposition~\ref{prop:sector};
+Theorem~\ref{thm:C} is proved \emph{modulo} cited results on Jordan Floer homology.
+\item[\textbf{(c)}] \emph{Exactly certified computation}: rational arithmetic, checked by a second, independent program.
+\item[\textbf{(d)}] \emph{Open}, or supported only numerically (Section~\ref{sec:open}).
+\end{itemize}
+On novelty: Theorem~\ref{thm:A} sharpens a known criterion, Theorems~\ref{thm:B}--\ref{thm:gap} are standard degree
+arguments made effective, and Theorem~\ref{thm:C} rests on the work of Greene and Lobb. The explicit constants, the certificates, the
+defect inequality and the pinching data are new as far as we know; we did not carry out an exhaustive search.
+
+\section{Why existing methods stall when $s\to0$}\label{sec:diag}
+
+\paragraph{Parity and configuration spaces.} For a generic smooth curve the number of inscribed squares is odd
+(Schnirelmann; \cite{CDM}). Oddness survives any isotopy as long as no square degenerates. Smoothness is used
+precisely once, to say that short arcs are nearly straight and so contain no tiny square. For a continuous limit the odd count
+may be carried entirely by squares of size $o(1)$.
+
+\paragraph{Symplectic methods.} The spectral invariant of \cite{GL1} selects an inscribed square of $\gamma_n$ whose
+\emph{action}, an area, is bounded away from $0$ and $\Area(\gamma)$. This is contradictory for a tiny square only if
+tiny arcs sweep tiny signed area. Bounded length, or more generally Liouville regularity, guarantees that; without it an arc inside a
+disc of radius $r$ can wind $N\sim r^{-2}$ times and carry area of order one.
+
+\paragraph{Tao's integration method.} It gives conserved integrals $\int y\,dx$ for four copies of the curve and so meets the same
+issue: the integral has to extend continuously to the limit curve.
+
+\paragraph{Constructive attempts.} Conversely, a counterexample $\gamma=\lim P_k$ needs polygons $P_k$ whose
+squares \emph{all} collapse. But one transversal square persists under perturbations of a definite size (Theorem~\ref{thm:B}). Hence $P_k$ can never enter
+its own persistence radius around the limit: collapse must happen slowly relative to convergence.
+
+\smallskip
+The results below attack these points separately. Theorem~\ref{thm:A} replaces ``all small scales'' by one scale.
+Theorem~\ref{thm:gap} replaces regularity by a finite computation valid in a full $C^0$-neighbourhood. Theorem~\ref{thm:C} allows
+a positive amount of area to concentrate.
+
+\section{Collapse and limits}
+
+\begin{lemma}[Lean: \lean{square\_of\_limit}]\label{lem:limit}
+Let $\gamma:\R/\Z\to\R^2$ be continuous and $\gamma_n\to\gamma$ uniformly. If every $\gamma_n$ carries a square of side
+$\ge s>0$, then so does $\gamma$.
+\end{lemma}
+\begin{proof}
+Pass to convergent parameters of the vertices. Being a square of side $\ge s$ is a closed condition.
+\end{proof}
+
+For a Jordan curve let $m_\gamma(\delta)=\min\{|\gamma(s)-\gamma(t)|: d(s,t)\ge\delta\}$, where $d$ is distance in $\R/\Z$. By compactness and
+injectivity $m_\gamma(\delta)>0$ for $0<\delta\le\frac12$ (Lean: \lean{JordanCurve.modulus\_pos}).
+
+\section{A one-scale criterion}\label{sec:A}
+
+\begin{theorem}\label{thm:A}
+Let $\gamma$ be a Jordan curve and $0<\eps\le\frac12$. Suppose that for every $t$
+\begin{equation}\label{eq:turn}
+\diam\gamma[t,t+\eps]\le\sqrt2\,|\gamma(t+\eps)-\gamma(t)| .
+\end{equation}
+Then $\gamma$ inscribes a square of side at least $m_\gamma(\min(\eps,\frac14))$. The same conclusion holds if
+\eqref{eq:turn} is replaced by $\operatorname{length}\gamma[t,t+\eps]\le3\,|\gamma(t+\eps)-\gamma(t)|$ for every $t$.
+\end{theorem}
+
+No condition is imposed below scale $\eps$: arcs shorter than $\eps$ may spiral, have positive area, or fail to be Liouville regular.
+Matschke \cite[Thm.~2.8, Cor.~2.10]{Mat} proved that a square exists if $\gamma$ inscribes no \emph{special trapezoid} of some size $\eps$.
+Theorem~\ref{thm:A} supplies the exact metric constant for that condition, and a size bound.
+
+\begin{definition}
+A \emph{special trapezoid} is a counter-clockwise convex isosceles trapezoid $ABCD$ with
+\[ |AB|=|BC|=|CD|=a>0,\qquad D-A=k\,(C-B),\quad 0<k\le1 .\]
+\end{definition}
+For $k=1$ it is a square. For each $k\in(0,1]$ the shape is unique up to orientation-preserving similarity.
+
+\begin{lemma}[Lean: \lean{IsTrap.diagonals}, \lean{IsTrap.sqrt\_two\_lt}, \lean{IsTrap.base\_lt\_side}]\label{lem:trap}
+With $b=|AD|=ka$, the diagonals satisfy $|AC|^2=|BD|^2=a^2+ab$. If $k<1$ then $|AC|>\sqrt2\,|AD|$ and
+$|AB|+|BC|+|CD|>3|AD|$.
+\end{lemma}
+\begin{proof}
+Ptolemy's theorem for the cyclic quadrilateral $ABCD$ gives $|AC|\,|BD|=|AB|\,|CD|+|BC|\,|AD|=a^2+ab$, and the diagonals are equal. If
+$b<a$ this exceeds $2b^2$, and $3a>3b$.
+\end{proof}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.86\textwidth]{trapezoid_criterion.png}
+\caption{Special trapezoids. As $k\uparrow1$ the ratio $|AC|/|AD|$ decreases to $\sqrt2$, so no constant above
+$\sqrt2$ can work in Theorem~\ref{thm:A} with this argument.}\label{fig:trap}
+\end{figure}
+
+\begin{remark}
+The purely metric conditions $|AB|=|BC|=|CD|>|AD|$, $|AC|=|BD|$ also admit a \emph{crossed} solution with $|AC|^2=a^2-ab$,
+which can violate the bound. Fixing the convex shape and its orientation, as we do, removes it.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{Step 0: approximation.} Reversing the parameter preserves the hypotheses, so assume $\gamma$ is positively oriented. Let $\Phi$ be the
+homeomorphic extension (Carath\'eodory) of a conformal map from the disc to the interior of $\gamma$, and write $\gamma=\Phi\circ\varphi$ with
+$\varphi$ an orientation-preserving circle homeomorphism. Take diffeomorphisms $\varphi_n\to\varphi$ and $r_n\uparrow1$. Then
+$\gamma_n=\Phi(r_n\varphi_n)$ are smooth, positively oriented, regular Jordan curves with $\gamma_n\to\gamma$ uniformly. After a small perturbation we also
+assume $\gamma_n$ generic in the sense used below.
+
+\emph{Step 1: a compact cobordism.} Fix a smooth generic $\beta=\gamma_n$. Let $S$ be the set of
+$(x_1,x_2,x_3,x_4;k)$, modulo simultaneous integer shifts of the $x_i$, with
+\[ x_1<x_2<x_3<x_4\le x_1+\eps,\quad 0<k\le1,\]
+such that $\beta(x_1),\dots,\beta(x_4)$ is, in this order, a special trapezoid $ABCD$ with ratio $k$. Given $B,C,k$, the points $A$ and $D$ are
+determined, so $S$ is cut out by two complex, i.e.\ four real, equations in five real unknowns. The four parameters are distinct, so
+$\beta$ can be perturbed near the four points independently, and by multijet transversality \cite{CDM} for generic
+$\beta$ the set $S$ is a $1$-manifold with boundary on $\{k=1\}\cup\{x_4=x_1+\eps\}$, meeting these faces
+transversally and avoiding their intersection.
+
+\emph{$S$ is compact.} Consider a sequence in $S$, converging in the closure of the parameter domain.
+If $a\to0$ then all four points converge to one point and, $\beta$ being injective and $\eps<1$, all $x_i$ converge to one
+parameter. If $a\not\to0$ and $k\to0$, then $A$ and $D$ have the same limit, so $x_4-x_1\to0$ and again $a\to0$, a contradiction. If $a\not\to0$ and $k\not\to0$, the limit points are distinct and the limit lies in $S$. It
+remains to exclude $x_4-x_1\to0$. A regular $C^1$ curve is nearly straight on short arcs, and so
+$|AD|\ge(1-o(1))(|AB|+|BC|+|CD|)=(3-o(1))\,a$, contradicting $|AD|=ka\le a$.
+
+\emph{Step 2: counting the boundary.} The points of $\partial S$ with $x_4=x_1+\eps$ are the special trapezoids ``of size $\eps$'' with $k<1$; call their number
+$\tau$. The points with $k=1$ are labelled counter-clockwise squares, traversed positively, with $x_4-x_1<\eps$. Such a square has four cyclic labellings; with
+$g_1+g_2+g_3+g_4=1$ the gaps between consecutive vertices, the labelling omitting $g_i$ has $x_4-x_1=1-g_i$. As $\eps\le\frac12$, the
+condition $1-g_i<\eps$ holds for at most one $i$. So with $q$ the number of positively traversed counter-clockwise squares having some gap $>1-\eps$,
+\begin{equation}\label{eq:parity} \tau+q\equiv0\pmod2 .\end{equation}
+
+\emph{Step 3: Schnirelmann's count.} The total number $Q$ of positively traversed counter-clockwise squares of a generic smooth positively oriented Jordan
+curve is odd: a smooth isotopy to an ellipse (generic through the family) changes $Q$ by an even number, because squares cannot shrink along a compact family of
+regular $C^1$ curves and the cyclic order of four distinct points cannot change; and an ellipse with unequal axes has exactly one square.
+
+\emph{Step 4: conclusion.} Suppose first that $\tau=0$ for infinitely many $n$. Then $q$ is even and $Q-q$ is odd, so
+$\gamma_n$ has a square with all gaps $\le1-\eps$. Its largest gap $g$ satisfies $\frac14\le g\le1-\eps$, so two adjacent vertices have
+parameter distance $\min(g,1-g)\ge\min(\frac14,\eps)$. In the limit $n\to\infty$ we obtain four points of $\gamma$, satisfying the square equations, with side at least $m_\gamma(\min(\eps,\frac14))>0$.
+
+Otherwise, for all large $n$ there is a special trapezoid $A_nB_nC_nD_n$ on $\gamma_n$ with $A_n=\gamma_n(t_n)$ and $D_n=\gamma_n(t_n+\eps)$. Pass to a limit $ABCD$ on
+$\gamma[t,t+\eps]$ with ratio $k\in[0,1]$. Since $|AD|\ge m_\gamma(\eps)>0$ and $a\ge|AD|$, the limit is non-degenerate and $k>0$. If $k<1$, Lemma~\ref{lem:trap} gives
+$\diam\gamma[t,t+\eps]\ge|AC|>\sqrt2|AD|$ and $\operatorname{length}\gamma[t,t+\eps]>3|AD|$, contradicting either hypothesis. So $k=1$, and $ABCD$ is a
+square of side $|AD|\ge m_\gamma(\eps)$.
+\end{proof}
+
+\begin{remark}[variable scale]
+The same proof works with $x_4\le h(x_1)$ instead of $x_4\le x_1+\eps$, for an increasing homeomorphism $h$ of $\R$ commuting with $x\mapsto x+1$ and satisfying
+$x<h(x)$, $h(h(x))\le x+1$. The last condition replaces $\eps\le\frac12$: it still allows at most one labelling of a square.
+It suffices that each arc $\gamma[t,h(t)]$ satisfies \eqref{eq:turn}.
+\end{remark}
+
+\begin{remark}[what the criterion misses]
+For the double spiral with $\alpha=\frac12$ of Section~\ref{sec:certs}, the smallest constant that would be needed in place of $\sqrt2$, over all constant scales in
+the given parametrisation, is about $3.60$ (floating point, sampled scales). Theorem~\ref{thm:A} does not apply there; certificates do.
+\end{remark}
+
+Condition \eqref{eq:turn} is stable, with explicit loss, under $C^0$ perturbation. For a polygon $P$ with $n$ vertices, parametrised linearly by vertex index,
+and a shift $K\le n/2$, arcs starting on edge $i$ lie in the hull of the vertices $i,\dots,i+K+1$ and their chord runs over a segment, so
+\begin{equation}\label{eq:tube}
+\diam\{P_i,\dots,P_{i+K+1}\}+2\delta\le\sqrt2\Bigl(\min_{0\le x\le1}|(1-x)(P_{i+K}-P_i)+x(P_{i+K+1}-P_{i+1})|-2\delta\Bigr)\quad(\text{all }i)
+\end{equation}
+implies \eqref{eq:turn} for every curve uniformly $\delta$-close to $P$. This is a finite exact check.
+
+\begin{corollary}[certified, class (c)+(b)]\label{cor:koch}
+Let $P$ be the depth-$4$ Koch snowflake polygon ($768$ edges) on the scalene triangle $0,1,0.28+0.83i$, and $D=\diam P$. Every Jordan curve within
+$0.00486\,D$ of $P$, uniformly in the parameter, inscribes a square of side at least $0.4078\,D$. The limit snowflake is such a curve.
+\end{corollary}
+\begin{proof}
+The verifier confirms \eqref{eq:tube} with $K=184$ and the stated $\delta$, and computes the lower bound for $m_\gamma$. With each edge
+replaced by four edges on equal parameter intervals, one refinement moves points by at most $\max(h,\frac1{12})$ times the edge length, $h=\sqrt3/6$, and edges
+shrink by $3$; so the limit is within $\frac32h$ times the depth-$4$ edge length, which is at most $\delta$. The limit is injective by the usual nested-triangle argument: the isosceles
+triangles with base angle $30^\circ$ erected outward on the edges meet only in shared vertices, and each contains the four triangles of its subdivision.
+\end{proof}
+The tube is $C^0$-open. It contains curves that are not Liouville regular (insert a small spiral as in Section~\ref{sec:certs}); these are not covered by \cite{AI1,AI2}. For smooth
+centre curves with bounded curvature, tubes of this kind are due to Matschke \cite[Cor.~2.13]{Mat} and Chambers \cite{Cha}; here the centre is a fractal and the
+radius does not refer to a curvature.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.47\textwidth]{koch_certified.png}\hfill
+\includegraphics[width=.5\textwidth]{smax_vs_depth.png}
+\caption{Left: the three largest squares of the $768$-gon of Corollary~\ref{cor:koch}. Right: largest square against depth, computed exactly.}\label{fig:koch}
+\end{figure}
+
+\section{Exact certificates}\label{sec:certs}
+
+Identify $\R^2=\C$. Points $p,q,r,s$ are the vertices of a (possibly degenerate) counter-clockwise square iff
+\begin{equation}\label{eq:sq} p+r-q-s=0,\qquad p-r+i(q-s)=0 .\end{equation}
+
+\begin{theorem}[robust square]\label{thm:B}
+Let $\ell_j(t)=A_j+tD_j$, $j=1,\dots,4$, be segments, and suppose the real $4\times4$ linear system \eqref{eq:sq} for $\ell_1(t_1),\dots,\ell_4(t_4)$ is invertible with matrix $M$ and solution $t^0\in(0,1)^4$.
+Write \eqref{eq:sq} for arbitrary points $\ell_j(t_j)+e_j$ as $M(t-t^0)+Ce=0$, and let $w_{jv}\in\R^2$ be the coefficient of $e_v$ in the $j$-th
+coordinate of $M^{-1}Ce$. If
+\[ \rho_j:=\delta\sum_{v}|w_{jv}|\le\min(t^0_j,1-t^0_j)\qquad(j=1,\dots,4),\]
+then any continuous $f_j:[0,1]\to\R^2$ with $|f_j-\ell_j|\le\delta$ carry a solution of \eqref{eq:sq}, with side at least $s^0-\min_j(\eta_j+\eta_{j+1})$, where
+$\eta_j=\delta+\rho_j|D_j|$ and $s^0$ is the side of the square at $t^0$.
+\end{theorem}
+\begin{proof}
+With $e_j(t)=f_j(t_j)-\ell_j(t_j)$ the map $t\mapsto t^0-M^{-1}Ce(t)$ sends the box $\prod[t^0_j-\rho_j,t^0_j+\rho_j]$ into itself; apply Brouwer. Vertices move by at most $\eta_j$. (Lean: \lean{robust\_zero}, with
+Brouwer's theorem as an explicit hypothesis, as it is not in Mathlib.)
+\end{proof}
+
+\begin{corollary}\label{cor:slow}
+For a polygon $P$ let $\rho(P)>0$ be the supremum of the $\delta$ certified by Theorem~\ref{thm:B}, with positive side bound, over its transversal squares.
+If $\gamma$ is a square-free Jordan curve, then no parametrisation of $\gamma$ is uniformly $\delta$-close to $P$ for any $\delta<\rho(P)$.
+\end{corollary}
+So a construction $\gamma=\lim P_k$ in which the later modifications $\sum_{j\ge k}\|P_{j+1}-P_j\|_\infty$ are smaller than $\rho(P_k)$ for even one
+$k$ cannot give a counterexample. This excludes the usual recipe ``perturb, then perturb much less''.
+
+\begin{theorem}[gap certificate]\label{thm:gap}
+Let $P$ be a simple closed polygon and $\delta,s_0>0$. Suppose
+\begin{enumerate}\itemsep0pt
+\item[(i)] no square of side exactly $s_0$ has all four vertices within $\delta$ of $P$;
+\item[(ii)] $P$ inscribes an odd number of squares of side $>s_0$, each with vertices interior to edges and with \eqref{eq:sq} invertible there.
+\end{enumerate}
+Then every closed curve, injective or not, that is uniformly $\delta$-close to $P$ carries a square of side $>s_0$.
+\end{theorem}
+\begin{proof}
+Let $g$ be the curve and $g_\tau=(1-\tau)P+\tau g$, which stays $\delta$-close to $P$. Let $F_\tau:(\R/\Z)^4\to\R^4$ be the left side of \eqref{eq:sq} at $g_\tau(t_1),\dots,g_\tau(t_4)$.
+Consider the zeros in $U_\tau=\{|g_\tau(t_1)-g_\tau(t_2)|>s_0\}$. By (i) no zero lies on $\partial U_\tau$ for any $\tau$, so the zero set in $\bigcup_\tau U_\tau$ is compact. At such a zero the four points,
+hence the four parameters, are distinct, so the cyclic group $\Z/4$ permuting the vertices acts freely near the zeros, and $F_\tau$ descends to a section of a
+rank-$4$ bundle over the quotient. The mod-$2$ count of its zeros is therefore independent of $\tau$. At $\tau=0$ the map is locally affine and invertible at each zero, and the count is odd by (ii).
+\end{proof}
+
+Condition (i) is checked by enlarging, for each quadruple of edges, the linear feasibility problem \eqref{eq:sq} by explicit multiples of $\delta$, clipping polygons exactly and bounding the side
+over the result. Table~\ref{tab:certs} lists the certificates. Each is a small JSON file, checked by a program that uses only the Python standard library and rational arithmetic.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+certificate & applies to & radius $\delta$ & side of square\\\midrule
+one-scale (Thm.~\ref{thm:A}) & Koch snowflake $h=\sqrt3/6$, $768$-gon & $0.00486\,D$ & $\ge0.4078\,D$\\
+one-scale (Thm.~\ref{thm:A}) & snowflake $h=0.2$, $192$-gon & $0.0108\,D$ & $\ge0.4113\,D$\\
+gap (Thm.~\ref{thm:gap}) & snowflake $h=0.05$, $48$-gon & $0.00833\,D$ & $>0.3879\,D$\\
+gap (Thm.~\ref{thm:gap}) & snowflake $h=0.1$, $192$-gon & $0.00555\,D$ & $>0.4149\,D$\\
+robust (Thm.~\ref{thm:B}) & double spiral, $\alpha=\frac12$ & exact curve & $\ge0.59818$\\
+robust (Thm.~\ref{thm:B}) & double spiral, $\alpha=\frac14$ & exact curve & $\ge0.91659$\\\bottomrule
+\end{tabular}
+\caption{Verified certificates. $D$ is the diameter of the polygon and $h$ the bump height relative to the edge. One-scale certificates concern Jordan curves in the tube;
+gap certificates concern all closed curves in it.}\label{tab:certs}
+\end{table}
+
+\paragraph{Spirals.} Let $z_\pm(u)=u^{-\alpha}e^{i(u\pm\theta/2)}$, $u\ge2$, $\theta=1.1$. The two arms, joined by a circular arc of radius $2^{-\alpha}$ outside and by the point $0$ inside, form a
+Jordan curve: $z_+(u)=z_-(v)$ forces $u=v$ and then $\theta\in2\pi\Z$. For $\alpha\le\frac12$ it is not Liouville regular, since by \cite[Thm.~6.3, Lemma~2.2]{AI2} an arm is not. The verifier
+encloses the relevant arcs by chords with a rigorous second-derivative error, using rational Taylor bounds for sine and cosine, and applies Theorem~\ref{thm:B}. The square found is
+macroscopic, so non-regularity at one point is no obstruction by itself.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.78\textwidth]{spiral_certificates.png}
+\caption{Two Jordan curves that are not Liouville regular, with certified squares. (The titles quote the slightly smaller bound stored in the certificate files.)}\label{fig:spiral}
+\end{figure}
+
+\section{The Liouville defect}\label{sec:C}
+
+This section uses the following facts about the spectral invariant $\ell(\beta,\theta)$ of a real-analytic Jordan curve $\beta$, for $0\le\theta\le\pi$ \cite[Prop.~4.1]{GL1}, \cite[Section~2]{GL3}. Here $\Rad$ is half the
+diameter.
+\begin{itemize}\itemsep0pt
+\item $\ell(\beta,\cdot)$ is increasing from $0$ to $\Area(\beta)$ and Lipschitz with constant $\Rad(\beta)^2$;
+\item $\ell(\beta,\theta_1+\theta_2)\le\ell(\beta,\theta_1)+\ell(\beta,\theta_2)$;
+\item $\ell(\beta,\theta)$ is the action of a non-degenerate inscribed rectangle whose diagonals meet at angle $\theta$.
+\end{itemize}
+For $\theta=\pi/2$ the last item gives a square, and the first two give
+\begin{equation}\label{eq:mid} \tfrac12\Area(\beta)\le\ell(\beta,\tfrac\pi2)\le\tfrac\pi2\Rad(\beta)^2 .\end{equation}
+
+\begin{definition}
+For a piecewise smooth closed curve $\beta$ let $\Lambda_r(\beta)$ be the supremum of $|\frac12\oint(x\,dy-y\,dx)|$ over the loops consisting of a subarc of $\beta$ contained in some disc of radius $r$, and its chord.
+For real-analytic Jordan curves $\gamma_n\to\gamma$ (uniformly, compatibly parametrised) with $\Area(\gamma_n)\to A$, the \emph{Liouville defect} of the sequence is
+$\Lambda=\lim_{r\to0}\liminf_{n}\Lambda_r(\gamma_n)$. Let $\Lambda^+$ be the same with $\limsup_n$.
+\end{definition}
+
+\begin{theorem}[conditional on {\cite{GL1,GL3}}]\label{thm:C}
+Let $\gamma$ be a Jordan curve of radius $R=\frac12\diam\gamma$, and let $\gamma_n\to\gamma$ be as above with area limit $A$ and defect $\Lambda$. If
+\[ A>\tfrac\pi2R^2+2\Lambda ,\]
+then $\gamma$ inscribes a square. More generally, for $0<\theta<\pi$, if $A-\theta R^2>2\Lambda$ and $A/\lceil\pi/\theta\rceil>2\Lambda$, then
+$\gamma$ inscribes a rectangle whose diagonals meet at angle $\theta$.
+\end{theorem}
+\begin{proof}
+Rescaling by factors tending to $1$, assume $\Area(\gamma_n)=A$. Let $Q_n$ be the rectangle realising $\ell_n=\ell(\gamma_n,\theta)$. Suppose $\gamma$ has no $\theta$-rectangle. Then every limit of the $Q_n$ is a single point,
+so $\diam Q_n\to0$. Since $\gamma_n\to\gamma$ and $\gamma$ is injective, three of the four arcs of $\gamma_n\setminus Q_n$ also shrink uniformly: for each $r>0$ and $n\ge N(r)$, the rectangle and these three arcs lie in
+one disc of radius $r$.
+
+The computation in the proof of \cite[Lemma~5.1]{GL1} shows that, modulo $A$, the action of $Q_n$ is $\theta\Rad(Q_n)^2$ minus the sum of the signed areas of two loops, each consisting of
+one subarc of $\gamma_n$ inside that disc and a circular arc of angle $\theta$ through two vertices of $Q_n$. Replacing the circular arc by the chord changes the area by $O(r^2)$. Hence
+\[ \operatorname{dist}(\ell_n,A\Z)\le2\Lambda_r(\gamma_n)+O(r^2)\qquad(n\ge N(r)). \]
+(In \cite{GL1} the loops are then bounded using length; that is the only use of rectifiability.) On the other hand, subadditivity and monotonicity give $\ell_n\ge A/\lceil\pi/\theta\rceil$, and the Lipschitz bound gives
+$\ell_n\le\theta\Rad(\gamma_n)^2\to\theta R^2<A$. So $\operatorname{dist}(\ell_n,A\Z)\ge\min(A/\lceil\pi/\theta\rceil,\,A-\theta R^2)-o(1)$. Choose $n\ge N(r)$ with $\Lambda_r(\gamma_n)\le\liminf_m\Lambda_r(\gamma_m)+r$ and let $r\to0$:
+this gives $\min(\cdots)\le2\Lambda$, a contradiction. For $\theta=\frac\pi2$ the condition $A/2>2\Lambda$ is automatic, because $\pi R^2\ge A$ by the isodiametric inequality, and hence $A>\frac A2+2\Lambda$.
+\end{proof}
+
+\begin{proposition}\label{prop:reg}
+$\gamma$ is Liouville regular in the sense of \cite{AI2} if and only if it has an approximating sequence as above with $\Lambda^+=0$.
+\end{proposition}
+\begin{proof}
+Let $f_n(t)=\int_0^t\gamma_n^*(y\,dx)$. For parameters $s<t$ in a short interval, $f_n(t)-f_n(s)$ is, up to sign, the area of the loop formed by the arc and its chord plus the integral of $y\,dx$ over the chord, which is $O(|\gamma_n(t)-\gamma_n(s)|)$.
+If $f_n$ converges uniformly on compact sets to a continuous function, the $f_n$ are equicontinuous. An arc of $\gamma_n$ inside a disc of radius $r$ has parameter length tending to $0$ as $r\to0$, $n\to\infty$, uniformly, by injectivity of $\gamma$; so
+$\Lambda^+=0$. ($C^1$ embeddings can be replaced by real-analytic ones by a diagonal argument.) Conversely, $\Lambda^+=0$ and uniform convergence of $\gamma_n$ give: for each $\eta$ there is $\delta$ with $|f_n(t)-f_n(s)|\le\eta$ whenever
+$|t-s|\le\delta$ and $n\ge n(\eta)$. By Arzel\`a--Ascoli a subsequence of $f_n$ converges uniformly on compact sets.
+\end{proof}
+
+So for Liouville regular curves Theorem~\ref{thm:C} gives the case $A>\frac\pi2R^2$, which is weaker than what \cite{AI1,AI2} prove. Its content is the regime $\Lambda>0$.
+
+\begin{example}
+Into a smooth curve insert disjoint double-spiral coils of radii $R_k\to0$, at positions converging to a point. Let the curve wind $N_k$ times into the $k$-th coil and out again alongside itself, one arm sweeping signed area $a_k$ about the
+centre of the coil, with $a_k\to a>0$; necessarily $N_k\gtrsim a/(\pi R_k^2)$. Let the areas between the two arms be summable. Take approximants that agree with the curve in the first $n$ coils and omit the others. A subarc in a small disc picks up a partial contribution in $[0,a_k]$ from
+the coil where it starts, one from the coil where it ends, with opposite signs if these differ, and negligible area in between. Hence $\Lambda=a$, and the curve is not regular along this sequence. Theorem~\ref{thm:C} gives a square whenever $A>\frac\pi2R^2+2a$. If the curve is $C^0$-close to a round circle this also follows from \cite{Mat}; for shapes far from
+annuli we know of no other argument.
+\end{example}
+
+\section{Track B: pinching squares}\label{sec:B}
+
+Our exact finder enumerates every square inscribed in a polygon with integer vertices, including one-parameter families, by solving \eqref{eq:sq} for all quadruples of edges surviving bounding-box tests.
+We ran simulated annealing to minimise the largest square $s_{\max}$ over simple polygons enclosing the unit disc about $0$.
+
+\begin{proposition}[central squares]\label{prop:sector}
+Let $\gamma$ be a Jordan curve enclosing the open disc of radius $r$ about $0$. An inscribed square whose closed hull contains $0$ has side $\ge\sqrt2\,r$; if $0$ lies on its boundary, the side is $\ge2r$. Consequently, along
+a generic isotopy through such curves, the parity of the number of squares containing $0$ is constant as long as all squares have side $<2r$.
+\end{proposition}
+\begin{proof}
+All vertices have distance $\ge r$ from $0$. A point of a square of side $s$ is within $s/\sqrt2$ of some vertex, and a point on an edge is within $s/2$ of an endpoint (Lean: \lean{side\_of\_central}, \lean{side\_through\_centre}). Squares containing $0$ are therefore never small, so along a generic isotopy they are born and die in pairs,
+or $0$ crosses the boundary of a square.
+\end{proof}
+
+A round start has one central square. So a search starting there cannot get below $\sqrt2$ without first passing a curve with a square of side $\ge2$. This is what we saw. All ten unconstrained runs stopped between $1.4144$ and $1.4173$; four of them had been started without a central square and drifted back.
+Runs confined to polygons with \emph{no} central square went through that barrier, and then kept improving with the number of vertices (Figure~\ref{fig:pinch}): $1.106$ ($12$ vertices), $0.683$ ($18$), $0.367$ ($30$), $0.184$ ($42$).
+The last polygon has exactly $13$ inscribed squares, the largest of side $0.184039\ldots$ ($0.0235$ of the diameter); $s_{\max}^2$ is an explicit rational number on which our two independent programs agree.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.46\textwidth]{pinch_best.png}\hfill
+\includegraphics[width=.52\textwidth]{pinch_progress.png}
+\caption{Left: best pinching polygon with all of its inscribed squares. Right: search history.}\label{fig:pinch}
+\end{figure}
+
+\paragraph{The mechanism and its obstruction.} The best polygon consists of three fat, nearly right-angled lobes attached to a small hub which carries the largest square; in the narrow slits between lobes there are only squares as small as the slit. The other long runs ended in similar shapes. To let $s_{\max}\to0$ with the lobes fixed one must shrink the hub, and then the three lobes meet in one point: the limit is a
+wedge of circles, not a Jordan curve. So this family says nothing against the conjecture. It does suggest the following.
+
+\begin{proposition}\label{prop:sigma}
+Let $\sigma^*$ be the infimum of $s_{\max}(P)/\operatorname{inradius}(P)$ over simple closed polygons. If $\sigma^*>0$, then Toeplitz's conjecture is true.
+\end{proposition}
+\begin{proof}
+Approximate $\gamma$ uniformly by simple polygons that all enclose a fixed disc, and apply Lemma~\ref{lem:limit}.
+\end{proof}
+The data give $\sigma^*\le0.18404$ rigorously and show no sign of a positive limit. We expect $\sigma^*=0$. That would mean that no lower bound for squares in terms of the inradius alone exists, and that a quantitative proof of the conjecture must use the modulus of
+injectivity $m_\gamma$, as Theorem~\ref{thm:A} does. We could not prove $\sigma^*=0$. We tried to assemble exact lobes, whose only square has a vertex at the common corner, into a wedge without other squares; about $45{,}000$ random combinations and a local search failed, always leaving squares spread over
+several lobes.
+
+\paragraph{Families.} Table~\ref{tab:lab} shows the largest square for refinements of several curves. It stays macroscopic throughout, while the number of small squares grows. We never observed collapse of $s_{\max}$ caused by local complexity alone.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+family & depth 0 & 1 & 2 & 3 & 4 & squares at depth 4\\\midrule
+Koch snowflake, $h=\sqrt3/6$ & .414 & .526 & .549 & .579 & .592 & 127\\
+snowflake, $h=0.2$ & .414 & .528 & .556 & .560 & .563 & 27\\
+random quasicircle, ratio $.25$ & .541 & .489 & .484 & .483 & .482 & 9\\
+random quasicircle, ratio $.33$ & .575 & .608 & .590 & .548 & .575 & 3\\
+double spiral, $\alpha=\frac12$ & .706 & .706 & .706 & .706 & .706 & 104437\\
+double spiral, $\alpha=\frac14$ & .706 & .706 & .706 & .706 & .706 & 221771\\
+Lipschitz graphs, $L=1$ & .400 & .528 & .460 & .360 & .281 & 15\\
+Lipschitz graphs, $L=2.4$ & .391 & .309 & .393 & .487 & .523 & 23\\
+Lipschitz graphs, $L=5$ & .233 & .190 & .224 & .282 & .402 & 214\\\bottomrule
+\end{tabular}
+\caption{$s_{\max}/\diam$, from exact enumeration (class (c)). The Lipschitz rows use a new random sample at each depth, with twice as many breakpoints; they are not refinements of one curve.}\label{tab:lab}
+\end{table}
+
+\section{Formal verification and reproducibility}\label{sec:lean}
+
+The file \lean{formal/InscribedSquare.lean} builds with \lean{lake build} against Mathlib v4.37.1. It contains no \lean{sorry}; every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. It states Toeplitz's conjecture (as a definition) and proves:
+the geometry of special trapezoids including both constants of Theorem~\ref{thm:A} (\lean{IsTrap.*}, \lean{no\_trap\_of\_bounded\_turning}, \lean{trap\_one\_isSquare}); the modulus of injectivity; Lemma~\ref{lem:limit}; the reduction \lean{toeplitz\_of\_noncollapsing}, by which the conjecture follows if every Jordan curve
+has uniform approximants with non-collapsing squares; the two bounds of Proposition~\ref{prop:sector}; and Theorem~\ref{thm:B} with Brouwer's theorem as hypothesis.
+\emph{Not} formalised: the transversality and parity argument of Theorem~\ref{thm:A}, Theorem~\ref{thm:gap}, everything in Section~\ref{sec:C}, and the correctness of the two programs.
+
+The Rust finder uses $128$-bit integers with overflow checks. Its tests include agreement with unpruned enumeration on random polygons and the parity law. On five family polygons and on the best pinching polygon its value of $s_{\max}^2$ was compared, as a rational number, with a separate Python enumeration based on a different parametrisation.
+
+\section{What remains open}\label{sec:open}
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{Toeplitz's conjecture} itself. Nothing here decides it.
+\item \textbf{Beyond $\sqrt2$.} The trapezoid count breaks exactly when trapezoids of size $\eps$ exist in odd number. By the proof of Theorem~\ref{thm:A}, a square-free Jordan curve inscribes a special trapezoid with $k<1$ of \emph{every} size $\eps\le\frac12$. Can this be contradicted, or realised?
+\item \textbf{Defect.} Theorem~\ref{thm:C} loses when $2\Lambda$ exceeds the spectral gap. Is there an invariant that sees the \emph{sign} of the concentrated area? \item \textbf{$\sigma^*=0$.} Prove it by a wedge of lobes in which every square contains the common point, or find a positive lower bound, which would prove the conjecture by Proposition~\ref{prop:sigma}.
+\item \textbf{Hub versus injectivity.} In the best pinching polygons found, the largest square sits in the hub and has about its width. An inequality $s_{\max}(\gamma)\ge c\,m_\gamma(\delta_0)$ with a universal $\delta_0>0$ and $c>0$, for a suitable normalised parametrisation, would imply the conjecture and is consistent with all our data.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small\itemsep1pt
+\bibitem{AI1} T.~Asano, Y.~Ike, \emph{The rectifiable rectangular peg problem}, arXiv:2412.21057.
+\bibitem{AI2} T.~Asano, Y.~Ike, \emph{Liouville regular Jordan curves}, arXiv:2609.11598.
+\bibitem{CDM} J.~Cantarella, E.~Denne, J.~McCleary, \emph{Transversality in configuration spaces and the ``square-peg'' theorem}, arXiv:1402.6174.
+\bibitem{Cha} G.~R.~Chambers, \emph{On the square peg problem}, arXiv:2203.02613.
+\bibitem{GL1} J.~E.~Greene, A.~Lobb, \emph{Floer homology and square pegs}, arXiv:2404.05179.
+\bibitem{GL2} J.~E.~Greene, A.~Lobb, \emph{Square pegs between two graphs}, arXiv:2407.07798.
+\bibitem{GL3} J.~E.~Greene, A.~Lobb, \emph{Jordan curves inscribe a positive measure of rectangles}, arXiv:2604.17116.
+\bibitem{LP} X.~Li, Y.~Pan, \emph{Rectangular pegs on Jordan curves of finite $p$-variation}, arXiv:2609.04918.
+\bibitem{Mat} B.~Matschke, \emph{On the square peg problem and some relatives}, arXiv:1001.0186.
+\bibitem{Tao} T.~Tao, \emph{An integration approach to the Toeplitz square peg problem}, arXiv:1611.07441.
+\end{thebibliography}
+\end{document}
