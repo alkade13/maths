@@ -453,5 +453,31 @@ The agent types and MCP servers named in the plan (`floer-referee`, `lean-formal
 - *Idea not carried out:* every continuous shape. All blow-ups of a square-free shape would have to be affine. Quantitative versions of this could give C¹ (as in regularity theory). A full proof needs a rigidity lemma for functions without stable climbers.
 
 ## 56. Stage 3: experiments (`code/round7_lab`)
-(see the README there)
+Details, run times and limits: `code/round7_lab/README.md`.
+- **Exp 1.** 150 + 32 certified tiny squares with prescribed action. 170 attempts to break persistence with coils failed.
+- **Exp 2.** The thin ring N = 10, w = 0.01 has no square (certified). Threshold near λ = 2 − 1/(2N²). Accelerating exits exist without squares. All fourfold rings tested have small squares.
+- **Exp 3.** All 80 fractal rings tested have squares. In the limit the peak and valley criterion holds for β = 0.6 and 0.8 (certified).
+- **Exp 4.** s_max/diam never falls below the value of the polygon. A thin finger does not pinch. With a better disc the old polygon gives σ\* < 0.15038. Conformal approximations were not computed.
+- **Exp 5.** The slope is R² along every family, so it says no more than the size. Families of tiny rectangles occur at every action level.
+
+## 57. Audit of the Lean statements
+- `reviews/lean_statement_audit.md`: 92 definitions in 79 statements. One serious error (analytic instead of C^∞, see 51). Three theorems said a little less than the text and are strengthened (`gap_extremum`, `universal_filter`, `square_of_quiet_approximation`). One step was on paper only and is now in Lean (`ArmLength.lean`).
+- New files: `Packets`, `BoundedJump`, `ManyTurns`, `NonRoundRing`, `NonVacuous`, `ArmLength`.
+
+## 58. Status of every open case
+
+| case | status |
+|---|---|
+| quiet approximation (⋆) for all curves | **false** [ii-s] |
+| (⋆) for square-free curves | **open**, equivalent to the conjecture |
+| few turns per scale, Σ M_k 4^(−k) < ∞ | squares [ii-s] |
+| bounded jumps below ½·min(a\*, A−a\*) | squares [ii-s], Lean from the action bound |
+| round turns at constant speed in a thin ring | wN > 2R: squares [i]; wN < 2R: none [ii-c] |
+| non-round homothetic C² turns at constant speed | squares [i] |
+| parallel non-round turns in a thin ring | **open** |
+| homothetic packets, Lipschitz fourfold shape | only circles [ii] |
+| homothetic packets, shapes with a sharp peak and valley | squares [ii] |
+| **blocks of layers that are not homothetic** | **open** |
+| **(O1′)** infinite linkage through arcs between discs | **open**; the arcs must wind ≥ 4^k/k² times |
+| Toeplitz's conjecture | **open** |
 
