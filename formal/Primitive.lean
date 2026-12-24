@@ -1235,8 +1235,42 @@ theorem quad_ok : DiffContOnCl ℂ quad (Metric.ball 0 1) ∧
       have h4 := norm_add_le z w
       rw [h3] at h4; norm_num at h4; linarith
 
-/-- **Non-vacuity of `exists_isPrimitive` and `IsPrimitive.turn` for a curve that is not a circle.** The primitive of the curve
-`quad (e^{iθ})` exists and grows by the enclosed area in one turn. -/
+/-- The curve `quad (e^{iθ})` is not a circle. -/
+theorem quad_not_circle : ¬ ∃ (c : ℂ) (r : ℝ), ∀ z : ℂ, ‖z‖ = 1 → ‖quad z - c‖ = r := by
+  rintro ⟨c, r, h⟩
+  have k : ∀ z : ℂ, ‖z‖ = 1 → (quad z - c).re ^ 2 + (quad z - c).im ^ 2 = r ^ 2 := fun z hz => by
+    rw [← h z hz, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
+  have h1 := k 1 (by simp)
+  have h2 := k (-1) (by simp)
+  have h3 := k Complex.I (by simp)
+  have h4 := k (-Complex.I) (by simp)
+  have e1 : quad 1 = ((4 / 3 : ℝ) : ℂ) := by unfold quad; push_cast; norm_num
+  have e2 : quad (-1) = ((-2 / 3 : ℝ) : ℂ) := by unfold quad; push_cast; norm_num
+  have e3 : quad Complex.I = ⟨-1 / 3, 1⟩ := by unfold quad; rw [Complex.I_sq]; apply Complex.ext <;> norm_num
+  have e4 : quad (-Complex.I) = ⟨-1 / 3, -1⟩ := by unfold quad; rw [neg_sq, Complex.I_sq]; apply Complex.ext <;> norm_num
+  rw [e1] at h1; rw [e2] at h2; rw [e3] at h3; rw [e4] at h4
+  simp only [Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im] at h1 h2 h3 h4
+  have a : c.re = 1 / 3 := by nlinarith
+  have b : c.im = 0 := by nlinarith
+  rw [a, b] at h1 h3
+  norm_num at h1 h3
+  linarith
+/-- Every parameter is good. -/
+theorem quad_good : good quad = univ := by
+  refine eq_univ_of_forall fun θ => ?_
+  have hc : Continuous fun x : ℝ => ‖(1 + 2 * Complex.exp (x + θ * Complex.I) / 3) * Complex.exp (x + θ * Complex.I)‖ := by fun_prop
+  have e : deriv quad = fun z => 1 + 2 * z / 3 := by
+    ext z
+    have h : HasDerivAt quad (1 + ((2 : ℕ) : ℂ) * z ^ (2 - 1) * 1 / 3) z := by
+      unfold quad; exact (hasDerivAt_id' z).add (((hasDerivAt_id' z).pow 2).div_const 3)
+    rw [h.deriv]; simp
+  show IntegrableOn (fun x => ‖lev' quad x θ‖) (Ioo (-1) 0)
+  unfold lev'; rw [e]
+  exact (hc.continuousOn.integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
+
+/-- **Non-vacuity of `exists_isPrimitive`, `IsPrimitive.turn` and `integral_eq_area` for a curve that is not a circle.** The primitive of the
+curve `quad (e^{iθ})` exists and grows by the enclosed area in one turn, for every good parameter `t`; by `quad_good` this is every `t`. The curve is
+smooth and `osc_F = 0`. So this is no example with `osc_F ≠ 0`, and none for `IsPrimitive.exists_square`. -/
 theorem quad_primitive : ∃ F, IsPrimitive quad F ∧
     ∀ t ∈ good quad, F (t + 2 * Real.pi) = F t + volume.real (quad '' Metric.ball 0 1) := by
   obtain ⟨h1, h2, h3⟩ := quad_ok

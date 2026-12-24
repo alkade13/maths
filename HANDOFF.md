@@ -9,7 +9,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 | `paper/SUMMARY.md` | results of all rounds, newest first, with labels |
 | `paper/manuscript.pdf` / `.tex` | full text; Part VIII is Section 20; status in Tables 1, 2, 3; open cases in Tables 9, 10, 11 and Section 22 |
 | `RESEARCH_LOG.md` | what was tried, also what failed; Round 8 from Section 61 |
-| `reviews/` | reports of independent AI referees (Round 8: `round8_referee_a.md` to `_i.md`) and the audit of the Lean statements |
+| `reviews/` | reports of independent AI referees (Round 8: `round8_referee_a.md` to `_k.md`) and the audit of the Lean statements |
 | `formal/` | Lean 4 (`lake build`); no `sorry`, only the three standard axioms |
 | `code/round8_lab/README.md` | experiments of this round, with what is certified and what is not |
 | `refs/` | list of sources and theorem locations; `refs/fetch.sh` downloads the texts (not in git) |

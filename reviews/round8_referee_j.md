@@ -216,3 +216,108 @@ The same in `code/round8_lab/README.md`, row `s4_spectrum.py`: replace "all squa
 ## Not checked
 
 The proofs in Section 20 and in the Lean files beyond the statements (the kernel checks the latter); the programs (not run); the certified numbers against program output; Parts I–VII except where Part VIII refers to them; the second text of J2 beyond a sketch; `code/round8_lab/s3c_rough.py` (in progress). A clean `lake build` was not run; I relied on the built copy.
+
+
+## Second pass
+
+Checked at commits 07d98b5 (repairs of J1–J20) and 096a5e6 (three climbs and a flat place). The new Proposition 20.48 and Corollary 20.49 were not refereed here. They shift the numbers after them: Theorem 20.48 in J11 above is now Theorem 20.50.
+
+| item | verdict |
+|---|---|
+| 1. "Boundary values." after Lemma 17.2 | claim **correct**; text: small **GAPs** (K1, K2) |
+| 2. Repairs of J1–J20 | **PASS**, no new contradiction; leftovers K3, K4 |
+| 3. `quad_ok`, `quad_primitive` | statements **PASS**; docstring true, but it says more than the file proves (K5) |
+
+### 1. "Boundary values.", line by line
+
+- **ψ = Φ on C_0 with compact support: correct.** Φ is a homeomorphism of the closed discs (Carathéodory). Schoenflies extends it to the plane. Since Φ preserves the orientation, the extension can be changed far out so that it has compact support.
+- **h = id on C_0, both sides: correct.** Inside, this is the boundary condition in the theorem of Oxtoby and Ulam. Outside, C_0 is the inner boundary of the annulus: `g` is the identity on it, and the maps of the two cells are the identity on the boundaries of the cells. Hence φ = ψh = Φ on C_0. The text says "one can choose φ = Φ and … on C_0". Read as φ = Φ everywhere this is false.
+- **χ_nφ = f_n on C_0: correct.** f_n(z) = k_nΦ(t_n z) is conformal onto the interior of γ_n and converges uniformly to Φ, so Radó's theorem is not needed inside. On γ the outer χ_n has the same values f_n f^{-1}; that is what the radial correction in the lemma does. For radii < 1, f_n is conformal in a neighbourhood of the closed disc, so k = G^{-1}f_n is a diffeomorphism on C_0. **Radius < 1 is needed and not stated** (the text has only "→ 1"). The Lean hypothesis `Tendsto x atTop (𝓝[<] 0)` has it.
+- **Later smoothing: correct.** With s = k|_{C_0} the replaced k is s on C_0, the approximation does not change it near C_0, so F_n = Gs = f_n on C_0.
+- **Collar map: correct, but the formula is missing.** With F_n^*ω = δ_nω, δ_n > 0 smooth, define r' by ∫_1^{r'} δ_n(ue^{iθ}) u du = ∫_1^r u du. By the implicit function theorem r' is smooth in (r, θ) on both sides of r = 1, r'(1, θ) = 1 and ∂_r r' > 0, and the pull-back of δ_nω is ω. If the formula is used only for |r − 1| ≤ σ with σ·max(1/δ_n) small, r' can be continued to r at the edge of the collar, increasing in r. "In coordinates in which C_0 is the unit circle" is superfluous: C_0 is the unit circle.
+- **Later steps are the identity near C_0: true, but the lemma does not say why.** See K2.
+- The result fits Lean: `f n (circ t) = k n * lev Φ (x n) t`, `IsAreaDiffeo (f n)` (compact support included), uniform convergence, φ continuous and injective.
+
+**K1. GAP (small).** Radius < 1 is missing; "φ = Φ" is ambiguous; and ρ_n is a radius here but the form F_n^*ω in the proof just above. Replace the paragraph by
+
+```latex
+\emph{Boundary values.} Let $\Phi$ be a Riemann map from the open unit disc to the interior of $\gamma$, extended to a homeomorphism of the closed discs, and let $\gamma_n(\theta)=k_n\Phi(t_ne^{i\theta})$ with $t_n<1$, $t_n\to1$, and $k_n\to1$ such that $\gamma_n$ encloses area $\pi$. Then one can choose $\varphi$ and $\varphi_n$ in the lemma such that $\varphi(e^{i\theta})=\Phi(e^{i\theta})$ and $\varphi_n(e^{i\theta})=\gamma_n(\theta)$ for all $\theta$. For $\varphi$ take $\psi$ with $\psi=\Phi$ on $C_0$ in the first step; the map $h$ is the identity on $C_0$. For $\varphi_n$ take $f=\Phi$ and $f_n(z)=k_n\Phi(t_nz)$ in the second step. Then $\chi_n\varphi=f_n$ on $C_0$, so $k|_{C_0}=G^{-1}f_n|_{C_0}$ is already a diffeomorphism and is not changed, and $F_n=f_n$ on $C_0$. Let $\rho_n=F_n^*\omega=\delta_n\omega$ as in the third step. Near $C_0$ the map of the collar can be chosen as $re^{i\theta}\mapsto r'e^{i\theta}$ with $\int_1^{r'}\delta_n(ue^{i\theta})\,u\,du=\int_1^ru\,du$. It is smooth, makes $\rho_n=\omega$ near $C_0$ and fixes every point of $C_0$; in the rest of the collar interpolate $r'$ to $r$, increasing in $r$. All later steps are the identity near $C_0$.
+```
+
+**K2. GAP (small), in the proof of Lemma 17.2 itself.** The discs of the cover that meet C_0 reach across it. "Support in a disc of diameter ≤ 2η" then allows a Moser step that moves C_0, and φ_n(C_0) = γ_n would be lost. The repair is easy: ω − ρ_n = 0 near C_0, and D_i ∩ {|z| < 1} is convex, so the summands have compact support in connected open sets inside C_0, and a form with integral 0 has a primitive with compact support there. Outside, D_i ∩ {|z| > 1} is connected for small discs with centres outside C_0. Replace "Each summand has integral $0$ and support in a disc of diameter $\le2\eta$." by
+
+```latex
+We choose the bumps off $C_0$, and the tree such that the discs of each pair overlap inside $C_0$. Since $\omega-\rho_n=0$ near $C_0$, each summand has integral $0$ and compact support in a connected open set of diameter $\le2\eta$ that does not meet $C_0$.
+```
+
+and "So Moser's method \cite{Mos} realises each step by a diffeomorphism supported in a disc of diameter $\le2\eta$." by
+
+```latex
+So Moser's method \cite{Mos} realises each step by a diffeomorphism with compact support in this set; it is the identity near $C_0$.
+```
+
+("Do the same outside $C_0$" then covers the outside.) I compiled the paper with these three replacements in a scratch copy: no undefined reference, no new LaTeX error.
+
+### 2. The repairs of J1–J20
+
+- I compared the replacement texts with the files at both commits by a script, and the rest by eye. J1, J3, J4, J6–J8, J10–J12, J14 and the SUMMARY part of J16 are word for word. J2 and J5 are merged into one passage of `sec:lean`; it is correct. J9, J13, J15, J17–J20 and the README part of J16 are correct.
+- **Abstract (xxv).** The new sentence agrees with Theorem 20.22(a)–(c), Corollary 20.23(ii) and Remark 20.26, for both signs of the net angle; the largest angle needed is 4π + 1.53 < 2π·2.25. It no longer conflicts with (xxi) or with the spiral of Fermat. The sentence on strands agrees with Theorem 20.28, and "So isolated thin rings …" still follows (Corollary 20.29).
+- **Abstract (xxvi).** "such arms" now refers to thin rings, more than three turns and slope O(gap); the arms of Propositions 20.37 and 20.38 are of this kind.
+- **Table 11.** The changed rows agree with their references, with Tables 9 and 10 and with Section 22, item 8. The rows on dense strands and on gaps that change by qp² no longer seem to contradict each other.
+- "bounded winding", "growing gaps" and "bounded wN" in the old sense do not occur any more in the paper, SUMMARY, HANDOFF, LOG or README.
+- The new numbers 20.48–20.53 in SUMMARY, HANDOFF and LOG agree with the `.aux` file at 096a5e6. No undefined references.
+
+**K3. GAP (small).** `paper/manuscript.pdf` was last committed at 5e9d67a. It still has the two false sentences of J6 and J7 in the abstract and the old theorem numbers. Compile and commit it.
+
+**K4. GAP (small).** `HANDOFF.md`, line 12: "`round8_referee_a.md` to `_i.md`" → "to `_j.md`". `RESEARCH_LOG.md`, line 506: "nine referees (A–I)" → "ten referees (A–J)".
+
+### 3. `quad_ok`, `quad_primitive`
+
+Same proofs as in my test file; the built copy is identical to `formal/Primitive.lean`; axioms `propext`, `Classical.choice`, `Quot.sound` only. The sentence in `sec:lean` on them is correct.
+
+**K5. GAP (small).** "For a curve that is not a circle" and "whose image is not a disc" are true but not proved in the file. The docstring does not say that the growth is stated for good parameters only, nor that the example has `osc_F = 0`. I proved in Lean that the curve is not a circle and that every parameter is good. (`osc_F = 0` follows from the smoothness of the curve; it is not in Lean.) Insert this between `quad_ok` and `quad_primitive`, in place of the present docstring of `quad_primitive` (a scratch copy of the whole file compiles with it):
+
+```lean
+/-- The curve `quad (e^{iθ})` is not a circle. -/
+theorem quad_not_circle : ¬ ∃ (c : ℂ) (r : ℝ), ∀ z : ℂ, ‖z‖ = 1 → ‖quad z - c‖ = r := by
+  rintro ⟨c, r, h⟩
+  have k : ∀ z : ℂ, ‖z‖ = 1 → (quad z - c).re ^ 2 + (quad z - c).im ^ 2 = r ^ 2 := fun z hz => by
+    rw [← h z hz, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
+  have h1 := k 1 (by simp)
+  have h2 := k (-1) (by simp)
+  have h3 := k Complex.I (by simp)
+  have h4 := k (-Complex.I) (by simp)
+  have e1 : quad 1 = ((4 / 3 : ℝ) : ℂ) := by unfold quad; push_cast; norm_num
+  have e2 : quad (-1) = ((-2 / 3 : ℝ) : ℂ) := by unfold quad; push_cast; norm_num
+  have e3 : quad Complex.I = ⟨-1 / 3, 1⟩ := by unfold quad; rw [Complex.I_sq]; apply Complex.ext <;> norm_num
+  have e4 : quad (-Complex.I) = ⟨-1 / 3, -1⟩ := by unfold quad; rw [neg_sq, Complex.I_sq]; apply Complex.ext <;> norm_num
+  rw [e1] at h1; rw [e2] at h2; rw [e3] at h3; rw [e4] at h4
+  simp only [Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im] at h1 h2 h3 h4
+  have a : c.re = 1 / 3 := by nlinarith
+  have b : c.im = 0 := by nlinarith
+  rw [a, b] at h1 h3
+  norm_num at h1 h3
+  linarith
+/-- Every parameter is good. -/
+theorem quad_good : good quad = univ := by
+  refine eq_univ_of_forall fun θ => ?_
+  have hc : Continuous fun x : ℝ => ‖(1 + 2 * Complex.exp (x + θ * Complex.I) / 3) * Complex.exp (x + θ * Complex.I)‖ := by fun_prop
+  have e : deriv quad = fun z => 1 + 2 * z / 3 := by
+    ext z
+    have h : HasDerivAt quad (1 + ((2 : ℕ) : ℂ) * z ^ (2 - 1) * 1 / 3) z := by
+      unfold quad; exact (hasDerivAt_id' z).add (((hasDerivAt_id' z).pow 2).div_const 3)
+    rw [h.deriv]; simp
+  show IntegrableOn (fun x => ‖lev' quad x θ‖) (Ioo (-1) 0)
+  unfold lev'; rw [e]
+  exact (hc.continuousOn.integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
+
+/-- **Non-vacuity of `exists_isPrimitive`, `IsPrimitive.turn` and `integral_eq_area` for a curve that is not a circle.** The primitive of the
+curve `quad (e^{iθ})` exists and grows by the enclosed area in one turn, for every good parameter `t`; by `quad_good` this is every `t`. The curve is
+smooth and `osc_F = 0`. So this is no example with `osc_F ≠ 0`, and none for `IsPrimitive.exists_square`. -/
+```
+
+Without the two lemmas, write "(not proved here)" after "not a circle". In the header of the file, item "Examples", add: "`quad_ok`, `quad_primitive`: for `Φ(z) = z + z²/3` the primitive exists and grows by the enclosed area in one turn."
+
+### Not checked in the second pass
+
+The other steps of Lemma 17.2 beyond what "Boundary values." uses; Proposition 20.48, Corollary 20.49 and the texts about them (only their numbers); a clean `lake build`; the programs.
