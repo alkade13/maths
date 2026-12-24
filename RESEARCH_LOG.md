@@ -431,7 +431,7 @@ The agent types and MCP servers named in the plan (`floer-referee`, `lean-formal
 
 ## 53. Constant speed
 - The threshold is wN = 2R, not 4R (Theorem 19.6). The computation agrees: for N = 8 … 256 squares appear just above 2 − 1/(2N²).
-- **The exit trap of the plan is false.** Continue the ring with F = r², F″ constant: no square of any size (Theorem 19.8). The vertex z₃ does run around a loop, but the exit arc can cross it between two passes. What remains is a corridor (Proposition 19.10).
+- **The exit trap of the plan is false.** Continue the ring with F = r², F″ constant: no square of any size (Theorem 19.8; as an exit from a ring only for wN ≤ R/4). The vertex z₃ does run around a loop, but the exit arc can cross it between two passes. What remains is a corridor (Proposition 19.10).
 - *My first refutation of the trap was also wrong* (small squares were overlooked). Corrected with Lemma 19.7.
 - Non-round homothetic turns: the gap between neighbouring turns is ∝ 1/|∇F| and has an extremum, which gives a small square at any speed. This closes the fourfold thin ring (Corollary 19.12, Lean).
 - Parallel turns have constant gap. The next order term is |∂_u(κ²/24 − σ²/(2h²))|·h⁴ and can be made 0 in its main term. Open.
@@ -454,7 +454,7 @@ The agent types and MCP servers named in the plan (`floer-referee`, `lean-formal
 
 ## 56. Stage 3: experiments (`code/round7_lab`)
 Details, run times and limits: `code/round7_lab/README.md`.
-- **Exp 1.** 150 + 32 certified tiny squares with prescribed action. 170 attempts to break persistence with coils failed.
+- **Exp 1.** 150 + 32 certified tiny squares with actions near prescribed values. 170 attempts to break persistence with coils failed.
 - **Exp 2.** The thin ring N = 10, w = 0.01 has no square (certified). Threshold near λ = 2 − 1/(2N²). Accelerating exits exist without squares. All fourfold rings tested have small squares.
 - **Exp 3.** All 80 fractal rings tested have squares. In the limit the peak and valley criterion holds for β = 0.6 and 0.8 (certified).
 - **Exp 4.** s_max/diam never falls below the value of the polygon. A thin finger does not pinch. With a better disc the old polygon gives σ\* < 0.15038. Conformal approximations were not computed.
@@ -476,8 +476,8 @@ Details, run times and limits: `code/round7_lab/README.md`.
 | non-round homothetic C² turns at constant speed | squares [i] |
 | parallel non-round turns in a thin ring | **open** |
 | homothetic packets, Lipschitz fourfold shape | only circles [ii] |
-| homothetic packets, shapes with a sharp peak and valley | squares [ii]; [i] for turns that are graphs |
-| homothetic packets, piecewise C³ fourfold shapes, cusps allowed | only circles [ii-c] |
+| homothetic packets, shapes with a sharp peak and valley | squares [ii]; [i] for complete graphs |
+| homothetic packets, piecewise C³ fourfold shapes, cusps allowed | only circles [ii] |
 | round turns: dense packets, thin rings with wN < 2R and their exits | **open** |
 | **from layers on γ_n to arcs of γ** | **open** |
 | **blocks of layers that are not homothetic** | **open** |
@@ -488,6 +488,12 @@ Details, run times and limits: `code/round7_lab/README.md`.
 A new referee passed Theorems 19.20, 19.21, Proposition 19.17 and the statement of Corollary 19.22, and tried to break them with random slopes, 400 climber systems and actual spiral packets. Findings and repairs:
 - **Gap in Section 21.** The blocks of layers are on the approximations γ_n, the rigidity theorems are about arcs of γ. The text now says so, and the passage from γ_n to γ is listed as open.
 - **Wrong label.** `exp3_peaks.py` used double precision. It is rewritten in ball arithmetic; the numbers did not change.
-- **An open question had an easy answer.** log g = |sin 2θ|^{1/2} satisfies neither theorem. But Theorems 18.10 (rigidity of dense strands) and 19.20 together exclude every piecewise C³ fourfold shape: now Corollary 19.22(3).
+- **An open question had an easy answer.** log g = |sin 2θ|^{1/2} satisfies neither theorem. But Theorems 18.10 (rigidity of dense strands) and 19.20 together exclude every piecewise C³ fourfold shape that is not round: now Corollary 19.22(3).
 - **Tables.** The exit from a ring is proved for wN ≤ R/4 only. Round turns were missing in the list of open cases.
 - Small omissions in the proofs of 19.20 and 19.21 are filled in.
+
+## 60. Fifth referee round (`reviews/round7_referee_c.md`)
+A new referee checked the repairs and Corollary 19.22(3). No gap, no theorem broken. Three false sentences, all of them summaries that were not corrected together with the paper (circles listed as closed, exits claimed for all rings below the threshold, "all definitions" audited). Corrected.
+- **A better proof of Theorem 18.10(1).** The determinant is exactly 2|d|²[sin(ψ₀+ψ₂−ψ₁−ψ₃) + sin(ψ₀−ψ₂) sin(ψ₁−ψ₃)]. The referee pointed this out; I checked it symbolically. The theorem and Corollary 19.22(3) no longer need a program.
+- **Limits of the Lean version of Theorem 19.21.** The four curves must be complete graphs close to the leaves at every angle. Turns of a spiral are not covered. To cover them, the statement should also say where the vertices are.
+- *Lesson:* every correction in the paper has to be repeated in SUMMARY, HANDOFF and the log.

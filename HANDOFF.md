@@ -19,7 +19,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 
 1. **Theorem 17.1** passed an independent AI referee. It still needs a human specialist in Floer theory.
 2. **Quiet approximation (⋆) is false** for general curves (Corollary 19.5). For square-free curves it is equivalent to the conjecture, so it is not a smaller step.
-3. **Constant speed is settled** except for thin rings of parallel turns that are not round (Remark 19.13), and for round turns below the threshold wN = 2R, where a ring really has no squares.
+3. **Constant speed is settled for C² shapes in thin rings**, except for thin rings of parallel turns that are not round (Remark 19.13), and for round turns below the threshold wN = 2R, where a ring really has no squares.
 4. **Homothetic packets** of Lipschitz fourfold shape are round, and many fractal shapes are excluded (Theorems 19.20, 19.21).
 5. **A Lean definition was empty** (`IsAreaDiffeo` asked for analytic maps). It is corrected, and `NonVacuous.lean` guards against a repetition.
 
@@ -27,7 +27,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 
 - Degree and tube area do not give persistence *with the action*; a Floer argument is needed (Proposition 19.4).
 - The threshold for constant speed is wN = 2R, not 4R.
-- The exit trap does not exist; only a corridor (Theorem 19.8, Proposition 19.10).
+- The exit trap does not exist, at least for wN ≤ R/4; only a corridor (Theorem 19.8, Corollary 19.9, Proposition 19.10).
 - Convergence of sets plus small symmetric difference is not enough for Theorem 18.1; parametrised convergence is needed.
 - Shortest curves in annuli do not have bounded turning.
 - The slope of the spectral function gives no contradiction: slope 0 at π/2 fits all known properties.

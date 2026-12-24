@@ -7,8 +7,9 @@ Requirements: `numpy`, `mpmath`, `sympy`, `python-flint`; for `controls.py`, `ex
 | script | modes | what it shows | method | time |
 |---|---|---|---|---|
 | `chord_lemma.py` | – | expansion behind Lemma 19.7 (**used in the proof**) | computer algebra | 7 s |
+| `rigid_det.py` | – | the determinant in Theorem 18.10(1) (a check, the proof is by hand) | computer algebra | 5 s |
 | `controls.py`, `exp23_controls.py` | – | tools and controls | intervals (mpmath, Arb) | 2 s |
-| `exp1_spiral.py` | `dense`, `critical`, `all` | 150 tiny squares with prescribed action for α = ¼, ⅓, down to size 2^(−40); 32 for α = ½ | Krawczyk, ≥ 240 bits | 36 s |
+| `exp1_spiral.py` | `dense`, `critical`, `all` | 150 tiny squares whose actions converge to prescribed values for α = ¼, ⅓, down to size 2^(−40); 32 for α = ½ | Krawczyk, ≥ 240 bits | 36 s |
 | `exp1_persist.py` | – | 170 polygons with coils at the vertices of a square: a square with nearly the old action always survives | exact enumeration | 30 s |
 | `exp2_lemma.py` | – | explicit form of Lemma 19.7: 0 < ζ ≤ s/4, 0 < s ≤ 0.35 | Arb | 2 s |
 | `exp2_ring.py` | – | the ring R = 1, N = 10, w = 0.01 has **no** square of any size | branch and bound, 128 bits | 3 s |
