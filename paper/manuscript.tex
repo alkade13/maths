@@ -3407,6 +3407,419 @@ if $C_\Gamma$ is large. By (b) and the table, $t(\Lambda_1(t_1))+t(\Lambda_3(t_3
 (3) \emph{Which closed curves with a round packet are left?} Let a packet have two arms that are nearly periodic near one level $u$, over at least four turns. If no square is found by these results, then at every end of the packet one of the following holds: (i) the arc that joins the arms closes the narrower corridor, or the two corridors are equal up to the errors; (ii) one of the two corridors is very thin, that is, $|D|$ is within $4\eps p$ of $0$ or $p$, so that the arms form a thin double strand there (for exact Fermat arms see Corollary \ref{cor:cx-dich}); (iii) the arc comes back into the packet to levels below $u$ (above $u$ at the inner end) before it meets the other arm; (iv) it leaves the annulus of ratio $1+\sqrt2$, inwards, or outwards such that the hypotheses of Theorem \ref{thm:cx-rough} on the number of turns, on the law of the arms or on the distance are not satisfied.
 \end{remark}
 
+\subsection*{Transit arcs: after a round packet the radius grows slowly for ever}
+
+\emph{Idea.} For one fixed pattern of full turns the defect $E$ of Lemma \ref{lem:cx-four} has one sign along the whole arc, if there is no square. In a packet with nearly uniform pitch this sign says that $\rho=|z|^2$ increases over the last $A$ turns by at most as much as over the $B$ turns before, with $B$ slightly larger than $A$. This stays true at all distances. Integrated over the angle, the inequality telescopes, and no errors accumulate.
+
+\begin{lemma}[one sign; \bII]\label{lem:tr-sign}
+In the situation of Lemma \ref{lem:cx-four} assume only {\rm(i)}, and suppose that $E\ne0$ on $Z$.
+\begin{enumerate}
+\item[(1)] Either for every $s\in[0,1]$ there is a point of $Z$ over $s$ with $E>0$, or for every $s\in[0,1]$ there is one with $E<0$.
+\item[(2)] If $E<0$ at all points of $Z$ over one $s_0$, then over every $s$ there is a point of $Z$ with $E<0$. The same holds for $E>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the proof of Lemma \ref{lem:cx-four}, $\deg(H_s,(0,1)^3,0)=1$. The sets $Z_\pm=\{\pm E>0\}\cap Z$ are disjoint, compact and have the union $Z$. Take disjoint relatively open neighbourhoods $O^\pm$ of them in $[0,1]\times(0,1)^3$. The degrees $d_\pm=\deg(H_s,O^\pm_s,0)$ do not depend on $s$, and $d_++d_-=1$. So one of them is not $0$; this is (1). In (2) $d_+=0$ (look at $s_0$), so $d_-=1$.
+\end{proof}
+
+\begin{definition}\label{def:tr-mon}
+Let $\omega\ge0$. A path $\Lambda:[0,1]\to\C\setminus\{0\}$ with level $\theta$ and $\rho=|\Lambda|^2$ is \emph{$\omega$-increasing} if $\theta(0)=\alpha=\min\theta$, $\theta(1)=\tau=\max\theta$ and
+\[ \theta(t)\ge\theta(t')+\omega\ \Longrightarrow\ \rho(t)\ge\rho(t') . \]
+It is \emph{$\omega$-decreasing} if this holds with $\rho(t)\le\rho(t')$.
+\end{definition}
+An injective path is $0$-increasing if and only if it is a graph $\rho=P(\theta)$ with $P$ continuous and nondecreasing (points with the same level have the same $\rho$, so they are equal). For $\omega=2\pi K$ the radius has to be ordered only up to $K$ turns. The path may run back, also through many turns, as long as it stays in the corridor between neighbouring turns.
+
+For an $\omega$-increasing path and $u\in[\alpha,\tau]$ let
+\[ F(u)=\max\{\rho(t):\theta(t)\le u\},\qquad f(u)=\min\{\rho(t):\theta(t)\ge u\}. \]
+Both functions are nondecreasing, $F$ is continuous from the right, $f(\theta(t))\le\rho(t)\le F(\theta(t))$, and
+\begin{equation}\label{eq:tr-Ff} F(u-\omega)\le f(u)\qquad(\alpha+\omega\le u\le\tau). \end{equation}
+
+\emph{Pattern.} Let $\kappa=\frac12$, $\beta=\beta_{1/2}=0.5425\ldots$ (Lemma \ref{lem:cx-square}(3)), let $B\ge A\ge1$ be integers and $(\nu_1,\nu_2,\nu_3)=(2\pi A,2\pi(A+B),2\pi A)$. Put
+\begin{equation}\label{eq:tr-L}
+\begin{gathered} L_1=2\pi A-\beta-\omega,\quad L_2=2\pi B+2\beta+\omega,\quad l=2\pi A+\beta+\omega,\quad l'=2\pi B-2\beta-\omega,\\
+\eta=\tfrac{L_2}{L_1}-1,\qquad W=L_1+L_2+\omega=2\pi(A+B)+\beta+\omega,\qquad l+l'=2\pi(A+B)-\beta . \end{gathered}
+\end{equation}
+We assume $L_1>0$, $l'>0$. The set $Z$ and $E=\rho_0+\rho_2-\rho_1-\rho_3$ are those of Lemma \ref{lem:cx-four} for this pattern, with $\Lambda_1=\Lambda_2=\Lambda_3=\Lambda$ and a part of $\Lambda$ as $\Lambda_0$. As $\nu_1\ne\nu_2$, the squares are not points if $\Lambda$ is injective (Remark \ref{rem:cx-nondeg}).
+
+\begin{lemma}[growth; \bII]\label{lem:tr-growth}
+Let $F$ be nondecreasing on $[v_0-L_1-L_2,\bar v]$, $L_2\ge L_1>0$, and
+\begin{equation}\label{eq:tr-C} F(v)\le2F(v-L_1)-F(v-L_1-L_2)\qquad(v_0\le v\le\bar v). \end{equation}
+Let $P_0=F(v_0-L_1-L_2)$, $D=F(v_0)-P_0$ and $y=F-P_0$. Then
+\[ y(w+\tfrac12L_1)\le(1+2\eta)\,y(w)+2D\qquad(v_0-L_1\le w\le\bar v-L_1). \]
+\end{lemma}
+\begin{proof}
+Let $v=w+L_1$. Write \eqref{eq:tr-C} as $y(t)-y(t-L_1)\le y(t-L_1)-y(t-L_1-L_2)$ and integrate over $t\in[v_0,v]$:
+\[ \int_{v-L_1}^vy-\int_{v_0-L_1}^{v_0}y\le\int_{v-L_1-L_2}^{v-L_1}y-\int_{v_0-L_1-L_2}^{v_0-L_1}y . \]
+All values of $y$ are $\ge0$. The left side is at least $\frac{L_1}2\bigl(y(w)+y(w+\frac12L_1)\bigr)-L_1D$, and the right side is at most $L_2\,y(w)$.
+\end{proof}
+
+\begin{theorem}[slow growth; \bII]\label{thm:tr-A}
+Let $\Lambda$ be an injective $\omega$-increasing path without four vertices of a square, and let $\eta\le\frac1{40}$. Let $\alpha+W<u_s\le u_0<\tau$ be such that
+\begin{enumerate}
+\item[(a)] $F(u_s)-F(u_s-l)\le F(u_s-l)-F(u_s-l-l')$;
+\item[(b)] $D:=F(u_0-\omega)-F(u_0-W)\le\frac1{40}F(u_0-W)$;
+\item[(c)] $u_s=u_0$, or $|\xi|\le\frac12$ at all points of $Z$ with $E=0$ and $u_s\le\theta_0(s)\le u_0$. Here $\Lambda_0$ is the part of $\Lambda$ after the last time with level $u_s$.
+\end{enumerate}
+Let $\delta=D/F(u_0-W)$. Then
+\begin{enumerate}
+\item[(1)] $F(v)\le1.26\,F(v-L_1)$ for $u_0-\omega\le v\le\tau-\omega$;
+\item[(2)] $F(w+\frac12L_1)\le(1+2\eta+2\delta)F(w)$ for $u_0-\omega-L_1\le w\le\tau-\omega-L_1$;
+\item[(3)] $\rho(t)\le1.26\,F(\theta(t)-2\pi A+\beta)$ for all $t$ with $\theta(t)\ge u_0$ that come after the last time with level $u_s$.
+\end{enumerate}
+\end{theorem}
+(3) concerns also the last piece of length $\omega$, for example a radial exit. There is no upper bound for the distance: $\rho$ may grow by any factor. The condition ``$|z|^2$ within a ratio $3+2\sqrt2$'' is not a hypothesis, it is proved along the way.
+\begin{proof}
+Let $t_s$ be the last time with $\theta(t_s)=u_s$; so $\theta>u_s$ afterwards. Let $\Lambda_0$ be $\Lambda$ on $[t_s,1]$. We write points of $Z$ as $(s,t)$, where $s\in[t_s,1]$ is the time on $\Lambda$, and call $u=\theta(s)$ the level of the point. Condition (i) of Lemma \ref{lem:cx-four} holds for $\Lambda_0$ and all its parts: $\alpha+2\pi(A+B)+\beta<u_s$, and $\tau+\nu_k>\tau+\beta$.
+
+\emph{Two estimates.} At a point of $Z$ with level $u$ the other levels are $u-2\pi A+b_1$, $u-2\pi(A+B)+b_2$, $u-2\pi A+b_3$ with $|b_k|\le\beta$. By \eqref{eq:tr-Ff}
+\begin{equation}\label{eq:tr-Eup} E\le F(u)+F(u-l-l')-2F(u-l). \end{equation}
+So $E\le0$ at all points with level $u_s$, by (a). Second, if there is a point with level $u\ge u_0$ and $E\le0$, then $F(u-\omega)\le f(u)\le\rho_0\le\rho_1+\rho_3-\rho_2\le2F(u-2\pi A+\beta)-f(u-2\pi(A+B)-\beta)$. With $v=u-\omega$ this gives
+\begin{equation}\label{eq:tr-C2} F(v)\le2F(v-L_1)-F(v-L_1-L_2). \end{equation}
+
+\emph{Claim: $|\xi|<\frac12$ at all points of $Z$ with $E=0$ and level $\ge u_0$.} Suppose not. The set of the points of $Z$ with $E=0$, $|\xi|\ge\frac12$ and level $\ge u_0$ is compact. Let $s^*$ be the least $s$ on it and $u^*=\theta(s^*)$. For every $u\in[u_0,u^*]$ there is $t\in[t_s,s^*]$ with level $u$ and a point of $Z$ over $t$ with $E\le0$: If $t=t_s$, this holds by \eqref{eq:tr-Eup}, since $Z$ has points over every $t$. Let $t_s<t<s^*$. By (c) and the choice of $s^*$ we have $|\xi|\le\frac12$ at all points of $Z$ over $[t_s,t]$ with $E=0$. Such a point gives a square by Lemma \ref{lem:cx-square}, so there is none. So $E<0$ at all points over $t_s$, and Lemma \ref{lem:tr-sign}(2) gives a point over $t$ with $E<0$. For $t=s^*$ take a limit.
+
+So \eqref{eq:tr-C2} holds for $v_0:=u_0-\omega\le v\le v^*:=u^*-\omega$. We use Lemma \ref{lem:tr-growth}; there $v_0-L_1-L_2=u_0-W$, so $P_0=F(u_0-W)$ and $D=\delta P_0$. Let $m_-=F(v^*-L_1-L_2)=F(u^*-W)\ge P_0$ and $m_+=F(v^*-L_1)=F(u^*-2\pi A+\beta)$. Let $w_0=\max(v^*-L_1-L_2,\,v_0-L_1)$. Then $F(w_0)\le m_-+D$. From $w_0$ one gets to $v^*-L_1$ with at most three steps of length $\frac12L_1$, because $L_2\le\frac32L_1$, and each of them begins at a point $\le v^*-L_1$. Each step gives $F(w+\frac12L_1)\le gF(w)+2D$, $g=1+2\eta\le1.05$. So
+\begin{equation}\label{eq:tr-ratio} \frac{m_+}{m_-}\le g^3(1+\delta)+2\delta(1+g+g^2)\le1.345 . \end{equation}
+At the point under consideration $\rho_1,\rho_2,\rho_3\in[m_-,m_+]$ by \eqref{eq:tr-Ff}. As $E=0$, $x_0-M=M-\rho_2$, so $|x_0-M|\le m_+-m_-$, and $\frac12|\rho_1-\rho_3|\le\frac12(m_+-m_-)$. So $|\xi|\le\frac{\sqrt5}2\cdot0.345<0.39$, a contradiction.
+
+\emph{End.} By the claim and (c) there is no point of $Z$ with $E=0$ at all. As above there is a point with $E<0$ over every $t\in[t_s,1]$. If the level of this point is $u\ge u_0$, then $\rho(t)=\rho_0\le2F(u-2\pi A+\beta)-F(u-W)$. So \eqref{eq:tr-C2} holds for $u_0-\omega\le v\le\tau-\omega$, and Lemma \ref{lem:tr-growth} gives (2), because $y(w)\le F(w)-P_0$, $D=\delta P_0$ and $F(w)\ge P_0$. As in \eqref{eq:tr-ratio} $F(v-L_1)\le1.345F(v-L_1-L_2)$ for these $v$, and \eqref{eq:tr-C2} gives $F(v)\le(2-\frac1{1.345})F(v-L_1)<1.26F(v-L_1)$. In the same way we get (3) from the bound for $\rho(t)$, with $v=\theta(t)-\omega$.
+\end{proof}
+
+\begin{corollary}[packets of comparable pitch; \bII]\label{cor:tr-packet}
+Let $K\ge0$, $\omega=2\pi K$, $C\ge1$, $p>0$, and let $\Lambda$ be an injective $\omega$-increasing path with a packet of $N\in\mathbb N$ turns: for some $\lambda\geq\alpha$ with $\lambda+2\pi N<\tau$
+\[ p\le F(u+2\pi)-F(u)\le Cp\qquad(\lambda\le u\le\lambda+2\pi(N-1)). \]
+Let $a=F(\lambda)$, $b=F(\lambda+2\pi N)$, $\bar t=Np/a$ (so $\bar t\le\frac{b-a}a$) and $H=C(1+\ln C+\bar t)$. Suppose $N\ge2\cdot10^5(K+1)CH$. If $\Lambda$ contains no four vertices of a square, then for every $X\in[1.6\,b,F(\tau-\omega)]$ there is an interval of levels of at least $\frac N{220H}$ turns on which $\frac X2<|z|^2<X$.
+\end{corollary}
+So, for fixed $C$ and $K$, the number of turns between $\frac X2$ and $X$ tends to infinity with $N$, uniformly in $X$. (If $\bar t>1$, use the corollary for the outer $N'=\lfloor N/2\rfloor$ turns of the packet: there $F\ge a+(N-N')p\geq N'p$, so $\bar t'\le1$, and $b$ is the same.) The packet may be thin or thick; $N\ge cX/b$ is not needed.
+\begin{proof}
+Let $J=\lceil400H\rceil$ and let $A$ be the integer part of $N/J$. As $J\le401H$, $A\ge400(K+1)C$. For $1\le j\le J$ let $S_j=F(\lambda+2\pi Aj)-F(\lambda+2\pi A(j-1))$; so $Ap\le S_j\le CAp$. The product of the numbers $S_{j+1}/S_j$, $2\le j\le J-1$, is at most $C$. So there is $j\in[2,J-1]$ with
+\[ S_{j+1}-S_j\le(C^{1/(J-2)}-1)CAp\le1.002\,\frac{\ln C}{J-2}\,CAp\le0.003\,Ap . \]
+Let $B=A+1+\lceil0.003A+2(K+2)C\rceil$ and $u_s=u_0=\lambda+2\pi A(j+1)$. We have
+\[ \eta=\frac{2\pi(B-A)+3\beta+2\omega}{2\pi A-\beta-\omega}\le\frac{0.003A+2(K+2)C+2.26+2K}{A-0.09-K}\le\frac{0.003+0.0157}{1-\frac1{400}}<\frac1{40}, \]
+and $B\le1.02A$. So $W<6\pi A$ and $u_0-W>\lambda$.
+
+(a) An interval of length $\beta+\omega$ is covered by $K+2$ turns (or fewer), so $F$ increases on it by at most $(K+2)Cp$. Hence the left side of (a) is at most $S_{j+1}+(K+2)Cp$. The interval $[u_0-l-l',u_0-l]$ contains $[u_0-4\pi A,u_0-2\pi A]$ up to a part of length $\beta+\omega$ at its upper end, and also $B-A-1$ more turns at its lower end. So the right side of (a) is at least $S_j-(K+2)Cp+(B-A-1)p$. The choice of $B$ gives (a).
+
+(b) $W-\omega$ is less than $A+B+1\le2.03A$ turns. So $D\le2.03ACp$ and $\delta\le2.03\,\frac{CAp}a=2.03\,C\bar t\,\frac AN\le\frac{2.03}{400}$.
+
+Let $v_X=\inf\{v:F(v)\ge X\}\le\tau-\omega$. By Theorem \ref{thm:tr-A}(1), used twice, $F(v_X-L_1)\ge\frac X{1.26}>b$, so $v_X-L_1>u_0$, and $F(v_X-2L_1)\ge X/1.588>\frac X2$. At points with level in $[v_X-2L_1+\omega,v_X)$ we have $\rho\le F<X$ and $\rho\ge F(v_X-2L_1)>\frac X2$. The length of this interval is $2L_1-\omega\ge1.9\cdot2\pi A$, and $1.9A\ge1.9(\frac N{401H}-1)\ge\frac N{220H}$.
+\end{proof}
+
+\begin{corollary}[fast, tight, then never fast again; \bII]\label{cor:tr-ring}
+Let $\Lambda$ be an injective $\omega$-increasing path without four vertices of a square, let $\eta\le\frac1{40}$, $0<\sigma\le\frac1{50}$, and let $\alpha+2\beta+\omega<u_1'<u_1$ and $u_0<\tau$ be levels with $u_1-u_1'\le l'$, $u_1'+l+l'\le u_0$ and
+\[ F(u_1')\le(1-2\sigma)F(u_0),\qquad F(u_1)\ge(1-\sigma)F(u_0),\qquad F(u_0-\omega)\le\tfrac{41}{40}F(u_0-W). \]
+Then $F(v)\le1.26\,F(v-L_1)$ for $u_0-\omega\le v\le\tau-\omega$.
+\end{corollary}
+So a tight ring cannot lie between two fast parts, where ``fast'' is measured in units of the length of the ring. (Compare Theorems \ref{thm:S}, \ref{thm:ring}: here the ring may be much shorter than the constant $L_k$ of Theorem \ref{thm:S}, and the arc need not be a graph.)
+\begin{proof}
+Let $F_0=F(u_0)$ and $u_s=u_1'+l+l'>\alpha+W$. Then $u_s-l=u_1'+l'\ge u_1$. So the left side of (a) is at most $\sigma F_0$, and the right side is at least $(1-\sigma)F_0-(1-2\sigma)F_0$. (b) is assumed. (c): Let $E=0$ and let the level be in $[u_s,u_0]$. The levels of the points $0,1,3$ are at least $u_s-2\pi A-\beta=u_1'+l'+\omega\geq u_1+\omega$ and at most $u_0$. So $\rho_0,\rho_1,\rho_3\in[(1-\sigma)F_0,F_0]$ by \eqref{eq:tr-Ff}, and $|\xi|\le\frac{\sqrt5}2\frac\sigma{1-\sigma}<\frac12$. Now use Theorem \ref{thm:tr-A}.
+\end{proof}
+
+\subsubsection*{Inwards}
+Let $\Lambda$ be $\omega$-decreasing, $G(u)=\min\{\rho(t):\theta(t)\le u\}$ and $g(u)=\max\{\rho(t):\theta(t)\ge u\}$. Both are nonincreasing, $G$ is continuous from the right and $g(u)\le G(u-\omega)$.
+
+\begin{theorem}[slow decrease; \bII]\label{thm:tr-in}
+Let $\Lambda$ be an injective $\omega$-decreasing path without four vertices of a square. Let $\alpha+W<u_0<\tau$, $P_0=G(u_0-W)$, $D=P_0-G(u_0-\omega)$, $\delta=D/P_0$, and suppose $\eta\le\frac12$ and
+\[ G(u_0-l)-G(u_0)\le G(u_0-l-l')-G(u_0-l). \]
+Let $x_*=16(\eta+\delta)P_0$. Then
+\[ G(w+\tfrac12L_1)\ge G(w)-2(\eta+\delta)P_0 \]
+for all $w$ with $u_0-\omega-L_1\le w\le\tau-\omega-L_1$ and $G(w)\ge x_*$. In particular, if $x\ge x_*$, $2x\le G(u_0-\omega-L_1)$ and $G(w_2)\le x$ for some $w_2\le\tau-\omega-L_1$, then $G$ falls from $2x$ to $x$ on an interval of levels of length at least $3L_1$.
+\end{theorem}
+\begin{proof}
+This is the proof of Theorem \ref{thm:tr-A} with $y=P_0-G$, with these changes. At level $u$ we have $E\ge G(u)+G(u-l-l')-2G(u-l)$, so $E\ge0$ over $u_0$. If there is a point with level $u$ and $E\ge0$, then $G(u-\omega)\ge g(u)\ge\rho_0\ge\rho_1+\rho_3-\rho_2\ge2G(u-2\pi A+\beta)-G(u-W)$, which is \eqref{eq:tr-C2} for $y$. Let $\Lambda_0$ be $\Lambda$ on $[t_s,t_e]$, where $t_s$ is the last time with level $u_0$ and $t_e>t_s$ is any time such that $G(\theta(t)-2\pi A+\beta)\ge x_*$ on $[t_s,t_e]$. (Given $w$ as in the theorem, $w>u_0-\omega-L_1$, let $t_e$ be the first time after $t_s$ with level $w+2\pi A-\beta$; since $G$ is nonincreasing, $G(w)\ge x_*$ implies this condition. For $w=u_0-\omega-L_1$ the first claim is $y(w+\frac12L_1)\le y(v_0)=D$.) Suppose there is a point of $Z$ with $E=0$, $|\xi|\ge\frac12$ over this part, take the first one, let $u^*$ be its level, $m_-=G(u^*-2\pi A+\beta)\ge x_*$ and $m_+=G(u^*-W)$. As $0\le y\le P_0$, each step of Lemma \ref{lem:tr-growth} increases $y$ by at most $2(\eta+\delta)P_0$. So $m_+-m_-\le D+3\cdot2(\eta+\delta)P_0\le7(\eta+\delta)P_0$. We have $\rho_1,\rho_2,\rho_3\in[m_-,m_+]$, so $|\xi|\le\frac{\sqrt5}2\cdot\frac7{16}<\frac12$, a contradiction. (At the points over $t_s$ with $E=0$ the same estimate holds, with $m_+-m_-\le D$.) So \eqref{eq:tr-C2} holds for $y$ at all levels $u\ge u_0$ of $\Lambda_0$, and the lemma gives the first claim: for $w=v-L_1=u-2\pi A+\beta$ the condition $G(w)\ge x_*$ is the one for $u$. For the second claim start slightly below $\inf\{w:G(w)<2x\}$. (If the infimum is $u_0-\omega-L_1$, start there; $G\ge2x$ at this point by hypothesis.) Each step costs at most $\frac x8$. So after seven steps $G>x$ still, and $\frac72L_1>3L_1$.
+\end{proof}
+
+\begin{corollary}[\bII]\label{cor:tr-packetin}
+Let $\Lambda$ be an injective $\omega$-decreasing path, $\omega=2\pi K$, without four vertices of a square, with a packet of $N$ turns, $p\le G(u)-G(u+2\pi)\le Cp$ for $\lambda\le u\le\lambda+2\pi(N-1)$, $\lambda\ge\alpha$. Let $b=G(\lambda)$, $a=G(\lambda+2\pi N)$, $H=C(1+\ln C+Np/b)$, $Q\ge2$ and $N\ge5\cdot10^5(K+1)CHQ^2$. If $\frac bQ\le x\le\frac a2$ and $G$ takes a value $\le x$ at a level $\le\tau-\omega-2\pi N$, then $G$ falls from $2x$ to $x$ on an interval of at least $\frac N{150\,QH}$ turns.
+\end{corollary}
+\begin{proof}
+Let $J=\lceil400QH\rceil$, $A=\lfloor N/J\rfloor\ge1000(K+1)CQ$, $B=A+1+\lceil\frac A{390Q}+2(K+2)C\rceil$. Choose $j$ and $u_0$ as in the proof of Corollary \ref{cor:tr-packet}: $S_{j+1}-S_j\le1.002\,\frac{C\ln C}{J-2}Ap\le\frac{Ap}{390Q}$, and the first condition follows as (a) there. Now $\eta\le\frac{1}{0.997}(\frac1{390}+\frac{6.26}{1000})\frac1Q\le\frac{0.009}Q$ and $D\le2.03ACp\le2.03\,\frac{C(Np/b)}{400QH}\,b\le\frac{0.0051}Qb$. As $P_0\le b$, $x_*\le16(\eta b+D)\le\frac{0.23}Qb<x$. The length is $\ge3L_1\geq2.9\cdot2\pi A$, and $2.9A\ge2.9(\frac N{401QH}-1)\ge\frac N{150QH}$.
+\end{proof}
+
+\subsubsection*{Turns that are not round}
+For graphs of small slope, $|P'|\le\frac1{10}P$, the turns need not be close to circles. The place of the inequality \eqref{eq:tr-C2} is taken by an exact identity for areas.
+
+\begin{theorem}[graphs of small slope; \bII]\label{thm:tr-C}
+Let $P:[\alpha,\tau]\to(0,\infty)$ be locally Lipschitz with $|P'|\le\frac1{10}P$ almost everywhere, and suppose that $\Lambda=\{\sqrt{P(\theta)}e^{i\theta}\}$ is an embedded arc without four vertices of a square, with $P(\theta+2\pi)>P(\theta)$ for one (hence every) $\theta\in[\alpha,\tau-2\pi]$. Let $n(u)=\int_{u-2\pi}^uP$, let
+\[ 2\pi p\le n(u+2\pi)-n(u)\le2\pi Cp\qquad(\lambda+2\pi\le u\le\lambda+2\pi(N-1)),\quad\lambda\ge\alpha,\ \lambda+2\pi N\le\tau, \]
+$\bar t=2\pi Np/n(\lambda+2\pi)$, $N\in\mathbb N$ and $N\ge10^9C\,(1+\bar t)^2/\bar t$. Let $A$ be the largest even integer $\le\frac N{20000C(1+\bar t)}$. Then
+\begin{enumerate}
+\item[(1)] $n(w+\pi A)\le(1+\frac1{400})\,n(w)$ for $\lambda+2\pi N\le w\le\tau-2\pi A$. So $n$ needs at least $\frac N{150\,C(1+\bar t)}$ turns to double, up to the level $\tau-2\pi A$.
+\item[(2)] $P(\theta)\le1.3\,P(\theta-2\pi A)$ for $\lambda+2\pi N\le\theta\le\tau$.
+\end{enumerate}
+\end{theorem}
+(As $\Lambda$ is embedded, $P(\theta+2\pi)-P(\theta)$ has no zero. So $n$ is increasing in any case.)
+\begin{proof}
+Let $B=A+\lceil\frac A{2000}\rceil$, $\nu=(2\pi A,2\pi(A+B),2\pi A)$, $\kappa=\frac14$, $\beta=\beta_{1/4}<0.255$. Note $A\ge40000\frac{1+\bar t}{\bar t}\ge40000$.
+
+\emph{Step 1: the family.} For $x_1,x_2,x_3>0$ let $\xi=1-\frac{x_2}M-\frac i2\frac{x_1-x_3}M$, $M=\frac12(x_1+x_3)$. This is the number of Lemma \ref{lem:cx-square} for $x_0=x_1+x_3-x_2$. Let $b_k$ be the numbers of that lemma for $\xi\min(1,\kappa/|\xi|)$. As functions of $(\log x_k)$ with the maximum norm the $b_k$ have Lipschitz constant $\le3.25$: the derivatives of $\frac{x_2}M$ and $\frac{x_1-x_3}{2M}$ are at most $2\frac{x_2}M\le2(1+|\xi|)$ and $1$. So $\xi\min(1,\kappa/|\xi|)$ has Lipschitz constant $\le\min(1,\frac\kappa{|\xi|})\sqrt{4(1+|\xi|)^2+1}\le2.7$, the map $\xi\mapsto x$ has at most $0.525$ for $|\xi|\le\frac14$, and $g_k=\arg(1+i^kx)$ at most $\frac1{1-|x|}\le1.146$ as function of $x$; $b_k=g_k-g_0$. Since $\log P$ has Lipschitz constant $\frac1{10}$, for every $u\in[\alpha+2\pi(A+B)+1,\tau]$ the equations
+\[ \theta_k=u-\nu_k+b_k(P(\theta_1),P(\theta_2),P(\theta_3)),\qquad k=1,2,3, \]
+have exactly one solution, by contraction, and $\theta_k$ is a Lipschitz function of $u$. Let $x_k=P(\theta_k)$ and $E(u)=P(u)+x_2-x_1-x_3$, a continuous function. If $|\xi|\le\frac14$ and $E(u)=0$, then $u,\theta_1,\theta_2,\theta_3$ give a square by Lemma \ref{lem:cx-square}, which is not a point as $\theta_1\ne\theta_2$. So this does not happen.
+
+\emph{Step 2: the identity.} Let $|\xi|\le\frac14$ for all $u$ in an interval. The square $z_k(u)$ of Lemma \ref{lem:cx-square} with $\arg z_0=u$ has its vertices $z_1,z_2,z_3$ on $\Lambda$. From $\sum_k(-1)^kz_k\times dz_k=0$ (as $z_k=m+i^kv$) and $z_k\times dz_k=|z_k|^2d\arg z_k$ we get $(x_1+x_3-x_2)\,du=x_1d\theta_1-x_2d\theta_2+x_3d\theta_3$. So, if $E$ has the sign $\varsigma$ on $[u_b,u]$ and
+\[ \Phi(u)=\int_{\theta_1(u)}^uP-\int_{\theta_2(u)}^{\theta_3(u)}P,\qquad\text{then}\qquad\varsigma\,\bigl(\Phi(u)-\Phi(u_b)\bigr)\ge0, \]
+because $\int_{u_b}^uP=\int_{u_b}^u(E+x_1+x_3-x_2)$. As $|b_k|\le\beta<\pi$ and $n$ is increasing,
+\begin{equation}\label{eq:tr-Phi} \sum_{i=0}^{A-2}n(u-2\pi i)-\sum_{i=A-1}^{A+B}n(u-2\pi i)\ \le\ \Phi(u)\ \le\ \sum_{i=0}^{A}n(u-2\pi i)-\sum_{i=A+1}^{A+B-2}n(u-2\pi i). \end{equation}
+
+\emph{Step 3: validity. If $u\ge\alpha+2\pi(A+B+2)$ and $n(u-2\pi(A-1))\le1.01\,n(u-2\pi(A+B+1))$, then $|\xi|<\frac14$ at $u$.} Let $\varphi=u-2\pi A+b_2$, so $\theta_2=\varphi-2\pi B$, and $h(\psi)=\log P(\psi)-\log P(\psi-2\pi B)>0$. Suppose $h(\varphi)\ge0.21$. As $|h'|\le\frac15$, $h\ge0.11$ on $|\psi-\varphi|\le\frac12$. In $[\varphi-\pi,\varphi+\pi]$ there $P(\psi-2\pi B)\ge\frac1{2\pi}e^{-(\pi+1/2)/10}n(\varphi+\pi-2\pi B)$. So
+\begin{align*} n(\varphi+\pi)-n(\varphi+\pi-2\pi B)&=\int_{\varphi-\pi}^{\varphi+\pi}\bigl(P(\psi)-P(\psi-2\pi B)\bigr)d\psi\\&\ge\frac{0.11\cdot0.694}{2\pi}\,n(\varphi+\pi-2\pi B)>0.01\,n(\varphi+\pi-2\pi B), \end{align*}
+a contradiction, as $u-2\pi(A+B+1)\le\varphi+\pi-2\pi B$ and $\varphi+\pi\le u-2\pi(A-1)$. So $h(\varphi)<0.21$. By the proof of Lemma \ref{lem:cx-square}(3) $|b_j-b_k|=|g_j-g_k|\le\beta$. So $\log x_1,\log x_3$, and hence $\log M$, differ from $\log P(\varphi)$ by at most $0.0255$, and $\log x_2=\log P(\varphi)-h(\varphi)$. Hence $-0.026\le1-\frac{x_2}M\le1-e^{-0.2355}<0.21$ and $\frac{|x_1-x_3|}{2M}\le0.013$, so $|\xi|<\frac14$.
+
+\emph{Step 4: $E<0$ in the packet.} Let $u_1=\lambda+2\pi(A+B+2)$, $u_2=\lambda+2\pi N$ and $n_0=n(\lambda+2\pi)$. On $[u_1,u_2]$ Step 3 applies, because $n$ increases over $B+2$ turns by at most $2\pi Cp(B+2)\le\frac{(B+2)C\bar t}Nn_0<0.01n_0$. So $E$ has no zero on $[u_1,u_2]$. Suppose $E>0$ there. Then $\Phi(u_2)\ge\Phi(u_1)$. Let $y=n-n_0\ge0$ and $u_3=u_2-2\pi(A+B-2)$. By \eqref{eq:tr-Phi}, counting the terms with $n_0$,
+\[ (A+1)\,y(u_2)-(B-2)\,y(u_3)+6n_0\ \ge\ -(B+2)\,y(u_1). \]
+Here $y(u_2)\le y(u_3)+2\pi Cp(A+B)$, $y(u_1)\le2\pi Cp(A+B+1)$, $y(u_3)\ge2\pi p(N-A-B)$, $n_0=2\pi pN/\bar t$, and $B\le1.00053A$, $B-A-3\ge0.000425A$. Divide by $2\pi pA$:
+\[ 0.000425\,(N-A-B)\le4.003\,CA+\frac{6N}{\bar tA}\le4.003\,CA+0.00015N . \]
+As $A\le N/20000$, this gives $N\le14700\,CA$, against the choice of $A$. So $E<0$ on $[u_1,u_2]$.
+
+\emph{Step 5: outside.} Let $u_b=u_2$, and now let $n_0=n(u_b-2\pi(A+B+1))$, $y=n-n_0$ and $D=n(u_b)-n_0$; so $D/n_0\le\frac{(A+B+1)C\bar t}N\le\frac1{2100}$. Let $u\geq u_b$ be such that $|\xi|\le\frac14$ on $[u_b,u]$. Then $E<0$ on $[u_b,u]$ and $\Phi(u)\le\Phi(u_b)$. By \eqref{eq:tr-Phi}, counting the terms with $n_0$,
+\[ \sum_{i=0}^{A-2}y(u-2\pi i)\le(B+2)\,y(w)+(A+1)D+6n_0,\qquad w=u-2\pi(A-1). \]
+The first $\frac A2$ terms on the left are $\ge y(w+\pi A)$ and the others are $\ge y(w)$. So
+\[ y(w+\pi A)\le\Bigl(1+\frac{2(B-A+3)}A\Bigr)y(w)+\frac{2(A+1)}AD+\frac{12}An_0,\qquad n(w+\pi A)\le(1+q)\,n(w), \]
+with $q=\frac{2(B-A+3)+12}A+2.0001\frac D{n_0}\le0.0015+0.00096<\frac1{400}$. This holds for $u_b-2\pi(A-1)\le w\le u-2\pi(A-1)$.
+
+Suppose $|\xi|\ge\frac14$ somewhere on $[u_b,\tau]$, and let $u^*$ be the first such point. We may take $u=u^*$ above. The levels $u^*-2\pi(A+B+1)$ and $u^*-2\pi(A-1)$ differ by $2\pi(B+2)\le3\pi A$. So, as in \eqref{eq:tr-ratio}, $n$ increases between them by a factor of at most $(1+q)^3(1+D/n_0)<1.01$. By Step 3 $|\xi|<\frac14$ at $u^*$, a contradiction. So $|\xi|<\frac14$ and $E<0$ on $[u_b,\tau]$. This gives (1): doubling needs at least $\ln2/\ln(1+\frac1{400})>277$ steps, up to one, and $276\cdot\frac A2=138A\ge\frac N{150C(1+\bar t)}$. For (2): $P(\theta)<x_1+x_3-x_2=M(1+\operatorname{Re}\xi)\le1.25\max(x_1,x_3)\le1.25\,e^{\beta/10}P(\theta-2\pi A)$.
+\end{proof}
+
+\subsection*{Convergence to a circle: geometric convergence has squares}
+
+It is a natural guess that an arc $\rho=\rho_*+e^{\beta\theta}$, which converges geometrically to a circle, followed by a quick exit, has no squares for a suitable $\beta$. This is false for every $\beta>0$, if the number of turns is large. The squares have \emph{two} vertices on one turn and the other two on two \emph{different} lower turns.
+
+\begin{lemma}[two vertices on one turn; \bII]\label{lem:tr-two}
+Let $P:[\alpha,\tau]\to(0,\infty)$ be continuous and nondecreasing, $m\le P\le(1+\epsilon)m$ with $\epsilon\le\frac1{50}$, and let $\Lambda=\{\sqrt{P(\theta)}e^{i\theta}\}$ be an embedded arc. Let $1\le i<j$ be integers and $(\nu_1,\nu_2,\nu_3)=(2\pi i,2\pi j,0)$. For every $\theta_0\in(\alpha+2\pi j+\frac14,\tau]$ there are numbers $b_1,b_2,b_3$ with the following properties. Let $\theta_k=\theta_0-\nu_k+b_k$ and $x_k=P(\theta_k)$.
+\begin{enumerate}
+\item[(1)] $0\le b_1\le0.012$, $-0.024\le b_2\le0$, $b_3\le0$, and $\displaystyle 0.48\,\frac{x_0-x_1}{m}\le|b_3|\le\frac{x_0-x_1}{1.99\,m}$.
+\item[(2)] The $\theta_k$ satisfy \eqref{eq:cx-Z} for this pattern, that is, the $b_k$ are the numbers of Lemma \ref{lem:cx-square} for $x_0,x_1,x_3$; and if $E=x_0+x_2-x_1-x_3=0$, then $\Lambda$ contains the vertices of a square.
+\end{enumerate}
+If $\Lambda$ contains no four vertices of a square, then for each pattern either for every $\theta_0$ there are such $b_k$ with
+\[ x_0-x_3>x_1-x_2\qquad\text{(case $+$)}, \]
+or for every $\theta_0$ there are such $b_k$ with $x_0-x_3<x_1-x_2$ (case $-$).
+\end{lemma}
+\begin{proof}
+Prolong $P$ by $P(\theta)=P(\tau)+m\min(\epsilon,\theta-\tau)$ for $\tau\le\theta\le\tau+1$. We use Lemma \ref{lem:cx-four} with $\kappa=\frac18$, $\beta=\beta_{1/8}<0.126$, all $\Lambda_k$ equal to the prolonged path, $\Lambda_0$ restricted to a compact interval in $(\alpha+2\pi j+\frac14,\tau]$. Condition (i) holds: $\alpha+2\pi j<\min\theta_0-\beta$ and $\tau+1>\max\theta_0+\beta$. So there are solutions of \eqref{eq:cx-Z} over every $\theta_0$. Let one be given. Write $x=p+iq$ for the number $x$ of Lemma \ref{lem:cx-square} (for the scaled $\xi$). Then $p$ has the sign of $x_0-M$, $q$ has the sign of $x_3-x_1$, and $|p|\le|q|$ if and only if $x_0$ is between $x_1$ and $x_3$. Moreover
+\[ g_0=\arctan\tfrac q{1+p},\quad g_1=\arctan\tfrac p{1-q},\quad g_2=-\arctan\tfrac q{1-p},\quad g_3=-\arctan\tfrac p{1+q}. \]
+
+\emph{$b_3\le0$.} Suppose $b_3>0$. Then $x_3\ge x_0$. As $\theta_1\le\theta_0-2\pi+\beta<\theta_0$, also $x_1\le x_0$. So $|p|\le q$, and $q(1+q)\ge|p|(1+p)$ gives $g_0\ge\arctan\frac{|p|}{1+q}\ge g_3$, so $b_3=g_3-g_0\le0$, a contradiction.
+
+So $\theta_0,\dots,\theta_3\le\tau$, all points are on $\Lambda$ and $x_k\in[m,(1+\epsilon)m]$. Now $x_1,x_3\le x_0$, so $p\ge|q|$. Next $\theta_3-\theta_1=2\pi i+b_3-b_1>0$, as $|b_3-b_1|=|g_3-g_1|\leq\beta$. So $x_3\ge x_1$ and $q\ge0$. Hence $b_1=g_1-g_0\ge0$, because $p(1+p)\ge q(1-q)$, and $b_2=g_2-g_0\le0$.
+
+\emph{Sizes.} $|x_0-M|\le\epsilon m$ and $\frac12|x_1-x_3|\le\frac\epsilon2m$, so $|\xi|\le1.12\epsilon<0.0224<\kappa$. The scaling factor is $1$, and $0\le q\le p\le|x|\le0.0113$. This gives the bounds for $b_1$ and $b_2$. With $r=\sqrt{1-|\xi|^2}$
+\[ p+q=\frac{(x_0-M)+\frac12(x_3-x_1)}{M(1+r)}=\frac{x_0-x_1}{M(1+r)},\qquad 0.988\,(p+q)\le|b_3|=\arctan\tfrac p{1+q}+\arctan\tfrac q{1+p}\le p+q . \]
+Here $1.99m\le M(1+r)\le2.04m$. This proves (1). In (2) the vertices are not equal, as $\theta_1\ne\theta_2$ and $\Lambda$ is embedded. The last claim is Lemma \ref{lem:tr-sign}(1), for compact intervals that exhaust $(\alpha+2\pi j+\frac14,\tau]$.
+\end{proof}
+
+\begin{theorem}[geometric convergence; \bII]\label{thm:tr-geo}
+Let $\beta>0$, $\rho_*>0$, $0<h_0\le\frac1{50}$, $X=e^{2\pi\beta}$, and let $i,n$ be integers with
+\[ X^{i-1}\ge4+\frac5{\beta h_0},\qquad n\ge0,\quad X^n>\frac{\beta h_0X^{i}}{1.99\,(1-X^{-1})}. \]
+Let $N\ge i+n+2$. Every curve that contains an arc
+\[ |z|^2=\rho_*\bigl(1+h_0e^{\beta\theta}\bigr),\quad\arg z=\theta,\qquad-2\pi N\le\theta\le0, \]
+up to a similarity, contains four vertices of a square, on this arc.
+\end{theorem}
+The smallest such number $i+n+2$ is $\frac1{2\pi\beta}\log\frac{1}{\beta h_0}+O(1+\frac1\beta\log(2+\frac1\beta))$ for $\beta h_0\le1$; for example it is $21$, $11$, $7$, $6$ for $h_0=\frac1{50}$ and $\beta=0.1,\,0.25,\,0.5,\,1$ (\lean{test\_geo.py}). Nothing is said about arcs with fewer turns.
+\begin{proof}
+Let $\rho_*=1$, $h(\theta)=h_0e^{\beta\theta}$ and $P=1+h$. Suppose there is no square. We use Lemma \ref{lem:tr-two} with $m=1$, $\epsilon=h_0$, the pattern $(i,j)$ with $j=i+1$, at $\theta_0=0$ and at $\theta_0=-2\pi n$. Both are allowed, as $-2\pi n-2\pi(i+1)-\frac14>-2\pi N$.
+
+\emph{At $\theta_0=0$ always $x_0-x_3>x_1-x_2$.} Let $Y=X^{0.01-i}$. So $x_1-x_2<h_0e^{\beta b_1}X^{-i}\le h_0Y$ and $x_0-x_1\ge h_0(1-Y)$. As $X^{-0.99}\leq1$, $Y\le X^{1-i}\le(4+\frac5{\beta h_0})^{-1}\le\frac14$. So $|b_3|\ge0.36h_0$, and with $z=0.36\beta h_0$
+\[ x_0-x_3=h_0(1-e^{-\beta|b_3|})\ge h_0\frac z{1+z}=h_0\frac{\beta h_0}{2.78+\beta h_0}>h_0\frac{\beta h_0}{4\beta h_0+5}\ge h_0Y . \]
+
+\emph{At $\theta_0=-2\pi n$ always $x_0-x_3<x_1-x_2$.} Let $h=h_0X^{-n}$. Then $x_0-x_3\le h\beta|b_3|\le\frac{\beta h^2}{1.99}$, and $x_1-x_2\ge h(X^{-i}-X^{-i-1})$, because $b_1\ge0\ge b_2$. The choice of $n$ gives the claim.
+
+So neither case of Lemma \ref{lem:tr-two} holds for this pattern.
+\end{proof}
+
+\begin{remark}[numerical examples]\label{rem:tr-geonum}
+The program \lean{test\_t4.py} finds these squares ($60$ digits, not certified). For $\beta=\frac12$, $\rho_*=1$ the turns with the numbers $-0.506$, $-1.505$, $-2.520$, $-0.520$ (level divided by $2\pi$, $h=e^{\beta\theta}$) carry a square of side $0.093$; for $\beta=1$ the levels $-0.889,-1.889,-2.889,-0.889$ carry one of side $0.0019$, and $-1.890,-3.890,-4.890,-1.890$ one of side $3.5\cdot10^{-6}$. For $\beta=0.25$ the pattern $(2,3)$ gives one of side $0.165$. For small $\beta$ the first squares appear for large $i$ only: for $\beta\le0.1$ none of the tested patterns $(1,2)$, $(1,3)$, $(2,3)$, $(2,4)$, $(4,6)$ changes its sign in the first eight turns below $h=\frac12$.
+\end{remark}
+
+\subsection*{Doubly exponential convergence has none}
+
+\begin{theorem}[transit arcs with many turns; from Theorem \ref{thm:O}; \bII]\label{thm:tr-dexp}
+For every $T>0$ there is an embedded arc $\Lambda_T$, $\rho=P(\theta)$ for $0\le\theta\le T$ with $P$ continuous and increasing, continued by the radial ray outwards to infinity, that contains no four vertices of a square and satisfies $1<P\le1.01$. It makes $T/2\pi$ turns in the ring $1<|z|^2\le1.01$. With $d=P-1$, $\kappa=\frac1{100}$ we have $d(\theta)=\kappa^{2^{T-\theta}}$.
+\end{theorem}
+\begin{proof}
+Let $\Lambda_T$ be the mirror image of $\{r(t)e^{it}:0\le t\le T\}\cup\{x\ge\sqrt{1+\kappa}\}$, turned by a suitable angle, with $\theta=T-t$. It is contained in the mirror image of the coil $\Gamma_T$ of Theorem \ref{thm:O}.
+\end{proof}
+\begin{remark}[graphs]\label{rem:tr-graph}
+For every $T$ and all $M\ge M_0(T)$ the graph of $P(\theta)=1+\kappa^{2^{T-\theta}}$, $0\le\theta\le T$, $P(\theta)=(1+\kappa)e^{M(\theta-T)}$, $T\le\theta\le T+\frac{\ln4}M$, contains no four vertices of a square. For large $T$ it satisfies the hypotheses of Theorem \ref{thm:tr-D} with $X=2.1$, $A=1000$.
+\emph{Proof.} Suppose there are squares $Q_M$ for a sequence $M\to\infty$. The arcs converge to $\Lambda_T$ (cut off at $|z|^2=4(1+\kappa)$), in $C^1$ on each of the two pieces. By Theorem \ref{thm:tr-dexp} the $Q_M$ shrink to a point. If all four vertices are on one of the pieces, all chords have nearly the same direction, which is false for adjacent sides. So they shrink to the corner. Magnify such that the largest distance of a vertex from the corner is $1$. In the limit the vertices are on two rays from $0$ that are not on one line. These contain no four vertices of a square: each ray contains at most two of them, so each contains exactly two and $0$ is not a vertex; if these are adjacent, the rays are parallel, and if they are opposite, the diagonals meet at an interior point of both, but the rays meet only at $0$. So the limit is a point $\ne0$, and all vertices are on one piece, a contradiction. \qed
+\end{remark}
+
+So transit arcs without squares can have any number of turns in a round ring, also $T/2\pi$ turns with $T\ge R^{-2}$ at the scale $R$, and then they carry signed area $\frac{R^2}2\int P\,d\theta\ge\frac12$ in a disc of radius $1.01R$. The exit goes to any distance. The complete coil $\Gamma_T$ is already an embedded line of the kind asked for: two strands in opposite position, joined at the inner end, without squares. Corollary \ref{cor:arc} puts infinitely many of them, with $T_k\ge R_k^{-2}$, on one line that has no squares. A thin hairpin around $\Lambda_T$ (Theorem \ref{thm:hairpin}) is not needed for this. (That theorem asks for a smooth arc, and $\Lambda_T$ has a corner where the ray begins.)
+
+\emph{Consequence.} No argument that uses only one packet and its exit can exclude concentrated area on a transit arc. What such arguments can do is to determine the speed of convergence. Theorem \ref{thm:tr-geo} shows that exact geometric convergence $e^{\beta\theta}$ is too slow for every $\beta$. Theorem \ref{thm:tr-D} below shows, for monotone graphs that double their $\rho$ within a bounded number of turns, that the convergence has to be at least doubly exponential, as in the example.
+
+\subsection*{Can these coils be removed?}
+For coils that are similar copies of $\Gamma_{T_k}$ this is Theorem \ref{thm:trim}. Its hypotheses are: $\gamma$ is a germ at $x_0$ without squares near $x_0$; there are disjoint discs $D_k$ with centres $p_k\to x_0$ and radii $\ge2R_k$, in which $\gamma$ is exactly the coil with its two rays; $\sum R_k<\infty$; finite length outside the discs $B(p_k,2R_k)$; and the non-resonance condition \eqref{eq:NR}. Then the coil can be shortened to a bounded number of turns such that no new square appears near $x_0$. The reason is the doubly exponential convergence. The new cap at the angle $\varphi$ is within $\kappa^{2^{T'}}R_k$ of the point $p_k+R_ke^{i\varphi}$. A new square has a vertex on the cap, so it has a vertex near this point. If another vertex is outside $D_k$ (take the largest disc $D_k$ that has a vertex on its new cap), then $\varphi\in\Phi_k(\eta)$, and \eqref{eq:NR} allows to choose $\varphi$ outside this set. If all vertices are in $D_k$, the square is on the shortened coil, which is $\Gamma_{T'}$ and has none.
+
+For other coils only a part of this argument is available. Under the hypotheses of Theorem \ref{thm:tr-D} the inner turns of one strand are very close to a circle. If this holds for both strands of a coil, with the same circle, the first half of the argument works. The second half needs that the shortened coil itself, with its new cap, has no squares. This is a property of $\Gamma_T$ that we have not proved for general rings with doubly exponential convergence. And in resonant positions \eqref{eq:NR} fails. So Theorem \ref{thm:trim} does \emph{not} show that every coil that is left by Theorem \ref{thm:tr-D} can be trimmed.
+
+\subsection*{The structure of transit arcs without squares}
+
+We fix $K\ge0$, $\omega=2\pi K$, and an integer $A\ge1000(K+1)$ divisible by $50$, and put $B=A+\frac A{50}$. We use the notation \eqref{eq:tr-L}, and
+\[ L=l+l'=2\pi(A+B)-\beta,\qquad W=L+2\beta+\omega,\qquad \eta'=\frac{l'}l-1,\qquad\varepsilon=\frac1{7000} . \]
+Then $\eta\le0.0221<\frac1{40}$, $\eta'\ge\frac1{60}$, $L\le2\pi\cdot2.02A$ and $W\le12.71A$.
+
+\begin{theorem}[structure; \bII]\label{thm:tr-B}
+Let $\Lambda$ be an injective $\omega$-increasing path without four vertices of a square, and let $X>0$ be such that $F(\alpha)\le\frac X2$, $F(\tau-\omega)\ge X$ and
+\begin{equation}\label{eq:tr-M} \inf\{v:F(v)\ge X\}-\sup\{v:F(v)\le\tfrac X2\}\le2\pi A . \end{equation}
+So $\rho$ doubles \emph{once}, from $\frac X2$ to $X$, within $A$ turns. Let $\alpha'=\alpha+W+3\beta+\omega$. Call a level $u\in[\alpha',\tau]$ with $F(u)\le\frac X2$ \emph{slow} if $F(u)-F(u-W)\le\varepsilon F(u)$.
+\begin{enumerate}
+\item[(1)] If $u$ is not slow, then $F(u-W)<(1-\varepsilon)F(u)$. If there is no slow level in $[u_1,\tau]$, $u_1\ge\alpha'$, then for every $r^2\le\frac X2$ the integral of $F$ over $\{u\ge u_1:F(u)\le r^2\}$ is at most $7000\,W\,r^2\le9\cdot10^4A\,r^2$.
+\item[(2)] Let $u_0$ be slow, $F_0=F(u_0)$. Then $F(u)\ge0.99\,F_0$ for $\alpha'-L\le u\le u_0$, and for all integers $i\ge0$ with $u_0-(i-1)L\ge\alpha'$
+\[ F(u_0-iL)-F(\alpha'-l)\le\bigl(\tfrac{60}{61}\bigr)^i\,\bigl(F_0-F(\alpha'-l)\bigr)\le0.01\,F_0\,\bigl(\tfrac{60}{61}\bigr)^i . \]
+Moreover $F(\alpha'-l)-F(\alpha'-L)\le F(\alpha')-F(\alpha'-l)$.
+\end{enumerate}
+\end{theorem}
+So such an arc consists of a part whose area is bounded by the square of the radius, as for a logarithmic spiral, and, further inside, of at most \emph{one} tight ring. All turns of the ring are near one circle, and they converge to it at least geometrically.
+\begin{proof}
+(1) The first statement is the definition. For the second let $\bar u=\sup\{u:F(u)\le r^2\}$. On the $k$-th interval of length $W$ below $\bar u$ we have $F\le(1-\varepsilon)^{k-1}r^2$. Sum over $k$.
+
+(2) \emph{Step 1. If $u\in[\alpha',u_0]$ and $F(u-\omega)\le\frac{41}{40}F(u-W)$, then}
+\begin{equation}\label{eq:tr-Nfail} F(u)-F(u-l)>F(u-l)-F(u-l-l'). \end{equation}
+Otherwise Theorem \ref{thm:tr-A} applies with $u$ in place of $u_s$ and $u_0$. Let $v_X=\inf\{v:F(v)\ge X\}$. As in the proof of Corollary \ref{cor:tr-packet}, $F(v_X-L_1)\ge\frac X{1.26}>\frac X2\ge F(u)$, so $v_X-L_1>u$, and $F(v_X-2L_1)>\frac X2$. So the left side of \eqref{eq:tr-M} is at least $2L_1>2\pi A$, a contradiction.
+
+\emph{Step 2. Let \eqref{eq:tr-Nfail} hold for all $u\in[u_1,u_0]$ and let $\hat D=F_0-F(u_0-L)\le\varepsilon F_0$. Then}
+\begin{equation}\label{eq:tr-width} F_0-F(u_1-l)\le\bigl(1+\tfrac1{\eta'}\bigr)\hat D\le0.0088F_0,\qquad F(u_1)-F(u_1-l)\le2\hat D,\qquad F_0-F(u_1-L)\le0.0091F_0 . \end{equation}
+Let $h=F_0-F\ge0$. Integrate \eqref{eq:tr-Nfail} over $[u_1,u_0]$. The integrals telescope, and
+\[ \int_{u_1-L}^{u_1-l}h-\int_{u_1-l}^{u_1}h\ \le\ \int_{u_0-L}^{u_0-l}h-\int_{u_0-l}^{u_0}h\ \le\ l'\hat D . \]
+The left side is at least $(l'-l)h(u_1-l)$. This gives the first inequality. Let $d(u)=F(u)-F(u-l)$. As $l'\ge l$, \eqref{eq:tr-Nfail} gives $d(u-l)<d(u)$ for $u\in[u_1,u_0]$. So $d(u_0-jl)\le d(u_0)\le\hat D$ if $u_0-(j-1)l\ge u_1$ or $j=0$. If $u_0-(j+1)l<u_1\le u_0-jl$, then $[u_1-l,u_1]\subset[u_0-(j+2)l,u_0-jl]$, so $d(u_1)\le d(u_0-jl)+d(u_0-(j+1)l)\le2\hat D$. By \eqref{eq:tr-Nfail} also $F(u_1-l)-F(u_1-L)\le2\hat D$, and the third inequality follows.
+
+\emph{Step 3. The hypothesis of Step 1 holds for all $u\in[\alpha',u_0]$.} It holds for $u_0$, since $u_0$ is slow. Suppose that the set $\mathcal R$ of all $u\in[\alpha',u_0]$ with $F(u-\omega)>\frac{41}{40}F(u-W)$ is not empty, and let $w=\sup\mathcal R$. If $w<u_0$, then \eqref{eq:tr-Nfail} holds on $(w,u_0]$ and Step 2 for $u_1\downarrow w$ gives $F(w-L)\ge0.9909F_0$, as $F$ is continuous from the right. If $w=u_0$, then $F(w-L)\ge F(u_0-W)\ge(1-\varepsilon)F_0$. So in both cases $u_1:=w-L$ satisfies $F(u_1)\ge0.99F_0$. Choose $u_n\in\mathcal R$ close to $w$ and let $u_1'=u_n-W$. Then $F(u_1')<\frac{40}{41}F_0<0.98F_0$. Moreover $u_1-u_1'=w-u_n+2\beta+\omega\le l'$, $u_1'\ge\alpha'-W>\alpha+2\beta+\omega$ and $u_1'+l+l'=u_n-2\beta-\omega\le u_0$. So Corollary \ref{cor:tr-ring} applies with $\sigma=\frac1{100}$. It gives $F(v)\le1.26F(v-L_1)$ for $v\ge u_0-\omega$, and this leads to the same contradiction with \eqref{eq:tr-M} as in Step 1.
+
+\emph{Step 4.} So \eqref{eq:tr-Nfail} holds for all $u\in[\alpha',u_0]$, and Step 2 with $u_1=\alpha'$ gives $F(\alpha'-L)\ge0.99F_0$. The last claim of (2) is \eqref{eq:tr-Nfail} for $u=\alpha'$. For the geometric estimate let $z=F-F(\alpha'-L)\ge0$ on $[\alpha'-L,u_0]$ and integrate \eqref{eq:tr-Nfail} over $[\alpha',u]$:
+\[ l\,z(u)-l'z(u-L)\ge\int_{u-l}^uz-\int_{u-L}^{u-l}z\ \ge\ \int_{\alpha'-l}^{\alpha'}z-\int_{\alpha'-L}^{\alpha'-l}z\ \ge\ -(l'-l)\,z(\alpha'-l). \]
+So $z(u)-z(\alpha'-l)\ge(1+\eta')\bigl(z(u-L)-z(\alpha'-l)\bigr)$ for $u\in[\alpha',u_0]$. Iterate, with $1+\eta'\ge\frac{61}{60}$.
+\end{proof}
+
+For graphs ($\omega=0$) the turns converge much faster.
+
+\begin{theorem}[doubly exponential convergence; \bII]\label{thm:tr-D}
+In the situation of Theorem \ref{thm:tr-B} let $K=0$. So $\Lambda=\{\sqrt{P(\theta)}e^{i\theta}:\alpha\le\theta\le\tau\}$ with $P=F$ continuous and nondecreasing. Suppose $P(\alpha')<0.49X$ and that there is a slow level. Let $u_0$ be the largest slow level, $P_0=P(u_0)$, and let $n_1$ be the largest integer with $u_0-2\pi n_1\ge\alpha+4\pi$. Let $n_0=\lceil124A(15+\ln A)\rceil$ and suppose $n_1\ge n_0+5\cdot10^8A$. Then there is an integer $J$, $2A<J\le4.1\cdot10^8A$, such that
+\[ P(u_0-2\pi n)-P(u_0-2\pi n_1)\ \le\ P_0\,2^{-2^k}\qquad\text{for all integers }k\ge0,\ n_0+kJ\le n\le n_1 . \]
+\end{theorem}
+So if one leaves out the $n_0+kJ$ outermost turns of the ring and at most three at the inner end, all other turns are in an annulus of relative width $2^{-2^k}$. Here $n_0$ depends only on $A$, and $J$ can be replaced by the bound $4.1\cdot10^8A$. In particular the inner half of the turns between the levels $\alpha+3$ and $u_0$, if their number is $N\ge4n_0$, is in an annulus of relative width $\exp(-c\,2^{cN})$, $c=c(A)>0$. (For $N<n_0+5\cdot10^8A+3$ this holds for small $c$, since the whole ring has relative width $\le0.0091$. For larger $N$ the theorem gives it, except for the innermost turns. There $P(\alpha'-l)-P(\alpha'-L)\le P(\alpha')-P(\alpha'-l)$ by Theorem \ref{thm:tr-B}(2), with $\alpha'-L<\alpha+3$, and the right side is already estimated, as $\alpha'-l\ge\alpha+6\pi$.) By Remark \ref{rem:tr-graph} the form of this law is right.
+\begin{proof}
+\emph{The ring.} The set of slow levels is closed, as $P$ is continuous. By Theorem \ref{thm:tr-B}(2) $P\ge0.99P_0$ for all levels $\ge\alpha_2:=\alpha'-L=\alpha+5\beta$, up to $u_0$. So $P_0<\frac X2$, because $P(\alpha')<0.49X$. Hence $u_0$ is not a boundary point of $\{P\le\frac X2\}$, and
+\[ D_0:=P(u_0)-P(u_0-W)=\varepsilon P_0 . \]
+Let $R=P_0-P(\alpha_2)\le0.0091P_0$; see \eqref{eq:tr-width}. We apply Lemma \ref{lem:tr-two} to the levels $[\alpha_2,u_0]$ with $m=0.99P_0$, and to the patterns $(i,j)$ with $j=i+2$. By this lemma $|b_3|\le\frac{x_0-x_1}{1.97P_0}$ and $|b_3|\ge0.48\frac{x_0-x_1}{P_0}$.
+
+\emph{Step 1. For some $i$ with $2A<i<4.1\cdot10^8A$ we are in the case $+$.} Let $i_1=\lceil\frac W{2\pi}\rceil+1\le2.03A+2$, and suppose that for all $i\in[i_1,I]$ we are in the case $-$, where $I=\lfloor4\cdot10^8A\rfloor$. Let $u_1\in[u_0-W,u_0]$ with $P(u_1)=P(u_0-W)+\frac12D_0$. For $\theta_0\in[u_1,u_0]$ and $i\ge i_1$ we have $\theta_1\le\theta_0-W\le u_0-W$. So $x_0-x_1\ge\frac12D_0$ and $|b_3|\ge s:=0.24\,\varepsilon$. In the case $-$
+\[ P(\theta_0)-P(\theta_0-s)\le x_0-x_3<x_1-x_2\le P(\theta_0-2\pi(i-1))-P(\theta_0-2\pi(i+3)). \]
+Sum over $i\in[i_1,I]$. On the right every turn is counted at most four times, so
+\begin{equation}\label{eq:tr-count} (I-i_1+1)\,\bigl(P(\theta_0)-P(\theta_0-s)\bigr)\le4R\le0.0364\,P_0\qquad(u_1\le\theta_0\le u_0). \end{equation}
+All levels used are $\ge\alpha_2+2\pi$, since $u_0-W-2\pi(I+4)>\alpha_2$. If $P(u_0)-P(u_0-s)\ge\frac14D_0$, take $\theta_0=u_0$: $I-i_1+1\le0.146/\varepsilon<1100$. Otherwise $P(u_0-s)-P(u_1)\ge\frac14D_0$, and
+\[ \int_{u_1}^{u_0}\bigl(P(\theta)-P(\theta-s)\bigr)d\theta=\int_{u_0-s}^{u_0}P-\int_{u_1-s}^{u_1}P\ge\tfrac14sD_0 . \]
+So for some $\theta_0$ the difference is at least $\frac{sD_0}{4W}$, and
+\[ I-i_1+1\le\frac{0.0364\cdot4W}{0.24\,\varepsilon^2}\le2.98\cdot10^7\,W\le3.8\cdot10^8A . \]
+Both are false for our $I$. So by Lemma \ref{lem:tr-two} there is $i\in[i_1,I]$ with the case $+$; and $i_1>2A$.
+
+\emph{Step 2. Squaring.} Fix this $i$ and let $J=i+1$. Let $u\le u_0$ and $u-2\pi>\alpha_2+2\pi(i+2)+\frac14$. For $\theta_0\in[u-2\pi,u]$ we have $x_0-x_1\le P(u)-P(u-2\pi J)$, because $b_1\ge0$. So $|b_3|\le\bar s:=\frac{P(u)-P(u-2\pi J)}{1.97P_0}<\pi$. By the case $+$, $b_1\ge0$ and $b_2\le0$
+\[ P(u-2\pi J)-P(u-2\pi(J+1))\le P(\theta_0-2\pi i)-P(\theta_0-2\pi(i+2))\le x_1-x_2<x_0-x_3\le P(\theta_0)-P(\theta_0-\bar s) . \]
+The integral of the right side over $[u-2\pi,u]$ is $\int_{u-\bar s}^uP-\int_{u-2\pi-\bar s}^{u-2\pi}P\le\bar s\,(P(u)-P(u-4\pi))$. Hence
+\begin{equation}\label{eq:tr-sq} P(u-2\pi J)-P(u-2\pi(J+1))\le\frac{\bigl(P(u)-P(u-2\pi J)\bigr)^2}{12.3\,P_0}. \end{equation}
+Let $R_n=P(u_0-2\pi n)-P(u_0-2\pi n_1)$ for $0\le n\le n_1$. For $n+J\le n_1$ use \eqref{eq:tr-sq} for $u=u_0-2\pi(n+q)$, $0\le q\le n_1-n-J-1$. This is allowed: $u-2\pi(J+1)\ge u_0-2\pi n_1\ge\alpha+4\pi$, so $u-2\pi\ge\alpha+4\pi+2\pi(i+1)>\alpha_2+2\pi(i+2)+\frac14$, as $5\beta+\frac14<2\pi$. Summing up,
+\[ R_{n+J}\le\frac1{12.3P_0}\sum_q(R_{n+q}-R_{n+q+J})^2\le\frac{R_n}{12.3P_0}\sum_q(R_{n+q}-R_{n+q+J})\le\frac{J\,R_n^2}{12.3\,P_0}. \]
+So $y_n=\frac{JR_n}{12.3P_0}$ satisfies $y_{n+J}\le y_n^2$.
+
+\emph{Step 3. The start.} Let $i\ge0$ be an integer with $u_0-iL\ge\alpha'$. By Theorem \ref{thm:tr-B}(2)
+\[ P(u_0-iL)-P(\alpha_2)\le\bigl(P(u_0-iL)-P(\alpha'-l)\bigr)+\bigl(P(\alpha')-P(\alpha'-l)\bigr)\le0.02\,P_0\bigl(\tfrac{60}{61}\bigr)^i . \]
+Take $i=\lceil61(14.9+\ln A)\rceil$. Then $(\frac{60}{61})^i\le e^{-i/61}\le3.4\cdot10^{-7}A^{-1}$, and $y_n\le\frac{4.1\cdot10^8A}{12.3}\cdot0.02\cdot3.4\cdot10^{-7}A^{-1}<\frac12$ for $2\pi n\ge iL$. As $iL\le2\pi\cdot2.02A\cdot61(15+\ln A)$, this holds for $n\ge n_0$, and $u_0-iL\ge u_0-2\pi n_0\ge u_0-2\pi n_1+6\pi A\ge\alpha'$, as we assumed.
+Hence $y_n\le2^{-2^k}$ for $n\ge n_0+kJ$, and $R_n=\frac{12.3P_0}Jy_n\le P_0\,2^{-2^k}$.
+\end{proof}
+
+\begin{remark}[radial exits]\label{rem:tr-radial}
+A radial segment is allowed in an $\omega$-increasing path if $\omega>0$, but not in a graph. Let $\Lambda$ be a graph as in Theorem \ref{thm:tr-D} over $[\alpha,\tau]$, continued by a radial segment at the level $\tau$ up to $\rho=X$. Then Theorem \ref{thm:tr-B} holds for every small $\omega>0$ if $A\ge1050$, without the hypothesis $F(\tau-\omega)\ge X$: in its proof use Theorem \ref{thm:tr-A}(3) for the end point, $X\le1.26F(\tau-2\pi A+\beta)$, and then (1) once. In Step 3 Corollary \ref{cor:tr-ring} is used with the conclusion (3) of Theorem \ref{thm:tr-A}, which its proof gives. For Theorem \ref{thm:tr-D} we do not claim this. The arcs of Theorem \ref{thm:tr-dexp} end with a radial ray.
+\end{remark}
+
+\subsection*{Consequences for a square-free Jordan curve}
+
+Let $\gamma$ be a Jordan curve. For $d>0$ let $n(\gamma,d)$ be the largest number of subarcs of $\gamma$ with disjoint interiors and diameters $\ge d$. It is finite, because $\gamma$ is uniformly continuous. In the following corollaries \emph{an arc of $\gamma$ about $x$} is a subarc $\Lambda$ of $\gamma$, $x\notin\Lambda$, for which $\Lambda-x$ is considered (levels, $\rho=|z-x|^2$, $F$). The centre $x$ is any point of the plane. No constant depends on it.
+
+\begin{lemma}[few turns at a fixed distance; \bII]\label{lem:tr-few}
+Let $\Lambda$ be an $\omega$-increasing arc of $\gamma$ about $x$, $\omega=2\pi K$, and $X>0$. If $F(v)>\frac X2$ for all $v\geq v_1$ and $v_1+\omega\le v_2\le\tau$, then the interval $[v_1+\omega,v_2]$ has at most $\frac12(n(\gamma,\sqrt{2X})+1)$ turns.
+\end{lemma}
+\begin{proof}
+At levels $u\ge v_1+\omega$ we have $\rho\ge F(u-\omega)>\frac X2$. Take levels in the interval at distances $\pi$, and the first times at which $\Lambda$ reaches them. They divide a part of $\Lambda$ into subarcs whose end points are in opposite directions from $x$, at distances $>\sqrt{X/2}$. So their diameters are $>\sqrt{2X}$. There are more than $2M-1$ of them if the interval has $M$ turns.
+\end{proof}
+
+In all these corollaries the arc $\Lambda$ is ordered about $x$ on its whole length, from the packet up to the distance $\sqrt X$, and $X$ does not depend on the packet. Nothing is said about arcs of $\gamma$ that pass through the packet and lose the order about $x$ before this distance. Other passages of $\gamma$ through the same disc play no role. The proofs use only that $\Lambda$ contains no four vertices of a square, not that $\gamma$ has none. If $\Lambda$ is ordered with decreasing level, apply complex conjugation.
+
+\begin{corollary}[packets on transit arcs; \bII]\label{cor:tr-J1}
+Let $\gamma$ be a Jordan curve without inscribed squares, $X>0$.
+\begin{enumerate}
+\item[(1)] Let $\Lambda$ be a $2\pi K$-increasing arc of $\gamma$ about some $x$, with a packet of $N$ turns as in Corollary \ref{cor:tr-packet}, with $b=F(\lambda+2\pi N)\le\frac X{1.6}$ and $F(\tau-\omega)\ge X$. Then
+\[ N\le\max\bigl(2\cdot10^5(K+1)CH,\ 110\,H\,(n(\gamma,\sqrt{2X})+1)\bigr),\qquad H=C(1+\ln C+\bar t). \]
+\item[(2)] Let $\Lambda$ be an arc of $\gamma$ about some $x$ that is a graph as in Theorem \ref{thm:tr-C} ($|P'|\le\frac1{10}P$, turns of any shape), with a packet of $N$ turns as there, and suppose that $P$ takes a value $\ge X$ at a level $\ge\lambda+2\pi N$. Then
+\[ N\le\max\bigl(10^9C\tfrac{(1+\bar t)^2}{\bar t},\ 20000\,C(1+\bar t)\,(n(\gamma,\sqrt{X/1.3})+3)\bigr). \]
+\end{enumerate}
+In particular, let $x_k$ be points, $R_k\to0$ and $K,C,\bar t_0\geq1$ constants. For large $k$ the curve $\gamma$ has no arc about $x_k$ of one of these kinds that contains a packet of $N_k\to\infty$ turns with $|z-x_k|\le R_k$, $\frac1{\bar t_0}\le\bar t\le\bar t_0$, and reaches the distance $\sqrt X$ from $x_k$ (in (1) at a level $\leq\tau-\omega$). (A $0$-increasing arc is also $2\pi$-increasing, so $K\ge1$ is no loss.)
+\end{corollary}
+So $N_k\ge cR_k^{-2}$ is not needed; $N_k\to\infty$ is enough. In (1) the lower bound for $\bar t$ is not needed either.
+\begin{proof}
+(1) If $N$ is larger than the first number, Corollary \ref{cor:tr-packet} gives $\frac N{220H}$ turns with $\frac X2<|z-x|^2<X$. As in Lemma \ref{lem:tr-few} (there the bound for $\rho$ is already known on the interval) $\frac{2N}{220H}-1\le n(\gamma,\sqrt{2X})$.
+
+(2) Let $P(\theta)\ge X$. By Theorem \ref{thm:tr-C}(2) $P(\theta-2\pi A)\ge\frac X{1.3}$. As $P(\theta+2\pi)>P(\theta)$, this holds for $P(\theta-2\pi j)$, $0\le j\le A$. The turn between $\theta-2\pi(j+1)$ and $\theta-2\pi j$ contains a point in the opposite direction, so its diameter is at least $\sqrt{X/1.3}$. So $A\le n(\gamma,\sqrt{X/1.3})$, and $A>\frac N{20000C(1+\bar t)}-2$.
+\end{proof}
+
+\begin{corollary}[concentrated area on transit arcs; \bII]\label{cor:tr-J2}
+Let $\gamma$ be a Jordan curve without inscribed squares and $X>0$. Let $A$ be the least multiple of $50$ with $A\ge1000$ and $A\ge\frac12(n(\gamma,\sqrt{2X})+1)$. Let $\Lambda$ be an arc of $\gamma$ about a point $x$ that is a graph $|z-x|^2=P(\theta)$, $\alpha\le\theta\le\tau$, with $P$ continuous and nondecreasing and $P(\tau)\ge X$. Let $0<r^2\le\frac X4$. Then one of the following is true.
+\begin{enumerate}
+\item[(1)] The area $\frac12\int_{\{P\le r^2\}}P\,d\theta$ swept by $\Lambda$ inside $|z-x|\le r$ is at most $5\cdot10^4A\,r^2$.
+\item[(2)] There is a slow level $u_0$ with $P(u_0)\le1.02\,r^2$. All turns of $\Lambda$ between the levels $\alpha+3$ and $u_0$ are in the ring $0.99P(u_0)\le|z-x|^2\le P(u_0)$ about \emph{one} circle, and if their number is at least $n_0+5\cdot10^8A+3$, they converge to it doubly exponentially, as in Theorem \ref{thm:tr-D}. The area swept outside this ring in $|z-x|\le r$ is at most $5\cdot10^4Ar^2$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\eqref{eq:tr-M} holds by Lemma \ref{lem:tr-few} with $K=0$ (if $P(\alpha)\le\frac X2$; otherwise nothing is swept in $|z-x|\le r$). The levels in $[\alpha,\alpha']$ sweep at most $\frac12(W+3\beta)r^2\le7Ar^2$. If no level is slow, use Theorem \ref{thm:tr-B}(1). Let $u_0$ be the largest slow level. By Theorem \ref{thm:tr-B}(2) $P\ge0.99P(u_0)$ on $[\alpha',\tau]$. So if $r^2<0.99P(u_0)$, only levels in $[\alpha,\alpha']$ count, and we have (1). If $r^2\ge0.99P(u_0)$, use Theorem \ref{thm:tr-B}(1) above $u_0$, (2) below it, and Theorem \ref{thm:tr-D}; here $P(\alpha')\le1.02\,r^2<0.49X$, and $\alpha'-L=\alpha+5\beta<\alpha+3$.
+\end{proof}
+
+\begin{corollary}[no concentrated area on ordered arcs to a fixed distance; \bII]\label{cor:tr-J3}
+Let $\gamma$ be a Jordan curve without inscribed squares, $X>0$ and $a>0$. There is $r_0>0$ such that no arc of $\gamma$ about any point $x$ as in Corollary \ref{cor:tr-J2} sweeps an area $\ge a$ in $|z-x|\le r_0$.
+\end{corollary}
+\begin{proof}
+Suppose that there are such arcs $\Lambda_k$ about $x_k$ with $r_k\to0$ in place of $r_0$. Let $I_k$ be the part of $\Lambda_k$ in $|z-x_k|\le r_k$. It is an initial part, and it makes at least $\frac{a}{\pi r_k^2}$ turns about $x_k$. The rest of $\Lambda_k$ has diameter $\ge\sqrt X-r_k$. So the length of the parameter interval of $\Lambda_k$ is bounded below, and that of $I_k$ tends to $0$. After passing to a subsequence, all $\Lambda_k$ run from the inside to the outside in the same direction of $\gamma$, and the $I_k$ converge to one point of $\gamma$. So for large $j,k$ either $I_j\subset\Lambda_k$ (if $\Lambda_k$ begins first) or $I_k\subset\Lambda_j$.
+
+(*) \emph{Let $I$ be a subarc of $\Lambda_k$ in a closed disc about $y$ with $x_k$ not in its interior. Then $I$ makes less than two turns about $y$.} Otherwise $I$ has two different points on the ray from $y$ in the direction $y-x_k$. They have the same direction from $x_k$, and the same level, since $I$ is in a half plane bounded by a line through $x_k$. But $\Lambda_k$ is a graph.
+
+Fix a large $k$, let $d_k>0$ be the distance of $x_k$ from $\Lambda_k$, and then let $j$ be so large that $r_j<\frac{d_k}{100}$. A disc of radius $1.01r_j$ about $x_j$ that contains a point of $\Lambda_k$ does not contain $x_k$. So $I_j\subset\Lambda_k$ is impossible by (*). Hence $I_k\subset\Lambda_j$. By (*), with $j$ and $k$ exchanged, $|x_j-x_k|<r_k$. So $I_k$ is in $|z-x_j|\le2r_k$, and the area that it sweeps about $x_j$ is at least $a-r_k^2$ (the two areas $\frac12\int(z-x)\times dz$ differ by $\frac12(x_k-x_j)\times(z_1-z_0)$, where $z_0,z_1$ are the end points of $I_k$). By Corollary \ref{cor:tr-J2}(2) $\Lambda_j$ has a largest slow level $u_0$, with $|z-x_j|\le1.01r_j$ below it. By Theorem \ref{thm:tr-B}(1) with $r=2r_k$ the levels above $u_0$ sweep at most $2\cdot10^5A\,r_k^2$ in $|z-x_j|\le2r_k$. As $k$ is large, the part of $I_k$ at levels $\le u_0$ sweeps at least $\frac a2$ about $x_j$. It is in $|z-x_j|\le1.01r_j$, so it makes more than two turns about $x_j$. This contradicts (*) for $\Lambda_k$.
+\end{proof}
+So the ring of Corollary \ref{cor:tr-J2}(2) can occur on $\gamma$, but not at arbitrarily small scales with a fixed area and a fixed $X$. If the distances $\sqrt{X_k}$ up to which the arcs are ordered tend to $0$, it can occur at all scales without squares near by (Corollary \ref{cor:arc}).
+
+\paragraph{Which arcs are left.} The results exclude, or describe, concentrated area on arcs of $\gamma$ that are ordered about the centre of the packet from the packet up to a fixed distance. What is left is this.
+\begin{enumerate}
+\item[(R1)] \emph{The inner last stage.} The inner ring of an ordered arc. By Corollary \ref{cor:tr-J3} it carries no concentrated area at small scales if the arc is a graph and is ordered up to a fixed distance. If this distance tends to $0$, it is left: Theorem \ref{thm:tr-dexp} shows that it occurs without squares, with any number of turns. For monotone graphs whose $\rho$ doubles within a bounded number of turns the convergence is at least doubly exponential (Theorem \ref{thm:tr-D}); so in this case we know more about the last stage of Corollary \ref{cor:turns}. For $2\pi K$-increasing arcs, $K>0$, we have only the geometric estimate of Theorem \ref{thm:tr-B}.
+\item[(R2)] \emph{Arcs that are not ordered about $x_k$ up to a fixed distance.} In Theorems \ref{thm:tr-B}, \ref{thm:tr-D} the order is needed only up to a distance $\sqrt{X_k}$ at which $\rho$ has doubled once within a bounded number $A$ of turns; $X_k$ may tend to $0$. So the arcs left in this class are those for which every doubling takes a number of turns that tends to infinity, until the order about $x_k$ is lost at a distance $\sqrt{X_k}\to0$. They are slow on their whole ordered part. After that they may do anything: for example lead to other packets, or never go around $x_k$ again.
+\item[(R3)] \emph{Shapes.} If the turns are not round up to a bounded number of pitches, we have Theorem \ref{thm:tr-C} for graphs with $|P'|\le\frac1{10}P$ and packets of comparable (mean) pitch. We have no version of Theorems \ref{thm:tr-B}, \ref{thm:tr-D} for them, and nothing for steeper graphs. Packets of uneven pitch on $2\pi K$-increasing arcs that are not graphs are covered only by Theorem \ref{thm:tr-B}; we have not stated Corollaries \ref{cor:tr-J2}, \ref{cor:tr-J3} for them.
+\item[(R4)] \emph{Packets on arcs that do not leave as transit arcs}, for example packets both of whose ends turn back at the inner end. (If a coil is a hairpin, each of its two strands is by itself an arc from the inside to the outside. So the results apply to each strand, if it is ordered.)
+\end{enumerate}
+
+\subsection*{How general are the paths?}
+
+Theorems \ref{thm:tr-A}, \ref{thm:tr-in}, \ref{thm:tr-B} and their corollaries are proved for \emph{paths} that are $\omega$-increasing (or $\omega$-decreasing), $\omega=2\pi K$, not only for graphs. Only Theorems \ref{thm:tr-C} and \ref{thm:tr-D} need graphs. We compare this class with paths that run back by at most $K$ turns.
+
+\begin{proposition}[\bII]\label{prop:tr-class}
+Let $\Lambda$ be an injective path with $\theta(0)=\min\theta$, $\theta(1)=\max\theta$.
+\begin{enumerate}
+\item[(1)] Suppose that there are a nondecreasing function $\Phi$ on $\R$ and $c\ge0$ with $\Phi(\theta(t)-c)\le\rho(t)\le\Phi(\theta(t)+c)$ for all $t$. Then $\Lambda$ is $2c$-increasing. Conversely, a $\omega$-increasing path has this property with $c=\omega$.
+\item[(2)] If $\rho$ is nondecreasing in $t$ and $\theta(t)\ge\theta(s)-2\pi K$ for $s<t$, then $\Lambda$ is $2\pi K'$-increasing for every $K'>K$.
+\item[(3)] If $\Lambda$ is a graph $\rho=P(\theta)$ with $P(\theta+2\pi)>P(\theta)$ and $\max_{I_0}P\le\min_{I_\omega}P$ for all $\theta$ in the domain with $\theta+\omega\le\max\theta$, where $I_0$ and $I_\omega$ are the parts of $[\theta,\theta+2\pi]$ and $[\theta+\omega,\theta+\omega+2\pi]$ in the domain of $P$, then $\Lambda$ is $\omega$-increasing.
+\end{enumerate}
+\end{proposition}
+So (1) allows graphs over a monotone law with an error of $c$ in the angle, for example packets with $|\theta-\Phi^{-1}(\rho)|\le c$, $\Phi$ continuous and strictly increasing. The back-running is not limited in (1): a path may run back through any number of turns in the corridor between two turns, and forward again. In (2) the back-running is limited, but the radius does not decrease.
+\begin{proof}
+(1) If $\theta(t)\ge\theta(t')+2c$, then $\rho(t)\ge\Phi(\theta(t)-c)\ge\Phi(\theta(t')+c)\ge\rho(t')$. Conversely let $\Phi=F$ on $[\alpha,\tau]$, $\Phi=F(\tau)$ on $(\tau,\infty)$ and $\Phi=\min\rho$ on $(-\infty,\alpha)$. This is nondecreasing, and $\rho(t)\le F(\theta(t))\le\Phi(\theta(t)+\omega)$. If $\theta(t)\ge\alpha+\omega$, then $\Phi(\theta(t)-\omega)\le f(\theta(t))\le\rho(t)$ by \eqref{eq:tr-Ff}, and if $\theta(t)<\alpha+\omega$, then $\Phi(\theta(t)-\omega)=\min\rho\le\rho(t)$. (2) If $\theta(t)\ge\theta(t')+2\pi K'$, then $t>t'$, since $t<t'$ would give $\theta(t')\ge\theta(t)-2\pi K>\theta(t')$. So $\rho(t)\ge\rho(t')$. (3) Let $\theta'\ge\theta+\omega$. As $P$ increases over full turns, we may lower $\theta'$ by full turns until it is in $[\theta+\omega,\theta+\omega+2\pi)$.
+\end{proof}
+
+\begin{corollary}[back-running with increasing radius; \bII]\label{cor:tr-K}
+Let $\Lambda$ be an injective path with $\theta(0)=\min\theta$ and $\theta(1)=\max\theta$, on which $|z|$ does not decrease and which runs back by at most $K$ turns, that is, $\theta(t)\ge\theta(s)-2\pi K$ for $s<t$. Then Corollary \ref{cor:tr-packet}, Corollary \ref{cor:tr-ring}, Theorem \ref{thm:tr-B} and Corollary \ref{cor:tr-J1}(1) hold for $\Lambda$, with $K'>K$ in place of $K$. (Without the condition on the ends take the part of $\Lambda$ from the last time with the smallest level up to the next time with the largest level, if there is one.) \qed
+\end{corollary}
+
+\begin{remark}[what is not covered, and why]\label{rem:tr-limits}
+(1) \emph{A bound for the back-running alone is not enough for our proof.} Let $\theta(t)\ge\theta(s)-2\pi K$ for $s<t$, without a hypothesis on $\rho$. A path can go forward by one turn and a half, back by half a turn far outside, forward again, and so on. The turns interlock like hooks: the largest and the smallest $\rho$ at one level can differ by a fixed factor, whatever the pitch is. At all distances Lemma \ref{lem:tr-sign} still gives a point of $Z$ with $E<0$ as long as the squares exist, but it gives $f(u)<2F(u-L_1')-f(u-L_1'-L_2')$ only (with suitable lengths). The width $F-f$ enters the estimate at every step. In this estimate the error can be multiplied by $1+\sqrt2$ in $A$ turns (recursion $w_n=2w_{n-1}+w_{n-2}$); this is the heuristic reason for the power law in Lemma \ref{lem:cx-tube}. The assumption ``$\omega$-increasing'' says that this width is at most the increase of $\rho$ over $\omega$, so that it can be hidden in the lengths $L_1,L_2$.
+
+(2) \emph{Graphs.} For Lipschitz graphs with $|P'|\le\frac1{10}P$ the width does not matter at all, because of the identity in Step 2 of the proof of Theorem \ref{thm:tr-C}. For general paths this identity is still true along a smooth family of squares, but one gets $\int E\,d\theta_0$ along the family, and $d\theta_0$ has no sign if the path runs back or if the family is not a graph over $\theta_0$.
+
+(3) \emph{Local version.} All theorems use only the part of $\Lambda$ up to the distance in question. If $\Lambda$ is $\omega$-increasing only as long as the level is at most $\tau'$, take the part up to the last time before the order is lost at which the level is maximal.
+\end{remark}
+
 \subsection*{Thin rings that are not round: area, slopes, exits and entries}
 
 Proposition~\ref{prop:nonroundfree} gives square-free arms in thin rings that are not round. We ask three questions about them. Can such a ring carry a fixed signed area at small scales? How wide can it be, for any law of the gaps? How can a curve leave it, or enter it? The answers are: yes; only as wide as the slope allows; and, near the ring, only by winding. The programs of this subsection (\lean{s2\_scaling.py}) illustrate the statements. No proof uses them. Only Proposition~\ref{prop:ringarea} depends on a certified computation, the one for Proposition~\ref{prop:nonroundfree}.

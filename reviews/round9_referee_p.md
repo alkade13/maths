@@ -126,7 +126,67 @@ No counterexample to any statement was found, apart from the one in G1, which co
 
 ## 5. Not checked
 
-- `t2.tex` and `t4.tex`, in particular `thm:tr-B`, `thm:tr-D`, `cor:tr-J1`. So `cor:tr-K` is checked only as far as "the path is omega-increasing", and the first paragraph of `t3.tex` only for the results of `t1.tex`.
+- (First pass) `t2.tex` and `t4.tex`, in particular `thm:tr-B`, `thm:tr-D`, `cor:tr-J1`; see the second pass below. So `cor:tr-K` is checked only as far as "the path is omega-increasing", and the first paragraph of `t3.tex` only for the results of `t1.tex`.
 - The proofs of `lem:cx-square`, `lem:cx-four` and `lem:cx-tube`, and `thm:S`, `thm:ring` (only cited for comparison).
 - The theorems at their real size (N of order 1e5 to 1e9); the numerical tests use small patterns. No interval arithmetic.
 - The interlocking hooks of `rem:tr-limits`(1) were only considered by hand (a spiral along nested copies of one closed curve that runs back by half a turn); this is plausible and not used in any proof.
+
+# Second pass: `cor:tr-J3`, `rem:tr-graph`, new sentences in `t2.tex`
+
+Objects: `me/t2.tex` (md5 aeed7339...) and `me/t4.tex` (md5 2e1908c7...) of 24 December, 19:36. I wrote none of these proofs.
+
+**No FATAL item. `cor:tr-J3` is correct as stated; it need not be withdrawn or weakened.** Two GAPs, both elsewhere and short: a false word in the proof of `rem:tr-graph` (S1) and a missing justification after `thm:tr-D` (S2).
+
+| Item | Verdict | Remark |
+|---|---|---|
+| `cor:tr-J3` | PASS | details below; optional additions S3 |
+| Claim (*) in its proof | PASS | |
+| Text after `cor:tr-J3` | PASS | agrees with `cor:arc`, where the ordered distance tends to 0 |
+| `thm:tr-B`, as used here | PASS | read completely, constants recomputed |
+| `lem:tr-few`, `cor:tr-J2`, as used here | PASS | |
+| `thm:tr-D` | PASS | read more quickly; `cor:tr-J3` does not need it |
+| New sentences after `thm:tr-D` | GAP (justification) | S2; the claim is true |
+| `rem:tr-graph`, statement | PASS | |
+| `rem:tr-graph`, proof | GAP (one wrong word) | S1; the argument survives |
+| New text of (R1) | PASS | |
+
+## `cor:tr-J3`: the points asked for
+
+**(a) The centres.** Only x_k not in Lambda_k is used, and this is part of the definition of an arc about x_k. Then d_k > 0, as Lambda_k is compact. x_k may lie on the rest of gamma. If all x_k are equal to x, the argument is even shorter: the final subarc of Lambda_k would be within 1.01 r_j of x, but dist(x, Lambda_k) = d_k > 100 r_j. Convergence of the x_k is not used.
+
+**(b) Which arc contains which.** Let s_k be the parameter of the inner end of Lambda_k on the circle.
+- Lambda_k has diameter >= sqrt X - r_k, so its parameter interval has length >= delta > 0, with delta independent of k. (Uniform continuity of gamma.)
+- I_k is connected and has diameter <= 2r_k. By uniform continuity of the inverse map its parameter set has small diameter, so it is a short interval, never the long complementary one.
+- After the choice of the direction and of a subsequence with s_k convergent, both s_j, s_k and the lengths of I_j, I_k are within delta/4 for j, k >= k_0. If Lambda_k begins first, then I_j lies in the first delta/2 of Lambda_k, so I_j is contained *completely*. No partial inclusion is possible. That Lambda_k may be nearly all of gamma plays no role.
+- The order of choice is correct: first k (large: k_0, a/(pi r_k^2) >= 2, and (2*10^5 A+1) r_k^2 <= a/2), then d_k, then j. The case that I_j is in Lambda_k is impossible for all such j: I_j contains points of Lambda_k and is within r_j of x_j, so |x_j-x_k| >= 98 r_j, and (*) limits I_j to less than two turns about x_j, against a/(pi r_j^2).
+
+**(c) Claim (*).** Let I be in a closed disc D about y with x_k not in its interior. The disc is convex, so there is a closed half plane H containing D with x_k on its boundary line. I is connected and avoids x_k, so its directions from x_k, lifted continuously, stay in one interval of length pi. In that interval equal directions mean equal levels. If the argument about y changes by at least 4 pi (net change), it takes each direction at least twice, at different points, since the arc is injective. For the direction y-x_k both points are y+s(y-x_k), s>0, and have the same direction from x_k. So they have the same level but are different points, which a graph over theta does not allow. The claim needs only that Lambda_k is a graph, no monotonicity. y not in I holds in all three applications (x_j or x_k is not on its own arc).
+
+**(d) Area with multiplicity.** I_k is a graph with theta and P monotone, hence rectifiable. The swept area about x_k is exactly (1/2) int (z-x_k) x dz, counted with multiplicity: theta increases, and there is no cancellation. I_k lies also on Lambda_j, which is a graph with the same direction and increasing level, so the swept area about x_j is (1/2) int (z-x_j) x dz over the same arc. The difference is *exactly* (1/2)(x_k-x_j) x (z_end-z_start), of size <= (1/2) r_k (2 r_k) = r_k^2, whatever the number N of windings is. So "at least a-r_k^2" is right. (Numerical check with 40 turns and 200 centres: largest change 0.22 r_k^2.)
+
+**(e) Last step.**
+- `cor:tr-J2`(1) fails for Lambda_j with r=r_j as soon as 5*10^4 A r_j^2 < a. In case (2) the slow level u_0 can be taken as the largest one (its proof does this; the set of slow levels is closed and does not contain tau), and sqrt(1.02) < 1.01.
+- Above u_0 use `thm:tr-B`(1) with u_1 decreasing to u_0 and r^2 = 4 r_k^2 <= X/2. This gives (1/2)*9*10^4 A*4r_k^2 = 1.8*10^5 A r_k^2.
+- A depends only on n(gamma, sqrt(2X)), not on j, k.
+- The part of I_k with levels <= u_0 about x_j is a subarc. It sweeps >= a/2 within 1.01 r_j, so it makes at least a/(2 pi (1.01 r_j)^2) turns about x_j. It lies on Lambda_k, and x_k is not in the disc, since d_k > 100 r_j. This contradicts (*).
+- P need not be strictly monotone. P constant on more than one turn is excluded by injectivity, and nothing else is used.
+
+I also tried to build a counterexample: rings of sizes r_1 >> r_2 >> ... on successive pieces of one curve, each with the same fixed exit. The exit of the inner ring would have to follow the whole outer ring, whose turns are around the other centre or are not a graph about it. This is exactly what the proof excludes. If the exits may end at distances sqrt(X_k) -> 0, the example of `cor:arc` exists; there delta -> 0, and (b) fails, as it should.
+
+## Gaps and replacement text
+
+**S1 (`rem:tr-graph`, proof).** The two rays are not perpendicular. The inner piece reaches the corner with P'(T) = kappa |ln kappa| ln 2 > 0, and the angle is 90.9 degrees. Only "two different rays" is true, and it is enough. Replace "In the limit the vertices are on two perpendicular rays from $0$. These contain no four vertices of a square, so" by:
+
+> In the limit the vertices are on two rays from $0$ that are not on one line. These contain no four vertices of a square: each ray contains at most two of them, so each contains exactly two and $0$ is not a vertex; if these are adjacent, the rays are parallel, and if they are opposite, the diagonals meet at an interior point of both, but the rays meet only at $0$. So
+
+The rest is correct: the four vertices converge to one point different from 0 on one ray, so all are on one piece, whose chords are nearly parallel by C^1 convergence. The hypotheses of `thm:tr-D` hold for X=2.1, A=1000 once T > 3.2*10^12: P(alpha') <= 1.01 < 0.49*2.1.
+
+**S2 (sentences after `thm:tr-D`).** The first two sentences are correct (at most three turns between alpha and u_0-2 pi n_1). The third one, "the inner half of a ring of N >= 4n_0 turns", includes these innermost turns, and it includes numbers N for which the theorem says nothing (4n_0 is about 1.1*10^7 for A=1000, while the theorem needs about 5*10^11 turns). It is true, but needs a reason. Replace "In particular ... $c=c(A)>0$." by:
+
+> In particular the inner half of the turns between the levels $\alpha+3$ and $u_0$, if their number is $N\ge4n_0$, is in an annulus of relative width $\exp(-c\,2^{cN})$, $c=c(A)>0$. (For $N<n_0+5\cdot10^8A+3$ this holds for small $c$, since the whole ring has relative width $\le0.0091$. For larger $N$ the theorem gives it, except for the innermost turns. There $P(\alpha'-l)-P(\alpha'-L)\le P(\alpha')-P(\alpha'-l)$ by Theorem \ref{thm:tr-B}(2), with $\alpha'-L<\alpha+3$, and the right side is already estimated, as $\alpha'-l\ge\alpha+6\pi$.)
+
+**S3 (optional).** In the proof of `cor:tr-J3` "the area that it sweeps about x_j is at least a-r_k^2" may get the reason: "(the two areas $\frac12\int(z-x)\times dz$ differ by $\frac12(x_k-x_j)\times(z_1-z_0)$, where $z_0,z_1$ are the end points of $I_k$)". And in "Consequence" of `t4.tex`, "uses only the packet and its exit" should read "uses only one packet and its exit", because `cor:tr-J3` does exclude concentrated area by comparing infinitely many arcs of one curve.
+
+## Not checked in this pass
+
+`thm:tr-geo`, `rem:tr-radial`, `cor:tr-J1` and (R2)-(R4) beyond reading; the proof of `thm:O`; `lem:tr-two` only as a citation in `thm:tr-D`. No numerical search for squares on the graphs of `rem:tr-graph`.
