@@ -38,7 +38,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 2. **Turns that are not radially separated** in a thin isolated ring (Remark 20.18). The proof of Theorem 20.28 uses separation only to order the levels.
 3. **Layers that are not homothetic and rough.** Theorem 20.50 uses that all layers are images of one curve under scaling. Does its proof (exact squares with two vertices near one steep piece) work for layers of a continuous foliation, where Theorem 20.52 needs a Lipschitz condition? And for thin rings, where only few layers are available?
 4. **Corollary 20.39 without the condition on the gap:** do all thin arms with wN ≥ C(Γ) around a curve that is not a circle contain squares?
-5. **Specialist review** of Section 17, Proposition 19.4 and Theorem 20.28.
+5. **Specialist review** of Section 17, Proposition 19.4 and Theorems 20.28 and 20.50.
 6. **Lean:** the rest of Theorem 20.50 (Lemma 20.51, Theorem 20.43, arcs of γ instead of functions) after `AllShapes.lean`. Theorem 20.28 needs only Poincaré–Miranda in dimension 4 (as `BrouwerBox 4`) and a finite combinatorial descent.
 
 ## Practical notes
