@@ -9,7 +9,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 | `paper/SUMMARY.md` | results of all rounds, newest first, with labels |
 | `paper/manuscript.pdf` / `.tex` | full text; Part VIII is Section 20; status in Tables 1, 2, 3; open cases in Tables 9, 10, 11 and Section 22 |
 | `RESEARCH_LOG.md` | what was tried, also what failed; Round 8 from Section 61 |
-| `reviews/` | reports of independent AI referees (Round 8: `round8_referee_a.md` to `_k.md`) and the audit of the Lean statements |
+| `reviews/` | reports of independent AI referees (Round 8: `round8_referee_a.md` to `_l.md`) and the audit of the Lean statements |
 | `formal/` | Lean 4 (`lake build`); no `sorry`, only the three standard axioms |
 | `code/round8_lab/README.md` | experiments of this round, with what is certified and what is not |
 | `refs/` | list of sources and theorem locations; `refs/fetch.sh` downloads the texts (not in git) |
@@ -19,7 +19,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 1. **Gap 1 is closed.** With level curves of a Riemann map the layers of the approximations are layers of γ (Theorem 20.2). With polygons they need not be.
 2. **Round thin rings:** two opposite arms alone have no squares; if they make at least 2¼ turns, what joins them creates squares unless it winds a lot (Theorems 20.22, 20.25). Isolated rings with monotone radius and cones of opening ≤ ½ carry no concentrated area (Corollary 20.29).
 3. **Thin rings do not force roundness** (Proposition 20.37): the hoped-for theorem on thin rings of parallel turns is false in general. It is true if the gap repeats, or if wN is large and the gap changes slowly.
-4. **Gap 4 is closed for homothetic packets.** Every continuous shape must be a circle (Theorem 20.50). No symmetry, no smoothness.
+4. **Gap 4 is closed for homothetic packets.** Every continuous shape must be a circle (Theorem 20.50, for layers that fill an interval of scales as in (21)). No symmetry, no smoothness.
 5. **Linked coils:** the area is located (Proposition 20.55).
 
 ## Claims of the Round 8 plan that turned out wrong or different
