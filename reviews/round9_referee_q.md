@@ -129,3 +129,87 @@ Add to (R3): "Packets of uneven pitch on $2\pi K$-increasing arcs that are not g
 - `thm:tr-B` and `thm:tr-D` numerically: with A ≥ 1000 and more than 5·10¹¹ turns this is not possible in a direct way.
 - The replacement proofs in Q1 and Q2 are mine; they need a check by somebody else.
 - LaTeX: the new text was not compiled.
+
+---
+
+# Second part: `t5.tex` (shape of single round coils, the core)
+
+Object: `r9/me/t5.tex` as of 24 December, 19:38, with the sources in the manuscript and in `r9/me/t1.tex`, `t2.tex`, `t4.tex`. I wrote none of `t5.tex`. It uses `cor:tr-J2`, `thm:tr-B`, `thm:tr-D`, whose original forms I refereed above. The remark with a steep graph (`rem:tr-graph`) is my own repair Q2; the example in T3 uses the same argument and should be checked by somebody else.
+
+**No FATAL item. The corollary and its constants are correct for the coils that satisfy its hypotheses.** But the hypothesis p_k ∉ σ_k excludes the coil that the text names first, Fermat's spiral (T1), and the sentences after the corollary claim more than it gives (T4 to T6).
+
+## 1. Verdicts
+
+| Item | Verdict | Remark |
+|---|---|---|
+| Introductory sentences | PASS | `cor:tr-J3` indeed does not apply to shrinking discs |
+| `cor:coilshape`, hypotheses | GAP | T1 (the centre may lie on the coil), T2 (meaning of the integral, {P ≤ X_k/2} not empty) |
+| `cor:coilshape`, proof | PASS under T1, T2 | see section 2 |
+| Can (a), (b), (c) be satisfied? | yes, but not by Γ_T with its radial rays | T3 |
+| "So single coils with an even pitch … cannot carry the area, if they leave their disc within a bounded number of turns" | GAP (overclaim) | T4 |
+| "like those of `thm:tr-dexp`, and those exist" | GAP | T3 |
+| Does this close (O1'), item (1) | GAP (overclaim) | T5 |
+| item (2) | GAP (wording) | T5 |
+| item (3) | GAP (incomplete) | T5 |
+| `rem:core` (i) | PASS | also the reason: (1+√2)² = 3+2√2 |
+| `rem:core` (ii), "three cases" | GAP (wording) | T6 |
+| `rem:core` (iii) and the last three sentences | GAP (overclaim) | T6 |
+
+## 2. What was checked in the proof
+
+- **m/2 → m/4.** The subarc from the first point to v_n consists of parts of Λ⁺, Λ⁻ and of the rest. On each Λ^± the angle is monotone, so the modulus of the area of a part is at most what the whole arc sweeps. By (c) everything outside |z-p_k|² ≤ X_k/4 is o(1). So one arc sweeps ≥ m/4-o(1). It does not matter if the two arcs overlap.
+- **Chord term.** By (b) the arc has a point with |z-p_k|² ≤ X_k/2. So all points of D_k have distance ≤ 2 diam D_k from p_k, and the term is O((diam D_k)²). "const" is 2.
+- **`cor:tr-J2`.** Its proof uses γ only through n(γ,√(2X)), and this only through `lem:tr-few`, to get \eqref{eq:tr-M}. All other steps use P(τ) ≥ X, P(α) ≤ X/2, r² ≤ X/4, A ≥ 1000 divisible by 50, and that Λ has no square. So (b) replaces the Jordan curve completely. r² = X_k/4 is allowed.
+- **Case (1).** 5·10⁴A r² ≤ 1.25·10⁴A (diam D_k)² → 0, as A does not depend on k. Correct.
+- **Constants.** π·1.02/4 = 0.8011 ≤ 0.81. (m/4)/(0.81X_k) = 0.308 m/X_k ≥ m/(4X_k) with room for the o(1). The number of turns tends to ∞, and n₀+5·10⁸A+3 is fixed. Correct.
+
+## 3. Gaps and replacement text
+
+**T1 (the centre).** The core of Fermat's spiral passes through its centre. So for such a coil p_k ∈ σ_k, and the corollary, as stated, says nothing about it. The proof does not need p_k ∉ σ_k. Replace "a point $p_k\notin\sigma_k$, a number … and two subarcs $\Lambda_k^\pm$ of $\sigma_k$" by:
+
+> a point $p_k$, a number $0<X_k\le(\diam D_k)^2$ and two subarcs $\Lambda_k^\pm$ of $\sigma_k$ that do not contain $p_k$,
+
+and add to (c): "(If $p_k\in\sigma_k$, the integral is over $\sigma_k\setminus\{p_k\}$.)" In the proof, after the formula for the area: "If $p_k\in\sigma_k$, leave out a small arc about $p_k$ and let it shrink to $p_k$. Its signed area tends to $0$, since $\sigma_k$ is Liouville regular."
+
+**T2 (the integral).** `prop:where`(2) allows arcs σ_k that are only Liouville regular. That their primitive is ½∫|z-p_k|² d arg is not explained. It is clear for finite p-variation, p < 2 (Young integral), which is the case used in the paper. Replace the first sentence of the corollary by:
+
+> Let $\gamma$, $D_k$, $\Gamma$, $\sigma_k$ and $m$ be as in Proposition \ref{prop:where}{\rm(2)}, and let every $\sigma_k$ have finite $p$-variation for some $p<2$, for example finite length.
+
+In (a) add "$P(\alpha)\le\frac12X_k$". (Otherwise the supremum in (b) is over the empty set. The chord term in the proof needs a point with this property.) In the proof replace the bracket "(If $p_k\notin D_k$, …)" by: "(The difference is half the area of the parallelogram spanned by the end points relative to $p_k$. By (a) $\sigma_k$ has a point at a distance $<\diam D_k$ from $p_k$, so all its points are at distances $\le2\diam D_k$.)"
+
+**T3 (examples).** Similar copies of Γ_T with their radial rays do **not** satisfy (a): there the graph ends at P = 1.01R_k², and the ray has constant level. So "like those of Theorem `thm:tr-dexp`, and those exist" does not show that the hypotheses can hold. With steep exits they can. Add after the corollary:
+
+> \begin{remark}[examples]\label{rem:coilex}
+> There are coils without squares that satisfy {\rm(a)}, {\rm(b)}, {\rm(c)} and carry any amount of area. In $\Gamma_T$ replace the two rays by the graphs $|z|^2=(1+\kappa)e^{M\psi}$, $0\le\psi\le\frac{\ln5}M$, which begin at $\pm\sqrt{1+\kappa}$ and continue the arms outwards, with the angle in the same direction as on the arms. For $M\ge M_0(T)$ the new arc $\Gamma_T^M$ has no four vertices of a square: a square on it has a vertex on a new piece, so the proof of Remark \ref{rem:tr-graph} applies, with Theorem \ref{thm:O} and two corners. Let $\sigma_k$ be similar to $\Gamma_{T_k}^{M_k}$ with the factor $R_k\to0$, in the disc of radius $\sqrt{5(1+\kappa)}\,R_k$, $T_k\ge R_k^{-2}$ and $M_k\to\infty$. Take $X_k=4.1R_k^2$. Each strand sweeps an area $\ge\frac12$ in $|z-p_k|^2\le1.01R_k^2<\frac14X_k$, the parts with $|z-p_k|^2>\frac14X_k$ sweep $O(R_k^2)$, and $\arg(z-p_k)$ is constant on the tip. Whether such coils can be in a Jordan curve without squares is the question {\rm(O1$'$)}.
+> \end{remark}
+
+(X_k = 2.1R_k², as in `rem:tr-graph`, is not enough here: (c) needs the ring below X_k/4.)
+
+**T4 (consequence).** The sentence is false as written. "Leave the disc within a bounded number of turns" is weaker than (b) with (c). An exit to 1.5 times the radius of the packet does not double |z|² twice, and an exit that is not ordered, or is exactly radial, is not covered by (a). Correct for all three examples: under (a), (b), (c) `thm:tr-D` excludes them also in thin rings, since a constant fraction of the turns would have to lie in a doubly exponentially thin annulus. Replace the paragraph by:
+
+> So consider coils both of whose strands, up to a part that carries no area, are ordered graphs about one centre, and that leave quickly to at least twice the outer radius of the part that carries the area: $\rho$ grows from $\frac12X_k$ to $X_k$ within a bounded number of turns, where the area is in $\rho\le\frac14X_k$. If such a coil has an even pitch (like Fermat's spiral), is logarithmic, or converges geometrically to a circle, it cannot carry the area. A strand of this kind that carries area converges at least doubly exponentially to a circle. Such coils without squares exist (Remark \ref{rem:coilex}). For exits that are exactly radial, as in $\Gamma_T$ itself, we have only the statements of Remark \ref{rem:tr-radial}.
+
+**T5 (does this close (O1')).**
+- Item (1): "They can only be excluded by trimming them" is not proved; one could also look for squares that link the coils with the rest of the curve. Finitely many coils may stay untrimmed. Replace by:
+
+> \item[(1)] The coils that are left have no squares by themselves. So no argument that uses one coil alone excludes them. The method that we have is to trim them, all but finitely many at the same time. For similar copies of $\Gamma_T$ (with radial rays) this is Theorem \ref{thm:trim}, under its hypotheses, in particular \eqref{eq:NR}. For a general coil with doubly exponential convergence it is open whether the shortened coil has no squares.
+
+- Item (2): `cor:chain` says that linked families exist on every such curve. It does not say that the sets to be avoided are everything, and in the known exact pattern (`thm:chain`, `cor:simul`) simultaneous trimming creates no squares between the coils. Replace by:
+
+> \item[(2)] In resonant positions squares can follow the cap of a coil all the way around, so \eqref{eq:NR} can fail. By Corollary \ref{cor:chain} linkage across all scales does occur on a curve without squares that has such a family of discs. In the known exact pattern (Theorem \ref{thm:chain}) no square between the coils appears if they are trimmed together (Corollary \ref{cor:simul}), but squares that use the arcs between the discs can appear. The general case is open.
+
+- Item (3): the list of what is not covered is incomplete. Replace by:
+
+> \item[(3)] Corollary \ref{cor:coilshape} is about round coils whose strands are graphs with nondecreasing radius and leave quickly to twice the radius of the ring. Not covered are: strands that run back, for example two strands that are closed at both ends in a narrow corridor (Remark \ref{rem:cx-narrow}); exits that stay near the ring, or are radial or not ordered; coils for which every doubling of $\rho$ takes more and more turns; and turns that are not round.
+
+**T6 (`rem:core`).** The three cases are not a complete list (the narrow corridor of `rem:cx-narrow` is a fourth, and packets with other laws are not discussed). In (ii) the source for the range that grows with N is `cor:tr-packetin`, and the last 3¾ turns are missing. In (iii) the cap is known only for Γ_T. "never stops turning … impossible in a bounded number of turns at a fixed distance" mixes two statements. The last sentence holds only for arcs that are ordered up to a fixed distance; packets in shrinking discs are not excluded by `cor:tr-packet` alone. Replace the text from "How can" on by:
+
+> How can two arms be joined at the inner end of a round packet? We know the following. (i) \emph{The core of Fermat's spiral.} The packet $\pm\sqrt{cu}\,e^{iu}$ is continued down to $u=0$, where the arms meet at the centre. There is no square. So the inner end alone is no obstruction. Theorem \ref{thm:cx-fermat}(2) does not contradict this: it is about arms up to the outer radius $R=\sqrt{cU}$ that are joined at a distance $>R/(1+\sqrt2)$ from the centre, and in Fermat's spiral the turns go on below this distance. (ii) \emph{Any other join of a Fermat packet} with at least $3\frac34$ turns, on a curve without squares, must by the same theorem reach inside this distance, or come between the turns again, up to the last $3\frac34$ turns. If an arm goes on inwards as an ordered arc, it goes on turning, in a range of distances that grows with the number of turns (Corollary \ref{cor:tr-packetin}). (iii) \emph{Strands that converge doubly exponentially to a circle} can be joined by a cap at once in the example $\Gamma_T$; for other strands of this kind we have not proved this.
+>
+> The outer end is different. If an ordered arc without squares contains a packet of $N$ turns of comparable pitch, then it makes at least $c\,N$ turns between $|z|^2=\frac X2$ and $|z|^2=X$, for \emph{every} $X$ that it reaches beyond the packet (Corollary \ref{cor:tr-packet}), whatever the core is. A Jordan curve makes only a bounded number of turns at a fixed distance. So for ordered arcs that reach a fixed distance, packets of comparable pitch with $N\to\infty$ are excluded by the outer exit and not by the core (Corollary \ref{cor:tr-J1}). In discs that shrink one needs in addition a quick exit, as in (b) of Corollary \ref{cor:coilshape}.
+
+## 4. Not checked
+
+- The proofs of `prop:where`, `cor:chain`, `thm:chain`, `cor:cx-wide`; I used their statements.
+- The example in T3 is mine. Its proof is by compactness and gives no value of M₀(T); it was not tested by an exact computation.
+- LaTeX: the new text was not compiled.

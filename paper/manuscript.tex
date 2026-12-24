@@ -4096,6 +4096,42 @@ The following is heuristic. The term $\log\frac1w$ has a similar reason. One dou
 
 
 
+\subsection*{Single coils, and what this means for linked coils}
+
+We return to the coils $\sigma_k=\gamma\cap D_k$ of Proposition \ref{prop:where}. They are in discs that shrink, so Corollary \ref{cor:tr-J3}, which needs a fixed distance, does not apply to them. But the shape of a round coil that carries area is forced.
+
+\begin{corollary}[shape of single round coils; \bIIs]\label{cor:coilshape}
+Let $\gamma$, $D_k$, $\Gamma$, $\sigma_k$ and $m$ be as in Proposition \ref{prop:where}{\rm(2)}, and let every $\sigma_k$ have finite $p$-variation for some $p<2$, for example finite length. Let $A\ge1000$ be a multiple of $50$. Suppose that for all large $k$ there are a point $p_k$, a number $0<X_k\le(\diam D_k)^2$ and two subarcs $\Lambda_k^\pm$ of $\sigma_k$ that do not contain $p_k$ with the following properties.
+\begin{enumerate}
+\item[(a)] After a reflection, if necessary, $\Lambda_k^\pm$ is a graph $|z-p_k|^2=P(\theta)$ about $p_k$ over an interval $[\alpha,\tau]$, with $P=P_k^\pm$ continuous and nondecreasing, $P(\alpha)\le\frac12X_k$ and $P(\tau)\ge X_k$.
+\item[(b)] $P$ doubles once quickly: $\inf\{P\ge X_k\}-\sup\{P\le\frac12X_k\}\le2\pi A$.
+\item[(c)] The integral $\frac12\int|z-p_k|^2\,|d\arg(z-p_k)|$ over the rest of $\sigma_k$ and over the parts of $\Lambda_k^\pm$ with $|z-p_k|^2>\frac14X_k$ exists and tends to $0$ as $k\to\infty$. (If $p_k\in\sigma_k$, the integral is over $\sigma_k\setminus\{p_k\}$.)
+\end{enumerate}
+Then for infinitely many $k$ one of the arcs $\Lambda_k^\pm$ has a slow level $u_0$ as in Corollary \ref{cor:tr-J2}{\rm(2)}, with $X=X_k$. The ring $0.99P(u_0)\le|z-p_k|^2\le P(u_0)$ contains at least $\frac m{4X_k}$ turns of it. They converge doubly exponentially to a circle about $p_k$, as in Theorem \ref{thm:tr-D}.
+\end{corollary}
+\begin{proof}
+By Proposition \ref{prop:where}(2) there are $k_n\to\infty$ and subarcs of $\sigma_{k_n}$ that have with their chords a signed area of modulus $\ge\frac m2-o(1)$. This area is $\frac12\int|z-p_k|^2\,d\arg(z-p_k)$ up to $O((\diam D_k)^2)$. (The difference is half the area of the parallelogram spanned by the end points relative to $p_k$. By (a) $\sigma_k$ has a point at a distance $<\diam D_k$ from $p_k$, so all its points are at distances $\le2\diam D_k$.) If $p_k\in\sigma_k$, leave out a small arc about $p_k$ and let it shrink to $p_k$. Its signed area tends to $0$, since $\sigma_k$ is Liouville regular. By (c) one of $\Lambda_k^\pm$ sweeps at least $\frac m4-o(1)$ in $|z-p_k|^2\le r^2:=\frac14X_k$. The arc contains no four vertices of a square. The proof of Corollary \ref{cor:tr-J2} uses the curve only for \eqref{eq:tr-M}, which is (b) here. So its conclusion holds with $X_k$, $r$ and $A$. As $X_k\to0$, the case (1) is impossible for large $k$. In the case (2) the turns of the ring sweep at least $\frac m4-o(1)$, and each of them at most $\pi\cdot1.02\,r^2\le0.81X_k$. So there are at least $\frac m{4X_k}$ of them for large $k$, which is more than Theorem \ref{thm:tr-D} asks for.
+\end{proof}
+
+\begin{remark}[examples]\label{rem:coilex}
+There are coils without squares that satisfy {\rm(a)}, {\rm(b)}, {\rm(c)} and carry any amount of area. In $\Gamma_T$ replace the two rays by the graphs $|z|^2=(1+\kappa)e^{M\psi}$, $0\le\psi\le\frac{\ln5}M$, which begin at $\pm\sqrt{1+\kappa}$ and continue the arms outwards, with the angle in the same direction as on the arms. For $M\ge M_0(T)$ the new arc $\Gamma_T^M$ has no four vertices of a square: a square on it has a vertex on a new piece, so the proof of Remark \ref{rem:tr-graph} applies, with Theorem \ref{thm:O} and two corners. Let $\sigma_k$ be similar to $\Gamma_{T_k}^{M_k}$ with the factor $R_k\to0$, in the disc of radius $\sqrt{5(1+\kappa)}\,R_k$, $T_k\ge R_k^{-2}$ and $M_k\to\infty$. Take $X_k=4.1R_k^2$. Each strand sweeps an area $\ge\frac12$ in $|z-p_k|^2\le1.01R_k^2<\frac14X_k$, the parts with $|z-p_k|^2>\frac14X_k$ sweep $O(R_k^2)$, and $\arg(z-p_k)$ is constant on the tip. Whether such coils can be in a Jordan curve without squares is the question {\rm(O1$'$)}.
+\end{remark}
+
+So consider coils both of whose strands, up to a part that carries no area, are ordered graphs about one centre, and that leave quickly to at least twice the outer radius of the part that carries the area: $\rho$ grows from $\frac12X_k$ to $X_k$ within a bounded number of turns, where the area is in $\rho\le\frac14X_k$. If such a coil has an even pitch (like Fermat's spiral), is logarithmic, or converges geometrically to a circle, it cannot carry the area. A strand of this kind that carries area converges at least doubly exponentially to a circle. Such coils without squares exist (Remark \ref{rem:coilex}). For exits that are exactly radial, as in $\Gamma_T$ itself, we have only the statements of Remark \ref{rem:tr-radial}.
+
+\emph{Does this close {\rm(O1$'$)}?} No. Three things are missing.
+\begin{enumerate}
+\item[(1)] The coils that are left have no squares by themselves. So no argument that uses one coil alone excludes them. The method that we have is to trim them, all but finitely many at the same time. For similar copies of $\Gamma_T$ (with radial rays) this is Theorem \ref{thm:trim}, under its hypotheses, in particular \eqref{eq:NR}. For a general coil with doubly exponential convergence it is open whether the shortened coil has no squares.
+\item[(2)] In resonant positions squares can follow the cap of a coil all the way around, so \eqref{eq:NR} can fail. By Corollary \ref{cor:chain} linkage across all scales does occur on a curve without squares that has such a family of discs. In the known exact pattern (Theorem \ref{thm:chain}) no square between the coils appears if they are trimmed together (Corollary \ref{cor:simul}), but squares that use the arcs between the discs can appear. The general case is open.
+\item[(3)] Corollary \ref{cor:coilshape} is about round coils whose strands are graphs with nondecreasing radius and leave quickly to twice the radius of the ring. Not covered are: strands that run back, for example two strands that are closed at both ends in a narrow corridor (Remark \ref{rem:cx-narrow}); exits that stay near the ring, or are radial or not ordered; coils for which every doubling of $\rho$ takes more and more turns; and turns that are not round.
+\end{enumerate}
+
+\begin{remark}[the core]\label{rem:core}
+How can two arms be joined at the inner end of a round packet? We know the following. (i) \emph{The core of Fermat's spiral.} The packet $\pm\sqrt{cu}\,e^{iu}$ is continued down to $u=0$, where the arms meet at the centre. There is no square. So the inner end alone is no obstruction. Theorem \ref{thm:cx-fermat}(2) does not contradict this: it is about arms up to the outer radius $R=\sqrt{cU}$ that are joined at a distance $>R/(1+\sqrt2)$ from the centre, and in Fermat's spiral the turns go on below this distance. (ii) \emph{Any other join of a Fermat packet} with at least $3\frac34$ turns, on a curve without squares, must by the same theorem reach inside this distance, or come between the turns again, up to the last $3\frac34$ turns. If an arm goes on inwards as an ordered arc, it goes on turning, in a range of distances that grows with the number of turns (Corollary \ref{cor:tr-packetin}). (iii) \emph{Strands that converge doubly exponentially to a circle} can be joined by a cap at once in the example $\Gamma_T$; for other strands of this kind we have not proved this.
+
+The outer end is different. If an ordered arc without squares contains a packet of $N$ turns of comparable pitch, then it makes at least $c\,N$ turns between $|z|^2=\frac X2$ and $|z|^2=X$, for \emph{every} $X$ that it reaches beyond the packet (Corollary \ref{cor:tr-packet}), whatever the core is. A Jordan curve makes only a bounded number of turns at a fixed distance. So for ordered arcs that reach a fixed distance, packets of comparable pitch with $N\to\infty$ are excluded by the outer exit and not by the core (Corollary \ref{cor:tr-J1}). In discs that shrink one needs in addition a quick exit, as in (b) of Corollary \ref{cor:coilshape}.
+\end{remark}
+
 \section{Formal verification and reproducibility}\label{sec:lean}
 
 The file \lean{formal/InscribedSquare.lean} builds with \lean{lake build} against Mathlib v4.37.1. It contains no \lean{sorry}; every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. It states Toeplitz's conjecture (as a definition) and proves:
