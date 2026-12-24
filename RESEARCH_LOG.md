@@ -425,25 +425,33 @@ The agent types and MCP servers named in the plan (`floer-referee`, `lean-formal
 
 ## 52. (⋆) is false
 - The double spiral of the plan has squares of every small action. Proved for r = t^(−α), α < ½ (Theorem 19.2). The formula in the plan for M is right.
-- *The plan's argument for persistence has a gap.* Degree and the area of a tube do not control the action of the new square: an approximation can wind many times near one vertex. Repaired with a Floer argument (Proposition 19.3): move the plane by a Hamiltonian displacement that avoids the coils, so that their depth does not enter.
+- *The plan's argument for persistence has a gap.* Degree and the area of a tube do not control the action of the new square: an approximation can wind many times near one vertex. Repaired with a Floer argument (Proposition 19.4): move the plane by a Hamiltonian displacement that avoids the coils, so that their depth does not enter.
 - *Failed first proof:* the behaviour at infinity was not controlled (referee, G1). The second proof uses planes that are linear outside a ball.
 - α = ½: the identity 𝒜 = π log((t₁+t₃)/(t₀+t₂)) makes density plausible; 32 certified squares. No full proof.
 
 ## 53. Constant speed
-- The threshold is wN = 2R, not 4R (Theorem 19.5). The computation agrees: for N = 8 … 256 squares appear just above 2 − 1/(2N²).
-- **The exit trap of the plan is false.** Continue the ring with F = r², F″ constant: no square of any size (Theorem 19.7). The vertex z₃ does run around a loop, but the exit arc can cross it between two passes. What remains is a corridor (Proposition 19.9).
-- *My first refutation of the trap was also wrong* (small squares were overlooked). Corrected with Lemma 19.6.
-- Non-round homothetic turns: the gap between neighbouring turns is ∝ 1/|∇F| and has an extremum, which gives a small square at any speed. This closes the fourfold thin ring (Corollary 19.11, Lean).
+- The threshold is wN = 2R, not 4R (Theorem 19.6). The computation agrees: for N = 8 … 256 squares appear just above 2 − 1/(2N²).
+- **The exit trap of the plan is false.** Continue the ring with F = r², F″ constant: no square of any size (Theorem 19.8). The vertex z₃ does run around a loop, but the exit arc can cross it between two passes. What remains is a corridor (Proposition 19.10).
+- *My first refutation of the trap was also wrong* (small squares were overlooked). Corrected with Lemma 19.7.
+- Non-round homothetic turns: the gap between neighbouring turns is ∝ 1/|∇F| and has an extremum, which gives a small square at any speed. This closes the fourfold thin ring (Corollary 19.12, Lean).
 - Parallel turns have constant gap. The next order term is |∂_u(κ²/24 − σ²/(2h²))|·h⁴ and can be made 0 in its main term. Open.
 
 ## 54. Packets, few turns, jumps
 - Grid stabilisation is in Lean. The sets U_m must be interiors of closures; with {W ≥ m} itself the statement about chords is false (points of the chord have no winding number).
-- "In particular M_k = O(1)" and more: Σ M_k 4^(−k) < ∞ at each point suffices (Proposition 19.15).
-- Bounded jumps: Theorem 19.16. Coils of finite area at a sequence of points stay below the bound; one infinite coil of finite area does too.
+- "In particular M_k = O(1)" and more: Σ M_k 4^(−k) < ∞ at each point suffices (Proposition 19.16).
+- Bounded jumps: Theorem 19.18. Coils of finite area at a sequence of points stay below the bound; one infinite coil of finite area does too.
 
 ## 55. Stage 2: what did not work
-- **Shortest curves do not give bounded turning.** The layers of a dense packet follow the boundary of the annulus, which can be as rough as the curve itself. They do give valid approximations (Proposition 19.17).
+- **Shortest curves do not give bounded turning.** The layers of a dense packet follow the boundary of the annulus, which can be as rough as the curve itself. They do give valid approximations (Proposition 19.19).
 - **Slope of the spectral function.** For a square-free curve the slope at π/2 is 0. A model function has all known properties and slope 0, so there is no contradiction. Tiny squares have every action, so a dense packet does not force a positive slope.
-- **Rough fourfold shapes.** Only C¹, or Lipschitz with constant < 1 for log g (Theorem 19.18). The proof by areas needs that squares near the centre form one family. With steeper corners there are other families. For a fractal shape nothing is proved.
-- *Error in the first two versions of Theorem 19.18* (referee, N1): the direction of a vertex need not be monotone along the family. Repaired by arcs that wind twice.
+- **Rough fourfold shapes, homothetic packets.** Three versions of Theorem 19.20:
+  1. Lipschitz constant ½, vertices followed by a count of intervals. Wrong step (referee, N1): the direction of a vertex need not be monotone. Repaired by arcs that wind twice.
+  2. Constant < 1, or C¹ (referee: PASS). With steeper corners there can be several families of squares, so the area argument fails.
+  3. Any Lipschitz constant. New idea: stable squares are impossible, so the determinant of the square map is 0 almost everywhere. Squares with one free parameter (x = 0) then give ψ(φ+s) + ψ(φ−s) − 2ψ(φ) ∈ πℤ + O(s) for the slope angle ψ. So ψ is continuous, the shape is C¹, and version 2 applies.
+- **Rougher than Lipschitz** (Theorem 19.21). Blow up the shape until only its rough part is left. Four climbers on two sides of a peak and two sides of a valley meet at a common height. Only heights and widths matter. This covers fractal shapes with a strict local maximum and minimum in the blow-up.
+- **What this does not give.** Packets from winding numbers are not known to be homothetic. My first text claimed "a square-free curve has dense packets of one shape"; the referee showed that this does not follow from Proposition 19.16 (T2). Proposition 19.17 is what can be proved.
+- *Idea not carried out:* every continuous shape. All blow-ups of a square-free shape would have to be affine. Quantitative versions of this could give C¹ (as in regularity theory). A full proof needs a rigidity lemma for functions without stable climbers.
+
+## 56. Stage 3: experiments (`code/round7_lab`)
+(see the README there)
 

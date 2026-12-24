@@ -317,35 +317,34 @@ theorem gap_min {g : ℝ → ℝ} {x₀ H : ℝ} (hg : ContinuousOn g (Icc (x₀
   · simp
 
 /-- **Gap-Extremum Lemma for curved strands.**  Lower strand `y = f x` with `f` `L`-Lipschitz, upper strand
-`y = f x + g x`, `g` continuous.  If the gap has a local maximum or minimum at `x₀` with margin `2 L² s` against the points
-at distance `s` (for `s` between the bounds `s₀`, `s₁` of the gap), the strands inscribe a square of side about `g`.
-A margin is needed: `code/endgame_lab/gap_threshold.py`. -/
+`y = f x + g x`, `g` continuous.  Let `(1 + L²) s₀ ≤ g ≤ (1 - L²) s₁` on `[x₀ - s₁, x₀]`.  If the gap has a local maximum or minimum
+at `x₀` with margin `2 L² s` against the points `x₀ ± s`, for all `s ∈ [s₀, s₁]`, the strands inscribe a square whose lower side has
+horizontal extent in `[s₀, s₁]`.  A margin is needed: `margin_needed`. -/
 theorem gap_extremum (hB : BrouwerBox 2) {f g : ℝ → ℝ} {L x₀ s₀ s₁ : ℝ} (hL : 0 ≤ L)
     (hf : ∀ u v, |f u - f v| ≤ L * |u - v|) (hg : Continuous g) (h0 : 0 < s₀) (h01 : s₀ ≤ s₁)
-    (hlow : ∀ u, |u - x₀| ≤ (1 + L) * s₁ → (1 + L ^ 2) * s₀ ≤ g u)
-    (hhigh : ∀ u, |u - x₀| ≤ (1 + L) * s₁ → g u ≤ (1 - L ^ 2) * s₁)
-    (hext : (∀ d, |d| ≤ L * s₁ → ∀ s ∈ Icc s₀ s₁,
-        g (x₀ + d + s) + 2 * L ^ 2 * s ≤ g (x₀ + d) ∧ g (x₀ + d - s) + 2 * L ^ 2 * s ≤ g (x₀ + d)) ∨
-      (∀ d, |d| ≤ L * s₁ → ∀ s ∈ Icc s₀ s₁,
-        g (x₀ + d) + 2 * L ^ 2 * s ≤ g (x₀ + d + s) ∧ g (x₀ + d) + 2 * L ^ 2 * s ≤ g (x₀ + d - s))) :
-    ∃ x s Δ : ℝ, x₀ - s ≤ x ∧ x ≤ x₀ ∧ s ∈ Icc s₀ s₁ ∧ IsSquare4 (x, f x) (x + s, f (x + s))
+    (hlow : ∀ u ∈ Icc (x₀ - s₁) x₀, (1 + L ^ 2) * s₀ ≤ g u)
+    (hhigh : ∀ u ∈ Icc (x₀ - s₁) x₀, g u ≤ (1 - L ^ 2) * s₁)
+    (hext : (∀ s ∈ Icc s₀ s₁, g (x₀ + s) + 2 * L ^ 2 * s ≤ g x₀ ∧ g (x₀ - s) + 2 * L ^ 2 * s ≤ g x₀) ∨
+      (∀ s ∈ Icc s₀ s₁, g x₀ + 2 * L ^ 2 * s ≤ g (x₀ + s) ∧ g x₀ + 2 * L ^ 2 * s ≤ g (x₀ - s))) :
+    ∃ x s Δ : ℝ, x₀ - s ≤ x - Δ ∧ x - Δ ≤ x₀ ∧ s ∈ Icc s₀ s₁ ∧ IsSquare4 (x, f x) (x + s, f (x + s))
       (x + s - Δ, f (x + s - Δ) + g (x + s - Δ)) (x - Δ, f (x - Δ) + g (x - Δ)) := by
   have hfc : Continuous f := by
     refine (LipschitzWith.of_dist_le_mul (K := ⟨L, hL⟩) fun u v => ?_).continuous
     rw [Real.dist_eq, Real.dist_eq]; exact hf u v
-  obtain ⟨σ, hσ, hs⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ d, |d| ≤ L * s₁ → ∀ s ∈ Icc s₀ s₁,
-      σ * (g (x₀ + d + s) - g (x₀ + d)) + 2 * L ^ 2 * s ≤ 0 ∧ 2 * L ^ 2 * s ≤ σ * (g (x₀ + d) - g (x₀ + d - s)) := by
+  obtain ⟨σ, hσ, hs⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ s ∈ Icc s₀ s₁,
+      σ * (g (x₀ + s) - g x₀) + 2 * L ^ 2 * s ≤ 0 ∧ 2 * L ^ 2 * s ≤ σ * (g x₀ - g (x₀ - s)) := by
     rcases hext with h | h
-    · exact ⟨1, Or.inl rfl, fun d hd s hs => by have := h d hd s hs; constructor <;> linarith [this.1, this.2]⟩
-    · exact ⟨-1, Or.inr rfl, fun d hd s hs => by have := h d hd s hs; constructor <;> linarith [this.1, this.2]⟩
+    · exact ⟨1, Or.inl rfl, fun s hs => by have := h s hs; constructor <;> linarith [this.1, this.2]⟩
+    · exact ⟨-1, Or.inr rfl, fun s hs => by have := h s hs; constructor <;> linarith [this.1, this.2]⟩
   let sz : (Fin 2 → ℝ) → ℝ := fun z => s₀ + z 1 * (s₁ - s₀)
-  let xz : (Fin 2 → ℝ) → ℝ := fun z => x₀ - z 0 * sz z
-  let Δz : (Fin 2 → ℝ) → ℝ := fun z => f (xz z + sz z) - f (xz z)
-  let E1 : (Fin 2 → ℝ) → ℝ := fun z => f (xz z) + sz z - (f (xz z - Δz z) + g (xz z - Δz z))
-  let E2 : (Fin 2 → ℝ) → ℝ := fun z => f (xz z + sz z) + sz z - (f (xz z + sz z - Δz z) + g (xz z + sz z - Δz z))
+  let uz : (Fin 2 → ℝ) → ℝ := fun z => x₀ - z 0 * sz z
+  let Dz : (Fin 2 → ℝ) → ℝ := fun z => max (-(L * sz z)) (min (L * sz z)
+    (f (uz z + sz z) + g (uz z + sz z) - (f (uz z) + g (uz z))))
+  let E1 : (Fin 2 → ℝ) → ℝ := fun z => f (uz z + Dz z) + sz z - (f (uz z) + g (uz z))
+  let E2 : (Fin 2 → ℝ) → ℝ := fun z => f (uz z + sz z + Dz z) + sz z - (f (uz z + sz z) + g (uz z + sz z))
   have cs : Continuous sz := by fun_prop
-  have cx : Continuous xz := by fun_prop
-  have cΔ : Continuous Δz := by fun_prop
+  have cx : Continuous uz := by fun_prop
+  have cΔ : Continuous Dz := by fun_prop
   have c1 : Continuous E1 := by fun_prop
   have c2 : Continuous E2 := by fun_prop
   have hsz : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, sz z ∈ Icc s₀ s₁ := by
@@ -353,29 +352,22 @@ theorem gap_extremum (hB : BrouwerBox 2) {f g : ℝ → ℝ} {L x₀ s₀ s₁ :
     have a := hz.1 1; have b := hz.2 1
     simp only [Pi.zero_apply, Pi.one_apply] at a b
     constructor <;> simp only [sz] <;> nlinarith
-  have hΔ : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, |Δz z| ≤ L * sz z := by
-    intro z hz
-    have := hf (xz z + sz z) (xz z)
-    rwa [add_sub_cancel_left, abs_of_pos (h0.trans_le (hsz z hz).1)] at this
-  have err : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, ∀ u, |f (u - Δz z) - f u| ≤ L ^ 2 * sz z := by
+  have hLs : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, 0 ≤ L * sz z := fun z hz => mul_nonneg hL (h0.le.trans (hsz z hz).1)
+  have hΔ : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, |Dz z| ≤ L * sz z := fun z hz =>
+    abs_le.2 ⟨le_max_left _ _, max_le (by linarith [hLs z hz]) (min_le_left _ _)⟩
+  have err : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, ∀ u, |f (u + Dz z) - f u| ≤ L ^ 2 * sz z := by
     intro z hz u
-    have h1 := hf (u - Δz z) u
-    rw [sub_sub_cancel_left, abs_neg] at h1
+    have h1 := hf (u + Dz z) u
+    rw [add_sub_cancel_left] at h1
     have h2 := mul_le_mul_of_nonneg_left (hΔ z hz) hL
     linarith [show L * (L * sz z) = L ^ 2 * sz z by ring]
-  have near : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, |xz z - Δz z - x₀| ≤ (1 + L) * s₁ := by
+  have near : ∀ z ∈ Icc (0 : Fin 2 → ℝ) 1, uz z ∈ Icc (x₀ - s₁) x₀ := by
     intro z hz
     have a := hz.1 0; have b := hz.2 0
     simp only [Pi.zero_apply, Pi.one_apply] at a b
     have c := hsz z hz
     have hs0 : 0 < sz z := h0.trans_le c.1
-    have d := abs_le.1 (hΔ z hz)
-    have e1 : z 0 * sz z ≤ s₁ := by nlinarith [c.2]
-    have e2 : 0 ≤ z 0 * sz z := mul_nonneg a hs0.le
-    have e3 : L * sz z ≤ L * s₁ := mul_le_mul_of_nonneg_left c.2 hL
-    have e4 : 0 ≤ s₁ := hs0.le.trans c.2
-    rw [abs_le]
-    constructor <;> simp only [xz] <;> linarith [d.1, d.2]
+    constructor <;> simp only [uz] <;> nlinarith [c.2]
   obtain ⟨z, hz, he⟩ := poincare_miranda hB (F := fun z => ![σ * (E1 z - E2 z), E1 z])
     (Continuous.continuousOn (by
       refine continuous_pi fun i => ?_
@@ -383,43 +375,37 @@ theorem gap_extremum (hB : BrouwerBox 2) {f g : ℝ → ℝ} {L x₀ s₀ s₁ :
       · exact continuous_const.mul (c1.sub c2)
       · exact c1)) (fun z hz i hi => by
       have c := hsz z hz
-      have dd : |-Δz z| ≤ L * s₁ := by rw [abs_neg]; exact (hΔ z hz).trans (mul_le_mul_of_nonneg_left c.2 hL)
       fin_cases i
       · change σ * (E1 z - E2 z) ≤ 0
         change z 0 = 0 at hi
-        have hx : xz z = x₀ := by simp only [xz, hi]; ring
-        have m := (hs _ dd _ c).1
+        have hx : uz z = x₀ := by simp only [uz, hi]; ring
+        have m := (hs _ c).1
         have r1 := abs_le.1 (err z hz x₀)
         have r2 := abs_le.1 (err z hz (x₀ + sz z))
         simp only [E1, E2, hx]
-        rw [show x₀ + -Δz z + sz z = x₀ + sz z - Δz z by ring, show x₀ + -Δz z = x₀ - Δz z by ring] at m
-        have hd : Δz z = f (x₀ + sz z) - f x₀ := by simp only [Δz, hx]
         rcases hσ with rfl | rfl <;> linarith [r1.1, r1.2, r2.1, r2.2]
       · change E1 z ≤ 0
         change z 1 = 0 at hi
         have hx : sz z = s₀ := by simp only [sz, hi]; ring
-        have r1 := abs_le.1 (err z hz (xz z))
+        have r1 := abs_le.1 (err z hz (uz z))
         have m := hlow _ (near z hz)
         simp only [E1]
         rw [hx] at r1 ⊢
         linarith [r1.1, r1.2]) (fun z hz i hi => by
       have c := hsz z hz
-      have dd : |-Δz z| ≤ L * s₁ := by rw [abs_neg]; exact (hΔ z hz).trans (mul_le_mul_of_nonneg_left c.2 hL)
       fin_cases i
       · change 0 ≤ σ * (E1 z - E2 z)
         change z 0 = 1 at hi
-        have hx : xz z = x₀ - sz z := by simp only [xz, hi]; ring
-        have m := (hs _ dd _ c).2
+        have hx : uz z = x₀ - sz z := by simp only [uz, hi]; ring
+        have m := (hs _ c).2
         have r1 := abs_le.1 (err z hz x₀)
         have r2 := abs_le.1 (err z hz (x₀ - sz z))
         simp only [E1, E2, hx, sub_add_cancel]
-        rw [show x₀ + -Δz z - sz z = x₀ - sz z - Δz z by ring, show x₀ + -Δz z = x₀ - Δz z by ring] at m
-        have hd : Δz z = f x₀ - f (x₀ - sz z) := by simp only [Δz, hx, sub_add_cancel]
         rcases hσ with rfl | rfl <;> linarith [r1.1, r1.2, r2.1, r2.2]
       · change 0 ≤ E1 z
         change z 1 = 1 at hi
         have hx : sz z = s₁ := by simp only [sz, hi]; ring
-        have r1 := abs_le.1 (err z hz (xz z))
+        have r1 := abs_le.1 (err z hz (uz z))
         have m := hhigh _ (near z hz)
         simp only [E1]
         rw [hx] at r1 ⊢
@@ -433,14 +419,25 @@ theorem gap_extremum (hB : BrouwerBox 2) {f g : ℝ → ℝ} {L x₀ s₀ s₁ :
   have hs0 : 0 < sz z := h0.trans_le c.1
   simp only [E1] at e1
   simp only [E2] at e2
-  refine ⟨xz z, sz z, Δz z, ?_, ?_, c, sz z, Δz z, ?_, ?_, ?_, ?_⟩
-  · simp only [xz]; nlinarith
-  · simp only [xz]; nlinarith
+  -- at the zero nothing was clamped
+  have hD : Dz z = f (uz z + sz z) + g (uz z + sz z) - (f (uz z) + g (uz z)) := by
+    have h := hf (uz z + sz z + Dz z) (uz z + Dz z)
+    rw [show uz z + sz z + Dz z - (uz z + Dz z) = sz z by ring, abs_of_pos hs0] at h
+    have h' := abs_le.1 h
+    exact (max_eq_right (le_min (by linarith [hLs z hz]) (by linarith [h'.1]))).trans (min_eq_right (by linarith [h'.2]))
+  refine ⟨uz z + Dz z, sz z, Dz z, ?_, ?_, c, sz z, Dz z, ?_, ?_, ?_, ?_⟩
+  · simp only [uz]; nlinarith
+  · simp only [uz]; nlinarith
   · intro h; exact hs0.ne' (congrArg Prod.fst h)
-  · exact Prod.ext rfl (by simp only [Δz]; ring)
-  · have hd : Δz z = f (xz z + sz z) - f (xz z) := rfl
-    exact Prod.ext rfl (by dsimp only; linarith)
-  · exact Prod.ext rfl (by dsimp only; linarith)
+  · refine Prod.ext rfl ?_
+    dsimp only
+    rw [show uz z + Dz z + sz z = uz z + sz z + Dz z by ring]; linarith
+  · refine Prod.ext rfl ?_
+    dsimp only
+    rw [show uz z + Dz z + sz z - Dz z = uz z + sz z by ring]; linarith
+  · refine Prod.ext rfl ?_
+    dsimp only
+    rw [add_sub_cancel_right]; linarith
 
 /-- **A margin is needed.**  The strands `y = f x = x/10 + x²/200` and `y = f x + 1 - x²/10⁵` have curvature at most `1/100`
 and (vertical) gap about `1`, with a strict maximum at `0`; but no square whose lower side has

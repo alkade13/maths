@@ -95,7 +95,7 @@ Propositions \ref{prop:sector}, \ref{prop:sigma} & \bII & the bounds in \ref{pro
 Theorem \ref{thm:index}, Parity Lemma & \bII & transversality; counting step of (4) is \bI\\
 Theorem \ref{thm:van}, Corollary \ref{cor:case1} & \bII & exchange of types is \bI\\
 Theorem \ref{thm:insert} & \bII & limit step of (2) is \bI\\
-Theorem \ref{thm:sink}, Corollary \ref{cor:sinks} & \bI, \bIIc & square-free and odd: \bI\ (Theorem \ref{thm:count}); $W=1$: \bIIc\\
+Theorem \ref{thm:sink}, Corollary \ref{cor:sinks} & \bI, \bIIc & square-free, odd number of squares of the cut-off sink: \bI\ (Theorem \ref{thm:count}); $W=1$: \bIIc\\
 Proposition \ref{prop:badsink} & \bIIc, \bIIs & last sentence \bIIs\\
 Proposition \ref{prop:path}, Theorem \ref{thm:fermatrect} & \bIIc & ---\\
 Proposition \ref{prop:gap} & \bII, \bIII & second paragraph \cite{GL3}\\
@@ -492,7 +492,7 @@ For every integer $k\ge160$ there is $L=L_k$ with the following property. Let $n
 Then $\sigma([V-1,Z+\frac15])$ contains the vertices of a non-degenerate square.
 \end{theorem}
 
-\begin{corollary}[dichotomy; \bI; Lean: \lean{spiral\_dichotomy}, \lean{inscribes\_of\_spiral}]\label{cor:dich}
+\begin{corollary}[dichotomy; \bI; Lean: \lean{spiral\_dichotomy}, \lean{inscribes\_of\_infinite\_arm}]\label{cor:dich}
 Let $\sigma$ be a monotone arm on $[a,\infty)$ with $r\to0$. Either there are $N,U$ with $\rho(u+N)<0.9\,\rho(u)$ for all $u\ge U$, and then $\sigma$ has finite length; or $\sigma([U,\infty))$ contains the vertices of a square for every $U$. In particular every Jordan curve, however wild elsewhere, that contains a monotone arm of infinite length inscribes a square.
 \end{corollary}
 \begin{proof}
@@ -547,7 +547,7 @@ $G\ge1.9\rho_1-2\rho_2>0$. So zeros on these slices are unclamped, and Step~3 gi
 
 Each of the three conditions in Theorem~\ref{thm:S} is needed. More importantly, winding and concentration of area alone do not create squares.
 
-\begin{theorem}[\bI; Lean: \lean{fermat\_spiral\_no\_square}]\label{thm:F}
+\begin{theorem}[\bI; Lean: \lean{fermat\_spiral\_no\_square}; second sentence elementary]\label{thm:F}
 For $c>0$ the Fermat spiral $\{\pm\sqrt{cu}\,e^{iu}:u\ge0\}$ contains no four vertices of a square. Its part $u\le U$ is an embedded arc that turns $U/\pi$ times in a disc of radius $\sqrt{cU}$.
 \end{theorem}
 \begin{proof}
@@ -557,7 +557,7 @@ $|v_1|=|v_3|$. Then $v_1=\pm v_3$ by the equation of the curve, so $v_1=-v_3$ an
 
 The first condition of Theorem~\ref{thm:S} fails here: the arms are flattest at the outside. By Theorem~\ref{thm:S} an arc that arrives from far away cannot continue monotonically into such a coil, if the coil has many turns, without creating a square. It can, however, wind onto a circle.
 
-\begin{theorem}[square-free coils on a line; \bI; Lean: \lean{coil\_square\_free}]\label{thm:O}
+\begin{theorem}[square-free coils on a line; \bI; Lean: \lean{coil\_square\_free}, \lean{path\_injective}]\label{thm:O}
 Let $\kappa=\frac1{100}$, $d(t)=\kappa^{2^t}$, $r(t)=\sqrt{1+d(t)}$ and $T>0$. Let $\Gamma_T$ be the union of the rays $\{\pm x:x\ge\sqrt{1+\kappa}\}$, the arms
 \[ A=\{r(t)e^{it}:0\le t\le T\},\qquad B=\{-r(t)e^{it}:0\le t\le T+\pi\}, \]
 and the radial segment $J$ from $r(T)e^{iT}$ to $r(T+\pi)e^{iT}$. Then $\Gamma_T$ is an embedded line that agrees with the $x$-axis outside a disc, and it contains no four vertices of a square.
@@ -1312,9 +1312,9 @@ Circles are square-swept, and so is every curve with fourfold rotational symmetr
 In Lean: \lean{gap\_max}, \lean{gap\_min}, \lean{ring\_gap\_max} for (1), \lean{gap\_extremum} for (2), \lean{margin\_needed}, \lean{cap\_square}.
 \begin{itemize}\itemsep1pt
 \item[(1)] Let $g$ be continuous with $g(x_0)>0$. If $0<g\le g(x_0)$ on $[x_0-g(x_0),x_0+g(x_0)]$, then the strands $y=0$ and $y=g(x)$ inscribe a square whose side is a value of $g$. The same holds at a local minimum, over an interval of radius $\sup g$, and at a local maximum over a round strand.
-\item[(2)] Let the lower strand be the graph of an $L$-Lipschitz function and the vertical gap $g$ have a local extremum with margin $2L^2s$ against the points at distance $s$, for all $s$ in the range of the gap. (Brouwer in dimension $2$ is a hypothesis.) Then the strands inscribe a square.
+\item[(2)] Let the lower strand be the graph of an $L$-Lipschitz function, let $(1+L^2)s_0\le g\le(1-L^2)s_1$ for the vertical gap $g$ on $[x_0-s_1,x_0]$, and let $g$ have an extremum at $x_0$ with margin $2L^2s$ against the points $x_0\pm s$, for all $s\in[s_0,s_1]$. (Brouwer in dimension $2$ is a hypothesis.) Then the strands inscribe a square.
 \item[(3)] Without a margin this is false: there are strands with curvature at most $1/100$, gap about $1$ and a strict local maximum of the gap, without a square of this kind near it.
-\item[(4)] If the gap is largest at the end of a strip, closing the strip there by a straight cut creates a square.
+\item[(4)] If the gap over a straight strand is largest at the end of a strip, closing the strip there by a straight cut creates a square.
 \end{itemize}
 \end{theorem}
 So the conjectured condition ``$\kappa g<c_0$'' is not sufficient for curved strands. For the strand $y=\frac12\kappa x^2+\frac16\kappa'x^3$ and a gap of the form $1-ms^2$ the smallest $m$ for which there is a square within $5$ gap widths is about $0.007\,\kappa\kappa'$ (numerically, \lean{gap\_threshold.py}). By (1) and (2) the gap of a square-free strip has no local extremum with such a margin. This does \emph{not} bound its area. The coils of Theorem~\ref{thm:O} have monotone gaps, and any amount of area.
@@ -1501,7 +1501,7 @@ So ``coils of elliptic or other shape'' with dense regular turns are impossible 
 Let $\varrho$ be a $C^1$ function with $\varrho(\theta+\frac\pi2)=\varrho(\theta)$ and $\Gamma(\theta)=e^{\varrho(\theta)}e^{i\theta}$. There is $s_0>0$ such that the following holds for $0<s\le s_0$. Let a path $e^{\sigma(t)}\Gamma(\theta(t))$ enter the ring $|\sigma|\le s$ on one side and leave it on the other. Suppose that $\theta$ never runs backwards by more than $\omega\le\pi N$, that $|\sigma|\le\frac s4$ during a middle part in which $\theta$ gains at least $7\pi N+10$, and that $\theta$ advances by at most $\omega$ before and after it. Then the path contains the vertices of a square.
 \end{theorem}
 \begin{proof}[Idea of the proof]
-Near the squares $\Gamma(\phi+k\frac\pi2)$ there is a family of squares with four parameters, the base angle and the levels of three vertices. The level of the fourth is a mean $w_0x_0-w_1x_1+w_2x_2$ of the others with positive weights, up to a small error. The proof of Theorem~\ref{thm:ring} uses only this. In Lean, \lean{swept\_ring} is this step for any family of squares with these properties.
+Near the squares $\Gamma(\phi+k\frac\pi2)$ there is a family of squares with four parameters, the base angle and the levels of three vertices. The level of the fourth is a mean $w_0x_0-w_1x_1+w_2x_2$ of the others with positive weights, up to a small error. The proof of Theorem~\ref{thm:ring} uses only this. In Lean the path enters from the outside; the other direction follows by reversing time and reflecting. \lean{swept\_ring} is this step for any family of squares with these properties.
 \end{proof}
 Theorem~\ref{thm:ring} is the case $\varrho=0$. Smooth curves that are not fourfold symmetric and have no transverse square exist: the curves $\{m(\phi)+i^kd(\phi)\}$ traced by a square that moves, with $m(\phi+\frac\pi2)=m(\phi)$ and $d(\phi+\frac\pi2)=i\,d(\phi)$. These are the smooth square-swept curves of this type; \lean{swept\_ring} applies to them if the family is non-degenerate. Arms that cross the ring at constant speed, without a slower middle part, are not covered by this theorem; for $C^2$ curves $\Gamma$ that are not round they are treated in Theorem~\ref{thm:nonround}, and for circles in Theorem~\ref{thm:phase}. Curves $\Gamma$ that are not smooth are partly treated in Theorems~\ref{thm:lip} and~\ref{thm:peaks}.
 
@@ -1984,9 +1984,11 @@ The files for Part VII are the following. The computations are in \lean{code/rou
 \item \lean{Packets.lean}: Proposition~\ref{prop:grid} (\lean{grid\_stabilisation\_hausdorff}) and Corollary~\ref{cor:packet}(1),(2) (\lean{disc\_packet}, \lean{packet\_short\_gaps}).
 \item \lean{BoundedJump.lean}: Theorem~\ref{thm:jump} from the hypothesis \lean{ActionBound} with the constant $\frac12\cdot\frac\pi2c(\varphi)$ (\lean{bounded\_jump}), and from the existence of squares with action near $a^*$ with the constant of the text (\lean{bounded\_jump\_canonical}).
 \end{itemize}
-\emph{A correction.} In the previous version of \lean{ActionFilter.lean} the maps in \lean{IsAreaDiffeo} were required to be real analytic by mistake (\lean{ContDiff} with exponent $\top$). An analytic map that is the identity near infinity is the identity, so the theorems of that file said nothing beyond the circle. The definition now says $C^\infty$; the proofs are unchanged. \lean{NonVacuous.lean} proves that there are maps as in the corrected definition whose image of the unit circle is not the unit circle.
+The file \lean{ArmLength.lean} contains the step from fast decay to finite length in Corollary~\ref{cor:dich} (\lean{arm\_finite\_length}), which was on paper only before. An audit of all definitions that occur in the Lean statements is in \lean{reviews/lean\_statement\_audit.md}; after it \lean{gap\_extremum}, \lean{universal\_filter} and \lean{square\_of\_quiet\_approximation} were strengthened to the statements of the text.
 
-\emph{Not} formalised: the transversality and parity arguments of Theorem~\ref{thm:A} and of the Parity Lemma, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, the corollaries of Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, the topological part of Theorem~\ref{thm:index} (independence of the cap and the index $W$), (F) of Theorem~\ref{thm:van}, Theorem~\ref{thm:insert}(1), Theorem~\ref{thm:fermatrect}, the index in Theorem~\ref{thm:coilsink}, everything about rectangles in Section~\ref{sec:oddsink}, Theorems~\ref{thm:action} and~\ref{thm:canon} and Lemma~\ref{lem:approx} (what is derived from Theorem~\ref{thm:action} in \lean{ActionFilter.lean} has it as a hypothesis, and that the approximations there exist is proved on paper only), Theorems~\ref{thm:cap}(2), \ref{thm:chain} and~\ref{thm:rigid}, in Part VII everything that is not listed above, and the correctness of the programs. That the Lean statement \lean{sink\_index\_odd} computes the index of Section~\ref{sec:index} is Theorem~\ref{thm:index}(3), a proof on paper.
+\emph{A correction.} In the previous version of \lean{ActionFilter.lean} the maps in \lean{IsAreaDiffeo} were required to be real analytic by mistake (\lean{ContDiff} with exponent $\top$). An analytic map that is the identity near infinity is the identity, so the theorems of that file said nothing beyond the circle. The definition now says $C^\infty$; the proofs are unchanged. \lean{NonVacuous.lean} proves that there are maps as in the corrected definition whose image of the unit circle is not a circle (\lean{exists\_twist\_not\_circle}).
+
+\emph{Not} formalised: the transversality and parity arguments of Theorem~\ref{thm:A} and of the Parity Lemma, Theorem~\ref{thm:gap}, everything in Sections~\ref{sec:C} and~\ref{sec:nonlr}, the second sentence of Theorem~\ref{thm:F}, the corollaries of Theorem~\ref{thm:O}, the parity statement and (N2)--(N4) in Theorem~\ref{thm:N}, the topological part of Theorem~\ref{thm:index} (independence of the cap and the index $W$), (F) of Theorem~\ref{thm:van}, Theorem~\ref{thm:insert}(1), Theorem~\ref{thm:fermatrect}, the index in Theorem~\ref{thm:coilsink}, everything about rectangles in Section~\ref{sec:oddsink}, Theorems~\ref{thm:action} and~\ref{thm:canon} and Lemma~\ref{lem:approx} (what is derived from Theorem~\ref{thm:action} in \lean{ActionFilter.lean} has it as a hypothesis, and that the approximations there exist is proved on paper only), Theorems~\ref{thm:cap}(2), \ref{thm:chain} and~\ref{thm:rigid}, in Part VII everything that is not listed above, and the correctness of the programs. That the Lean statement \lean{sink\_index\_odd} computes the index of Section~\ref{sec:index} is Theorem~\ref{thm:index}(3), a proof on paper.
 
 The computations of Part III are in \lean{code/square\_sink\_lab}, those of Part IV and of Proposition~\ref{prop:path} in \lean{code/theta\_index\_lab}; each script ends with PASS or FAIL, or writes a table, and has a control in which it must find what it looks for.
 

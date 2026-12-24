@@ -15,7 +15,7 @@ only.  Here it is shown that the present one has enough examples.
 
 * `twist_isAreaDiffeo`: the twist about a point `p`, which turns the circle of radius `√s` about `p` by the angle `c e ^ (-1/(1-s))` for `s < 1` and
   is the identity outside the unit disc about `p`, satisfies `IsAreaDiffeo`.
-* `exists_twist`: for some `c` the twist about `p = 1` does not preserve the unit circle.
+* `exists_twist_not_circle`: for some `c` the image of the unit circle under the twist about `p = 1` is not contained in any circle.
 * `exists_isPrim`: for every `φ` with `IsAreaDiffeo φ` the curve `φ ∘ circ` has a primitive in the sense of `IsPrim`.  So `ActionBound` says
   something about every such `φ`.
 * `bounded_jump_hypotheses`: all hypotheses of `bounded_jump` except `ActionBound` hold for such a twist and a constant sequence.
@@ -157,16 +157,19 @@ theorem twist_det (p : ℂ) (c : ℝ) (z : ℂ) : LinearMap.det (fderiv ℝ (twi
     Complex.I_im, Complex.one_re, Complex.one_im]
   linear_combination h3
 
+/-- The twist about `p` is the identity outside the unit disc about `p`. -/
+theorem twist_fixed {p z : ℂ} {c : ℝ} (h : 1 ≤ Complex.normSq (z - p)) : twist p c z = z := by
+  rw [twist, ang, flat_of_nonpos (by linarith)]; simp
+
 /-- Twists are area-preserving diffeomorphisms with compact support. -/
 theorem twist_isAreaDiffeo (p : ℂ) (c : ℝ) : IsAreaDiffeo (twist p c) where
   smooth := twist_contDiff p c
   inv := ⟨twist p (-c), twist_contDiff p (-c), twist_twist p c, fun z => by simpa using twist_twist p (-c) z⟩
   area := twist_det p c
   supp := by
-    refine ⟨‖p‖ + 1, fun z hz => ?_⟩
+    refine ⟨‖p‖ + 1, fun z hz => twist_fixed ?_⟩
     have h1 : 1 ≤ ‖z - p‖ := by linarith [norm_sub_norm_le z p]
-    have h2 : 1 ≤ Complex.normSq (z - p) := by rw [Complex.normSq_eq_norm_sq]; nlinarith
-    rw [twist, ang, flat_of_nonpos (by linarith)]; simp
+    rw [Complex.normSq_eq_norm_sq]; nlinarith
 
 /-- A twist that moves a point of the unit circle to a point outside of the circle. -/
 theorem exists_twist : ∃ c, ∃ w ∈ Metric.sphere (0:ℂ) 1, twist 1 c w ∉ Metric.sphere (0:ℂ) 1 := by
@@ -181,6 +184,27 @@ theorem exists_twist : ∃ c, ∃ w ∈ Metric.sphere (0:ℂ) 1, twist 1 c w ∉
       rw [twist, hs, ang, div_mul_cancel₀ _ hpos.ne', Complex.exp_pi_mul_I, Complex.sq_norm, Complex.normSq_apply]
       norm_num
     rw [h] at h1; norm_num at h1
+
+/-- For some twist about `1` the image of the unit circle is not contained in any circle: the points `-1`, `i`, `-i` are fixed, and another
+point leaves the unit circle. -/
+theorem exists_twist_not_circle : ∃ c, ∀ (a : ℂ) (r : ℝ), ¬ twist 1 c '' Metric.sphere 0 1 ⊆ Metric.sphere a r := by
+  obtain ⟨c, w, hw, hcw⟩ := exists_twist
+  refine ⟨c, fun a r h => hcw ?_⟩
+  have key : ∀ z : ℂ, ‖z‖ = 1 → 1 ≤ Complex.normSq (z - 1) → (z.re - a.re) ^ 2 + (z.im - a.im) ^ 2 = r ^ 2 := fun z hz h1 => by
+    have h2 := h ⟨z, mem_sphere_zero_iff_norm.2 hz, twist_fixed h1⟩
+    rw [mem_sphere_iff_norm] at h2
+    rw [← h2, Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im]; ring
+  have k1 := key (-1) (by simp) (by rw [Complex.normSq_apply]; norm_num)
+  have k2 := key Complex.I (by simp) (by rw [Complex.normSq_apply]; norm_num)
+  have k3 := key (-Complex.I) (by simp) (by rw [Complex.normSq_apply]; norm_num)
+  simp at k1 k2 k3
+  have hy : a.im = 0 := by linarith
+  have hx : a.re = 0 := by rw [hy] at k1 k2; linarith
+  have h0 : a = 0 := Complex.ext hx hy
+  have hr : 0 ≤ r := by have := h (mem_image_of_mem _ hw); rw [← Metric.mem_sphere.1 this]; exact dist_nonneg
+  have h1 : r = 1 := by rw [hx, hy] at k2; nlinarith
+  have := h (mem_image_of_mem _ hw)
+  rwa [h0, h1] at this
 
 /-! ## Primitives exist -/
 
@@ -272,20 +296,20 @@ theorem IsAreaDiffeo.isLimit {φ : ℂ → ℂ} (h : IsAreaDiffeo φ) {U : ℝ �
   ⟨fun _ => φ, fun _ => U, fun _ => ⟨h, hU⟩, fun _ hu => Eventually.of_forall fun _ _ _ => refl_mem_uniformity hu,
     fun _ _ hu => Eventually.of_forall fun _ _ _ => refl_mem_uniformity hu⟩
 
-/-- **All hypotheses of `bounded_jump` other than `ActionBound` hold for a curve that is not the unit circle**, with the constant sequence.  (The jump of
+/-- **All hypotheses of `bounded_jump` other than `ActionBound` hold for a curve that is not a circle**, with the constant sequence.  (The jump of
 one continuous primitive is `0`.) -/
 theorem bounded_jump_hypotheses : ∃ (φ : ℂ → ℂ) (f : ℕ → ℂ → ℂ) (U : ℕ → ℝ → ℝ), IsAreaDiffeo φ ∧
-    φ '' Metric.sphere 0 1 ≠ Metric.sphere 0 1 ∧ ContinuousOn φ (Metric.closedBall 0 2) ∧ InjOn φ (Metric.closedBall 0 2) ∧
+    (∀ (a : ℂ) (r : ℝ), φ '' Metric.sphere 0 1 ≠ Metric.sphere a r) ∧ ContinuousOn φ (Metric.closedBall 0 2) ∧ InjOn φ (Metric.closedBall 0 2) ∧
     (∀ n, IsLimit (f n) (U n)) ∧ (∀ n, InjOn (f n) (Metric.closedBall 0 2)) ∧
     TendstoUniformlyOn f φ atTop (Metric.closedBall 0 2) ∧
     ∀ t₀ ∈ Ico 0 (2 * Real.pi), JumpLt U t₀ (1 / 2 * (Real.pi / 2 * spread φ)) := by
-  obtain ⟨c, w, hw, hcw⟩ := exists_twist
+  obtain ⟨c, hc⟩ := exists_twist_not_circle
   have h := twist_isAreaDiffeo 1 c
   obtain ⟨U, hU⟩ := exists_isPrim h
   have cφ := h.smooth.continuous.continuousOn (s := Metric.closedBall (0:ℂ) 2)
   obtain ⟨ψ, -, hψ, -⟩ := h.inv
   have hi := hψ.injective.injOn (s := Metric.closedBall (0:ℂ) 2)
-  refine ⟨twist 1 c, fun _ => twist 1 c, fun _ => U, h, fun e => hcw (e ▸ mem_image_of_mem _ hw), cφ, hi, fun _ => h.isLimit hU,
+  refine ⟨twist 1 c, fun _ => twist 1 c, fun _ => U, h, fun a r e => hc a r e.subset, cφ, hi, fun _ => h.isLimit hU,
     fun _ => hi, fun u hu => Eventually.of_forall fun _ _ _ => refl_mem_uniformity hu, fun t₀ _ => ?_⟩
   have hb : 0 < 1 / 2 * (Real.pi / 2 * spread (twist 1 c)) := by have := spread_pos cφ hi; positivity
   obtain ⟨b, hb'⟩ : ∃ b, b = 1 / 2 * (Real.pi / 2 * spread (twist 1 c)) := ⟨_, rfl⟩

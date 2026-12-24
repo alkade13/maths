@@ -10,28 +10,29 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 | [i] | verified in Lean 4: no `sorry`, standard axioms; Brouwer and Leray–Schauder appear as explicit hypotheses | (a) |
 | [ii] | unconditional paper proof; uses only [i] and refereed publications | (b) |
 | [ii-c] | the same, with a certified computation inside the proof | (c) |
-| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was rewritten in Round 6 and passed an independent AI referee in Round 7. It is **not refereed by a human specialist**. Proposition 19.3 uses the same theory for planes in ℂ² and has the same label | – |
-| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). Now only Theorem 6.2, half of Proposition 14.3 and Proposition 19.19 | (b′) |
+| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was rewritten in Round 6 and passed an independent AI referee in Round 7. It is **not refereed by a human specialist**. Proposition 19.4 uses the same theory for planes in ℂ² and has the same label | – |
+| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). Now only Theorem 6.2, half of Proposition 14.3 and Proposition 19.23 | (b′) |
 
 # Part VII: dense windings
 
 ## Verdict
 
-**Toeplitz's conjecture stays open.** The lemma (⋆) of Part VI, "quiet approximation", is **false** as a statement about all curves. It can only hold for curves without squares, and for those it is as strong as the conjecture. What is left are square-free curves with dense packets of turns of one rough shape, at infinitely many scales.
+**Toeplitz's conjecture stays open.** The lemma (⋆) of Part VI, "quiet approximation", is **false** as a statement about all curves. It can only hold for curves without squares, and for those it is as strong as the conjecture. The main open case is a square-free curve with dense blocks of winding layers that are not homothetic.
 
 ## Results
 
 1. **Theorem 17.1 passed an independent AI referee** (two rounds, `../reviews/theorem_17_1_referee.md`). All citations were compared with the source text. No gap; a few details were missing and are added.
-2. **(⋆) is false.** Next to a spiral r = t^(−α), α < ½, there are transverse squares of size → 0 with every prescribed action [ii] (Theorem 19.2; the square itself in Lean, Lemma 19.1). They persist with their action on **every** approximation by Liouville regular curves [ii-s] (Proposition 19.3, Corollary 19.4). Brouwer degree and an area bound for tubes are not enough for this. An approximation can wind many times near a vertex and change the action there; a Floer argument shows that this does not matter.
-3. **Round rings have a sharp threshold** (Theorem 19.5). An arm of N turns with constant speed in a thin ring of radius R and width w has squares if wN ≥ (2+ε)R [i] and none if wN ≤ (2−ε)R [ii-c].
-4. **There is no exit trap.** An arm can leave such a thin ring without creating a square if its speed grows in the right way [ii-c] (Theorem 19.7, Corollary 19.8). What is true: it must stay in a narrow corridor [ii] (Proposition 19.9).
-5. **All other rings with homothetic turns are closed** [i] (Corollary 19.11). r = g(θ)(R − cθ) with g of class C², periodic and not constant has a square between neighbouring turns as soon as the turns are dense, below and above the threshold. This covers smooth fourfold rings. No topology is assumed in the Lean proof. Theorem 19.10 [ii] is the version for general families of turns. It does not cover turns that are parallel curves.
-6. **Packets** [i] (Proposition 19.13, Corollary 19.14). Of M nested winding layers in a disc of radius r, at least M^½/19 consecutive ones are within √2·M^(−¼)·r of each other, and at most 2M^¼ have a long gap on the chord.
-7. **Few turns are harmless** [ii-s] (Proposition 19.15). Every square-free curve of measure zero has a point around which at least 4^k/k² turns occur at infinitely many scales 2^(−k).
-8. **Bounded jumps** [ii-s]; in Lean from the action bound (Theorem 19.16). If the primitives of the approximations jump by less than ½·min(a\*, A−a\*) near every point, the curve has a square.
-9. **Shortest curves as approximations** [ii] (Proposition 19.17). The shortest closed curve in a thin annulus around γ is a valid approximation without unnecessary turns. But this gives **no** bound on the turning of its layers.
-10. **Rough shapes, first step** [ii] (Theorem 19.18). If homothetic turns of a square-free curve become dense and their shape is fourfold symmetric and C¹, or makes angles below 45° with the circles, the shape is a circle.
-11. **The slope of the spectral function** [iii] (Proposition 19.19). For a square-free curve it has slope 0 at the right angle. The known properties do not contradict this, so this route gives nothing yet.
+2. **(⋆) is false.** Next to a spiral r = t^(−α), α < ½, there are transverse squares of size → 0 with every prescribed action [ii] (Theorem 19.2; the square itself in Lean, Lemma 19.1). They persist with their action on **every** approximation by Liouville regular curves [ii-s] (Proposition 19.4, Corollary 19.5). Brouwer degree and an area bound for tubes are not enough for this. An approximation can wind many times near a vertex and change the action there; a Floer argument shows that this does not matter.
+3. **Round rings have a sharp threshold** (Theorem 19.6). An arm of N turns with constant speed in a thin ring of radius R and width w has squares if wN ≥ (2+ε)R [i] and none if wN ≤ (2−ε)R [ii-c].
+4. **There is no exit trap.** An arm can leave such a thin ring without creating a square if its speed grows in the right way [ii-c] (Theorem 19.8, Corollary 19.9). What is true: it must stay in a narrow corridor [ii] (Proposition 19.10).
+5. **All other rings with homothetic turns are closed** [i] (Corollary 19.12). r = g(θ)(R − cθ) with g of class C², periodic and not constant has a square between neighbouring turns as soon as the turns are dense, below and above the threshold. This covers smooth fourfold rings. No topology is assumed in the Lean proof. Theorem 19.11 [ii] is the version for general families of turns. It does not cover turns that are parallel curves.
+6. **Packets** [i] (Proposition 19.14, Corollary 19.15). Of M nested winding layers in a disc of radius r, at least M^½/19 consecutive ones are within √2·M^(−¼)·r of each other, and at most 2M^¼ have a long gap on the chord.
+7. **Few turns are harmless** [ii-s] (Proposition 19.16). Every square-free curve of measure zero has a point around which at least 4^k/k² turns occur at infinitely many scales 2^(−k).
+8. **Bounded jumps** [ii-s]; in Lean from the action bound (Theorem 19.18). If the primitives of the approximations jump by less than ½·min(a\*, A−a\*) near every point, the curve has a square.
+9. **Shortest curves as approximations** [ii] (Proposition 19.19). The shortest closed curve in a thin annulus around γ is a valid approximation without unnecessary turns. But this gives **no** bound on the turning of its layers.
+10. **Rough shapes** [ii] (Theorems 19.20, 19.21, Corollary 19.22). Take a square-free curve with dense *homothetic* packets of one shape with fourfold symmetry. If the shape is Lipschitz, it is a circle. If the shape is rougher and has a sharp peak and a sharp valley at the same place and scale, there are squares. This excludes the fractal shapes 1 + ε Σ 5^(−kβ) cos(4·5^k θ), 0 < β < 1, and 1 + ε Σ 2^(−kβ) cos(4^k θ) for β = 0.6, 0.8 [ii-c].
+    **Blocks** [ii] (Proposition 19.17): approximations of a square-free curve contain more and more nested layers of comparable area. It is not known that these layers are homothetic.
+11. **The slope of the spectral function** [iii] (Proposition 19.23). For a square-free curve it has slope 0 at the right angle. The known properties do not contradict this, so this route gives nothing yet.
 
 By-products: the pinching constant improves to σ\* < 0.15038 (same polygon, better disc). For α = ½ there are also tiny squares of every tested action (32 certified; a proof of density is only sketched).
 
@@ -39,13 +40,13 @@ By-products: the pinching constant improves to σ\* < 0.15038 (same polygon, bet
 
 | | closed in Part VII | open |
 |---|---|---|
-| (O1) | few turns per scale; small jumps | infinite linkage through the arcs between the discs, if it is hyper-dense |
-| (O2) | bounded number of turns per scale; constant speed through a ring of homothetic C² turns; homothetic packets of C¹ or 45°-Lipschitz fourfold shape | packets of rougher fourfold shape; thin rings of parallel turns that are not round |
+| (O1) | few turns per scale; small jumps | infinite linkage through the arcs between the discs (these arcs must wind many times) |
+| (O2) | bounded number of turns per scale; constant speed through a ring of homothetic C² turns; homothetic packets of Lipschitz fourfold shape, and of many fractal shapes | blocks of layers that are not homothetic; other rough shapes; thin rings of parallel turns that are not round |
 | (O3) | (⋆) refuted | (⋆) for curves without squares: equivalent to the conjecture |
 
 **An error of mine that is now corrected.** In Rounds 5 and 6 the Lean file `ActionFilter.lean` asked for real analytic maps instead of C^∞ maps. Only the identity satisfies this, so the Lean theorems of that file said nothing. The paper proofs were not affected. The definition is corrected, all proofs still work, and `NonVacuous.lean` proves that the hypotheses now have non-trivial examples.
 
-**What to check first:** Section 17; then Proposition 19.3 (exact planes in ℂ² that are fixed near infinity) and Theorem 19.18. The referees were AI systems, not specialists.
+**What to check first:** Section 17; then Proposition 19.4 (exact planes in ℂ² that are fixed near infinity) and Theorem 19.20. The referees were AI systems, not specialists.
 
 # Part VI: the audit, and the last three obstructions
 
