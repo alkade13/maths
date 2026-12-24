@@ -20,7 +20,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 1. **Theorem 17.1** passed an independent AI referee. It still needs a human specialist in Floer theory.
 2. **Quiet approximation (⋆) is false** for general curves (Corollary 19.5). For square-free curves it is equivalent to the conjecture, so it is not a smaller step.
 3. **Constant speed is settled for C² shapes in thin rings**, except for thin rings of parallel turns that are not round (Remark 19.13), and for round turns below the threshold wN = 2R, where a ring really has no squares.
-4. **Homothetic packets** of Lipschitz fourfold shape are round, and many fractal shapes are excluded (Theorems 19.20, 19.21).
+4. **Homothetic packets** of Lipschitz fourfold shape in a square-free curve are round, and many fractal shapes are excluded (Theorems 19.20, 19.21).
 5. **A Lean definition was empty** (`IsAreaDiffeo` asked for analytic maps). It is corrected, and `NonVacuous.lean` guards against a repetition.
 
 ## Claims of the Round 7 plan that turned out wrong

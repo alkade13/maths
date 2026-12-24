@@ -27,4 +27,4 @@ python3 dense_strands.py
 
 Each script prints `PASS` or `FAIL` for every check and once at the end.
 
-**What is proof and what is not.** `chain.py`, parts 1 and 2, is part of the proof of Theorem 18.8. The first line of `dense_strands.py` is part of the proof of Theorem 18.10. A certified square is a proof that this one curve has a square. That a search finds nothing (the controls) is no proof that there is no square; for Fermat's spiral this is Theorem 9.1 (Lean).
+**What is proof and what is not.** `chain.py`, parts 1 and 2, is part of the proof of Theorem 18.8. The first line of `dense_strands.py` is a check of Theorem 18.10(1); the proof is by hand since Round 7. A certified square is a proof that this one curve has a square. That a search finds nothing (the controls) is no proof that there is no square; for Fermat's spiral this is Theorem 9.1 (Lean).

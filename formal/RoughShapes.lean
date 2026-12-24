@@ -25,7 +25,7 @@ The core of Theorem `thm:peaks` ("rough shapes") of the manuscript.
 Assumed: Brouwer's fixed point theorem for boxes in `ℝ⁵` (`BrouwerBox 5`, a typed hypothesis), used through the
 Poincaré--Miranda theorem of `StripGap.lean`.  The manuscript uses the mapping degree instead.
 
-Not formalised: the last step of `thm:peaks`, from turns that are graphs `r = e^{q(θ)}` to arbitrary arcs in a thin
+Not formalised: the last step of `thm:peaks`, from complete graphs `r = e^{q(θ)}`, `θ ∈ ℝ`, to arbitrary arcs in a thin
 neighbourhood of the leaves that wind twice, as in the hypothesis `eq:packet`; and Corollary `cor:fractal`.
 No `sorry`; only the axioms `propext`, `Classical.choice`, `Quot.sound`.
 -/
@@ -398,7 +398,7 @@ theorem norm_ctr {r A : ℝ} {s : Fin 4 → ℝ} (h : ∀ k, |s k| ≤ A) (k : F
   rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
   linarith
 
-/-- **Rough shapes** (Theorem `thm:peaks`) for turns that are graphs. -/
+/-- **Rough shapes** (Theorem `thm:peaks`) for four complete graphs `r = e^{q(θ)}`, `θ ∈ ℝ`, close to the leaves at every angle. -/
 theorem rough_shape (hB : BrouwerBox 5) {H : ℝ → ℝ} (cH : Continuous H) (pH : Function.Periodic H (Real.pi / 2))
     {s r ω : ℕ → ℝ} (r0 : ∀ n, r n ≠ 0) (ω0 : ∀ n, ω n ≠ 0) (hr : Tendsto r atTop (𝓝 0))
     (hrω : Tendsto (fun n => r n / ω n) atTop (𝓝 0)) {h : ℝ → ℝ}

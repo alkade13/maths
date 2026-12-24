@@ -70,3 +70,30 @@ I found no GAP and could not break any theorem.
 ## Not checked
 
 I did not compile Lean or look at the axioms, and I read the Lean proofs only in passing. I did not rerun `exp2_phase map` and `free 32`, `exp2_exit fermat`, `corridor`, `exp2_fourfold tiny`, `centred`, `shape`, `exp3_fractal closed`, `many`, and Experiments 1, 4, 5 (logs read only). I read `exp2_lemma.py` only quickly. Steps 1–3 of `thm:lip` and the degree argument of `thm:peaks` I followed but did not test again. I did not referee the proof of `thm:strip`, Sections 1–17, or the preprints. The squares in my attack under 1 are floating point. Scratch scripts, not in the repository: `r7/referee4/det.py`, `cusp.py`, `cert2.py`, `margin.py`.
+
+## Follow-up at cab43f6
+
+I checked the repairs of C1–C12 at commit `cab43f6`. Line numbers refer to it.
+
+- **C1: resolved** in the (O2) row of SUMMARY. The heading of result 5 has a related error, see R2.
+- **C2: resolved** (SUMMARY result 4, HANDOFF lines 22 and 30, log 53).
+- **C3: resolved.**
+- **C4: resolved.** Read θ in "last passage of the ray θ = θ₁" as the *continuous* angle along the arc. For the ray itself, the last passage can come after the last θ₂.
+- **C5: resolved in the paper**, SUMMARY and log; one sentence is left, see R1. `eq:detexact` is right, with factor and sign, for the unknowns (Re m, Im m, Re ζ, Im ζ) and the vertices z + m + iᵏd(1+ζ). I expanded the determinant by hand into six 2×2 products and compared by computer algebra (difference 0), and tested 5000 random cases (error 3·10⁻¹⁵). The orders are right: for ψ ∈ C² all three differences have error o(|d|²), because the even terms cancel in ψ₀−ψ₂ and ψ₁−ψ₃. Replacing the sines costs O(|d|⁴) in the bracket. The total error is o(|d|⁴). A numerical test with ψ ∈ C² but not C³ agrees. So [ii] is right for `thm:rigid`, `cor:fractal` (3), `thm:endgame` (3) and in all tables.
+- **C6: resolved.**
+- **C7: resolved.** (i)–(iii) agree with the program, and they give floor < 2f and base > b. The height δ is not printed: add δ = 1.8 for β = 0.6 and δ = 1.5 for β = 0.8. In (2) write "a *positive* multiple", as in (1).
+- **C8: resolved.** The counts 7, 80 and 23 of 30 are right.
+- **C9: resolved in the paper**, not in the log, see R4.
+- **C10: resolved.**
+- **C11: resolved in the paper**, not in SUMMARY, see R3.
+- **C12: resolved in the paper**, SUMMARY and log. "Complete graphs", "at every angle" and "the turns of a spiral are not of this form" agree with the Lean statement. The docstrings in `RoughShapes.lean` (lines 28 and 401) still say "turns that are graphs".
+
+**Still open or new. None of this touches a theorem or a proof.**
+
+- **R1 (FALSE, rest of C5).** `code/round6_lab/README.md` line 30: "The first line of `dense_strands.py` is part of the proof of Theorem 18.10." It no longer is. *Repair:* "is a check of Theorem 18.10(1)".
+- **R2 (FALSE, new; I missed it in the first report).** SUMMARY result 5, heading: "All other rings with homothetic turns are closed [i]". `cor:homothetic` needs a shape of class C² and a thin ring. The text below it says C², but the heading contradicts the new open case "thin rings of homothetic turns whose shape is not C²". *Repair:* "All other thin rings with homothetic C² turns are closed". In log 53, "Non-round homothetic turns" needs "C²" too.
+- **R3 (MINOR, rest of C11).** SUMMARY line 80 (Part VI) lists "dense turns of any non-round C² shape" as closed. `thm:rigid` needs a direction field of class C², that is g ∈ C³. For g only C² and without fourfold symmetry I see no theorem in the paper that covers this. *Repair:* "dense turns that converge to a C² family that is not round". Log 49 has the same words.
+- **R4 (MINOR, rest of C9).** Log 58, "Status of every open case", lacks two open rows of Table `tab:seven`: homothetic packets of other rough shapes, and thin rings of homothetic turns whose shape is not C².
+- **R5 (MINOR, new).** HANDOFF, item 4: "Homothetic packets of Lipschitz fourfold shape are round". Add "in a square-free curve".
+
+I ran `rigid_det.py` (all PASS, 1 s) and compiled a copy of the paper: no undefined references. The repository PDF contains the new text. I did not compile Lean; no Lean file changed. What the first report lists under "Not checked" is still not checked.

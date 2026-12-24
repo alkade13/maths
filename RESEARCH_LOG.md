@@ -395,7 +395,7 @@ Plan: Stage 0 (hostile audit of Theorem 17.1, gate), Stages 1–3 (obstructions 
 | rectifiable, finite p-variation (p < 2), LR | squares [ii-s] |
 | coils of any shape in disjoint discs, finite linkage, no summability | squares [ii-s] |
 | Fermat coils in exact resonance | squares [ii], cap theorem [i] |
-| dense coils or arms of non-round C² shape | squares [ii] |
+| dense coils or arms that converge to a C² family that is not round | squares [ii] |
 | the infinite chain of Theorem 18.8 | exists; squares between its coils avoidable [ii-c]; harmless [ii-s] |
 | **(O1′)** infinite linkage through the arcs between the discs, or without an exact pattern | **open** |
 | slow passage of a round or fourfold ring | squares [i] |
@@ -433,7 +433,7 @@ The agent types and MCP servers named in the plan (`floer-referee`, `lean-formal
 - The threshold is wN = 2R, not 4R (Theorem 19.6). The computation agrees: for N = 8 … 256 squares appear just above 2 − 1/(2N²).
 - **The exit trap of the plan is false.** Continue the ring with F = r², F″ constant: no square of any size (Theorem 19.8; as an exit from a ring only for wN ≤ R/4). The vertex z₃ does run around a loop, but the exit arc can cross it between two passes. What remains is a corridor (Proposition 19.10).
 - *My first refutation of the trap was also wrong* (small squares were overlooked). Corrected with Lemma 19.7.
-- Non-round homothetic turns: the gap between neighbouring turns is ∝ 1/|∇F| and has an extremum, which gives a small square at any speed. This closes the fourfold thin ring (Corollary 19.12, Lean).
+- Non-round homothetic C² turns: the gap between neighbouring turns is ∝ 1/|∇F| and has an extremum, which gives a small square at any speed. This closes the fourfold thin ring (Corollary 19.12, Lean).
 - Parallel turns have constant gap. The next order term is |∂_u(κ²/24 − σ²/(2h²))|·h⁴ and can be made 0 in its main term. Open.
 
 ## 54. Packets, few turns, jumps
@@ -480,6 +480,8 @@ Details, run times and limits: `code/round7_lab/README.md`.
 | homothetic packets, piecewise C³ fourfold shapes, cusps allowed | only circles [ii] |
 | round turns: dense packets, thin rings with wN < 2R and their exits | **open** |
 | **from layers on γ_n to arcs of γ** | **open** |
+| homothetic packets of other rough shapes | **open** |
+| thin rings of homothetic turns whose shape is not C² | **open** |
 | **blocks of layers that are not homothetic** | **open** |
 | **(O1′)** infinite linkage through arcs between discs | **open**; the arcs must wind ≥ 4^k/k² times |
 | Toeplitz's conjecture | **open** |
@@ -496,4 +498,5 @@ A new referee passed Theorems 19.20, 19.21, Proposition 19.17 and the statement 
 A new referee checked the repairs and Corollary 19.22(3). No gap, no theorem broken. Three false sentences, all of them summaries that were not corrected together with the paper (circles listed as closed, exits claimed for all rings below the threshold, "all definitions" audited). Corrected.
 - **A better proof of Theorem 18.10(1).** The determinant is exactly 2|d|²[sin(ψ₀+ψ₂−ψ₁−ψ₃) + sin(ψ₀−ψ₂) sin(ψ₁−ψ₃)]. The referee pointed this out; I checked it symbolically. The theorem and Corollary 19.22(3) no longer need a program.
 - **Limits of the Lean version of Theorem 19.21.** The four curves must be complete graphs close to the leaves at every angle. Turns of a spiral are not covered. To cover them, the statement should also say where the vertices are.
+- In a follow-up the referee confirmed all repairs in the paper and found five more loose sentences in the side documents. Corrected.
 - *Lesson:* every correction in the paper has to be repeated in SUMMARY, HANDOFF and the log.

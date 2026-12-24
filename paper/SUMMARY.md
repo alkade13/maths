@@ -25,7 +25,7 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 2. **(⋆) is false.** Next to a spiral r = t^(−α), α < ½, there are transverse squares of size → 0 whose actions converge to any prescribed value [ii] (Theorem 19.2; the square itself in Lean, Lemma 19.1). They persist with their action on **every** approximation by Liouville regular curves [ii-s] (Proposition 19.4, Corollary 19.5). Brouwer degree and an area bound for tubes are not enough for this. An approximation can wind many times near a vertex and change the action there; a Floer argument shows that this does not matter.
 3. **Round rings have a sharp threshold** (Theorem 19.6). An arm of N turns with constant speed in a thin ring of radius R and width w has squares if wN ≥ (2+ε)R [i] and none if wN ≤ (2−ε)R [ii-c].
 4. **There is no exit trap.** If wN ≤ R/4, an arm can leave a thin ring without creating a square, if its speed grows in the right way [ii-c] (Theorem 19.8, Corollary 19.9). What is true: it must stay in a narrow corridor [ii] (Proposition 19.10).
-5. **All other rings with homothetic turns are closed** [i] (Corollary 19.12). r = g(θ)(R − cθ) with g of class C², periodic and not constant has a square between neighbouring turns as soon as the turns are dense, below and above the threshold. This covers smooth fourfold rings. No topology is assumed in the Lean proof. Theorem 19.11 [ii] is the version for general families of turns. It does not cover turns that are parallel curves.
+5. **All other thin rings with homothetic C² turns are closed** [i] (Corollary 19.12). r = g(θ)(R − cθ) with g of class C², periodic and not constant has a square between neighbouring turns as soon as the turns are dense, below and above the threshold. This covers smooth fourfold rings. No topology is assumed in the Lean proof. Theorem 19.11 [ii] is the version for general families of turns. It does not cover turns that are parallel curves.
 6. **Packets** [i] (Proposition 19.14, Corollary 19.15). Of M nested winding layers in a disc of radius r, at least M^½/19 consecutive ones are within √2·M^(−¼)·r of each other, and at most 2M^¼ have a long gap on the chord.
 7. **Few turns are harmless** [ii-s] (Proposition 19.16). Every square-free curve of measure zero has a point around which at least 4^k/k² turns occur at infinitely many scales 2^(−k).
 8. **Bounded jumps** [ii-s]; in Lean from the action bound (Theorem 19.18). If the primitives of the approximations jump by less than ½·min(a\*, A−a\*) near every point, the curve has a square.
@@ -77,7 +77,7 @@ By-products: the pinching constant improves to σ\* < 0.15038 (same polygon, bet
 | | closed in Part VI | open |
 |---|---|---|
 | (O1) | Fermat coils in exact resonance; dense non-round coils; the infinite chain, as far as squares between coils are concerned | infinite linkage through the arcs between the discs, or without an exact pattern |
-| (O2) | slow passage of fourfold rings; dense turns of any non-round C² shape | boundedly many turns per scale with changing shape; turns that are not Lipschitz; passage of a non-round square-swept ring at constant speed |
+| (O2) | slow passage of fourfold rings; dense turns that converge to a C² family that is not round | boundedly many turns per scale with changing shape; turns that are not Lipschitz; passage of a non-round square-swept ring at constant speed |
 | (O3) | reduced to (O1), or to (⋆) | (⋆) |
 
 **What to check first:** Section 17, Steps 3 and 4, and the audit file. Everything with the label [ii-s] rests on Theorem 17.1.
