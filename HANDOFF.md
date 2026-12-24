@@ -19,8 +19,8 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 1. **Gap 1 is closed.** With level curves of a Riemann map the layers of the approximations are layers of γ (Theorem 20.2). With polygons they need not be.
 2. **Round thin rings:** two opposite arms alone have no squares; if they make at least 2¼ turns, what joins them creates squares unless it winds a lot (Theorems 20.22, 20.25). Isolated rings with monotone radius and cones of opening ≤ ½ carry no concentrated area (Corollary 20.29).
 3. **Thin rings do not force roundness** (Proposition 20.37): the hoped-for theorem on thin rings of parallel turns is false in general. It is true if the gap repeats, or if wN is large and the gap changes slowly.
-4. **Shapes of homothetic packets:** no symmetry and almost no smoothness needed any more (Theorem 20.43, Corollary 20.47). For very rough shapes there is a simple criterion: three steep climbs and one flat place (Proposition 20.48).
-5. **Linked coils:** the area is located (Proposition 20.53).
+4. **Gap 4 is closed for homothetic packets.** Every continuous shape must be a circle (Theorem 20.50). No symmetry, no smoothness.
+5. **Linked coils:** the area is located (Proposition 20.55).
 
 ## Claims of the Round 8 plan that turned out wrong or different
 
@@ -36,7 +36,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 
 1. **Thick round packets.** How do the arms enter and leave a thick round packet without squares? Theorem 20.22 treats a thin ring with free outer end. Try the same family of squares (three vertices on the packet, one on the passage) for Fermat's law cut at both ends: Theorem 20.22(a) with κ = 0 already applies to every return arm with bounded winding.
 2. **Turns that are not radially separated** in a thin isolated ring (Remark 20.18). The proof of Theorem 20.28 uses separation only to order the levels.
-3. **Very rough shapes** (Remark 20.52): functions whose first order blow-ups are all affine or logarithms and whose second order blow-ups are all polynomials, and shapes with nowhere monotone blow-ups. First thing to try: sharpen Proposition 20.48. It uses only the oscillation of H on the set {s₁ − s₂ + s₃}. What remains are shapes whose oscillation is almost the same at all places of every scale. Is there one with a proof that it has squares, or without squares?
+3. **Layers that are not homothetic and rough.** Theorem 20.50 uses that all layers are images of one curve under scaling. Does its proof (exact squares with two vertices near one steep piece) work for layers of a continuous foliation, where Theorem 20.52 needs a Lipschitz condition? And for thin rings, where only few layers are available?
 4. **Corollary 20.39 without the condition on the gap:** do all thin arms with wN ≥ C(Γ) around a curve that is not a circle contain squares?
 5. **Specialist review** of Section 17, Proposition 19.4 and Theorem 20.28.
 6. **Lean:** Theorem 20.28 needs only Poincaré–Miranda in dimension 4 (as `BrouwerBox 4`) and a finite combinatorial descent.

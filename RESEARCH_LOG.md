@@ -480,7 +480,7 @@ Details, run times and limits: `code/round7_lab/README.md`.
 | homothetic packets, piecewise C³ fourfold shapes, cusps allowed | only circles [ii] |
 | round turns: dense packets, thin rings with wN < 2R and their exits | **open** |
 | **from layers on γ_n to arcs of γ** | **open** |
-| homothetic packets of other rough shapes | **open** |
+| homothetic packets of other rough shapes | **open** (closed in Round 8, Theorem 20.50) |
 | thin rings of homothetic turns whose shape is not C² | **open** |
 | **blocks of layers that are not homothetic** | **open** |
 | **(O1′)** infinite linkage through arcs between discs | **open**; the arcs must wind ≥ 4^k/k² times |
@@ -503,7 +503,7 @@ A new referee checked the repairs and Corollary 19.22(3). No gap, no theorem bro
 
 # Round 8: layers of the curve itself, two arms, non-homothetic turns
 
-Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I), four falsifiers, three Lean agents. Nobody certified their own proof. Where a referee wrote a proof, I checked it; where I wrote one, a new referee did.
+Roles as in Round 7, all with clean contexts: five provers, eleven referees (A–K), four falsifiers, three Lean agents. Nobody certified their own proof. Where a referee wrote a proof, I checked it; where I wrote one, a new referee did.
 
 ## 61. Stage 1: do the layers belong to γ?
 - **Yes, for level curves of a Riemann map.** W_C − W_{C_ρ} = 1_S + W_q with a Jordan domain S and a closed curve q made of two short rays and two chords (Theorem 20.2). The decisive scale check of the plan has a simple answer: a level curve is one almost straight arc in discs of radius d/200, d = distance to γ (Koebe). So a packet *below* the collar cannot occur.
@@ -533,14 +533,16 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 - Result: Theorem 20.43 (rectifiable, or tangent off a countable set), without fourfold symmetry; blow-ups (20.44), one corner or cusp suffices (20.45), second-order blow-ups (20.46, by referee H), second differences o(s) (20.47).
 - **Failed ideas** (kept, because they look attractive): (1) "no four climbers with opposite signs ⇒ affine" is false as stated, for example for max(s, 0); plateau points are needed. (2) For nowhere monotone functions the starting points of climbers form Cantor-like sets, and there an order-preserving relation between differences need not be affine. (3) Improvement of flatness breaks down because tiny steep oscillations destroy equicontinuity.
 - **Three climbs and a flat place** (Proposition 20.48). The fourth falsifier found the criterion while it certified fractal shapes; I wrote the proof, referee I checked it (PASS) and replaced my hint that all blow-ups of the last example are constant by a proof, which I checked. It needs no blow-up limit, so it reaches shapes with no Hölder exponent and with arbitrary phases (Corollary 20.49). It cannot decide shapes whose oscillation is nearly the same at all places of every scale, because the flat interval is three times as long as the climbs.
-- A certified square-free rough shape was not found, and no proof that there is none.
+- A withdrawn step: all blow-ups without stable squares are affine or logarithms, also without monotonicity, and Hölder continuous shapes are round. The draft proofs were not fully refereed and are not in the paper; for shapes the next item contains them.
+- **All continuous shapes** (Theorem 20.50). The idea came from the errors of the linear rule s₀ = s₁ − s₂ + s₃: with two vertices at the same angle the rule has an exact quadratic correction, and its derivative is not 0. So transport of a steep piece changes its length by a definite factor if the other steep piece climbs in the opposite direction. The minimal pairs of all arcs and both directions are compared at a height where their lengths do not jump ("regular height", Step 3). No limit is taken, so no compactness is needed. That was the difficulty with shapes without a Hölder exponent. Referee K: PASS, with seven gaps in wording, all repaired.
+- `s3c_rough.py` certifies squares for 28 rough shapes (full series, every small pitch); now an independent check of a special case.
 - Referee H: PASS; two sentences about what is open were wrong (one claimed too much for parallel layers, one described the open shapes too narrowly).
 
 ## 65. Stage 4: linked coils, Experiment 4
 - The Riemann map of a labyrinth with three linked coils is computed with the geodesic zipper and certified evaluation, down to levels 1 − ρ = 10^(−220).
 - **Conformal pruning gives no fewer squares with sizeable action** than polygonal pruning (62/62, 181/181, 453/451, 686/682).
-- The claim "a chain of coils sustains the action only if the transit arcs make a dense packet" does **not** follow: single coils can carry the area. What is true is Proposition 20.53.
-- Referee D: repairs D1–D9, among them two false sentences of mine after Proposition 20.53 and a wrong transcription in Remark 20.40.
+- The claim "a chain of coils sustains the action only if the transit arcs make a dense packet" does **not** follow: single coils can carry the area. What is true is Proposition 20.55.
+- Referee D: repairs D1–D9, among them two false sentences of mine after Proposition 20.55 and a wrong transcription in Remark 20.40.
 
 ## 66. Errors of this round
 - `s2_sweep.py` said "every angle" but left gaps of about 10^(−15) between the intervals (referee E). Repaired, rerun.

@@ -28,6 +28,7 @@ Requirements: `numpy`, `mpmath`, `sympy`, `python-flint`; for the `s4_*` scripts
 | `s3b_theorem.py` | `cases`, `refuse`, `limits` | **no** square on thin rings around a curve that is not a circle, for 13 shapes and growth rates of the gap, each for **all** N at once under a bound for pN² that depends on the case (between 3/40 and 150) (**used in the proof** of Proposition 20.37) | certified |
 | `s3b_direct.py` | `main`, `part`, `controls` | the same for single arms with N = 3, 4, 6, 8 turns, without the reduction (109, 219, 622, 1349 patterns of turns) | certified, 160 bits |
 | `s3b_exist.py` | `scan`, `certify`, `other` | which squares appear when pN² grows, and for gaps that violate the hypotheses | `scan` floating point, squares certified |
+| `s3c_rough.py` | `controls`, `squares`, `limit i j`, `refute seed` | dense homothetic spirals with rough shapes (Weierstrass series with exponent ≤ ½, Takagi type, notches, with and without symmetry): squares for partial sums; for 28 of 28 shapes a certificate for the full series, every pitch 0 < p ≤ p\* and every arm with enough turns; random shapes | certified, 160 bits; the search in `squares` is floating point. Independent check of a special case of Theorem 20.50 |
 
 ## Stage 4: conformal against polygonal pruning
 
