@@ -3138,6 +3138,551 @@ source of the area, if every coil has finite length & packets on the transit arc
 
 \emph{The sharpest remaining obstruction.} All dense packets that we could not exclude are round, or their layers are not homothetic and do not follow a Lipschitz foliation. Among them the thick round packets are the decisive ones. A square-free curve could have, at scales $R_k\to0$ around one of its points or in disjoint discs, round annuli of fixed or slowly changing ratio in which its arms wind $N_k\ge cR_k^{-2}$ times. This is the least winding that sustains the action $\pm a^*$. By Theorem~\ref{thm:F} such a packet need not contain a square, and the theorems of this section exclude only thin rings whose arms do not wind just outside or inside of them. So a proof must use how the arms enter and leave such packets, or the packets of all scales together.
 
+\section{How a packet of turns is entered, closed and left}\label{sec:nine}
+
+This section is Part IX. By Theorem~\ref{thm:F} no argument inside a round packet can give a square, and by Proposition~\ref{prop:ringarea} below the same is true for some thin rings that are not round, even if they carry a fixed area at small scales. So we ask how a curve gets into such a packet, how its two arms are joined, and how it gets out. The results have one form: near the packet the curve must go on winding in nearly the same way, or there is a square with three vertices on the turns. The conjecture remains open.
+
+\subsection*{Closing a round packet at its outer end}
+
+\emph{Idea.} Three vertices of a small square run on lower turns of a path $\Lambda$, the fourth one runs on $\Lambda$ itself. The fourth vertex goes up along one arm, through the exit arc, whatever it does, and down along the other arm. The three lower vertices follow, since they are one or more full turns behind. So it is enough to know the signs at the two ends of this motion, and these are deep in the packet.
+
+\emph{Notation.} For a path $\Lambda:[0,1]\to\C\setminus\{0\}$ let $\theta$ be a continuous argument, called the \emph{level}, and $\rho=|\Lambda|^2$. We use $\Lambda$, $\theta$, $\rho$ with an index if there are several paths.
+
+\begin{lemma}[squares near a point; coordinates; \bII]\label{lem:cx-square}
+Let $x_0,x_1,x_3>0$, $M=\frac12(x_1+x_3)$ and
+\[ \xi=\frac{(x_0-M)-\frac i2(x_1-x_3)}M . \]
+Suppose $|\xi|<1$ and put $x=\xi/(1+\sqrt{1-|\xi|^2})$, $g_k=\arg(1+i^kx)\in(-\frac\pi2,\frac\pi2)$ for $0\le k\le3$, $b_k=g_k-g_0$. Let $|z_0|^2=x_0$.
+\begin{enumerate}
+\item[(1)] There is a square $z_k=m+i^kv$, $|v|<|m|$ (a point if $\xi=0$), with $|z_1|^2=x_1$, $|z_3|^2=x_3$, $|z_2|^2=x_1+x_3-x_0$ and $\arg z_k\equiv\arg z_0+b_k$ modulo $2\pi$.
+\item[(2)] Let $\delta=g_0+g_2-g_1-g_3=b_2-b_1-b_3$. Then $|\delta|<\frac\pi2$, and $\delta$ has the sign of $(x_0-M)(x_1-x_3)$.
+\item[(3)] If $|\xi|\le\kappa<1$, then $|b_k|\le\beta_\kappa:=2\arcsin\frac\kappa{1+\sqrt{1-\kappa^2}}<\pi$.
+\item[(4)] If $x_0,x_1,x_2,x_3\in[r,R]$, $x_0+x_2=x_1+x_3$ and $R<(3+2\sqrt2)r$, then $|\xi|\le\sqrt2\,\frac{R-r}{R+r}<1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) We have $|x|<1$ and $\xi=2x/(1+|x|^2)$. Let $\mu=M/(1+|x|^2)$, let $|m|^2=\mu$, $v=xm$, and choose $\arg m$ such that $\arg z_0$ is as given. Then $|z_k|^2=\mu(1+|x|^2+2\operatorname{Re}i^kx)$. So $|z_1|^2+|z_3|^2=|z_0|^2+|z_2|^2=2M$, $|z_0|^2=M(1+\operatorname{Re}\xi)=x_0$ and $|z_1|^2-|z_3|^2=-4\mu\operatorname{Im}x=-2M\operatorname{Im}\xi=x_1-x_3$. Moreover $\arg z_k\equiv\arg m+g_k$.
+
+(2) Let $w=x^2$. Then $(1+x)(1-x)=1-w$ and $(1+ix)(1-ix)=1+w$ have positive real parts. As $|g_k|<\frac\pi2$, $g_0+g_2$ and $g_1+g_3$ are the principal arguments of these numbers. So $-\delta\equiv\arg\frac{1+w}{1-w}$, and $\frac{1+w}{1-w}=\frac{1-|w|^2+2i\operatorname{Im}w}{|1-w|^2}$ has positive real part. The number $-\delta$ is a continuous function of $x$ in the unit disc, it is $0$ for $x=0$, and it is never $\equiv\pm\frac\pi2$. So $|\delta|<\frac\pi2$, and $\delta$ has the sign of $-\operatorname{Im}w=-2\operatorname{Re}x\operatorname{Im}x$, that is of $(x_0-M)(x_1-x_3)$.
+
+(3) $|g_k|\le\arcsin|x|$. (4) $|x_0-M|=|x_2-M|$ and $\frac12|x_1-x_3|$ are at most $\min(M-r,R-M)$. So $|\xi|\le\sqrt2\min(1-\frac rM,\frac RM-1)$, and the minimum is largest for $M=\frac{r+R}2$.
+\end{proof}
+
+\begin{lemma}[four paths; \bII]\label{lem:cx-four}
+Let $0<\kappa<1$ and $\beta=\beta_\kappa$. Let $\Lambda_0,\dots,\Lambda_3:[0,1]\to\C\setminus\{0\}$ be paths with levels $\theta_k$ and $\rho_k=|\Lambda_k|^2$, and let $\nu_1,\nu_2,\nu_3\in2\pi\Z$. For $(s,t)=(s,t_1,t_2,t_3)\in[0,1]^4$ let $\xi$ be the number of Lemma \ref{lem:cx-square} for $x_0=\rho_0(s)$, $x_1=\rho_1(t_1)$, $x_3=\rho_3(t_3)$, and let $b_k(s,t)$ be the numbers of that lemma for $\xi\min(1,\kappa/|\xi|)$ in place of $\xi$. Let $Z$ be the set of all $(s,t)$ with
+\begin{equation}\label{eq:cx-Z} \theta_k(t_k)=\theta_0(s)+b_k(s,t)-\nu_k,\qquad k=1,2,3, \end{equation}
+and $E(s,t)=\rho_0(s)+\rho_2(t_2)-\rho_1(t_1)-\rho_3(t_3)$. Suppose that
+\begin{enumerate}
+\item[(i)] $\theta_k(0)+\nu_k<\min\theta_0-\beta$ and $\theta_k(1)+\nu_k>\max\theta_0+\beta$ for $k=1,2,3$;
+\item[(ii)] $|\xi|\le\kappa$ at every point of $Z$ with $E=0$;
+\item[(iii)] $E$ is negative at all points of $Z$ with $s=0$ and positive at all points of $Z$ with $s=1$, or conversely.
+\end{enumerate}
+Then there is $(s,t)\in Z$ with $E(s,t)=0$, and $\Lambda_0(s),\Lambda_1(t_1),\Lambda_2(t_2),\Lambda_3(t_3)$ are, in this order, the vertices of a square or four equal points. If they are equal, then $\theta_k(t_k)=\theta_0(s)-\nu_k$ for all $k$.
+\end{lemma}
+\begin{proof}
+Let $H_s(t)=(\theta_k(t_k)+\nu_k-\theta_0(s)-b_k(s,t))_{k=1,2,3}$. It is continuous in $(s,t)$, because $M>0$. As $|b_k|\le\beta$, (i) shows that the $k$-th component is negative for $t_k=0$ and positive for $t_k=1$. So $H_s$ has no zero on the boundary of $[0,1]^3$, and its homotopy $(1-\tau)H_s(t)+\tau(t-(\frac12,\frac12,\frac12))$ has none either. Hence $\deg(H_s,(0,1)^3,0)=1$ for all $s$.
+
+Suppose $E\ne0$ on $Z$, and let the first alternative in (iii) hold. Then $Z_\pm=\{(s,t)\in Z:\pm E>0\}$ are disjoint compact sets with union $Z$. Take an open set $O\subset[0,1]\times(0,1)^3$ (relatively open in $[0,1]\times(0,1)^3$) that contains $Z_-$, with $\overline O\cap Z_+=\emptyset$ and $\overline O\subset[0,1]\times(0,1)^3$. For $O_s=\{t:(s,t)\in O\}$ the number $\deg(H_s,O_s,0)$ does not depend on $s$, by the generalised homotopy invariance of the degree. For $s=0$ all zeros are in $O_0$, and the degree is $1$. For $s=1$ there is no zero in $O_1$, and the degree is $0$. This is a contradiction.
+
+At a point of $Z$ with $E=0$ we have $|\xi|\le\kappa$, so the $b_k$ are the numbers of Lemma \ref{lem:cx-square} for $\xi$ itself. By \eqref{eq:cx-Z} and $\nu_k\in2\pi\Z$ the points have the arguments of the square in (1) of this lemma, and by $E=0$ they have its absolute values. If the square is a point, then $\xi=0$ and $b_k=0$.
+\end{proof}
+
+\begin{remark}\label{rem:cx-nondeg}
+In the applications $\Lambda_1,\Lambda_2$ are parts of one injective path $\Lambda$ or of two disjoint arcs. If they are parts of the same path, traversed with the same level function, and $\nu_1\ne\nu_2$, the points cannot be equal: otherwise $\theta(t_1)\ne\theta(t_2)$, so $t_1\ne t_2$, and $\Lambda(t_1)=\Lambda(t_2)$.
+\end{remark}
+
+\begin{proposition}[first return to a level; \bII]\label{prop:cx-return}
+Let $c\ne0$, $\lambda\in\R$, $T\ge7\pi$ and $c\theta>0$ for $\theta\in[\lambda,\lambda+T]$. Let $\Lambda:[0,1]\to\C\setminus\{0\}$ be an injective path with level $\theta$ that begins with the arc $\rho=c\theta$, on which $\theta$ increases from $\lambda$ to $\lambda+T$. Put $W=\theta-\rho/c$ on $\Lambda$, so that $W=0$ on this arc. Let $\ell\in(\lambda+6\pi+\beta_\kappa,\lambda+T]$, let $s_0$ be the parameter of the arc with level $\ell$, and let $s_1>s_0$ with $\theta(s_1)=\ell$ and $\theta>\ell$ on $(s_0,s_1)$. Suppose that $0<\kappa<1$ and
+\begin{enumerate}
+\item[$(V_\kappa)$] $|\xi|\le\kappa$ whenever $s\in[s_0,s_1]$, $t_1,t_2,t_3\in[0,s_1]$, $\rho(s)+\rho(t_2)=\rho(t_1)+\rho(t_3)$, $|\theta(t_2)-\theta(s)+6\pi|\le\beta_\kappa$ and $|\theta(t_j)-\theta(s)+2\pi|\le\beta_\kappa$, $|\theta(t_k)-\theta(s)+4\pi|\le\beta_\kappa$ for $\{j,k\}=\{1,3\}$. ($\xi$ belongs to $\rho(s),\rho(t_1),\rho(t_3)$.)
+\end{enumerate}
+If $|W(s_1)|\ge\frac\pi2$, then $\Lambda[0,s_1]$ contains the vertices of a square.
+
+$(V_\kappa)$ holds with $\kappa=\sqrt2\frac{R-r}{R+r}$ if $r\le\rho\le R$ on $\Lambda[0,s_1]$ and $R<(3+2\sqrt2)r$.
+\end{proposition}
+\begin{proof}
+The last statement is Lemma \ref{lem:cx-square}(4). Let $\beta=\beta_\kappa<\pi$ and let $\theta$ have its maximum on $[0,s_1]$ at $t^*$. Let $\Lambda_0$ be $\Lambda$ on $[s_0,s_1]$ and $\Lambda_1=\Lambda_2=\Lambda_3$ be $\Lambda$ on $[0,t^*]$, all reparametrised. If $W(s_1)\ge\frac\pi2$ let $(\nu_1,\nu_2,\nu_3)=(2\pi,6\pi,4\pi)$; if $W(s_1)\le-\frac\pi2$ let $(\nu_1,\nu_2,\nu_3)=(4\pi,6\pi,2\pi)$. We check Lemma \ref{lem:cx-four}.
+
+(i) $\min\theta_0=\ell$ and $\lambda+\nu_k\le\lambda+6\pi<\ell-\beta$. Also $\theta(t^*)+\nu_k\ge\max\theta_0+2\pi$. (ii) is $(V_\kappa)$.
+
+(iii) At $s=s_0$ and at $s=s_1$ the level of $\Lambda_0$ is $\ell$. So \eqref{eq:cx-Z} gives $\theta(t_k)=\ell+b_k-\nu_k<\ell$. The points of $\Lambda[0,s_1]$ with level $<\ell$ are on the arc $\rho=c\theta$. So $x_k:=\rho(t_k)=c(\ell+b_k-\nu_k)$ for $k=1,2,3$, and $x_0=c(\ell-W)$, where $W$ is $0$ or $W(s_1)$. As $\nu_1+\nu_3=\nu_2$,
+\[ E=c\,(b_2-b_1-b_3-W)=c\,(\delta-W),\qquad|\delta|<\tfrac\pi2 . \]
+At $s_0$ we have $x_0=c\ell$. So $x_0-M=\frac c2(\nu_1+\nu_3-b_1-b_3)$ has the sign of $c$. And $x_1-x_3=c(\nu_3-\nu_1+b_1-b_3)$ has the sign of $c(\nu_3-\nu_1)$, because $|b_1-b_3|=|g_1-g_3|<\pi$. By Lemma \ref{lem:cx-square}(2) $\delta$ has the sign of $\nu_3-\nu_1$. (The factor $\min(1,\kappa/|\xi|)$ does not change signs.) So at $s_0$ the number $E/c$ has the sign of $\nu_3-\nu_1$, which is the sign of $W(s_1)$. At $s_1$ $E/c=\delta-W(s_1)$ has the opposite sign. The lemma gives a square; by Remark \ref{rem:cx-nondeg} it is not a point.
+\end{proof}
+
+\begin{theorem}[a Fermat packet cannot be closed near by; \bII]\label{thm:cx-fermat}
+Let $c>0$, $u_{\rm in}>0$, $T\ge\frac{15}2\pi$, $U=u_{\rm in}+T$, and let $\gamma$ be a Jordan curve that contains the two arcs $A_\pm=\{\pm\sqrt{cu}\,e^{iu}:u_{\rm in}\le u\le U\}$.
+\begin{enumerate}
+\item[(1)] \emph{Outer end.} Let $E\subset\gamma$ be an arc that joins the outer ends $\pm\sqrt{cU}\,e^{iU}$ and has no other point in common with $A_+\cup A_-$. If
+\[ c\,(u_{\rm in}+\tfrac{15}2\pi)\ \le\ |z|^2\ <\ (3+2\sqrt2)\,c\,u_{\rm in}\quad\text{on }E, \]
+then $\gamma$ has an inscribed square.
+\item[(2)] \emph{Inner end.} Let $E\subset\gamma$ be an arc that joins the inner ends $\pm\sqrt{cu_{\rm in}}\,e^{iu_{\rm in}}$ and has no other point in common with $A_+\cup A_-$. If $cU/(3+2\sqrt2)<|z|^2\le c(U-\frac{15}2\pi)$ on $E$, then $\gamma$ has an inscribed square.
+\end{enumerate}
+In both cases the vertices are on $A_+\cup E\cup A_-$.
+\end{theorem}
+Nothing is assumed about $E$ inside the given annulus: it may be non-rectifiable, wind any number of times, in both directions, and enter the corridors between the arms. The number $\frac{15}2\pi$ of $T$ is $3\frac34$ turns. It depends neither on $c$ nor on $u_{\rm in}$; so the packet may be thin; only the number of turns counts.
+\begin{proof}
+(1) Let $\Lambda$ run through $A_+$ outwards, then through $E$, then through $A_-$ inwards. Let the level be $u$ on $A_+$. On $A_-$ we have $\arg z\equiv\rho/c+\pi$, so there $W=\varpi$ with a constant odd multiple $\varpi$ of $\pi$.
+
+\emph{$\varpi=\pm\pi$.} Let $\sigma=[-\sqrt{cu_{\rm in}}e^{iu_{\rm in}},\sqrt{cu_{\rm in}}e^{iu_{\rm in}}]$. Its open segment is in $|z|^2<cu_{\rm in}$ and does not meet $\Lambda$. So $\Lambda\cup\sigma$ is a Jordan curve $J$ through $0$, straight near $0$. The total change of $\arg z$ along $\Lambda$ is $\pm\pi$: for a point $z'\notin J$ near $0$ the total change of $\arg(z-z')$ along $J$ is $0$ or $\pm2\pi$. If $z'\to0$ from one side of $\sigma$, the part from $\sigma$ tends to $\pi$, and if $z'\to0$ from the other side, it tends to $-\pi$. The part from $\Lambda$ tends in both cases to the same number, which is therefore in $\{-\pi,\pi,-3\pi\}\cap\{\pi,3\pi,-\pi\}=\{\pi,-\pi\}$. As both ends of $\Lambda$ have the same $\rho$, this change is $\varpi$.
+
+\emph{The first return.} The numbers $\rho$ on $\Lambda$ are in $[cu_{\rm in},R]$ with some $R<(3+2\sqrt2)cu_{\rm in}$, since the ends of $E$ are the points of $A_\pm$ with the largest $\rho$. Let $\ell=u_{\rm in}+7\pi$. The path $\Lambda$ has level $\ell$ at a point of $A_+$, and it ends with level $u_{\rm in}\pm\pi<\ell$. So there is a first return $s_1$ to the level $\ell$ after $s_0$, as in Proposition \ref{prop:cx-return}. If $\Lambda(s_1)\in A_-$, then $|W(s_1)|=\pi$. If $\Lambda(s_1)\in E$, then $W(s_1)\le\ell-u_{\rm in}-\frac{15}2\pi=-\frac\pi2$. In both cases the proposition with $\lambda=u_{\rm in}$ gives a square.
+
+(2) Complex conjugation maps squares to squares. Let $\Lambda$ be the conjugate of the path that runs through $A_+$ inwards, $E$, and $A_-$ outwards, with level $-u$ on $\overline{A_+}$. Then $\rho=c'\theta$ on $\overline{A_+}$ with $c'=-c$, and the level increases from $\lambda=-U$ to $\lambda+T=-u_{\rm in}$. On $\overline{A_-}$ again $W=\theta-\rho/c'$ is an odd multiple $\varpi$ of $\pi$. Now $\varpi=\pm\pi$ follows as in (1) after the map $z\mapsto1/z$, with the two rays $\{\pm re^{iU}:r^2\ge cU\}$ (before the map) in place of $\sigma$; these do not meet $E$. Let $\ell=\lambda+7\pi$. If the first return is on $\overline E$, then $W(s_1)=\ell+\rho/c\le-U+7\pi+U-\frac{15}2\pi=-\frac\pi2$. The rest is as before.
+\end{proof}
+
+\begin{remark}[consistency and sharpness]\label{rem:cx-consistent}
+(1) The full spiral $\{\pm\sqrt{cu}\,e^{iu}:0\le u\le U\}$ has no squares (Theorem~\ref{thm:F}). Its core joins the inner ends of $A_\pm$ through $0$. So in (2) a lower bound for $|z|$ on $E$ is needed for a square on $A_+\cup E\cup A_-$; whether $\gamma$ has another square is a different question. The number $3+2\sqrt2$ is the ratio at which the circle through the vertices can pass through $0$.
+
+(2) In (1) the bound $|z|^2\ge c(u_{\rm in}+\frac{15}2\pi)$, instead of $|z|^2\ge cu_{\rm in}$, is used only to exclude that $E$ comes back along $A_+$. With the weaker bound the following is true.
+\end{remark}
+
+\begin{corollary}[a dichotomy; \bII]\label{cor:cx-dich}
+Let $c>0$, $u_{\rm in}>0$, $T>7\pi$, and let $\Lambda$ be an injective path in $\{cu_{\rm in}\le|z|^2<(3+2\sqrt2)cu_{\rm in}\}$ that begins with the arc $\sqrt{cu}\,e^{iu}$, $u_{\rm in}\le u\le u_{\rm in}+T$. Let $\ell\in[u_{\rm in}+7\pi,u_{\rm in}+T)$, $\ell\ge100$, and suppose that $\Lambda$ returns to the level $\ell$ after the arc. If $\Lambda$ contains no four vertices of a square, then at the first return
+\[ |\ell-|z|^2/c|\le\frac{40}{(\ell-10)^2}. \]
+\end{corollary}
+So, for all these $\ell$, $\Lambda$ comes back to the arc itself, up to the fraction $\frac{40}{2\pi(\ell-10)^2}$ of a pitch: it is a thin double strand.
+\begin{proof}
+By the proposition $|W|<\frac\pi2$ at the first return $s_1$. Suppose $W=W(s_1)>0$, and use the first pattern in the proof of the proposition. At $s_0$ $E/c>0$. If there is no square, $E/c=\delta-W\ge0$ for some point of $Z$ over $s_1$, so $0<W\le\delta$. Similarly $0<|W|\le|\delta|$ if $W<0$. We estimate $\delta$ in units with $c=1$. First $|b_k|<\pi$ gives $M\ge\ell-4\pi$, $|x_0-M|\le4\pi+\frac\pi2$ and $\frac12|x_1-x_3|\le\frac{3\pi}2$ (as $|b_1-b_3|<\pi$), so $|\xi|\le\frac{14.92}{87.4}<0.171$ and $|b_k|\le2\arcsin0.0868<0.175$. With this, $M\ge\ell-9.6$, $|x_0-M|\le11.18$, $\frac12|x_1-x_3|\le3.32$, $|\xi|<0.13$ and $|x|\le0.503|\xi|$. For $w=x^2$ we get $|\operatorname{Im}w|\le2\cdot0.503^2\cdot11.18\cdot3.32/M^2\le18.8/M^2$ and $|\delta|=\arctan\frac{2|\operatorname{Im}w|}{1-|w|^2}\le\frac{37.7}{M^2}\le\frac{40}{(\ell-10)^2}$.
+\end{proof}
+
+\subsection*{Exit arcs that go far away}
+
+If $E$ is not in an annulus of bounded ratio, we need $(V_\kappa)$, that is, $|z|^2$ must be comparable at points of $\Lambda$ whose levels differ by a few turns. For a packet with many turns this can be proved, up to a distance that grows with the number of turns.
+
+\begin{lemma}[the tube; \bII]\label{lem:cx-tube}
+Let $c>0$, $u_{\rm in}\ge0$, $K\ge0$, $T>0$, and
+\[ A=\frac{700K+1100}{T^4},\qquad B(x)=A\max(x,0)^4,\qquad X=(200A)^{-1/3}. \]
+Suppose $X\ge T$. Let $\Lambda:[0,t_c]\to\C\setminus\{0\}$ be an injective path with level $\theta$, let $x=\theta-u_{\rm in}$ and $W=\theta-\rho/c$. Let $0<t_1<t_c$ and suppose that
+\begin{enumerate}
+\item[(a)] $x(0)=0$, $x(t_1)=T$, and $|W|\le K$ and $x\le T$ on $[0,t_1]$;
+\item[(b)] $\frac T2\le x\le X$ on $[t_1,t_c]$, and $|W(t)|<B(x(t))$ for $t_1\leq t<t_c$.
+\end{enumerate}
+If $\Lambda$ contains no four vertices of a square, then $|W(t_c)|<B(x(t_c))$.
+\end{lemma}
+\begin{proof}
+Suppose $|W(t_c)|=B(\bar x)$, $\bar x=x(t_c)$; write $B=B(\bar x)$. As $\bar x\ge\frac T2$,
+\begin{equation}\label{eq:cx-sizes} 43.75K+68.75\le B\le\tfrac{\bar x}{200},\quad\text{so}\quad \bar x\ge8750K+13750,\quad K\le\tfrac{\bar x}{8750},\quad\pi\le\tfrac{\bar x}{4376}. \end{equation}
+On $[0,t_c]$ we have $|W|\le K+B(x)$, and $B(x)\le\frac x{200}$ for $0\le x\le X$. Fix an integer $m$ with $y=2\pi m\in[0.27\bar x,0.28\bar x]$. Let $t_s$ be the last time in $[0,t_c]$ with $x=0.64\bar x$. So $x\ge0.64\bar x$ on $[t_s,t_c]$. Let
+\[ \Sigma=4K+0.206\,B\ \ (\ge4K+(0.64^4+2\cdot0.371^4+0.123^4)B), \]
+and let $S$ be the least integer with $2\pi S>\Sigma+\frac\pi2$. Then $S\geq 1$ and by \eqref{eq:cx-sizes}
+\begin{equation}\label{eq:cx-S} 2\pi S\le\Sigma+\tfrac{5\pi}2\le0.0022\,\bar x . \end{equation}
+Let $\nu_1=\nu_3=y$, and $\nu_2=2y-2\pi S$ if $W(t_c)=B$, $\nu_2=2y+2\pi S$ if $W(t_c)=-B$. We apply Lemma \ref{lem:cx-four} with $\kappa=0.81$, $\Lambda_0=\Lambda[t_s,t_c]$ and $\Lambda_1=\Lambda_2=\Lambda_3=\Lambda[0,t^*]$, where $x$ has its maximum on $[0,t_c]$ at $t^*$. We write \eqref{eq:cx-Z} as $x(t_k)=x(s)+b_k-\nu_k$, $|b_k|\le\beta<\pi$.
+
+(i) $\nu_k\le0.56\bar x+0.0022\bar x<0.64\bar x-\pi$, and $\nu_k\ge0.27\bar x>\pi$.
+
+(ii) We show $|\xi|\le0.81$ on all of $Z$. Let $q=x(s)\ge0.64\bar x$. Then $y\le0.4375q$, $\pi\le0.0004q$, and $|W|\le K+\frac q{200}\le0.0052q$ at $s,t_1,t_3$, because $x(t_1),x(t_3)\le q$. With $\rho=c(u_{\rm in}+x-W)$ we get $M\ge c\,(1-0.4375-0.0004-0.0052)q\ge0.556\,cq$, $|x_0-M|\le c\,(0.4375+0.0004+0.0104)q\le0.449\,cq$, and $\frac12|x_1-x_3|\le c\,(0.0004+0.0052)q$. So $|\xi|\le\frac{0.4491}{0.556}<0.81$.
+
+(iii) Let $W_0,\dots,W_3$ be the values of $W$ at the four points. Since $\rho=c(u_{\rm in}+x-W)$,
+\[ \frac Ec=\delta+(\nu_1+\nu_3-\nu_2)-W_0-W_2+W_1+W_3,\qquad\nu_1+\nu_3-\nu_2=\pm2\pi S . \]
+\emph{At $s=t_s$} we have $x(s)=0.64\bar x$, $x(t_1),x(t_3)\le0.371\bar x$ and $x(t_2)\le(0.64-0.54+0.0022+0.0003)\bar x\le0.123\bar x$. So $\sum|W_k|\le\Sigma$, and $E$ has the sign of $\pm2\pi S$, the sign of $W(t_c)$.
+\emph{At $s=t_c$} we have $x(t_1),x(t_3)\le0.731\bar x$ and $x(t_2)\le(1-0.54+0.0022+0.0003)\bar x\le0.463\bar x$. So with $\varsigma=\operatorname{sign}W(t_c)$
+\begin{align*} \frac{\varsigma E}c&\le\tfrac\pi2+2\pi S-B+3K+(2\cdot0.731^4+0.463^4)B\\&\le3\pi+7K+(0.206+0.572+0.046-1)B=3\pi+7K-0.176B<0, \end{align*}
+because $0.176B\ge7.7K+12.1$. So $E$ has opposite signs at the two ends. We get a square, which is not a point by Remark \ref{rem:cx-nondeg}, as $\nu_1\ne\nu_2$. This is a contradiction.
+\end{proof}
+
+\begin{theorem}[a Fermat packet with a far exit; \bII]\label{thm:cx-far}
+Let $c>0$, $u_{\rm in}>0$, $T\ge3\cdot10^5$, $a=cu_{\rm in}$, $b=c(u_{\rm in}+T)$. Let $\gamma$ be a Jordan curve that contains the arcs $\pm\sqrt{cu}\,e^{iu}$, $a\le cu\le b$, and let $E$ be the arc of $\gamma$ that joins their outer ends and has no other point in common with them. If
+\[ a+\tfrac34(b-a)\ \le\ |z|^2\ \le\ a+0.016\,T^{1/3}(b-a)\quad\text{on }E, \]
+then $\gamma$ has an inscribed square.
+\end{theorem}
+\begin{proof}
+Let $\Lambda$, $W$, $\varpi=\pm\pi$ be as in the proof of Theorem \ref{thm:cx-fermat}(1), $x=\theta-u_{\rm in}$, and suppose there is no square. We use Lemma \ref{lem:cx-tube} with $K=0$. Here $A=1100\,T^{-4}$ and $X=(220000)^{-1/3}T^{4/3}\ge0.01656\,T^{4/3}>T$. On $E$ we have $\frac34T\le\rho/c-u_{\rm in}\le0.016\,T^{4/3}\le0.99X$.
+
+\emph{Claim: $\frac T2<x<X$ and $|W|<B(x)$ on $E$.} This is true at the first point of $E$. Otherwise let $t_c$ be the first time at which it fails. By continuity $\frac T2\le x\le X$ there. If $x(t_c)=X$, then $W=X+u_{\rm in}-\rho/c\ge0.01X$, but $|W|\le B(X)=\frac X{200}$. If $x(t_c)=\frac T2$, then $W\le-\frac T4$, but $|W|\le B(\frac T2)=68.75$. So $|W(t_c)|=B(x(t_c))$, in contradiction to the lemma.
+
+Now let $\ell=u_{\rm in}+\frac T2$. All levels on $E$ are $>\ell$, and $\Lambda$ ends at the level $u_{\rm in}\pm\pi$. So the first return $s_1$ to $\ell$ is on $A_-$, and $|W(s_1)|=\pi$. We check $(V_\kappa)$ with $\kappa=0.1$; then $\beta_\kappa<0.11$. Let $q=x(s)\ge\frac T2\geq 1.5\cdot10^5$. All levels in $(V_\kappa)$ are between $\theta(s)-7\pi$ and $\theta(s)+1$, and on $\Lambda[0,s_1]$ we have $|W|\le\pi+\frac{x}{200}\le0.006q$ at the points in question. So the numbers $\rho/c$ differ by at most $7\pi+1+0.012q\le0.013q$ and are at least $0.99q$, and $|\xi|\le0.02$. Proposition \ref{prop:cx-return} gives a square, a contradiction.
+\end{proof}
+In a thick packet, $a\le\frac b2$, the theorem allows $|z|^2$ on $E$ up to $\frac{b}{130}T^{1/3}$ (and more than $b$ if $T$ is large): the radius may increase by a factor of order $N^{1/6}$, where $N$ is the number of turns.
+
+\subsection*{Closing a corridor of a general round packet}
+
+The method needs no law for the arms. It needs the position of a few turns at \emph{one} level.
+
+\begin{theorem}[closing a corridor; \bII]\label{thm:cx-corridor}
+Let $\Lambda:[0,1]\to\C\setminus\{0\}$ be an injective path with level $\theta$ and $\rho=|\Lambda|^2$. Let $u\in\R$, $0<s_0<s_1<1$ with $\theta(s_0)=\theta(s_1)=u$ and $\theta\ge u$ on $[s_0,s_1]$. Put $A_+=\Lambda[0,s_0]$, $A_-=\Lambda[s_1,1]$. Let $0<\kappa<1$, $\beta=\beta_\kappa$, let $m_1,m_2,m_3\ge1$ be integers, $\sigma_1,\sigma_2,\sigma_3\in\{+,-\}$, and $m^*=\max m_k$. Suppose that
+\begin{enumerate}
+\item[(a)] $\theta(0),\theta(1)<u-2\pi m^*-\beta$;
+\item[(b)] $|\xi|\le\kappa$ for all $s\in[s_0,s_1]$ and $t_1,t_2,t_3\in[0,1]$ with $|\theta(t_k)-\theta(s)+2\pi m_k|\le\beta$ and $\rho(s)+\rho(t_2)=\rho(t_1)+\rho(t_3)$, where $\xi$ belongs to $\rho(s),\rho(t_1),\rho(t_3)$ as in Lemma \ref{lem:cx-square};
+\item[(c)] for all $s\in\{s_0,s_1\}$ and all $z_k\in A_{\sigma_k}$, $k=1,2,3$, whose levels satisfy $\theta(z_k)=u+b_k-2\pi m_k$, with the numbers $b_k$ of Lemma \ref{lem:cx-four} for $\rho(s),|z_1|^2,|z_3|^2$, the number $|z_1|^2+|z_3|^2-|z_2|^2$ is strictly between $\rho(s_0)$ and $\rho(s_1)$.
+\end{enumerate}
+Then $\Lambda$ contains the vertices of a square. Condition \textup{(b)} holds with $\kappa=\sqrt2\frac{R-r}{R+r}$ if $r\le\rho\le R$ on $\Lambda$ and $R<(3+2\sqrt2)r$.
+\end{theorem}
+The arms need not be graphs over the level, and nothing else is assumed about the part of $\Lambda$ between $s_0$ and $s_1$.
+\begin{proof}
+Let $t^*\in[s_0,s_1]$ be a point where $\theta$ has its maximum over $[s_0,s_1]$. Let $\Lambda_0=\Lambda[s_0,s_1]$, $\nu_k=2\pi m_k$, and let $\Lambda_k$ be $\Lambda[0,t^*]$ if $\sigma_k=+$, and $\Lambda[t^*,1]$, run backwards, if $\sigma_k=-$. Condition (i) of Lemma \ref{lem:cx-four} holds: at the lower ends by (a), since $\min\theta_0=u$, and at $t^*$ because $\nu_k\ge2\pi>\beta$. (ii) is (b). For (iii) let $s\in\{s_0,s_1\}$. By \eqref{eq:cx-Z} the level of $\Lambda_k(t_k)$ is $u+b_k-2\pi m_k<u$. So this point is not on $\Lambda[s_0,s_1]$, hence it is on $A_{\sigma_k}$. By (c) $E=\rho(s)-(\rho_1+\rho_3-\rho_2)$ has opposite signs for $s=s_0$ and $s=s_1$. Lemma \ref{lem:cx-four} gives a square or four equal points. In the second case the level of $\Lambda_1(t_1)$ is $\theta(s)-2\pi m_1<\theta(s)$. So $\Lambda_0(s)$ and $\Lambda_1(t_1)$ belong to different parameters of the injective path $\Lambda$ and are different, a contradiction. So the square is not a point. The last statement is Lemma \ref{lem:cx-square}(4).
+\end{proof}
+
+Now let the arms be periodic near one level, up to a fraction of the pitch. Then only the width of the closed corridor matters.
+
+\begin{corollary}[a corridor wider than half of the pitch cannot be closed; \bII]\label{cor:cx-wide}
+Let $\Lambda,\theta,\rho,u,s_0,s_1,A_\pm$ be as in the theorem, $\theta(0),\theta(1)<u-7\pi$. Let $p>0$, $0<\eps<\frac14$, $\varsigma\in\{1,-1\}$, $D\in\R\setminus\{0\}$, $Y\ge100p$. Suppose that
+\begin{enumerate}
+\item[(a)] $|\rho-Y|\le5p$ at all points of $A_+\cup A_-$ with level in $[u-7\pi,u]$;
+\item[(b)] for $j=0,1,2,3$, at all points of $A_\pm$ with $|\theta-(u-2\pi j)|\le12\frac pY$
+\[ |\rho-(Y-\varsigma jp)|\le\eps p\ \text{ on }A_+,\qquad|\rho-(Y-\varsigma(jp+D))|\le\eps p\ \text{ on }A_-; \]
+\item[(c)] $r\le\rho\le R$ on $\Lambda$ with $R<(3+2\sqrt2)r$ (or only \textup{(b)} of the theorem for the $m_k$ of the table below, with some $\kappa\in[0.12,1)$).
+\end{enumerate}
+If $|D|>(\frac12+2\eps)p$ and $\bigl||D|-p\bigr|>4\eps p$, then $\Lambda$ contains the vertices of a square.
+\end{corollary}
+$\varsigma=1$ means that $|z|$ increases with the level, $\varsigma=-1$ that it decreases. $|D|$ is the width, in $|z|^2$, of the corridor between the point of $A_+$ and the point of $A_-$ of the same level that the arc $\Lambda[s_0,s_1]$ joins.
+\begin{proof}
+In (c) we may replace $\kappa$ by a larger number $<1$, so let $\kappa\ge0.12$. We use the following patterns.
+\[ \begin{array}{l|ccc|c}
+&(\sigma_1,\sigma_2,\sigma_3)&(m_1,m_2,m_3)&&G'\\\hline
+\frac p2<D<p&(-,+,-)&(1,3,1)&&2D-p\\
+D>p&(+,+,+)&(1,2,2)&&p\\
+-p<D<-\frac p2&(-,+,-)&(1,1,1)&&2D+p\\
+D<-p&(+,+,+)&(1,3,1)&&-p
+\end{array}\]
+We verify (c) of the theorem. All four points have $|\rho-Y|\le5p$ by (a), as their levels are in $(u-7\pi,u]$. So $|x_0-M|\le10p$, $\frac12|x_1-x_3|\le5p$, $M\ge0.95Y$ and $|\xi|\le11.8\frac pY<0.12$. Hence $|b_k|\le2\arcsin(0.502|\xi|)\le12\frac pY$. By (b) $\rho_1+\rho_3-\rho_2=Y-\varsigma G$ with $|G-G'|\le3\eps p$, where $G'$ is $(m_1+m_3-m_2)p$, plus $2D$ if $\sigma=(-,+,-)$; this is the last column. The numbers $\varsigma(Y-\rho)$ at $s_0$ and $s_1$ are $0$ and $D$ up to $\eps p$. So it is enough that $G'$ is between $0$ and $D$ with distance $>4\eps p$ from both. The distances are $2|D|-p$ and $p-|D|$ in the first and third case, and $p$ and $|D|-p$ in the other cases.
+\end{proof}
+
+\begin{corollary}[packets in a closed curve around an annulus; \bII]\label{cor:cx-annulus}
+Let $\gamma\subset\{r\le|z|^2\le R\}$, $R<(3+2\sqrt2)r$, be a Jordan curve with winding number $\pm1$ around $0$, composed of consecutive arcs $A_+$, $E$, $A_-$, $E'$. Let $u$ be a level on $A_+$. We continue the level from $A_+$ through $E$ to $A_-$, and also from $A_+$ through $E'$ to $A_-$. Suppose that $\theta>u$ on $E$ and $\theta<u$ on $E'$ in these two continuations, that $\theta$ is strictly monotone on $A_+$ and on $A_-$, and that in both continuations $A_+$ and $A_-$ contain all levels in $[u-10\pi,u+10\pi]$. Let $Y\ge100p>0$, $0<\eps<\frac14$ and $D\in\R$. Let $|\rho-Y|\le5p$ on $A_+\cup A_-$ for the levels in $[u-7\pi,u]$ of the continuation through $E$ and for the levels in $[u,u+7\pi]$ of the continuation through $E'$. For all integers $|j|\le4$ and levels $\theta$ with $|\theta-(u+2\pi j)|\le12\frac pY$ let, in the continuation through $E$,
+\[ |\rho-(Y+jp)|\le\eps p\ \text{ on }A_+,\qquad|\rho-(Y+jp-D)|\le\eps p\ \text{ on }A_-. \]
+If $\gamma$ has no inscribed square, then for $D'=D$ or $D'=D\pm p$ (one of the two signs) $|D'|$ is in $[\frac p2,(\frac12+2\eps)p]\cup[(1-4\eps)p,(1+4\eps)p]$. In particular $|D|$ differs from one of the numbers $0,\frac p2,p,\frac{3p}2,2p$ by at most $4\eps p$.
+\end{corollary}
+So in such a curve the two corridors have nearly equal width, or one of them is very thin.
+\begin{proof}
+On $A_+$, run towards $E$, the level increases, because $\theta<u$ on $E'$. In the same way the level decreases on $A_-$, run from $E$. So the path $A_+EA_-$ satisfies the hypotheses of Corollary \ref{cor:cx-wide} with $\varsigma=1$ and $D$, up to the condition on $|D|$. The complex conjugate of the path $A_+E'A_-$ satisfies them at the level $-u$ with $\varsigma=-1$: its level is $-\theta$, so level $-u-2\pi j$ belongs to $\theta=u+2\pi j$. The two continuations on $A_-$ differ by the total change of $\arg z$ along $\gamma$, that is, by $\pm2\pi$. So in the second continuation $\rho$ is near $Y+jp-D'$ with $D'=D\pm p$ at the level $u+2\pi j$ for $0\le j\le3$ (index $j\pm1$ in the first continuation). In the notation of Corollary \ref{cor:cx-wide} this is $Y-\varsigma(jp-D')$ with $\varsigma=-1$, so $-D'$ takes the place of $D$ there. As $|D|+|D\pm p|\ge p$, one of the numbers $|D|,|D\pm p|$ is $\ge\frac p2$. If it is not in the given set, the corollary gives a square.
+\end{proof}
+
+\begin{theorem}[general nearly Fermat packets with a far exit; \bII]\label{thm:cx-rough}
+Let $c>0$, $u_{\rm in}\ge0$, $K\ge0$, $T>0$ and $X=\bigl(\frac{T^4}{200(700K+1100)}\bigr)^{1/3}$. Suppose $T\le0.98X$. Let $\Lambda$ be an injective path in $\C\setminus\{0\}$ composed of arcs $A_+,E,A_-$, with level $\theta$, and $W=\theta-\rho/c$. Suppose that
+\begin{enumerate}
+\item[(a)] $\theta$ goes from $u_{\rm in}$ to $u_{\rm in}+T$ on $A_+$, stays below $u_{\rm in}+T$ before the end of $A_+$, and $|W|\le K$ on $A_+\cup A_-$ (the level on $A_-$ is continued along $\Lambda$, so $K$ contains the offset of the arms);
+\item[(b)] $c(u_{\rm in}+\frac34T)\le|z|^2\le c(u_{\rm in}+0.99X)$ on $E$;
+\item[(c)] $u\in[u_{\rm in}+8\pi,u_{\rm in}+\frac T2]$, $u\ge40(K+20)$, and $\Lambda$ ends with a level $<u-7\pi$;
+\item[(d)] at the level $u$ the arms satisfy, for some integers $m_k\in\{1,2,3\}$ and signs $\sigma_k$, condition \textup{(c)} of Theorem \ref{thm:cx-corridor}, where $s_0$ is the last time with level $u$ on $A_+$ and $s_1$ the first one on $A_-$, and $\kappa=0.15$; or they satisfy, for some $p,\eps,\varsigma,D,Y$ as there, \textup{(a)}, \textup{(b)} and the conditions on $D$ of Corollary \ref{cor:cx-wide}.
+\end{enumerate}
+Then $\Lambda$ contains the vertices of a square.
+\end{theorem}
+The arms need not be graphs, and their distance from Fermat's law may be $K/2\pi$ turns, that is, many pitches; an exact knowledge of the arms is needed only at one level $u$. The condition $T\le0.98X$ is $T\ge\frac{200}{0.98^3}(700K+1100)$. So a multiple of $K+1$ turns is enough.
+\begin{proof}
+Suppose there is no square. Let $x=\theta-u_{\rm in}$. As in the proof of Theorem \ref{thm:cx-far} we show $\frac T2<x<X$ and $|W|<B(x)$ on $E$. At the first point of $E$ this is true, since $|W|\le K<B(T)$. At the first time $t_c$ at which it fails, $x=X$ is impossible, as then $W\ge0.01X>\frac X{200}=B(X)$, and $x=\frac T2$ is impossible, as then $W\le-\frac T4$, while $B(\frac T2)=43.75K+68.75<\frac T4$. So $|W(t_c)|=B(x(t_c))$, against Lemma \ref{lem:cx-tube}.
+
+So the levels on $E$ are $>u$. The end of $\Lambda$ has a smaller level, so $s_0$ and $s_1$ exist and $\theta\ge u$ on $[s_0,s_1]$. We check (b) of Theorem \ref{thm:cx-corridor} with $\kappa=0.15$, $\beta_\kappa<\pi$. Let $q=\theta(s)\ge u\ge40(K+20)$. The four levels are in $[q-7\pi,q]$, and at the four points $|W|\le\omega:=K+\frac q{200}$. So $|x_0-M|\le c(7\pi+2\omega)$, $\frac12|x_1-x_3|\le c(3\pi+\omega)$ (the levels of $z_1,z_3$ differ by less than $6\pi$), $M\ge c(q-7\pi-\omega)$. Since $K\le\frac q{40}-20$, we have $\omega\le0.03q-20$, so $7\pi+2\omega\le0.06q$, $3\pi+\omega\le0.03q$, $M\ge0.96cq$ and $|\xi|\le0.07$. Lower ends: $\theta(0)=u_{\rm in}\le u-8\pi<u-6\pi-\beta_\kappa$. The theorem or the corollary gives a square.
+\end{proof}
+
+\begin{remark}[why the width of the corridor cannot be omitted here]\label{rem:cx-narrow}
+Neither the roundness of the arms nor the number of turns alone gives a square by this method. In the model case, $\eps=0$ and $b_k=0$, the values of $\varsigma(Y-(\rho_1+\rho_3-\rho_2))$ for three vertices on the arms are exactly the numbers $np$, $np+D$, $np-D$, $np+2D$, $n\in\Z$. If $0<D\le\frac p2$, none of them is strictly between $0$ and $D$. So if the exit arc closes the \emph{narrower} corridor, no such family changes its sign, for any number of turns. If $D=\frac p2$, the values are at the ends of the interval, and the small numbers $\delta$ decide; for the exact law of Fermat they have the right sign (Theorem \ref{thm:cx-fermat}). If $0<D<\frac p2$ and the inner end is closed in the annulus as well, then by Corollary \ref{cor:cx-wide} it is, up to the errors there, not the wider corridor that is closed at the inner end. So, up to these errors, $\gamma$ is a double strand: both ends of the strand are hairpins in the same narrow corridor. We do not know whether such a curve must have a square.
+\end{remark}
+
+\subsection*{Thickness, rings that are not round, and the inner end}
+
+\begin{remark}[thickness does not matter for exit arcs that stay near]\label{rem:cx-thick}
+In Theorem \ref{thm:cx-fermat} and Corollary \ref{cor:cx-wide} the packet may have any thickness. Four turns (nearly periodic ones in Corollary \ref{cor:cx-wide}) are enough, and the exit arc may go to $\sqrt{3+2\sqrt2}=1+\sqrt2$ times the inner radius of these turns. For a thin ring of width $w$ and radius $R$ this distance is about $\sqrt2R$, not $O(w)$; no iteration over $\log(R/w)$ steps is needed, because the three lower vertices need not stay in the packet: they follow the fourth one on $\Lambda$ itself. An iteration is needed only for exit arcs that leave the disc of radius $(1+\sqrt2)R$. For these the number of turns must be large, and the thickness enters again: in Theorem \ref{thm:cx-far} $|z|^2$ may exceed $a$ by $0.016\,T^{1/3}$ times the thickness $b-a$ of the packet (measured in $|z|^2$), and Theorem \ref{thm:cx-rough} is similar. For a thin ring this is more than Theorem \ref{thm:cx-fermat} gives only if $T^{1/3}(b-a)$ is large compared with $a$. For all lengths of exit arcs at once we have no proof.
+\end{remark}
+
+\begin{theorem}[closing a corridor in a thin ring around any smooth curve; \bII]\label{thm:cx-ring}
+Let $\Gamma$ be a closed Jordan curve of class $C^2$ and of length $l$, $t(z)$ the signed distance from $\Gamma$ and $y(z)\in\R/l\Z$ the arc length parameter of the foot point of $z$, for $z$ near $\Gamma$. There are $\tau_\Gamma>0$ and $C_\Gamma\ge1$ with the following property. Let $\Lambda:[0,1]\to\{|t|\le\tau_\Gamma\}$ be an injective path, $y$ its continuous foot point in $\R$, $u\in\R$, $0<s_0<s_1<1$ with $y(s_0)=y(s_1)=u$, $y\ge u$ on $[s_0,s_1]$ and $y(0),y(1)<u-\frac72l$. Let $A_+=\Lambda[0,s_0]$, $A_-=\Lambda[s_1,1]$, $p>0$, $0<\eps<\frac15$, $\varsigma\in\{1,-1\}$, $D\ne0$, $Y\in\R$ and
+\begin{enumerate}
+\item[(a)] $|t-Y|\le5p$ at all points of $A_+\cup A_-$ with $y\in[u-\frac72l,u]$;
+\item[(b)] for $j=0,1,2,3$, at all points of $A_\pm$ with $|y-(u-jl)|\le C_\Gamma p$: $|t-(Y-\varsigma jp)|\le\eps p$ on $A_+$ and $|t-(Y-\varsigma(jp+D))|\le\eps p$ on $A_-$;
+\item[(c)] $p\le\eps/C_\Gamma$.
+\end{enumerate}
+If $|D|>\frac12(1+5\eps)p$ and $\bigl||D|-p\bigr|>5\eps p$, then $\Lambda$ contains the vertices of a square.
+\end{theorem}
+So also in thin rings that are not round, if four turns have equal gaps up to $\eps p$ and $p$ is small enough (depending on $\Gamma$ and $\eps$), a corridor whose width is more than $\frac12(1+5\eps)p$ and not within $5\eps p$ of $p$ cannot be closed inside the thin ring, neither outside nor inside the packet (change the orientation of $\Gamma$ for the other end). Nothing is claimed if the closing arc leaves the neighbourhood of $\Gamma$. This does not contradict Propositions \ref{prop:nonroundfree} and \ref{prop:nonroundgen}: they are about an arm without its closing arcs.
+\begin{proof}
+Constants $C$ depend only on $\Gamma$. Near $\Gamma$, say for $|t|\le\tau_0$, the function $t$ is of class $C^2$, $y$ is of class $C^1$ (with values in $\R/l\Z$), $|\nabla t|=1$, and $|D^2t|,|\nabla y|\le C$.
+
+\emph{Small squares.} Let $|t(z_0)|\le\frac{\tau_0}2$. For small $v\in\C$ let $z_1=z_0+(i-1)v$, $z_2=z_0-2v$, $z_3=z_0-(1+i)v$; these are the vertices of a square with centre $z_0-v$. Consider $\Psi(v)=(t(z_1)-t(z_0),t(z_3)-t(z_0))\in\R^2$. As $z_3-z_0=i(z_1-z_0)$, the derivative at $v=0$ is $L(v)=(\langle n,e\rangle,\langle n,ie\rangle)$ with $n=\nabla t(z_0)$, $e=(i-1)v$, and $|L(v)|=|e|=\sqrt2|v|$. The map $\Psi-L$ has Lipschitz constant $\le Ch$ on $\{|v|\le h\}$. So there is $h_0>0$, depending on $\Gamma$, such that for every $\tau=(\tau_1,\tau_3)$ with $|\tau|\le h_0$ there is exactly one $v=v(z_0,\tau)$ with $\Psi(v)=\tau$ and $|v|\le|\tau|$: it is the fixed point of the contraction $v\mapsto L^{-1}(\tau-(\Psi-L)(v))$ of $\{|v|\le|\tau|\}$. It is continuous in $(z_0,\tau)$. Let $b_k(z_0,\tau)$ be the change of $y$ along the segment from $z_0$ to $z_k$, $k=1,2,3$. Then $|b_k|\le C|\tau|$, and for small $h_0$ we have $|b_k|\le\frac l4$. By Taylor's formula
+\begin{equation}\label{eq:cx-ringsum} |t(z_2)-(t(z_1)+t(z_3)-t(z_0))|\le C|\tau|^2 . \end{equation}
+
+\emph{The family.} Let $\tau_\Gamma\le\min(\frac{\tau_0}2,\frac{h_0}3)$. We use the patterns $\sigma_k$, $m_k$ of the table in the proof of Corollary \ref{cor:cx-wide}, $\Lambda_0=\Lambda[s_0,s_1]$, and $\Lambda_k=\Lambda[0,t^*]$ or $\Lambda[t^*,1]$ run backwards, as in the proof of Theorem \ref{thm:cx-corridor}, where $y$ has its maximum on $[s_0,s_1]$ at $t^*$. For $(s,t_1,t_2,t_3)\in[0,1]^4$ let $z_0=\Lambda_0(s)$ and $\tau=(t(\Lambda_1(t_1))-t(z_0),t(\Lambda_3(t_3))-t(z_0))$; then $|\tau|\le2\sqrt2\,\tau_\Gamma<h_0$. Let $Z$ be the set of solutions of
+\[ y(\Lambda_k(t_k))=y(\Lambda_0(s))+b_k(z_0,\tau)-m_kl,\qquad k=1,2,3, \]
+and $\mathcal E=t(\Lambda_2(t_2))-t(z_2)$ with $z_2=z_0-2v(z_0,\tau)$. As $m_k\ge1$, $m_k\le3$ and $|b_k|\le\frac l4$, the left side minus the right side is negative for $t_k=0$ and positive for $t_k=1$. If $\mathcal E$ has opposite signs on $Z\cap\{s=0\}$ and on $Z\cap\{s=1\}$, then the degree argument of Lemma \ref{lem:cx-four} gives a point of $Z$ with $\mathcal E=0$. There $\Lambda_k(t_k)$ and $z_k$ have the same coordinates $(y,t)$ for $k=1,2,3$, so they are equal, and the four points $\Lambda_k(t_k)$ are the vertices of a square or equal. They are not equal by the argument at the end of the proof of Theorem \ref{thm:cx-corridor}.
+
+\emph{The signs.} At the ends of $\Lambda_0$ we have $y=u$, and the levels $u+b_k-m_kl$ of the $\Lambda_k(t_k)$ are in $(u-\frac72l,u)$. So these points are on $A_{\sigma_k}$, and by (a) $|\tau|\le10\sqrt2\,p$. Hence $|b_k|\le C_\Gamma p$ for a suitable $C_\Gamma$, and (b) can be used. By \eqref{eq:cx-ringsum}
+\[ |\mathcal E-(t(z_0)+t(\Lambda_2(t_2))-t(\Lambda_1(t_1))-t(\Lambda_3(t_3)))|\le C_\Gamma p^2\le\eps p, \]
+if $C_\Gamma$ is large. By (b) and the table, $t(\Lambda_1(t_1))+t(\Lambda_3(t_3))-t(\Lambda_2(t_2))=Y-\varsigma G$ with $|G-G'|\le3\eps p$, and $t(z_0)=Y$ or $Y-\varsigma D$ up to $\eps p$. So $\mathcal E=\varsigma G'$ or $\varsigma(G'-D)$ up to $5\eps p$. The distances of $G'$ from $0$ and $D$ are $2|D|-p$ and $|p-|D||$, or $p$ and $|D|-p$, and they are $>5\eps p$. As $G'$ is between $0$ and $D$, the signs are opposite.
+\end{proof}
+
+\begin{remark}[the inner end]\label{rem:cx-inner}
+(1) \emph{Core at $0$.} The small squares of Lemma \ref{lem:cx-square} exist only as long as $0$ is outside the circumscribed circle. An arc that joins the inner ends of the arms and passes near $0$ is not covered, and it cannot be: the core of Fermat's spiral joins $\pm\sqrt{cu}\,e^{iu}$ without a square.
+
+(2) \emph{Core elsewhere.} If the arc $E'$ that joins the inner ends stays in $|z|>(\sqrt2-1)R$, where $R$ is the outer radius of the turns used, the inner end behaves like the outer end: Theorem \ref{thm:cx-fermat}(2), and Corollary \ref{cor:cx-wide} with $\varsigma=-1$. So a packet with nearly periodic arms in an annulus of ratio $<1+\sqrt2$ (for $|z|$) that is closed in the annulus at both ends contains a square, if the curve winds around $0$, its two corridors differ by a fixed fraction of the pitch and neither of them is very thin, under the hypotheses of Corollary \ref{cor:cx-annulus}. If one corridor has width at most $4\eps p$, nothing is claimed.
+
+(3) \emph{Which closed curves with a round packet are left?} Let a packet have two arms that are nearly periodic near one level $u$, over at least four turns. If no square is found by these results, then at every end of the packet one of the following holds: (i) the arc that joins the arms closes the narrower corridor, or the two corridors are equal up to the errors; (ii) one of the two corridors is very thin, that is, $|D|$ is within $4\eps p$ of $0$ or $p$, so that the arms form a thin double strand there (for exact Fermat arms see Corollary \ref{cor:cx-dich}); (iii) the arc comes back into the packet to levels below $u$ (above $u$ at the inner end) before it meets the other arm; (iv) it leaves the annulus of ratio $1+\sqrt2$, inwards, or outwards such that the hypotheses of Theorem \ref{thm:cx-rough} on the number of turns, on the law of the arms or on the distance are not satisfied.
+\end{remark}
+
+\subsection*{Thin rings that are not round: area, slopes, exits and entries}
+
+Proposition~\ref{prop:nonroundfree} gives square-free arms in thin rings that are not round. We ask three questions about them. Can such a ring carry a fixed signed area at small scales? How wide can it be, for any law of the gaps? How can a curve leave it, or enter it? The answers are: yes; only as wide as the slope allows; and, near the ring, only by winding. The programs of this subsection (\lean{s2\_scaling.py}) illustrate the statements. No proof uses them. Only Proposition~\ref{prop:ringarea} depends on a certified computation, the one for Proposition~\ref{prop:nonroundfree}.
+
+\begin{definition}[conventions of this subsection]\label{def:ringconv}
+$\Gamma$ is a closed Jordan curve of length $l$, parametrised by arc length in one of the two directions, $X'(s)=e^{i\varphi(s)}$, $n=iX'$, with curvature $\kappa=\varphi'$. Arms near $\Gamma$ are as in the subsection on parallel turns: $A(s)=X(s)+\tau(s)n(s)$, $s\in[\alpha,\beta]$, with $\tau$ Lipschitz and positive gaps $g(s)=\tau(s+l)-\tau(s)$ for $\alpha\le s\le\beta-l$. Except for Propositions~\ref{prop:ringarea} and~\ref{prop:sharpgap} we assume that $\kappa$ is Lipschitz, and we fix a number $K\ge1$ with
+\[ |\kappa|\le K,\ \operatorname{Lip}(\kappa)\le K,\ \tfrac1K\le l\le K,\ (s,t)\mapsto\Psi(s,t)=X(s)+t\,n(s)\ \text{ injective on }(\R/l\Z)\times[-\tfrac1K,\tfrac1K]. \]
+Put $\omega=\max\kappa-\min\kappa$. This is $0$ only for a circle. The letters $C\ge1$ and $c\in(0,1]$ are constants that depend only on $K$ and, where a number $\Lambda$ occurs, on $\Lambda$. They can change from line to line. The end points of the parameter interval are called $\alpha,\beta$, and $\omega$ is not an end point here.
+\end{definition}
+
+\paragraph{The ring alone: area and the sharp law.}
+
+\begin{proposition}[area at small scales; \bIIc]\label{prop:ringarea}
+Let $\Gamma$ and $P$ be as in Proposition~\ref{prop:nonroundfree}, $H=1-\frac1{50}\cos4\theta$. For all $a>0$, $R>0$ there is an arm in $B(0,R)$ that contains no inscribed square and has signed area $\ge a$. One can take $N=\lceil a/(2.82R^2)\rceil$ turns and $\frac{R}{1.0232}P$ with $p=\min(\frac1{100N},\frac2{5N^2})$. It lies in a ring of width at most $\frac25\frac RN$, and at most $1.13\,R^3/a$. All its gaps are between $0.99$ and $1$ times the largest one.
+
+More precisely, for integer $N$ the winding function of $P$, closed by its (radial) chord, is $\ge0$ everywhere and equal to $N$ on $B(0,0.97)$, and
+\[ 2.955\,N\le\text{signed area of }P\le3.133\,N . \]
+\end{proposition}
+\begin{proof}
+$P$ is square-free by Proposition~\ref{prop:nonroundfree}, and similarity preserves this. Let $\rho=H+H''=1+\frac3{10}\cos4\theta$. With $\theta$ as parameter, $P=(H-\tau+iH')e^{i\theta}$ and $P'=(-\tau'+i(\rho-\tau))e^{i\theta}$. So $P\times P'=(H-\tau)(\rho-\tau)+H'\tau'$. Here $H-\tau\ge0.97$, $\rho-\tau\ge0.69$, $|H'|\le0.08$ and $0\le\tau'\le p/2\pi$. So $P\times P'>0$ and $\arg P$ is strictly increasing. At $\theta\in2\pi\Z$ we have $H'=0$, so $P(j)$, $j\in\Z$, are on one ray from $0$, with decreasing modulus. Hence the $j$-th turn followed by the segment from $P(j)$ to $P(j-1)$ is a positively oriented Jordan curve, star-shaped about $0$. As $|P|\ge H-\tau\ge0.97$, it encloses $B(0,0.97)$, and it is enclosed by $\Gamma$. The signed area is the sum of the areas of the $N$ discs. Each of them is at least $0.97^2\pi>2.955$ and at most the area $\pi(1-\frac{15}{2\cdot2500})<3.133$ of $\Gamma$. Finally $|P|^2\le\max(H^2+H'^2)\le1.02^2+0.08^2<1.0232^2$, and $2.955/1.0232^2>2.82$. The width is at most $\frac R{1.0232}pN\le\frac25\frac RN\cdot\frac1{1.0232}$, and $N\ge a/2.82R^2$. The gaps are $p-\frac14p^2(2x+1)$ with $0\le x\le N-1$.
+\end{proof}
+So a thin non-round ring \emph{alone} is not harmless for the action: $N$ of order $R^{-2}$ and a width of order $R^3$ are enough. For $R_k\to0$ one can put such arms with signed area $1$ into disjoint discs $B(x_k,R_k)$ that shrink to a point, and the sum of the areas is infinite. A square-free Jordan curve of area $\pi$ with such arcs would violate the hypothesis of Theorem~\ref{thm:jump} for every $a^*$, since $\frac12\min(a^*,\pi-a^*)\le\frac\pi4<1$, at least for approximations $\gamma_n$ that contain more and more of these arcs. \emph{We do not claim that there is such a curve.} The gaps neither collapse nor blow up: the change that is needed is a relative change of order $w/R$ over the whole ring.
+
+\paragraph{The sharp law.} Now let $\Gamma$ be smooth, $i\Gamma=\Gamma$, positively oriented, not a circle, such that every inscribed square of $\Gamma$ has its centre at $0$ (as in Proposition~\ref{prop:nonroundgen}). Let $y:\R\to\R$ be a smooth function of $s$ with $y'>0$, $y(s+l)=y(s)+1$ and, for the points of $\Gamma$, $y(iv)=y(v)+\frac14$ modulo $1$. Examples are $y=s/l$, and $y=\theta/2\pi$ with the angle $\theta$ of the normal, as in Proposition~\ref{prop:nonroundfree}. For $q\ne0$, $p>0$ and $N\ge1$ let $P_{p,q,N}$ be the arm
+\[ X(s)+\tau(s)n(s),\qquad\tau=py+\tfrac q2p^2y^2,\qquad 0\le y\le N . \]
+On each normal the gaps form an arithmetic progression with difference $qp^2$. Put
+\[ \lambda_1=\frac{2}{\max|\kappa-q|},\qquad \lambda_2=\frac{12\,|q|}{\max(-\operatorname{sgn}(q)\,\kappa\kappa_s/y')},\qquad\lambda^*=\min(\lambda_1,\lambda_2). \]
+The maximum in $\lambda_2$ is positive, because $\kappa^2$ is periodic and not constant.
+
+\begin{proposition}[sharp law for steadily changing gaps; \bII]\label{prop:sharpgap}
+Let $q$ be outside $[\min\kappa,\max\kappa]$, $q\neq 0$.
+\begin{itemize}\itemsep1pt
+\item[(a)] For every $\lambda<\lambda^*$ there is $p_0>0$ such that $P_{p,q,N}$ contains no square if $p\le p_0$, $N\ge1$ and $pN^2\le\lambda$.
+\item[(b)] For every $\lambda>\lambda^*$ there is $p_0>0$ such that $P_{p,q,N}$ contains a square if $p\le p_0$ and $pN^2\ge\lambda$ (as long as the arm is defined).
+\end{itemize}
+If $\min\kappa<q<\max\kappa$, there is a square as soon as $N\ge4$ and $pN$ is small.
+\end{proposition}
+In terms of the width $w\approx pN$: at size $R$ the ring is free of squares for $wN<\lambda^*R$ and not for $wN>\lambda^*R$, asymptotically for $w/R\to0$. For a circle one would have $\lambda_2=\infty$, and $\lambda_1=2$ for $q=0$; this is the threshold of Theorem~\ref{thm:phase}.
+\begin{proof}
+The last claim is Proposition~\ref{prop:secondorder}, since $(g(s+l)-g(s))/g(s)^2=q+O(pN)$. We use the notation of the proof of Proposition~\ref{prop:nonroundgen}: $t(v)$ is the depth, $y(v)$ the value at the foot point, $f(t)=\frac1q(\sqrt{1+2qt}-1)$, $F=f(t)$, $\Phi=F-py$. The points of the arm are points with $\Phi\in p\Z$ and $0\le F\le pN$. We have $f'(0)=1$, $f''(0)=-q$.
+
+\emph{(a).} Suppose there are $p\to0$, $N$ with $pN^2\le\lambda$, and squares $v_k=m+i^kd$ on the arms. Let $W=\tau$ at $y=N$. So $p\le CW$, $W\le C\sqrt p$. Constants depend on $\Gamma,y,q,\lambda$. As in the cited proof, let $z$ be the longer and $\delta e_1$ the shorter one of $m,d$, $e_2=ie_1$. The localisation there uses only $W\to0$. It gives $\delta=O(W)$, the four points $z\pm\delta e_j$ have $0\le F\le pN$, and $z$ is near $\Gamma$. Let $\psi$ be the angle from $X'$ to $e_1$ and
+\[ \mathcal S=\Phi(z+\delta e_1)+\Phi(z-\delta e_1)-\Phi(z+\delta e_2)-\Phi(z-\delta e_2). \]
+If the square is small ($z=m$), $\mathcal S\in p\Z$. If it is centred ($z=d$), $\mathcal S\in p(\frac12+\Z)$. Taylor's formula gives
+\begin{equation}\label{eq:rsum} \mathcal S=\delta^2\bigl(q-\kappa+O(W)\bigr)\cos2\psi+O(p\delta^2+\delta^4). \end{equation}
+Since $F(z+\delta e_j)-F(z-\delta e_j)$ is equal to $2\delta\sin\psi+O(\delta W)$ for $j=1$ and to $2\delta\cos\psi+O(\delta W)$ for $j=2$, and both are at most $pN$ in modulus, $4\delta^2|\cos2\psi|\le p^2N^2+O(W^3)$. So
+\[ |\mathcal S|/p\le\tfrac14\max|\kappa-q|\,pN^2+O(\sqrt p)\le\frac{\lambda}{2\lambda_1}+o(1)<\tfrac12 . \]
+Hence $\mathcal S=0$ and the square is small, $v_k=z+\delta i^ke_1$ up to the numbering. Let $n_k\in\Z$ be its turns, $a=n_2-n_0$, $b=n_3-n_1$. As $\mathcal S=0$, $a\equiv b$ modulo $2$. Suppose $|a|\ne|b|$. By \eqref{eq:rsum} and $\delta^2=O(p)$, $\cos2\psi=O(p)$. So $p^2(a^2-b^2)=O(\delta^2p)$ and $p^2(a^2+b^2)=4\delta^2(1+O(W))$. Hence $2\max(|a|,|b|)\le|a^2-b^2|=O(\delta^2/p)$, while $\max(|a|,|b|)\ge\delta/p$. This is false for small $\delta$. The second formula also excludes $a=b=0$.
+
+So $|a|=|b|=j\ge1$. After renumbering $v_0,v_1$ are on one turn and $v_3,v_2$ on another one. Let $u$ be the direction of $v_1-v_0$ and $u'=iu$. We may assume that the angle $\alpha$ from $X'$ to $u$ satisfies $\cos\alpha\ge0$. Let $\eps=\delta/\sqrt2$ be half the side and $G(\xi,\eta)=\Phi(z+\xi u+\eta u')$. The sum and the difference of $\Phi(v_1)-\Phi(v_0)=0$ and $\Phi(v_2)-\Phi(v_3)=0$ are
+\begin{align}
+G_\xi+\eps^2\bigl(\tfrac16G_{\xi\xi\xi}+\tfrac12G_{\xi\eta\eta}\bigr)&=O(\eps^4),\label{eq:redge1}\\
+G_{\xi\eta}+\tfrac{\eps^2}6\bigl(G_{\xi\xi\xi\eta}+G_{\xi\eta\eta\eta}\bigr)&=O(\eps^4)\label{eq:redge2}
+\end{align}
+at $0$. We need derivatives of $t$ at a point of $\Gamma$ in the directions $X'$ (index $1$) and $n$ (index $2$). There $t_1=0$, $t_2=1$, and $t_{11}=-\kappa$, $t_{12}=t_{22}=0$, $t_{111}=-\kappa_s$, $t_{112}=-\kappa^2$, $t_{122}=t_{222}=0$. Differentiating $t_1^2+t_2^2=1$ three times we get $t_{1112}=-3t_{11}t_{111}=-3\kappa\kappa_s$ and $t_{1222}=0$. For $F=f(t)$ this gives $F_{111}=-\kappa_s$, $F_{122}=0$, and since $(\frac12t^2)_{1112}=t_{111}$ and $(\frac12t^2)_{1222}=0$, and the cubic term of $f$ contributes nothing,
+\[ F_{1112}+F_{1222}=-3\kappa\kappa_s+q\kappa_s . \]
+Moreover $y_1=y'$ and $y_{12}=\kappa y'$. At $z$ the depth is $O(W)$. From \eqref{eq:redge1} first $\alpha=O(p+\eps^2)$, and then
+\[ \alpha=py'+\tfrac16\eps^2\kappa_s+O(W(p+\eps^2)). \]
+Next, $G_{\xi\eta}=\sin\alpha\cos\alpha\,(F_{22}-F_{11})-p\,y_{12}+O(W(p+\eps^2))=\alpha(\kappa-q)-p\kappa y'+O(\cdot)$. So \eqref{eq:redge2} becomes
+\[ -pq\,y'+\tfrac16\eps^2\kappa_s(\kappa-q)+\tfrac16\eps^2(-3\kappa\kappa_s+q\kappa_s)=-pq\,y'-\tfrac13\eps^2\kappa\kappa_s=O(p^{3/2}). \]
+Finally $pj=|\Phi(v_3)-\Phi(v_0)|=2\eps(1+O(W))$, so $\eps^2=\frac14p^2j^2(1+O(W))$ and
+\[ q\,y'+\tfrac1{12}pj^2\,\kappa\kappa_s=O(\sqrt p),\qquad pj^2\le pN^2+o(1)\le\lambda+o(1) . \]
+(The values of $F$ at $v_0$ and $v_3$ differ by at most $pN$, and $y(v_0)-y(v_3)=o(1)$, so $j\le N+o(1)$.)
+So $12|q|\le\lambda\max(-\operatorname{sgn}(q)\kappa\kappa_s/y')+o(1)$, that is $\lambda\ge\lambda_2-o(1)$, a contradiction.
+
+\emph{(b).} It suffices to find a square on the part $0\le y\le\sqrt{\lambda/p}$ of the arm.
+
+\emph{Case $\lambda>\lambda_2$.} Let $\lambda_2<\lambda'<\lambda$ and $j=\lfloor\sqrt{\lambda'/p}\rfloor$. For small $p$ we have $j+3\le\sqrt{\lambda/p}$. Apply Lemma~\ref{lem:corrgap} to the strands $\tau$ and $\tau(\cdot+jl)$, $\frac l8\le s\le\frac{17}8l$. Their distance is $g_j=pj+qp^2(jy+\frac12j^2)$. With $h_*=pj\asymp\sqrt p$ we have $|\tau'|\le Cp$, $|g_j'|\le Cp^2j$, so the error term in the formula for the corrected gap $c_j$ is $O(h_*^4)$. Also $\operatorname{Var}_W(\varphi)=\frac1{12}h_*^2\kappa^2+O(h_*^3)$, $\operatorname{Cov}_W(\varphi,\tau')=O(h_*^2p)$ and $\langle\tau'\rangle^2=O(p^2)=O(h_*^4)$. So for $x_1<x_2$
+\[ c_j(x_2)-c_j(x_1)=p^3j^3\Bigl[\frac q{pj^2}\bigl(y(x_2)-y(x_1)\bigr)+\frac1{24}\bigl(\kappa(x_2)^2-\kappa(x_1)^2\bigr)+O(\sqrt p)\Bigr]. \]
+As $pj^2\to\lambda'>\lambda_2$, the function $\frac q{\lambda'}y+\frac1{24}\kappa^2$ has a derivative with the sign of $-q$ at some point; over a full period it changes by $q/\lambda'$. So $c_j$ is not monotone for small $p$, and Lemma~\ref{lem:corrgap}(2), (1) gives a square.
+
+\emph{Case $\lambda>\lambda_1$.} Consider small squares $w_0,w_1,w_2,w_3$ near $\Gamma$, clockwise, with centre $d$: $w_k=d+i^{-k}m$. Then $v_k=i^kw_k=m+i^kd$ is a square. As $i\Gamma=\Gamma$ and $y(iv)=y(v)+\frac14$, $v_k$ is on the arm if $\Phi(w_k)\in p(\Z+\frac k4)$ and $0\le F(w_k)\le pN$; here we take the branch $y(v_k)=y(w_k)+\frac k4$. Let $w_0$ run along the third turn of the arm: $\Phi(w_0)=2p$, $0\le y(w_0)\le1$, $F(w_0)\in[2p,3p]$. For an integer $A\ge1$ with $A=O(p^{-1/2})$ let $w_1,w_3$ be the points with $\Phi(w_1)=\Phi(w_0)+p(A+\frac14)$, $\Phi(w_3)=\Phi(w_0)+p(A-\frac14)$. There is exactly one such square of side $O(Ap)$ with $w_1$, $w_3$ on the two sides of the normal, and it depends continuously on $w_0$, because $\nabla\Phi=n+O(\sqrt p)$ (contraction as in Lemma~\ref{lem:track} below). Its diagonal $w_0w_2$ makes an angle $O(\sqrt p)$ with the normal, and half of it has length $\delta=Ap(1+O(\sqrt p)+O(\frac1A))$. As in \eqref{eq:rsum},
+\[ \sigma:=\tfrac1p\bigl[\Phi(w_0)+\Phi(w_2)-\Phi(w_1)-\Phi(w_3)\bigr]=\bigl(\kappa(w_0)-q\bigr)pA^2+O(\sqrt p). \]
+The number $\kappa-q$ has a constant sign on $\Gamma$ and $|\kappa-q|$ is not constant. Let $M_1=\max|\kappa-q|$, $M_0=\min|\kappa-q|$. Choose $\eta>0$ with $(1+\eta)M_0<M_1$ and $\frac{2(1+\eta)}{M_1}<\lambda$, which is possible as $\lambda>2/M_1$. For small $p$ there is $A$ with $pA^2M_1=\frac12(1+\eta)+O(\sqrt p)$. Then $|\sigma|$ takes values above and below $\frac12$ as $w_0$ makes one turn. So $\sigma=\pm\frac12$ at some place, and there $\Phi(w_2)=\Phi(w_1)+\Phi(w_3)-\Phi(w_0)\pm\frac p2\in p(\Z+\frac12)$. Hence all $v_k$ are on the arm. The largest $F$ is $2Ap+O(p)$ and $p(2A+O(1))^2\to\frac{2(1+\eta)}{M_1}<\lambda$.
+\end{proof}
+\begin{remark}[numbers]\label{rem:sharpnumbers}
+(1) For $H=1-\eta\cos4\theta$ and $y=\theta/2\pi$ we have $\kappa=(1+15\eta\cos4\theta)^{-1}$ and $\lambda_2=6|q|/(\pi\max|\kappa_s|)$. For $\eta=\frac1{50}$, $q=-\frac12$ this is $\lambda^*=\lambda_2=0.546\ldots$. So the bound $pN^2\le\frac25$ of Proposition~\ref{prop:nonroundfree} is of the right size. The program \lean{s2\_scaling.py law} certifies squares on this arm for $pN^2\approx0.56$, $p=10^{-6}$.
+
+(2) \emph{Trade-off between the shape and the number of turns.} For $H=1-\eta\cos4\theta$ and $y=\theta/2\pi$, as $\eta\to0$,
+\[ \sup_q\lambda^*(\eta,q)=\frac{1+O(\eta)}{10\pi\,\eta}, \]
+where the supremum is over $q\notin[\min\kappa,\max\kappa]$. Indeed $\max|\kappa_s|=60\eta(1+O(\eta))$, so $\lambda_2=\frac{|q|}{10\pi\eta}(1+O(\eta))$. If $|q-1|\ge(20\pi+20)\eta$, then $\lambda_1<\frac1{10\pi\eta}$ for small $\eta$. Otherwise $|q|=1+O(\eta)$. This is the upper bound. For $q=1+30\eta$ we have $\lambda_1\ge\frac2{45\eta}(1-O(\eta))>\lambda_2$. So near a circle the best law is close to Fermat's law ($q=\kappa$), and a square-free ring of size $R$ around such an oval, with quadratic law and $q\notin[\min\kappa,\max\kappa]$, has at most about $N=\frac{R}{10\pi\eta\,w}$ turns, asymptotically for $w\to0$ with fixed $\eta$.
+
+(3) If $|q|$ is large, $\lambda_1$ is small. So among the quadratic laws a very fast change of the gaps does not help. The next theorem gives an upper bound for all laws, with the largest slope in place of the gap.
+\end{remark}
+
+\paragraph{No law of the gaps allows a large width.}
+
+\begin{lemma}[tube coordinates; \bII]\label{lem:tubecoord}
+There is $\varrho_0=c$ with the following property. Let $s\in\R$, $|t|\le\varrho_0$, $h=|x|+|y|\le\varrho_0$. The point $\Psi(s,t)+xX'(s)+y\,n(s)$ has coordinates $(s+S,t+T)$, where $S=S(x,y;s,t)$, $T=T(x,y;s,t)$ are $l$-periodic in $s$ and vanish for $x=y=0$, $|S|\le2h$, and
+\[ T=y-\tfrac12\kappa(s)x^2+O(h^2(h+|t|)),\quad |T_x|,|T_y-1|\le Ch,\ |T_t|\le Ch^2,\quad |S_x|\le2,\ |S_y|,|S_t|\le Ch . \]
+\end{lemma}
+\begin{proof}
+At a point with coordinates $(s',t')$ we have $\nabla t=n(s')$ and $\nabla s=X'(s')/(1-t'\kappa(s'))$. With $\beta=\varphi(s+S)-\varphi(s)$ this gives $T_x=-\sin\beta$, $T_y=\cos\beta$, $T_t=\cos\beta-1$, $S_x=\cos\beta/(1-t'\kappa)$, $S_y=\sin\beta/(1-t'\kappa)$, $S_t=S_y$, and $|\beta|\le K|S|$. The bounds follow for small $\varrho_0$. Also $S(\mu x,\mu y)=\mu x+O(h(h+|t|))$ and $\beta=\kappa(s)S+O(S^2)$, so $T_x=-\kappa(s)\mu x+O(h(h+|t|))$ at $(\mu x,\mu y)$. Integrate $xT_x+yT_y$ over $0\le\mu\le1$.
+\end{proof}
+Let $v_*=\Psi(s,t)$ and $d=xX'(s)+y\,n(s)$. We consider the square with vertices $v_*$, $v_1=v_*+d$, $v_2=v_*+d+id$, $v_3=v_*+id$. As $id=-yX'+xn$, the coordinates of $v_1,v_3,v_2$ are given by $(S,T)$ at $(x,y)$, $(-y,x)$, $(x-y,x+y)$. We write $(s_j,t_j)$ for them, $s_j=s+S_j$, $t_j=t+T_j$. By Lemma~\ref{lem:tubecoord}
+\begin{gather}
+t_2=t_1+t_3-t+Q,\qquad Q=\kappa(s)xy+O(h^2(h+|t|)),\label{eq:rdefect}\\
+|Q_x|,|Q_y|\le Ch,\quad|Q_t|\le Ch^2,\qquad |y-(t_1-t)|,\ |x-(t_3-t)|\le Ch^2 .\label{eq:rdefectd}
+\end{gather}
+
+\begin{lemma}[tracking; \bII]\label{lem:track}
+There is $c_1=c$ such that the following holds. Let $\hat\tau:\R\to[-c_1,c_1]$ have Lipschitz constant $\le c_1$, $|t|\le c_1$, and $a_1,a_3\in\R$. There is exactly one $(x,y)$ with $h\le\varrho_0$ and $t_1=\hat\tau(s_1+a_1)$, $t_3=\hat\tau(s_3+a_3)$. It depends continuously on $(s,t)$, and $h\le2(|t_1-t|+|t_3-t|)$.
+\end{lemma}
+\begin{proof}
+The equations are $y=\hat\tau(s+a_1+S_1)-t-(T_1-y)$, $x=\hat\tau(s+a_3+S_3)-t-(T_3-x)$. By Lemma~\ref{lem:tubecoord} the right side has Lipschitz constant $\le C(c_1+\varrho_0)$ as a function of $(x,y)$, and at $0$ it is $O(c_1)$. Decrease $\varrho_0$, and then choose $c_1$. The last claim is \eqref{eq:rdefectd}.
+\end{proof}
+If $a_1=a_3=al$ with an integer $a$, $s+S_j+al\in[\alpha,\beta]$ and $\hat\tau=\tau$ at these points, then $v_1,v_3$ are on the arm. The point $v_2$ is on the arm if $t_2=\tau(s_2+ml)$ for an integer $m$ with $s_2+ml\in[\alpha,\beta]$. We call the numbers $\tau(s_2+ml)$ the \emph{levels} at $v_2$. They increase with $m$.
+
+\begin{theorem}[slope and width; \bII]\label{thm:slopewidth}
+Let $\Gamma$ be as in Definition~\ref{def:ringconv} and not a circle. There is $c=c(K)$ such that every arm $A$ near $\Gamma$ with positive gaps, $|\tau|\le c\,\omega$ and $|\tau'|\le\sigma$ with $\sigma>0$, whose width $W=\tau(\beta)-\tau(\alpha)$ satisfies
+\[ W^2\ge\frac{70\,l\,\sigma}{\omega}, \]
+contains the vertices of a square.
+\end{theorem}
+\begin{proof}
+Suppose there is no square. We have $|W|\le2c\omega$. So $\beta-\alpha\ge|W|/\sigma\ge70\,l/(\omega|W|)\ge1000\,l$ if $c$ is small. As the gaps are positive, $W\ge-\sigma l$. Since $|W|\ge1000\,\sigma l$, we have $W>0$. Moreover $\sigma l\le\frac{\omega W^2}{70}$ is less than any given fraction of $W$ if $c$ is small, and the same is true for $CW^2$. In particular $\sigma\le c_1$. All gaps are at most $\sigma l$. Let $\tau_0=\tau(\alpha)$, and let $a\ge1$ be the least integer with $\tau(\alpha+l+al)\ge\tau_0+\frac W3$. It exists, and $\tau(\alpha+l+al)\le\tau_0+\frac W3+\sigma l$.
+
+Let $s\in J=[\alpha+l,\alpha+2l]$, $v_*=A(s)$, $t=\tau(s)$, and apply Lemma~\ref{lem:track} with $a_1=a_3=al$ (extend $\tau$ by constants). As $h\le CW\le\frac1{32}l$ (so $|S_j|\le\frac l8$ for $j=1,2,3$), the parameters $s+S_j+al$ are in $[\alpha,\beta]$ and differ by at most $1.25\,l$ from $\alpha+l+al$. So $|t_j-\tau_0-\frac W3|\le2.25\,\sigma l$ for $j=1,3$, and $0\le|t-\tau_0|\le2\sigma l$. By \eqref{eq:rdefectd} $|x-\frac W3|,|y-\frac W3|\le4.25\,\sigma l+CW^2\le\frac W{100}$, and by \eqref{eq:rdefect} $\tau_0+\frac W2\le t_2\le\tau_0+\frac56W$. The lowest level at $v_2$ is at most $\tau_0+\sigma l$ and the highest one at least $\tau(\beta)-\sigma l$. The vertices are distinct, because $(x,y)\ne0$. So $v_2\notin A$ and there is a unique integer $m$ with
+\[ \tau(s_2+ml)<t_2<\tau(s_2+(m+1)l) . \]
+Both levels are within $\sigma l$ of $t_2$, so their parameters are at distance $\ge(\frac W6-\sigma l)/\sigma>10l$ from $\alpha$ and $\beta$. By continuity $m$ is locally constant in $s$, so it is constant on $J$.
+
+Let $s,s'\in J$ with $\kappa(s)=\max\kappa$, $\kappa(s')=\min\kappa$. A prime denotes the values at $s'$. We have $|s-s'|\le l$ and $|s_j-s_j'|\le1.25\,l$. So $|t_2-t_2'|\le1.25\,\sigma l+\sigma l$, $|t_1-t_1'|,|t_3-t_3'|\le1.25\,\sigma l$, $|t-t'|\le\sigma l$. By \eqref{eq:rdefect} $|Q-Q'|\le5.75\,\sigma l$. On the other hand
+\[ Q-Q'=\omega\,xy+\kappa(s')(xy-x'y')+O\bigl(W^2(W+c\omega)\bigr),\qquad|xy-x'y'|\le CW(\sigma l+W^2), \]
+and $W^3\le2c\omega W^2$. So for small $c$
+\[ Q-Q'\ge\omega W^2\bigl((\tfrac13-\tfrac1{100})^2-0.004\bigr)-0.1\,\sigma l\ge0.1\,\omega W^2-0.1\,\sigma l . \]
+Hence $0.1\,\omega W^2\le5.85\,\sigma l$, that is $W^2\le58.5\,\sigma l/\omega$, a contradiction.
+\end{proof}
+If $\kappa$ is Lipschitz, this contains Corollary~\ref{cor:wN} up to the values of the constants (see the next corollary), and no condition on $g'$ is needed. The proof is direct (three vertices on the arm, and the intermediate value theorem for the fourth one).
+
+\begin{corollary}[every law of the gaps; \bII]\label{cor:wNgen}
+Let $\Lambda\ge1$, and let $A$ be an arm near $\Gamma$ with $N\ge2+2\Lambda^2l$ turns, $|\tau|\le c\omega$, $\frac p\Lambda\le g\le p$, $|\tau'|\le\Lambda p$. If $A$ contains no square, then
+\[ pN^2\le\frac{280\,\Lambda^3l}\omega ,\qquad WN\le\frac{140\,\Lambda^2l}{\omega} . \]
+\end{corollary}
+\begin{proof}
+$W\ge\lfloor N\rfloor\frac p\Lambda-\Lambda pl\ge\frac{pN}{2\Lambda}$, and Theorem~\ref{thm:slopewidth} with $\sigma=\Lambda p$ gives $W^2\le70l\Lambda p/\omega$. This is the first claim. Divide by $W\ge\frac{pN}{2\Lambda}$ for the second one.
+\end{proof}
+So for \emph{every} law with comparable gaps and $|\tau'|\le\Lambda p$, a square-free ring of size $R$ in the collar $|\tau|\le c\omega R$ has $WN\le C\Lambda^2R/\omega$, with $\omega$ and $l$ of the curve scaled to size $1$. This does not bound the area at a given scale $R$: $N$ is free if $W$ is small (Proposition~\ref{prop:ringarea}).
+
+\paragraph{Exits along arbitrary paths, near the ring.}
+
+\begin{theorem}[a path that leaves the ring; \bII]\label{thm:ringexit}
+Let $\Lambda\ge1$. There are $c,C$ depending on $K,\Lambda$ such that the following holds. Let $P$ be an arm near $\Gamma$, $s\in[0,\beta]$, $\tau(0)=0$, with $0<g\le p$, $|\tau'|\le\Lambda p$ and width $0<w=\tau(\beta)\le c\,\omega$. Let $E:[0,1]\to\C$ be a path with $E(0)=P(0)$ and with $|t|\le cw$ along $E$, and let $(s(r),t(r))$ be its coordinates, continuous, $s(0)=0$. Suppose that there is no square with four vertices on $P$, and none with three vertices on $P$ and one on $E$. Then
+\[ |t(r)|\le Cp\Bigl(1+\frac{|s(r)|}l\Bigr) \]
+for all $r$, at least up to the first $r$ with $|s(r)|\ge c\frac wp\,l$. If moreover $g\ge(1-\beta_0)p$ with $0\le\beta_0\le\frac14$, then in the same range
+\[ \Bigl|t(r)-p\,\frac{s(r)}l\Bigr|\le(2\beta_0+Cw)\,p\,\frac{|s(r)|}l+Cp . \]
+Every square with one vertex on $E$ that the proof finds has side between $\frac w3$ and $\frac{2w}3$.
+\end{theorem}
+The path is arbitrary. It can back up and cross itself or $P$. Other parts of the curve, for example a second arm between the turns, do not matter.
+\begin{proof}
+If $w\le C'p$ with a constant $C'$, the first claim is trivial, and the second one too, since then $|s|\le cC'l$. So let $w\ge C'p$ with $C'$ large. By Theorem~\ref{thm:slopewidth}
+\begin{equation}\label{eq:rwidth} \omega w^2\le70\,l\Lambda p . \end{equation}
+Put $z=1+|s|/l$. We have $|\tau(u)-\tau(u')|\le p(|u-u'|/l+1)+\Lambda pl$. Let $a$ be the least integer with $\tau(al)\ge\frac w3$. So $\tau(al)\le\frac w3+p$, and $al$ and $\beta-al$ are at least $\frac w{4p}l$. Apply Lemma~\ref{lem:track} with $v_*=E(r)$, $a_1=a_3=al$. As long as $|t|\le cw$ and $|s(r)|\le c\frac wpl$, the parameters $s+S_j+al$, $j=1,3$, are in $[0,\beta]$, $t_1,t_3\in[\frac w3-\frac w{50},\frac w3+\frac w{50}]$, $x,y\in[\frac w3-\frac w{20},\frac w3+\frac w{20}]$ and $\frac w2\le t_2\le\frac56w$. So $v_1,v_3\in P$. The side $\sqrt{x^2+y^2}$ is in the stated range. If $v_2\in P$, we have a square as excluded. So there is, as in the proof of Theorem~\ref{thm:slopewidth}, a unique $m$ with $\tau(s_2+ml)<t_2<\tau(s_2+(m+1)l)$. The parameters of these levels are at distance $\ge l$ from $0$ and $\beta$, so $m$ does not depend on $r$. Let a prime denote the values at $r=0$, where $s=t=0$. Then
+\begin{equation}\label{eq:rdiff} t=(t_1-t_1')+(t_3-t_3')-(t_2-t_2')+(Q-Q'), \end{equation}
+and $t_2-t_2'$ differs from $\tau(s_2+ml)-\tau(s_2'+ml)$ by at most $p$. So the first three brackets are $O(pz)$. By \eqref{eq:rdefect}, \eqref{eq:rdefectd}
+\[ |Q-Q'|\le\omega xy+K|xy-x'y'|+Cw^3\le C\omega w^2+Cw\bigl(pz+|t|+w^2\bigr)+Cw^3 . \]
+By \eqref{eq:rwidth} $\omega w^2\le Cp$, and $w^3\le c\omega w^2\le Cp$. So $|t|\le Cpz+Cw|t|$, and $w\le c$ is small. This is the first claim.
+
+For the second one, $\tau(u+s)-\tau(u)$ is $s/l$ times a number in $[(1-\beta_0)p,p]$, up to $O(p)$. The arguments of $\tau$ in \eqref{eq:rdiff} change by $s+O(w)$. So the first three brackets together are $\frac sl$ times a number between $2(1-\beta_0)p-p$ and $2p-(1-\beta_0)p$, up to $O(p)$. Finally $|Q-Q'|\le Cp+Cwpz$ by the first claim.
+\end{proof}
+
+\begin{corollary}[exits; \bII]\label{cor:ringexit}
+In Theorem~\ref{thm:ringexit} let $2Cp\le e\le cw$ (with a smaller $c$). If the path $E$ reaches the depth $-e$ or $e$ and has wound less than $\frac e{2Cp}$ turns up to this moment, that is, $|s|<\frac e{2Cp}l$, then there is a square, with four vertices on $P$, or with three vertices on $P$ and one on $E$.
+\end{corollary}
+So for thin non-round rings with $w\ge C'p$ and for every exit path inside the collar $|t|\le cw$: \emph{as long as the path makes at most $c\frac wp$ turns, it can move away from the end of the ring by more than $2C$ gaps only by winding. If $g\ge(1-\beta_0)p$, it follows the extrapolated arm up to $C$ gaps and the relative error $2\beta_0+Cw$.} The same is true at the inner end. First replace $\Gamma$ by its parallel curve through the inner end point. Its curvature is $\kappa/(1-t\kappa)$ at the same normals, so its oscillation is at least $\frac\omega2$, and it satisfies the conditions of Definition~\ref{def:ringconv} with $2K$ if $c_*$ is small enough, which we assume. The gaps do not change, and the slope changes by a factor in $[\frac12,2]$. Then replace $(s,t)$ by $(-s,-t)$. This turns $n$ into $-n$ and $\kappa$ into $-\kappa$, and preserves $g>0$, $\omega$ and $K$.
+
+For two interlaced arms apply the theorem to one of them. In particular, if $w\ge C'p$ and a square-free curve leaves the collar $|t|\le cw$ after the outer end of the ring, then before that it reaches a point with $|s|\ge c'\frac wp\,l$, $c'=c'(K,\Lambda)>0$. The same holds at the inner end.
+
+\begin{remark}[what the exit theorem does not exclude]\label{rem:ringexit}
+(1) \emph{Continuing.} The arm of Proposition~\ref{prop:nonroundfree} with $N$ turns is part of the arm with $N'>N$ turns of the same law, which is square-free as long as $pN'\le\frac1{100}$, $pN'^2\le\frac25$. So $E$ can leave the $2w$-neighbourhood without squares if it winds. Any theorem must use this.
+
+(2) \emph{Running back along the ring.} A path that turns round at the end and runs parallel to $P$ in the corridor between the turns has $|t-\tau(s)|\le p$ with increasing $s$. It satisfies the conclusion of the theorem. So Theorem~\ref{thm:ringexit} does not exclude a return arm; it says only that it follows the turns.
+
+(3) \emph{Straight tangents} leave the ring by about $r^2/2\varrho$ while they wind by about $r/l$ turns, where $\varrho$ is the radius of curvature at the end point, if $\kappa\ne0$ there. In any case a straight line cannot make a whole turn in a thin collar. So Corollary~\ref{cor:ringexit} applies to them with $e=4Cp$, if $\frac wp$ is large. The program \lean{s2\_scaling.py exit} certifies squares with one vertex on radial, slanted and tangential exits for the fourfold oval, the ellipse, a rounded rectangle and the circle (the circle is covered by (4) only).
+
+(4) For a circle $\omega=0$. The proof works there without Theorem~\ref{thm:slopewidth} if $w\le c$ and $w^3\le Cp$ are assumed. These two inequalities, and $\omega w^2\le Cp$, are all that was used of $w\le c\omega$ and \eqref{eq:rwidth}.
+\end{remark}
+
+\paragraph{Arms that come from macroscopic distance.}
+Theorem~\ref{thm:ringexit} can be iterated if the outer part is an arm again. Then the iteration ends in a contradiction with Theorem~\ref{thm:slopewidth}. Here $\tau$ is monotone. The gaps of the outer part are not restricted. Only the slope must be controlled by the gap at the same place.
+
+\begin{theorem}[entry; \bII]\label{thm:ringentry}
+For $K,\Lambda\ge1$ there is $c_*>0$, and for every $c\in(0,c_*]$ there is $C=C(K,\Lambda,c)$, which can be taken non-increasing in $c$, with the following property. Let $\Gamma$ be as in Definition~\ref{def:ringconv} and not a circle. Let $A$ be an arm near $\Gamma$, $s\in[\alpha,\beta]$, with positive gaps, $\tau$ non-decreasing, and for almost all $s$
+\begin{equation}\label{eq:rslopegap} \tau'(s)\le\Lambda\max\{g(s),g(s-l)\}\qquad\text{(over those of the two gaps that are defined)}. \end{equation}
+Let $\alpha<s_0<\beta$, $\tau(s_0)=0$, $w=\tau(\beta)$, and let $p$ be the largest gap of $P=A|_{[s_0,\beta]}$. Suppose
+\[ w\le c\,\omega,\qquad\tau(\alpha)\le-c\,\omega,\qquad \frac wp\ge C\Bigl(\frac1{\omega^2}+\log\frac1w\Bigr). \]
+Then $A$ contains the vertices of a square.
+\end{theorem}
+Of course $w/p\le N+1$ if $P$ has $N$ turns, and $w/p\ge(N-1)/\Lambda$ if its gaps are comparable. So \emph{a square-free arm with monotone $\tau$ and \eqref{eq:rslopegap} around a curve that is not a circle cannot come from the distance $c\omega$ and end in a thin ring with $N\ge C(\omega^{-2}+\log\frac1w)$ comparable gaps}, whatever the gaps of its outer part are. By the symmetry $(s,t)\mapsto(-s,-t)$ the same holds for arms that leave the ring to the inside, where the depth is $0$ at the inner end of the ring and $\ge c\omega$ at the inner end of the arm.
+
+\begin{proof}
+Let $u=c_2\omega$, where $c_2$ is the number $c$ of the theorem. The bound $c_*$ has to be small enough for the finitely many conditions on $c_2$ below. All other constants do not depend on $c_2$. Suppose there is no square. If $w\ge\frac u4$, apply Theorem~\ref{thm:slopewidth} to $A|_{[s_0+l,\beta]}$. Its width is at least $w-p\ge\frac w2$. By \eqref{eq:rslopegap} its slope is at most $\Lambda p$. So $\frac{w^2}4\le\frac{70l\Lambda p}\omega$ and $\frac wp\le\frac{C}{\omega w}\le\frac C{c_2\omega^2}$, a contradiction. So let $w<\frac u4$. We cut $A$ off at the outside and denote by $\alpha$ now the largest parameter with $\tau(\alpha)=-u$. (Inequality \eqref{eq:rslopegap} refers to the original arm.) For $e\ge0$ let
+\[ G(e)=\sup\{\tau(s)-\tau(s-l):\ s\in[\alpha+l,\beta],\ \tau(s)\ge-e\},\qquad e_{\max}=-\tau(\alpha+l)\le u . \]
+We count a gap at its deeper end. For $e<e_{\max}$ all $s$ with $\tau(s)\ge-e$ are $>\alpha+l$. So $\tau'\le\Lambda G(e)$ on this set.
+
+\emph{Step 1: $G(\frac w4)\le3p$.} Let $s\ge\alpha+l$ with $-\frac w4\le\tau(s)$. If $s\ge s_0+l$, then $\tau(s)-\tau(s-l)\le p$. Let $s<s_0+l$, so $\tau(s)\le p$. Let $\hat\tau$ be $\tau$ on $[s_0+l,\beta]$, extended by constants. Its slope is at most $\Lambda p$. Let $a$ be the least integer with $\tau(s+al)\ge\frac w8$. As $\frac wp$ is large, $s+al\ge s_0+4l$ and $a\ge1$. For $s'\in[s-l,s]$ apply Lemma~\ref{lem:track} to $v_*=A(s')$ with $a_1=a_3=al$. At $s'=s$ we have $|t_1-\frac w8|,|t_3-\frac w8|\le3p$, $h\le Cw$ and $\frac w5\le t_2\le\frac35w$. For the comparison of $s'=s$ and $s'=s-l$ see Step~3, with $G$ replaced by $p$. All parameters that occur there, on the arm and for the levels at $v_2$, are in $[s_0+l,\beta]$, because $t_1,t_3\ge\frac w{10}$, $\frac w5\le t_2\le\frac35w$ at the start, and one turn changes the depths by $O(p)$ only. It gives $\tau(s)-\tau(s-l)\le2p(1+C(p+w))\le3p$.
+
+\emph{Step 2: the choice of the track.} Let $\frac w4\le e<e_{\max}$, $G=G(e)$, and suppose $G\le c_3e$ with a small constant $c_3$. Let $s\in[\alpha+l,\beta]$ with $e_1=-\tau(s)$,
+\begin{equation}\label{eq:rrange} e<e_1\le\min(e_{\max},\ 2e-C_1e^2-8G) . \end{equation}
+We claim
+\begin{equation}\label{eq:rgrowth} \tau(s)-\tau(s-l)\le2G\,(1+C(e+G)) . \end{equation}
+Let $s_e$ be the smallest parameter with $\tau(s_e)=-e$, so $s<s_e$. Let $\hat\tau$ be $\tau$ on $[s_e,\beta]$, extended by constants; its Lipschitz constant is $\le\Lambda G$. We use Lemma~\ref{lem:track} with $v_*=A(s')$, $s'\in[s-l,s]$, and $a_1=a_3=al$. First let $s'=s$. For integers $a$ with $s_e+2l\le s+al\le\beta-l$ let $t_j(a)$ be the depths. Since $e_1,w\le4e$, we have $h\le Ce$ for $s'=s$. For all $s'\in[s-l,s]$ the depths of $v_*,v_1,v_3$ are in $[-u,w]$, so $h\le Cu$ and $|S_j|\le\frac l4$ for $j=1,2,3$, if $c_2$ is small. For the least such $a$ we have $s+al<s_e+3l$, so $t_1,t_3\le\tau(s_e+4l)\le-e+4G$, and by \eqref{eq:rdefect}
+\[ t_2=t_1+t_3+e_1+Q\le-2e+8G+e_1+Ce^2\le0 \]
+if $C_1$ is chosen large enough. For the largest such $a$ we have $t_1,t_3\ge w-3p>0$ and $t_2\ge e_1-Ce^2>0$. If $a$ increases by $1$, $x$ and $y$ change by $O(G)$, the arguments of $\hat\tau$ change by at most $\frac32l$, so $t_1$ and $t_3$ increase by at most $2G$ and $Q$ changes by $O(eG)$. So $t_2$ changes by at most $5G$. Hence there is $a$ with
+\[ -5G\le t_2(a)\le0 . \]
+We fix it. Consider the levels at $v_2$ with parameters in $[s_e,\beta]$. The lowest one is at most $-e+G<-5G$, and the highest one at least $w-p>0$. As $v_2\notin A$, there is $m$ with $\tau(s_2+ml)<t_2<\tau(s_2+(m+1)l)$, both parameters in $[s_e,\beta]$. The deeper one has depth $\geq -5G\ge-e$, so $\tau(s_2+ml)\ge-6G>-e+4G\ge\tau(s_e+4l)$ and $s_2+ml>s_e+4l$. Also $\tau(s_2+ml)<0$, so $s_2+(m+1)l<s_0+l\le\beta-l$.
+
+\emph{Step 3: one turn outwards.} Now move $s'$ from $s$ to $s-l$. During this motion $s_2$ changes by at most $\frac32l$ downwards and $\frac12l$ upwards. So the two parameters stay in $[s_e,\beta]$, and $m$ stays the same, because $v_2$ is never on $A$. Also the parameters $s_j+al$, $j=1,3$, stay in $[s_e,\beta]$, since they are at least $s+al-l-\frac l4$. Let an upper index $-$ denote the values at $s'=s-l$ and let
+\[ g=\tau(s)-\tau(s-l)=t-t^-,\qquad\delta=|x-x^-|+|y-y^-| . \]
+The functions $S,T,Q$ are $l$-periodic in $s$. So by Lemma~\ref{lem:tubecoord} $S_j-S_j^-$ is at most $3(\delta+g)$ in modulus, and less than $\frac l2$. For $j=1,3$ the parameters on the arm are $\sigma_j$ and $\sigma_j-l-(S_j-S_j^-)$. Hence
+\begin{equation}\label{eq:rtrack} |t_j-t_j^-|\le G+3\Lambda G(\delta+g)\qquad(j=1,3). \end{equation}
+For $v_2$ we have $t_2>\tau(s_2+ml)$ and $t_2^-<\tau(s_2^-+(m+1)l)=\tau(s_2+ml-(S_2-S_2^-))$. So
+\begin{equation}\label{eq:rlevel} t_2-t_2^-\ge-3\Lambda G(\delta+g). \end{equation}
+Since $y+(T_1-y)=t_1-t$ and $x+(T_3-x)=t_3-t$, Lemma~\ref{lem:tubecoord} gives $\delta\le|t_1-t_1^-|+|t_3-t_3^-|+2g+Ch\delta+Ch^2g$. Here and below $h$ is the larger one of the values at $s$ and at $s-l$. At this moment we only know $h\le Cu$, since the depth of $A(s-l)$ contains the unknown $g$. With \eqref{eq:rtrack} this is $\delta\le3G+3g$, as $G$ and $h$ are small. From \eqref{eq:rdefect}, \eqref{eq:rdefectd}
+\begin{align*} g&=(t_1-t_1^-)+(t_3-t_3^-)-(t_2-t_2^-)+(Q-Q^-)\\&\le2G+9\Lambda G(\delta+g)+Ch\delta+Ch^2g\le2G+C(G+h)(G+g). \end{align*}
+As $G\le c_3e$ and $h\le Cu$, this first gives $g\le3G$, if $c_2$ and $c_3$ are small, and then $\delta\le12G$. Since $h\le Ce$ at $s'=s$, it follows that $h\le C(e+G)\le Ce$ at both ends. We insert this in the last inequality and get $g\le2G(1+C(G+e))$. This is \eqref{eq:rgrowth}. (In Step~1 the same argument gives $g\le3p$, then $h\le C(w+p)\le Cw$, and then $g\le2p(1+C(p+w))$.)
+
+\emph{Step 4: iteration.} If $e_{\max}\le\frac w4$, then $u\le e_{\max}+G(\frac w4)\le\frac w4+3p<w$, which is false. Let $e_0=\frac w4$, $G_j=G(e_j)$, $\varrho_j=G_j/e_j$ and
+\[ e_{j+1}=2e_j-C_1e_j^2-8G_j . \]
+By Step~1 $\varrho_0\le12\frac pw$. As long as $\varrho_j\le c_3$ and $e_j<e_{\max}$, we have $e_{j+1}\ge\frac32e_j$ (if $c_2,c_3$ are small), and by \eqref{eq:rgrowth} every gap whose deeper end has depth $\ge-\min(e_{j+1},e_{\max})$ is at most $2G_j(1+C(e_j+G_j))$. So, if $e_{j+1}\le e_{\max}$,
+\[ \varrho_{j+1}\le\varrho_j\,\frac{1+C(e_j+G_j)}{1-\frac12C_1e_j-4\varrho_j}\le\varrho_j(1+C_4e_j+C_4\varrho_j),\qquad\frac1{\varrho_{j+1}}\ge\frac{1-C_4e_j}{\varrho_j}-C_4 . \]
+Let $J$ be the last index with $e_J<e_{\max}$. As the $e_j$ grow at least geometrically with ratio $\frac32$, $\sum_{j\le J}e_j\le3u$ and $J\le C(1+\log\frac uw)\le C(1+\log\frac1w)$. If $c_2$ is small, $\prod(1-C_4e_j)\ge\frac12$. So
+\[ \frac1{\varrho_j}\ge\frac w{24p}-C(1+\log\tfrac1w)\ge\frac w{48p}\qquad(j\le J), \]
+if $\frac wp\ge C(1+\log\frac1w)$ with a large constant. In particular $\varrho_j\le c_3$, so the induction works. One more step gives
+\[ G(e_{\max})\le3G_J\le3\cdot\frac{48p}w\,u=144\,\frac pw\,u . \]
+Since $u=e_{\max}+(\tau(\alpha+l)-\tau(\alpha))\le e_{\max}+G(e_{\max})$, we have $e_{\max}>\frac u2$.
+
+\emph{Step 5: conclusion.} Let $s_b$ be a parameter with $\tau(s_b)=-\frac u2$. On $[s_b,s_0]$ the slope is at most $\sigma=\Lambda G(e_{\max})\le144\Lambda\frac pwu$, and the width is $\frac u2$. (This part of the arm has more than one turn, because $G(e_{\max})<\frac u2$.) If $c_2$ is small, Theorem~\ref{thm:slopewidth} applies and gives
+\[ \frac{u^2}4<\frac{70\,l}\omega\cdot144\,\Lambda\,\frac pw\,u,\qquad\text{so}\qquad\frac wp<\frac{C}{\omega u}=\frac{C}{c_2\,\omega^2} . \]
+This contradicts the hypothesis if the constant there is a large multiple of $1/c_2$. Such a constant is non-increasing in $c_2$.
+\end{proof}
+
+\begin{corollary}[rings that carry area; \bII]\label{cor:ringcarry}
+Let $K,\Lambda$ be fixed, $R_k\to0$, and let $A_k$ be arms as in Theorem~\ref{thm:ringentry} near curves $\Gamma_k$ with the constant $K$, with a number $c$ that is admissible for $K$ and $\Lambda^2$, $\omega_k=\omega(\Gamma_k)>0$. Suppose they contain parts $P_k$ that start at depth $0$ and have width $w_k\le c\omega_k$, that the gaps inside $P_k$ satisfy $\max g\le\Lambda\min g$, and that $\tau\le-c\omega_k$ at the outer end of $A_k$. If the scaled arms $R_kA_k$ are square-free and the parts $R_kP_k$ have signed area $\ge a>0$, then
+\[ \omega_k\le C\,\frac{R_k}{\sqrt a}\qquad\text{or}\qquad w_k\le\exp\Bigl(-c''\,\frac a{R_k^2}\Bigr) \]
+for all large $k$, with $C\ge1$, $c''>0$ that depend on $K,\Lambda,c$.
+\end{corollary}
+\begin{proof}
+The signed area of an arm with $N_k$ turns near $R_k\Gamma_k$ is at most $C(N_k+1)R_k^2$. So $N_k\ge a/(CR_k^2)$ for large $k$. Let $p_k$ be the largest gap inside $P_k$ and $\beta_k'$ the parameter of its inner end. We apply Theorem~\ref{thm:ringentry} with $\Lambda^2$ in place of $\Lambda$ to $A_k$ on $[\alpha_k,\beta_k'-l]$. (We cannot cut at $\beta_k'$, because \eqref{eq:rslopegap} could be lost there.) For $s\le\beta_k'-l$ the only gap that can be lost by the cut is $g(s)$ with $s>\beta_k'-2l$. Then $g(s)$ and $g(s-l)$ are both gaps inside $P_k$, so $g(s)\le\Lambda g(s-l)$, and \eqref{eq:rslopegap} holds with $\Lambda^2$. The width $w_k'$ of the shorter ring satisfies $w_k\ge w_k'\ge w_k-p_k\ge\frac12w_k$ and $w_k'/p_k\ge(N_k-2)/\Lambda$ for large $k$. So $c''\frac a{R_k^2}\le C(\omega_k^{-2}+1+\log\frac1{w_k})$, and for large $k$ one of the terms $C\omega_k^{-2}$, $C\log\frac1{w_k}$ is at least a third of the left side.
+\end{proof}
+So if the ring is entered by an arm, a ring that carries area is either round up to an error of order $R_k$, relative to its size, or it is extremely thin. We do not claim that such sequences exist. In the second case the gaps have to collapse. For monotone gaps this can be made precise:
+
+\begin{corollary}[collapse of the gaps; \bII]\label{cor:ringcollapse}
+Let $A$ be a square-free arm as in Theorem~\ref{thm:ringentry} (with $K$, $\Lambda$, $\omega$ fixed), with $0<c\le\frac12c_*(2K,2\Lambda)$, whose gaps $g(s)$ are non-increasing in $s$, and suppose that $\tau(\beta)\le c\omega$, $\tau(\alpha)\le-c\omega$, and $\tau(s_0)=0$. Then the width that is left after $M$ turns from $s_0$ satisfies
+\[ \tau(\beta)-\tau(s_0+Ml)\le C\exp(-c'\sqrt M),\qquad c'=c'(K,\Lambda,c,\omega)>0 , \]
+for all integers $M\ge0$ with $s_0+Ml\le\beta$. Here $C$ depends on the same numbers.
+\end{corollary}
+\begin{proof}
+Let $w_x=\tau(\beta)-\tau(s_0+xl)$ for integers $0\le x\le M$. For $x<M$ apply Theorem~\ref{thm:ringentry} with the parallel curve of $\Gamma$ through $A(s_0+xl)$ in place of $\Gamma$. Its depth is at most $c\omega$. Its curvature is $\kappa/(1-t\kappa)$ at the same normals, so its oscillation $\omega_x$ is in $[\frac\omega2,2\omega]$, and it satisfies the conditions of Definition~\ref{def:ringconv} with $2K$. The slope $\tau'$ changes by a factor in $[\frac12,2]$. We use the theorem with the constant $c\omega/\omega_x\in[\frac c2,2c]$. Its conditions are $w_x\le c\omega$ and $\tau(\alpha)-\tau(s_0+xl)\le-c\omega$, and they hold. The largest gap after $s_0+xl$ is $g_x=g(s_0+xl)$. So with $L_x=1+\log\frac1{w_x}$ we get $w_x\le C_\omega L_xg_x$. As $w_{x+1}=w_x-g_x\le w_x(1-\frac1{C_\omega L_x})$, $L_{x+1}\ge L_x+\frac1{C_\omega L_x}$ and $L_{x+1}^2\ge L_x^2+\frac2{C_\omega}$. So $L_M\ge\sqrt{2M/C_\omega}$.
+\end{proof}
+
+\paragraph{What is proved and what is open.}
+\begin{center}\small
+\begin{tabular}{@{}p{0.55\textwidth}p{0.38\textwidth}@{}}
+\toprule
+statement & status\\
+\midrule
+A non-round thin ring alone carries any area at any scale, with almost constant gaps & Prop.~\ref{prop:ringarea} (uses Prop.~\ref{prop:nonroundfree})\\
+Sharp threshold of $pN^2$ as $p\to0$ for quadratic laws with $q\notin[\min\kappa,\max\kappa]$, fourfold curves whose inscribed squares are centred & Prop.~\ref{prop:sharpgap}\\
+$W^2\le70\,l\sigma/\omega$ on square-free arms with $|\tau|\le c\omega$, any law of the gaps & Thm.~\ref{thm:slopewidth}\\
+Square-free curves: every path that leaves the ring stays, inside the collar of width $cw$ and for at most $cw/p$ turns, within $Cp(1+|s|/l)$ of depth $0$; for almost constant gaps it winds with the extrapolated pitch, up to $C$ gaps and the relative error $2\beta_0+Cw$ & Thm.~\ref{thm:ringexit}\\
+No square-free arm with monotone $\tau$ and slope controlled by the neighbouring gaps comes from distance $c\omega$ into a ring with $\frac wp\ge C(\omega^{-2}+\log\frac1w)$ & Thm.~\ref{thm:ringentry}\\
+\midrule
+The cascade for exit paths that are \emph{not} arms (back-running, return arms) beyond the distance $cw$ & open\\
+Rings with $\log\frac1w\ge cN$ entered by an arm & open\\
+Existence of a square-free Jordan curve with such rings & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[why the cascade is not proved for general paths]\label{rem:cascadeopen}
+Beyond the distance $w$ a square with one vertex on $E$ needs two or three vertices on $E$ or on earlier parts of $E$. If $E$ is not an arm, two things are missing. (1) The vertices on $E$ do not move continuously as functions of the first one; we expect that this can be repaired with connected sets of solutions. (2) The integer $m$, the turn on which the fourth vertex would be, is constant only as long as the track stays in the ring. If $E$ runs back and forth many times between two parts of the collar, we cannot exclude that $m$ drifts by one each time. If $E$ is an arm, (1) and (2) do not occur.
+
+The following is heuristic. The term $\log\frac1w$ has a similar reason. One doubling of the distance preserves the ratio of gap and distance only up to a factor $1+C/N$. Geometric laws, where gap and distance are proportional, have no change in the traps used in the proof (they are scale invariant). So as far as we see the ratio could grow slowly over more than $cN$ doublings. We do not know whether this happens.
+\end{remark}
+
+
+
 \section{Formal verification and reproducibility}\label{sec:lean}
 
 The file \lean{formal/InscribedSquare.lean} builds with \lean{lake build} against Mathlib v4.37.1. It contains no \lean{sorry}; every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. It states Toeplitz's conjecture (as a definition) and proves:
