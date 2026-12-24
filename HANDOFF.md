@@ -30,7 +30,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 - "Thin rings of parallel turns that are not round contain squares": true for gaps that repeat, false in general.
 - "Inscribed polygons are good approximations for the transfer of layers": they are worse than conformal curves; they can have spurious layers.
 - "Conformal pruning gives fewer squares with large action": the numbers are the same.
-- An expectation of ours was also wrong: a radial segment that is twisted in a thin ring, with increasing radius, forward by more than four turns and back always gives a square (Corollary 20.29).
+- An expectation of ours was also wrong: a segment from a point of the curve that is radial up to a thin ring (w ≤ R/300), is twisted in it with strictly increasing radius forward by more than four turns and back, and is radial again up to 1.42R, always gives a square (Corollary 20.29).
 
 ## Best next steps
 
