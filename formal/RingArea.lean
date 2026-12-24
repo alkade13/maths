@@ -35,7 +35,7 @@ hypothesis is satisfied is known from this computation only; in Lean only the ca
 itself, the limit `p → 0`, has inscribed squares (`gam_square`).
 
 Differences from the text.  The area is computed by integration of `P × P'`, not by adding up star-shaped discs.  This gives the better lower bound `3.095 N` instead of
-`2.955 N`, so `2.82` could be replaced by `2.95`; the text's `2.82` is kept.  The ratio of the gaps, the radial width and the ball are as in the text.
+`2.955 N`, so `2.82` could be replaced by `2.95`, if `1.13 R³/a` is replaced by `1.16 R³/a`; the text's `2.82` is kept.  The ratio of the gaps, the radial width and the ball are as in the text.
 
 Not formalized: that the winding function of the closed arm is `≥ 0` everywhere (only the value `N` on `B(0, 0.97)` is proved), and that the signed area is
 the integral of the winding function; `signedArea` is defined by the integral `(1/2) ∫ P × P'`.

@@ -445,7 +445,9 @@ theorem no_fractal_packet (hB : BrouwerBox 4) (γ : JordanCurve) (hγ : ¬ Inscr
 
 /-- **The propagation lemma `lem:propag`, as a hypothesis**, in the special case that is needed.  If a square-free Jordan curve satisfies `eq:packet` for a
 continuous `2π`-periodic `g > 0`, and on some interval of positive length `log g` is a monotone function plus a linear one, then `g` is constant.  (The lemma of the
-manuscript has the weaker assumption that `log g` has bounded variation on the interval.)  It is NOT proved in Lean; its proof in the manuscript uses Theorem
+manuscript has the weaker assumption that `log g` has bounded variation on the interval.)  For a Jordan curve `Packet` implies `eq:packet` with injective arcs:
+for two different `lam` and small `h` each path omits a point of the curve, so it runs in an arc, and the part of this arc between its ends turns by at least
+`4π`. So this statement follows from the lemma of the manuscript.  It is NOT proved in Lean; its proof in the manuscript uses Theorem
 `thm:allshapes`. -/
 def Propagation : Prop := ∀ (γ : JordanCurve) (S : ℕ → Plane → Plane) (g : ℝ → ℝ), ¬ InscribesSquare (range γ.toFun) → (∀ n, IsSim (S n)) →
   Continuous g → (∀ θ, 0 < g θ) → Function.Periodic g (2 * Real.pi) → Packet (range γ.toFun) S g → ∀ u v, u < v →

@@ -20,14 +20,14 @@ manuscript. A level of a path in `ℂ \ {0}` is a continuous argument (`OuterExi
 * `jordan_packet`: Corollary `cor:tr-J1` (1), in the form "`γ` has an inscribed square or `N` is bounded". `jordan_packet_uniform`: one bound `N₀` for all
   packets with bounded `K`, `C`, `N p / F(lam)`, about all points `x`, if `γ` has no inscribed square.
 
-Witnesses: arcs `√u e^{iu}` of Fermat's spiral (`farc`), with `F(u) = u`, no four vertices of a square, and `C = 1`, `p = 2 π`. `witness_slow_growth`,
+Witnesses, all with `ω = 0` (`K = 0`): arcs `√u e^{iu}` of Fermat's spiral (`farc`), with `F(u) = u`, no four vertices of a square, and `C = 1`, `p = 2 π`. `witness_slow_growth`,
 `witness_packet`, `witness_jordan` (with the explicit Jordan curve `witCurve2`) show that all hypotheses of `slow_growth`, `packet_slow` and `jordan_packet` hold.
 In the first one `u_s = u₀`; the second alternative of (c) has no separate witness. In `witness_jordan` the packet has two turns, so the bound itself says
 nothing there. For `jordan_packet_uniform` there is no witness: whether a Jordan curve without inscribed squares exists is the open problem.
 
 Differences from the text.
 * The text uses the mapping degree for `lem:tr-sign`. Here it is derived from the four paths lemma.
-* The hypothesis `l' > 0` in `thm:tr-A` and `L₂ ≥ L₁` in `lem:tr-growth` are not needed.
+* The hypothesis `l' > 0` of the text follows from the others (`B ≥ A`, `L₁ > 0`, `η ≤ 1/40`). In `lem:tr-growth` `L₂ ≥ 0` is enough in place of `L₂ ≥ L₁`.
 * In `cor:tr-packet` the number `H = C (1 + ln C + N p / F(lam))` is replaced by the smaller number `C (1 + N p / F(lam))`.
 * In `cor:tr-J1` (1) the number `n` depends on `γ` and `X` only, but it is not identified with the number `n(γ, √(2X))` of the text.
 
@@ -518,7 +518,7 @@ Then
 (1) `F(v) ≤ 1.26 F(v - L₁)` for `u₀ - ω ≤ v ≤ θ(1) - ω`;
 (2) `F(w + L₁/2) ≤ (1 + 2 η + 2 δ) F(w)` for `u₀ - ω - L₁ ≤ w ≤ θ(1) - ω - L₁`, where `δ = (F(u₀ - ω) - F(u₀ - W))/F(u₀ - W)`;
 (3) `|Λ(t)|² ≤ 1.26 F(θ(t) - 2 π A + β)` for all `t` with `θ(t) ≥ u₀` that are not before the last time with level `u_s`.
-(The assumption `l' > 0` of the text is not needed. Brouwer's theorem in dimension 4 is assumed.) -/
+(The assumption `l' > 0` of the text follows from the others. Brouwer's theorem in dimension 4 is assumed.) -/
 theorem slow_growth (hB : BrouwerBox 4) (hω : 0 ≤ ω) (h : Increasing ω Λ θ) (inj : InjOn Λ (Icc 0 1)) (nosq : ¬ HasSquare (Λ '' Icc 0 1))
     (hA : 1 ≤ A) (hAB : A ≤ B) (hL : 0 < La A ω) (hη : Lb B ω / La A ω - 1 ≤ 1 / 40) {us u₀ : ℝ} (hus : θ 0 + Lw A B ω < us) (hsu : us ≤ u₀)
     (hu₀ : u₀ < θ 1) (ha : Fm Λ θ us - Fm Λ θ (us - ls A ω) ≤ Fm Λ θ (us - ls A ω) - Fm Λ θ (us - ll A B))

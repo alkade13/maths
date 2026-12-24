@@ -1204,7 +1204,7 @@ theorem fermat_inner_jordan (hB : BrouwerBox 4) (γ : JordanCurve) {c a b : ℝ}
 def side (s₀ s₁ : ℝ) (σ : Bool) : Set ℝ := if σ then Icc 0 s₀ else Icc s₁ 1
 
 /-- **Closing a corridor** (Theorem `thm:cx-corridor`). Let `Λ` be an injective path with level `θ` on `[0, 1]`, `θ(s₀) = θ(s₁) = u` and `θ ≥ u`
-between `s₀ ≤ s₁`. Let `m k ≥ 1` and `σ k`, `k = 1, 2, 3`, be numbers of turns and signs, not all `m k` equal or not all `σ k` equal. (The values
+between `s₀ ≤ s₁`. Let `m k ≥ 1` and `σ k`, `k = 1, 2, 3`, be numbers of turns and signs. (The values
 for `k = 0` play no role.) Suppose that
 (a) `θ(0), θ(1) < u - 2 π m k - β_κ` for all `k`;
 (b) `|ξ| ≤ κ` for all points with `t 0 ∈ [s₀, s₁]`, `|θ(t k) - θ(t 0) + 2 π m k| ≤ β_κ` and `|z₀|² + |z₂|² = |z₁|² + |z₃|²`;
@@ -1213,7 +1213,7 @@ between `|Λ(s₀)|²` and `|Λ(s₁)|²`.
 Then `Λ` contains the vertices of a square. Nothing else is assumed about the path between `s₀` and `s₁`. -/
 theorem corridor (hB : BrouwerBox 4) {κ u s₀ s₁ : ℝ} (hκ : 0 < κ) (hκ1 : κ < 1) {Λ : ℝ → ℂ} {θ : ℝ → ℝ} (h0 : 0 ≤ s₀) (h01 : s₀ ≤ s₁)
     (h1 : s₁ ≤ 1) (hΛ : IsLevel Λ θ (Icc 0 1)) (inj : InjOn Λ (Icc 0 1)) (e0 : θ s₀ = u) (e1 : θ s₁ = u) (above : ∀ t ∈ Icc s₀ s₁, u ≤ θ t)
-    {m : Fin 4 → ℕ} {σ : Fin 4 → Bool} (hm : ∀ k ≠ 0, 1 ≤ m k) (hne : ∃ j ≠ 0, ∃ k ≠ 0, m j ≠ m k ∨ σ j ≠ σ k)
+    {m : Fin 4 → ℕ} {σ : Fin 4 → Bool} (hm : ∀ k ≠ 0, 1 ≤ m k)
     (ha : ∀ k ≠ 0, θ 0 < u - 2 * Real.pi * m k - beta κ ∧ θ 1 < u - 2 * Real.pi * m k - beta κ)
     (hb : ∀ t : Fin 4 → ℝ, t 0 ∈ Icc s₀ s₁ → (∀ k ≠ 0, t k ∈ Icc 0 1 ∧ |θ (t k) - θ (t 0) + 2 * Real.pi * m k| ≤ beta κ) →
       ‖Λ (t 0)‖ ^ 2 + ‖Λ (t 2)‖ ^ 2 = ‖Λ (t 1)‖ ^ 2 + ‖Λ (t 3)‖ ^ 2 → ‖xi (‖Λ (t 0)‖ ^ 2) (‖Λ (t 1)‖ ^ 2) (‖Λ (t 3)‖ ^ 2)‖ ≤ κ)
@@ -1312,43 +1312,22 @@ theorem corridor (hB : BrouwerBox 4) {κ u s₀ s₁ : ℝ} (hκ : 0 < κ) (hκ1
           rw [F, e]; linarith [this.1])
   · exact ⟨t, fun k => sub k (ht.1 k), sq⟩
   · exfalso
-    obtain ⟨j, hj, k, hk, h⟩ := hne
-    have hjk : t j = t k := inj (sub j (ht.1 j)) (sub k (ht.1 k)) ((eq j).1.trans (eq k).1.symm)
-    have lj := (eq j).2
-    have lk := (eq k).2
-    simp only [nk j hj] at lj
-    simp only [nk k hk] at lk
-    rcases h with h | h
-    · rw [hjk, lk] at lj
-      have : Real.pi * (m j : ℝ) = Real.pi * m k := by linarith
-      exact h (by exact_mod_cast mul_left_cancel₀ pi0.ne' this)
-    · have m0 := ht.1 0
-      rw [sub0] at m0
-      have q1 : θ (t 0) ≤ θ tm := hmax m0
-      have q2 : t j = tm := by
-        have hj' := ht.1 j
-        have hk' := ht.1 k
-        rw [subk j hj] at hj'
-        rw [subk k hk, ← hjk] at hk'
-        cases e : σ j <;> cases e' : σ k <;> simp only [e, e', ite_true, ite_false, Bool.false_eq_true] at hj' hk' h
-        · exact absurd rfl h
-        · exact le_antisymm hk'.2 hj'.1
-        · exact le_antisymm hj'.2 hk'.1
-        · exact absurd rfl h
-      rw [q2] at lj
-      nlinarith [mk j hj]
+    have h10 : t 1 = t 0 := inj (sub 1 (ht.1 1)) (sub 0 (ht.1 0)) (eq 1).1
+    have l1 := (eq 1).2
+    simp only [nk 1 (by decide), h10] at l1
+    nlinarith [mk 1 (by decide)]
 
 /-- Theorem `thm:cx-corridor` with its last statement: condition (b) holds with `κ = √2 (R - r)/(R + r)` if `r ≤ |Λ|² ≤ R < (3 + 2√2) r`. -/
 theorem corridor_annulus (hB : BrouwerBox 4) {r R u s₀ s₁ : ℝ} (hr : 0 < r) (rR : r < R) (hR : R < (3 + 2 * √2) * r) {Λ : ℝ → ℂ} {θ : ℝ → ℝ}
     (h0 : 0 ≤ s₀) (h01 : s₀ ≤ s₁) (h1 : s₁ ≤ 1) (hΛ : IsLevel Λ θ (Icc 0 1)) (inj : InjOn Λ (Icc 0 1))
     (ann : ∀ t ∈ Icc 0 1, ‖Λ t‖ ^ 2 ∈ Icc r R) (e0 : θ s₀ = u) (e1 : θ s₁ = u) (above : ∀ t ∈ Icc s₀ s₁, u ≤ θ t)
-    {m : Fin 4 → ℕ} {σ : Fin 4 → Bool} (hm : ∀ k ≠ 0, 1 ≤ m k) (hne : ∃ j ≠ 0, ∃ k ≠ 0, m j ≠ m k ∨ σ j ≠ σ k)
+    {m : Fin 4 → ℕ} {σ : Fin 4 → Bool} (hm : ∀ k ≠ 0, 1 ≤ m k)
     (ha : ∀ k ≠ 0, θ 0 < u - 2 * Real.pi * m k - beta (√2 * ((R - r) / (R + r))) ∧ θ 1 < u - 2 * Real.pi * m k - beta (√2 * ((R - r) / (R + r))))
     (hc : ∀ t : Fin 4 → ℝ, (t 0 = s₀ ∨ t 0 = s₁) → (∀ k ≠ 0, t k ∈ side s₀ s₁ (σ k) ∧ θ (t k) =
         u + ba (clamp (√2 * ((R - r) / (R + r))) (xi (‖Λ (t 0)‖ ^ 2) (‖Λ (t 1)‖ ^ 2) (‖Λ (t 3)‖ ^ 2))) k - 2 * Real.pi * m k) →
       ‖Λ (t 1)‖ ^ 2 + ‖Λ (t 3)‖ ^ 2 - ‖Λ (t 2)‖ ^ 2 ∈ Ioo (min (‖Λ s₀‖ ^ 2) (‖Λ s₁‖ ^ 2)) (max (‖Λ s₀‖ ^ 2) (‖Λ s₁‖ ^ 2))) :
     ∃ t : Fin 4 → ℝ, (∀ k, t k ∈ Icc 0 1) ∧ SqC (Λ (t 0)) (Λ (t 1)) (Λ (t 2)) (Λ (t 3)) :=
-  corridor hB (mul_pos (by positivity) (div_pos (sub_pos.2 rR) (by linarith))) (ratio_bound hr rR.le hR) h0 h01 h1 hΛ inj e0 e1 above hm hne ha
+  corridor hB (mul_pos (by positivity) (div_pos (sub_pos.2 rR) (by linarith))) (ratio_bound hr rR.le hR) h0 h01 h1 hΛ inj e0 e1 above hm ha
     (fun _ h2 h3 h4 => xi_le_of_annulus hr (ann _ ⟨h0.trans h2.1, h2.2.trans h1⟩) (ann _ (h3 1 (by decide)).1) (ann _ (h3 2 (by decide)).1)
       (ann _ (h3 3 (by decide)).1) h4) hc
 
@@ -1809,7 +1788,7 @@ example (hB : BrouwerBox 4) : ∃ t : Fin 4 → ℝ, (∀ k, t k ∈ Icc (0:ℝ)
     (fun t _ => by rw [wit_norm]; exact wr_mem _)
     (by rw [show 3 * (3/10:ℝ) = 9/10 by norm_num, b0.1, b0.2]; ring) (by rw [show 3 * (22/30:ℝ) = 22/10 by norm_num, b1.1, b1.2]; ring)
     (fun t ht => wl_above ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-    (fun k hk => by fin_cases k <;> simp at hk ⊢) ⟨1, by decide, 2, by decide, Or.inl (by decide)⟩ (fun k hk => ?_) (fun t h0 ht => ?_)
+    (fun k hk => by fin_cases k <;> simp at hk ⊢) (fun k hk => ?_) (fun t h0 ht => ?_)
   · have mk : (![0, 1, 3, 2] : Fin 4 → ℕ) k ≤ 3 := by fin_cases k <;> simp
     have mk' : (((![0, 1, 3, 2] : Fin 4 → ℕ) k : ℕ) : ℝ) ≤ 3 := by exact_mod_cast mk
     rw [mul_zero, mul_one, a0.1, a0.2, a1.1, a1.2]
