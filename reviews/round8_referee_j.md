@@ -321,3 +321,110 @@ Without the two lemmas, write "(not proved here)" after "not a circle". In the h
 ### Not checked in the second pass
 
 The other steps of Lemma 17.2 beyond what "Boundary values." uses; Proposition 20.48, Corollary 20.49 and the texts about them (only their numbers); a clean `lake build`; the programs.
+
+
+## Third pass: `formal/AllShapes.lean` against Theorem 20.50 (`thm:allcont`), Steps 1 to 5
+
+Read: definitions, statements, docstrings, header, the examples, and how `robust_square` calls the single steps. State: working tree on top of abeb675. I ran a scratch copy of the file once in Lean, with my tests at the end. The file itself has no error, and the 22 `#print axioms` lines show only `propext`, `Classical.choice`, `Quot.sound`. No `sorry`.
+
+| item | verdict |
+|---|---|
+| `Sector`, `RobustSquare` | **PASS**, not vacuous, not trivially true |
+| `Steep`, `Pairs`, `lam` | **PASS**; wording M2, M4 |
+| `transfer` | **PASS**; one hypothesis not in the docstring (M4) |
+| `square_of_angles`, `fourth_angle`, `kap_bounds` | **PASS**; ranges of the angles not in the docstring of the first (M4) |
+| `robust_square`, `robust_square_all`, `RobustSquare.graphs` | **PASS**; docstring of the second M1 |
+| `steep_or` | statement **PASS**; docstring **GAP** (M1, false as written) |
+| `robust_square_fractal` | **PASS**, `fractal` is really covered; docstring of `fractal` M3 |
+| Header: what is missing for Theorem 20.50 | list complete; **GAP** in the wording (M1, M2) |
+| Non-vacuity | **PASS** for the main theorems; list below, M5 optional |
+| `sec:lean`, item `AllShapes.lean` | **GAP** (small, M2) |
+| `tab:statusc`, row Theorem 20.50 | **PASS** |
+
+### Answers
+
+- **`RobustSquare`** says what its docstring says. The levels are chosen before the four functions, the functions are arbitrary, `IsSquare4` excludes degenerate squares, and each zero is in the closed sector. An empty sector makes it false, not true. For continuous `H` the functions `log r - H - c_k` are admissible, so the quantifier is not empty. It is false for round packets: a square satisfies |v_0|² + |v_2|² = |v_1|² + |v_3|². For `H = 0` and `F_k = log r - c_k` this gives e^{2c_0} + e^{2c_2} = e^{2c_1} + e^{2c_3}; with c_0 + ε in place of c_0 it gives a contradiction. (On paper; my Lean version of this did not compile for reasons of name spaces, and I did not run it again.)
+- It is what the remark on stable squares needs: levels in (0, τ) with τ = log(1+τ') for the τ' of (packet), a sector of angle ≤ 1, and one function for each vertex.
+- **`Steep H u v σ`**: for every `S` a pair with `σ(b-a) > 0` and `H b - H a > S|b-a|`. This is the property in Step 2. A constant is not `Steep` (checked in Lean). It is *weaker* than "unbounded variation": √|sin 500θ| has it on the arcs of the first example. So Lean proves a little more than the text needs.
+- **`lam`** is an infimum and is 0 if there is no pair. It is used only where `Pairs` is not empty (`lam_attained`, `lam_small`), so the junk value does no harm.
+- **`transfer`**: hypotheses can be satisfied; the second alternative is the robust zero, the first one is `Q(s⁺) ≤ Q(s⁻)` with the estimates (lowhigh). In `robust_left` it is used with η = 40l, L = 80l; the regular height with C = 160 = 4·40 and ε = w/960 = w/(24·40). These are the constants of the text with C = 40.
+- **Hidden hypotheses:** none. `BrouwerBox 4` is explicit in every theorem that uses it. `robust_left` and `robust_short` have long lists of hypotheses, but `robust_square` derives all of them for every admissible `H`, outside of any proof by contradiction. So they can be satisfied, for `fractal` too.
+- **`fractal`**: continuity, period and `Steep` for every interval and both directions are proved, and `robust_square_fractal` applies `robust_square_all` for every τ > 0. The formula in `sec:lean` is the right one (sum from n = 0).
+- **What is missing for Theorem 20.50** is named in the header: Lemma 20.51 with Theorem 20.43, and the step from the arcs to four functions. I found nothing else. The numbers 20.43, 20.50, 20.51 are right.
+
+### M1. GAP, false as written: "a shape that is not a circle"
+
+Docstring of `steep_or`: "for a shape that is not a circle, `Steep` holds for every interval and both directions". The shape of an ellipse is not a circle and is not `Steep` anywhere. Lemma 20.51 is about shapes `g` for which a *square-free* curve satisfies (packet). The same omission is in the header and in the docstring of `robust_square_all`. Also, `steep_or` proves "monotone up to a linear function"; bounded variation is a remark. Replace the docstring of `steep_or` by
+
+```lean
+/-- If one of the two hypotheses `Steep` fails, `H` is a monotone function plus a linear one on `[u, v]`; so it has bounded variation there (this last
+remark is not proved here). This is the link to the propagation lemma `lem:propag`, which is not formalized: if a square-free Jordan curve satisfies
+`eq:packet` for `g = e^H` and `g` is not constant, then `Steep` holds for every interval and both directions. -/
+```
+
+in the docstring of `robust_square_all` the parenthesis by
+
+> (in the manuscript this follows from the propagation lemma `lem:propag` if a square-free Jordan curve satisfies `eq:packet` for `e^H` and `H` is not constant)
+
+and in the header "(a shape that is not a circle has no interval of bounded variation), which gives the hypothesis `Steep`" by
+
+> (if a square-free Jordan curve satisfies `eq:packet` for `g = e^H` and `g` is not constant, `H` has no interval of bounded variation), which gives, with `steep_or`, the hypothesis `Steep`
+
+### M2. GAP (small): "of every slope", and the same omission in `sec:lean`
+
+"Pairs of points of both directions of every slope" can be read as slope equal to S. Meant is: steeper than every S. In the header, item `robust_square`, replace "pairs of points of both directions of every slope (`Steep`), then `H` has a robust square with the levels `0` and `τ`" by
+
+> pairs of points of both directions that are steeper than every given slope (`Steep`), then `H` has a robust square between the leaves with the levels `0` and `τ`
+
+In the docstring of `robust_square` replace "pairs of both directions of every slope" by "pairs of both directions that are steeper than every given slope".
+
+In `sec:lean` replace "with pairs of points of both directions and of every slope in every interval (\lean{Steep})" by
+
+```latex
+and suppose that every interval contains, for both directions, pairs of points that are steeper than every given slope (\lean{Steep})
+```
+
+(so the sentence begins "Let $H$ be continuous and $2\pi$-periodic, and suppose …") and the last sentence by
+
+```latex
+On paper only: Lemma~\ref{lem:propag} with Theorem~\ref{thm:allshapes}, which give the hypothesis on $H$ if $\gamma$ is square-free and $g$ is not constant, and the step from arcs of a Jordan curve to the four functions (the remark on stable squares).
+```
+
+The rest of the item, the row in `tab:statusc` ("Steps 1 to 5 are [i] (Brouwer in dimension 4)", the rest [ii]), and the sentences in `SUMMARY.md`, `HANDOFF.md` and `RESEARCH_LOG.md` are correct.
+
+### M3. GAP (small): docstring of `fractal`
+
+"A continuous `2π`-periodic function without an interval of bounded variation": true, but not proved in the file, and it does not follow from `Steep` (see above). Replace by
+
+```lean
+/-- The shape `∑ 2⁻ⁿ √|sin 3ⁿ θ|`. It is continuous, `2π`-periodic, and `Steep` in every interval and both directions (`steep_fractal`). It has unbounded
+variation on every interval; this is not proved here. -/
+```
+
+Proof on paper: take the zeros and the maxima of the k-th term as division points. The terms with n ≥ k together change by ±2·2⁻ᵏ from point to point. For n < k the increments of the n-th term, multiplied by these alternating signs, have a sum ≥ 0 over each period π/3ⁿ, since √sin is concave and increasing up to its maximum and the number of steps up to there is odd. So the variation on an interval of length L is at least about 4(3/2)ᵏL/π, which tends to infinity.
+
+### M4. Small additions to docstrings
+
+- `lam`: add "(`0` if there is no such pair; it is only used if there is one)".
+- `square_of_angles`: add "for `|s₁ - s₂|, |s₃ - s₂| ≤ 1/20` and `s₃ ≠ s₂`".
+- `transfer`: "with `2 η < δ`" → "with `2 η < δ` and `η < L`".
+
+### M5. Theorems without an explicit example
+
+- With one: `regular_height`, `transfer`, `square_of_angles`, `kap_bounds`, `fourth_angle`, `new_pair_shorter`, `robust_square` (√|sin 500θ|), `robust_square_all` (`fractal`).
+- `hasDerivAt_turn`: only its two hypotheses are checked, at β = 0. It and `kappa_bounds` are used nowhere in the file.
+- Without one, but applied inside `robust_square`, so covered by its examples: `robust_left`, `robust_short`, `robust_reflect`, `shortest_pair`, `lam_attained`, `lam_small`, `lf_lip`, `hasDerivAt_Phi`, `pairs_neg`, `Short.neg` and the small lemmas.
+- **Without any example, direct or indirect:** `displacement` (used only inside a proof by contradiction) and `RobustSquare.graphs` (used nowhere; its hypotheses hold for `q_k = H + c_k`). `steep_or` has no hypotheses.
+
+For `displacement` this example compiles if it stands before `end AllShapes` (tested):
+
+```lean
+/-- `displacement` for `h x = x` on `[0, 1]`. -/
+example : |(1:ℝ) - 0| ≤ 1 ∧ ((1:ℝ) - 0 * 1 ≤ 1 * (1 - 0) ∨ (1:ℝ) ≤ 2 * 0 * 1) :=
+  displacement (h := fun x => x) (a := 0) (b := 1) (μ := 1) (l' := 1) (l := 1) (ε := 0) (m := 1) (s := 0) (t := 1) (Or.inl rfl) (by norm_num)
+    (by simp) (by simp) one_pos (fun s _ t _ _ h => by have h' : (1:ℝ) ≤ t - s := h; linarith) (by norm_num) (by norm_num) (by norm_num)
+```
+
+### Not checked in the third pass
+
+The tactic proofs (the kernel accepts them); the proof of Theorem 20.50 on paper and of Lemma 20.51; the passage to arcs, beyond the form of the statement; the build in the repository.
