@@ -515,7 +515,7 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 
 ## 62. Stage 2: round rings
 - **Computation first.** Two opposite arms of constant speed: no square of any size below a threshold close to λ = wN/R = 2 (ψ = π), 1 (ψ = π/2), ⅔ (ψ = 2π/3). Every tested hairpin and exit gives a square with a vertex *on the joining arc*.
-- This is now a theorem on both sides: Theorem 20.25 (no squares for ψ = π, wN ≤ 2R − 3w) and Theorem 20.22 (every return arm of bounded winding creates one).
+- This is now a theorem on both sides: Theorem 20.25 (no squares for ψ = π, wN ≤ 2R − 3w) and Theorem 20.22 (every return arm of bounded winding creates one; now in Lean, `TwoArms.lean`, all four cases, with explicit examples for constant speed and for Fermat's law. The Lean proof is simpler: an explicit contraction in two angles).
 - **Failed: the sweep.** The plan hoped that a one-parameter family of squares on the bridges transfers to γ. On Fermat's double spiral a square follows the bridges at every angle, and the spiral has none. Unwinding is useful for the action filter only (Proposition 20.19).
 - **Failed: closing thick round packets by wN > 2R.** Fermat's law has almost constant speed on every thin part, wN is as large as one likes, and there is no square (Proposition 20.21).
 - **An expectation of ours was wrong.** Remark 20.18 first said that a thin ring with a segment twisted forward and back could well be square-free. Prover 5 tried to construct it and found a proof of the opposite: four radially separated double turns always force a square (Theorem 20.28). So isolated rings with monotone radius and cones of opening ≤ ½ have at most 8 turns.

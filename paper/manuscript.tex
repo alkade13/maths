@@ -159,7 +159,8 @@ Lemma \ref{lem:closed}, Theorem \ref{thm:transfer}, Corollary \ref{cor:primitive
 Corollary \ref{cor:ownlayers} & \bII, \bIIs & (1): Theorem \ref{thm:action}\\
 Lemmas \ref{lem:twin}, \ref{lem:kite}, Theorems \ref{thm:kitearc}--\ref{thm:rings}, \ref{thm:twist}, Corollaries \ref{cor:tworings}, \ref{cor:hairpin} & \bII & Poincar\'e--Miranda, Leray--Schauder\\
 Proposition \ref{prop:unwind} & \bII, \bIIs & (4): Theorem \ref{thm:action}\\
-Proposition \ref{prop:thickfermat}, Theorems \ref{thm:turnback}, \ref{thm:twoarm}, \ref{thm:hairpin}, Corollary \ref{cor:tblaws}, Proposition \ref{prop:offset} & \bII & ---\\
+Theorem \ref{thm:turnback}, Corollary \ref{cor:tblaws} & \bI, \bII & \bI: for a path with given continuous argument; \bII: Corollary \ref{cor:tblaws}(iii)\\
+Propositions \ref{prop:thickfermat}, \ref{prop:offset}, Theorems \ref{thm:twoarm}, \ref{thm:hairpin} & \bII & ---\\
 Theorem \ref{thm:parallel} & \bI, \bII & \bI: constant gap, $\Gamma$ and $\tau$ of class $C^2$ and $C^1$; the rest \bII\\
 Lemmas \ref{lem:corrgap}, \ref{lem:osc}, Corollaries \ref{cor:foliation}, \ref{cor:wN}, Propositions \ref{prop:secondorder}, \ref{prop:nonroundgen} & \bII & ---\\
 Proposition \ref{prop:nonroundfree} & \bIIc & interval arithmetic with $128$ bits\\
@@ -2391,7 +2392,7 @@ Theorem~\ref{thm:S} sees what is wrong with a packet of Fermat type at its \emph
 In this subsection angles are in radians in Theorem \ref{thm:turnback} and Proposition \ref{prop:offset}, and in turns in Theorem \ref{thm:twoarm}. For $z\in\C$, $|z|<1$, and $D>0$ consider the square $v_k=m+i^kd$ with $|d|^2=D$, $m=zd$. By \eqref{eq:sqid} and $|v_k|^2=D|1+i^{-k}z|^2$,
 \begin{equation}\label{eq:tb0} |v_k|^2=M+2\operatorname{Re}(i^{-k}Z),\ M=D(1+|z|^2),\ Z=Dz;\quad \arg v_k=\arg d+\tfrac{k\pi}2+g_k,\ g_k=\arg(1+i^{-k}z). \end{equation}
 
-\begin{theorem}[the return arm; \bII]\label{thm:turnback}
+\begin{theorem}[the return arm; \bI]\label{thm:turnback}
 Let $0<W\le\frac1{100}$, let $F:[0,T]\to[1,1+W]$ have Lipschitz constant $\ell\le\frac12$, and let $P_j(t)=(-1)^j\sqrt{F(t)}\,e^{it}$, $j=0,1$. Let $\mathcal A=\{1-W\le|z|^2\le1+2W\}$, and let $q:[0,1]\to\mathcal A$ be continuous (it may wind, cross itself and cross the arms); $\alpha$ is the continuous argument of $q$ with $\alpha(0)=T$ in (a)--(c) and $\alpha(0)=0$ in (d). Let $u\in\frac\pi2+\pi\Z_{\ge0}$ and $\omega_\pm\ge0$ with $u\ge\omega_++0.03$. For $\Delta\in\pi\Z_{\ge0}$ let
 \[ (H_{\Delta,u}):\qquad F(T)+F(T-\Delta-2u-\pi)+6.3\,\ell W\ \le\ F(T-\Delta-u)+F(T-\Delta-u-\pi). \]
 In each of the following cases there is a square with one vertex on $q$ and three on the arms, with side $>1.4$.
@@ -2419,7 +2420,7 @@ Let $\arg d=\alpha-g_0$ and take the square \eqref{eq:tb0}, of side $\sqrt{2D}>1
 \emph{$E\ge0$ at $s=1$ in (a) and at $s=0$ in (b).} There $\alpha=T+\Delta'$ and $x_0=F(T)=\min F$. Put $\delta=g_0-g_1+g_2-g_3$. Then $T+t_2-t_1-t_3=B_2-B_1-B_3=\delta$, and by \eqref{eq:sqid} $\delta=\arg\frac{1-z^2}{1+z^2}$ has the sign of $-\operatorname{Im}z^2=-2\operatorname{Re}z\operatorname{Im}z$. We have $\operatorname{Re}z\le0$ because $x_0\le M$, and $\operatorname{Im}z\le0$ because $t_1-t_3\ge\pi-0.05$ and $F$ is non-increasing. So $\delta\le0$, that is, $t_1+t_3=T+t_2+|\delta|$. Let $t_3'=t_3-|\delta|=T+t_2-t_1$. As $t_2\le t_1\le T$, both $t_1$ and $t_3'$ lie in $[t_2,T]$, and they have the same sum as the end points. By monotonicity and convexity $F(t_1)+F(t_3)\le F(t_1)+F(t_3')\le F(T)+F(t_2)$. So $E\ge0$.
 \end{proof}
 
-\begin{corollary}[laws; \bII]\label{cor:tblaws}
+\begin{corollary}[laws; (i), (ii): \bI, (iii): \bII]\label{cor:tblaws}
 Let $F(t)=1+2p(T-t)+\frac\kappa2p^2(T-t)^2$ with $p>0$, $0\le\kappa\le2$, $F(0)\le1+W$, $W\leq\frac1{100}$. ($\kappa=2$: constant speed. $\kappa=0$: Fermat's law.)
 \begin{enumerate}
 \item[(i)] If $\kappa p\,u(u+\pi)\le6$, then the inequality on $F$ in \textup{(a), (c), (d)} holds. This is true for every $u$ allowed there if $\kappa pT^2\le24$; for constant speed this is the case if $\lambda=wN/R\le1.9$ ($R=1+pT$, $w=pT$, $N=T/2\pi$). It is true for $u=\frac\pi2$ without a condition on $\lambda$.
@@ -3069,7 +3070,7 @@ The files for Part VIII are the following. The computations are in \lean{code/ro
 \begin{itemize}\itemsep1pt
 \item \lean{LayerTransfer.lean}: the step from the identity \eqref{eq:transfer} to interlaced layers (\lean{layer\_interlaced}), common blocks (\lean{common\_block}) and short gaps (\lean{short\_gaps}). The identity itself is on paper only.
 \item \lean{Primitive.lean}: short rays exist (\lean{exists\_short\_ray}), Green's formula in polar coordinates, the primitive of a Jordan curve that is the boundary of a conformal image (\lean{exists\_isPrimitive}), $\operatorname{osc}_F\le J$ with equality for conformal approximations (\lean{IsPrimitive.jump\_eq\_osc}), and squares if $\operatorname{osc}_F$ is small, from the hypothesis \lean{ActionBound}. The equivalence of a continuous primitive with Liouville regularity is on paper only. The hypotheses are checked for the identity map (the circle) only.
-\item \lean{ParallelRingAux.lean}, \lean{ParallelRing.lean}: Theorem~\ref{thm:parallel}(1) for constant gap, with $\Gamma$ of class $C^2$ and arms of class $C^1$, uniformly in the arm (\lean{parallel\_ring}), with the explicit example of an oval that is not a circle (\lean{parallel\_ring\_oval}). There is no hypothesis from topology: the squares are found as critical points of an area functional. %%LEANC%%
+\item \lean{ParallelRingAux.lean}, \lean{ParallelRing.lean}: Theorem~\ref{thm:parallel}(1) for constant gap, with $\Gamma$ of class $C^2$ and arms of class $C^1$, uniformly in the arm (\lean{parallel\_ring}), with the explicit example of an oval that is not a circle (\lean{parallel\_ring\_oval}). There is no hypothesis from topology: the squares are found as critical points of an area functional. \item \lean{TwoArms.lean}: Theorem~\ref{thm:turnback} in all four cases (\lean{return\_arm}, \lean{return\_arm\_neg}, \lean{dive}, \lean{exit\_inner\_end}, \lean{exit\_outer\_end}) and Corollary~\ref{cor:tblaws}(i), (ii), with the hypotheses and constants of the text. The continuous argument $\alpha$ of the path is part of the data. The proof differs from the text: the angles $\beta_1,\beta_3$ are found as the fixed point of an explicit contraction, without the centre of the square. All five statements are applied to explicit arms and paths, for constant speed and for Fermat's law, with no hypothesis left (\lean{nonvacuous\_constant\_speed}, \lean{nonvacuous\_fermat}). The number $1.9$ for $\lambda$ in (i) is on paper only.
 \end{itemize}
 One step of Corollary~\ref{cor:dich}, from fast decay to finite length, was on paper only before. It is now in \lean{ArmLength.lean}. The folder \lean{reviews} contains an audit of the definitions that occur in the Lean statements, in all files before \lean{RoughShapes.lean}; the definitions of that file were compared with the text by a referee. After the audit three theorems were strengthened to the statements of the text: \lean{gap\_extremum}, \lean{universal\_filter} and the implication \lean{square\_of\_quiet\_approximation}.
 
