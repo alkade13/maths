@@ -508,7 +508,7 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 ## 61. Stage 1: do the layers belong to γ?
 - **Yes, for level curves of a Riemann map.** W_C − W_{C_ρ} = 1_S + W_q with a Jordan domain S and a closed curve q made of two short rays and two chords (Theorem 20.2). The decisive scale check of the plan has a simple answer: a level curve is one almost straight arc in discs of radius d/200, d = distance to γ (Koebe). So a packet *below* the collar cannot occur.
 - **A converse came for free.** For |γ| = 0: γ is Liouville regular if and only if the primitive F extends continuously, and no other approximation has smaller jumps than the conformal one (Corollary 20.3).
-- **Polygons fail.** Example 20.7: inscribed polygons that converge as parametrised curves and carry layers that γ does not have. The same example is spurious for shortest curves in annuli.
+- **Polygons fail.** Example 20.7: inscribed polygons that converge as parametrised curves and carry layers that γ does not have. For shortest curves in annuli we could not prove the transfer (no bound for the connecting paths); they are no longer needed.
 - *Not obtained:* a square. Layers need not be single turns, may be needles, and nothing is known about their arrangement.
 - Lean: `LayerTransfer.lean` (common blocks, short gaps without a finiteness hypothesis, interlacing) and `Primitive.lean` (jump of the primitive = oscillation).
 - Referee A: PASS.
@@ -518,7 +518,7 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 - This is now a theorem on both sides: Theorem 20.25 (no squares for ψ = π, wN ≤ 2R − 3w) and Theorem 20.22 (every return arm of bounded winding creates one).
 - **Failed: the sweep.** The plan hoped that a one-parameter family of squares on the bridges transfers to γ. On Fermat's double spiral a square follows the bridges at every angle, and the spiral has none. Unwinding is useful for the action filter only (Proposition 20.19).
 - **Failed: closing thick round packets by wN > 2R.** Fermat's law has almost constant speed on every thin part, wN is as large as one likes, and there is no square (Proposition 20.21).
-- **An expectation of ours was wrong.** Remark 20.18 first said that a thin ring with a segment twisted forward and back could well be square-free. Prover 5 tried to construct it and found a proof of the opposite: four radially separated double turns always force a square (Theorem 20.28). So isolated rings with monotone radius have at most 8 turns.
+- **An expectation of ours was wrong.** Remark 20.18 first said that a thin ring with a segment twisted forward and back could well be square-free. Prover 5 tried to construct it and found a proof of the opposite: four radially separated double turns always force a square (Theorem 20.28). So isolated rings with monotone radius and cones of opening ≤ ½ have at most 8 turns.
 - Doubling a square-free arc creates no squares (Theorem 20.30), so hairpins as such are harmless.
 - Referee C: PASS (example with net angle 0.7 rad added). Referee F: PASS; the hypothesis N ≥ w/R of Theorem 20.25 was superfluous, and the referee supplied Proposition 20.27 for other offsets. Referee G: PASS; the title and two sentences claimed more than was proved (|z| must be monotone).
 
@@ -544,4 +544,5 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 ## 66. Errors of this round
 - `s2_sweep.py` said "every angle" but left gaps of about 10^(−15) between the intervals (referee E). Repaired, rerun.
 - Tolerances of `s4_levels.py` were relaxed after a first failure. The file says so.
-- Overclaims were always in summaries and remarks, not in theorems: referees D, G and H each found some.
+- Overclaims were always in summaries and remarks, not in theorems: referees D, G, H and I each found some.
+- Referee I read everything that was added after reports D–H (Propositions 20.27 and 20.46, Corollaries 20.39 and 20.47, the shorter hypothesis of Theorem 20.25): PASS. Five sentences outside the proofs claimed too much, for example a heuristic limit that stood unmarked between certified numbers, and a "no square" for a parameter where only small squares had been searched. Corrected in all files.

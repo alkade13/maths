@@ -17,7 +17,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 ## What changed in Round 8
 
 1. **Gap 1 is closed.** With level curves of a Riemann map the layers of the approximations are layers of γ (Theorem 20.2). With polygons they need not be.
-2. **Round thin rings:** two opposite arms alone have no squares; what joins them creates squares (Theorems 20.22, 20.25). Isolated rings with monotone radius carry no concentrated area (Corollary 20.29).
+2. **Round thin rings:** two opposite arms alone have no squares; what joins them creates squares (Theorems 20.22, 20.25). Isolated rings with monotone radius and cones of opening ≤ ½ carry no concentrated area (Corollary 20.29).
 3. **Thin rings do not force roundness** (Proposition 20.37): the hoped-for theorem on thin rings of parallel turns is true only if the gap repeats, or if wN is large.
 4. **Shapes of homothetic packets:** no symmetry and almost no smoothness needed any more (Theorem 20.43, Corollary 20.47).
 5. **Linked coils:** the area is located (Proposition 20.51).
@@ -36,7 +36,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 
 1. **Thick round packets.** How do the arms enter and leave a thick round packet without squares? Theorem 20.22 treats a thin ring with free outer end. Try the same family of squares (three vertices on the packet, one on the passage) for Fermat's law cut at both ends: Theorem 20.22(a) with κ = 0 already applies to every return arm with bounded winding.
 2. **Turns that are not radially separated** in a thin isolated ring (Remark 20.18). The proof of Theorem 20.28 uses separation only to order the levels.
-3. **Very rough shapes** (Remark 20.50): functions whose first and second order blow-ups are all polynomials, and nowhere monotone blow-ups.
+3. **Very rough shapes** (Remark 20.50): functions whose first order blow-ups are all affine or logarithms and whose second order blow-ups are all polynomials, and shapes with nowhere monotone blow-ups.
 4. **Corollary 20.39 without the condition on the gap:** do all thin arms with wN ≥ C(Γ) around a curve that is not a circle contain squares?
 5. **Specialist review** of Section 17, Proposition 19.4 and Theorem 20.28.
 6. **Lean:** Theorem 20.28 needs only Poincaré–Miranda in dimension 4 (as `BrouwerBox 4`) and a finite combinatorial descent.
