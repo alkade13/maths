@@ -500,3 +500,48 @@ A new referee checked the repairs and Corollary 19.22(3). No gap, no theorem bro
 - **Limits of the Lean version of Theorem 19.21.** The four curves must be complete graphs close to the leaves at every angle. Turns of a spiral are not covered. To cover them, the statement should also say where the vertices are.
 - In a follow-up the referee confirmed all repairs in the paper and found five more loose sentences in the side documents. Corrected.
 - *Lesson:* every correction in the paper has to be repeated in SUMMARY, HANDOFF and the log.
+
+# Round 8: layers of the curve itself, two arms, non-homothetic turns
+
+Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I), four falsifiers, three Lean agents. Nobody certified their own proof. Where a referee wrote a proof, I checked it; where I wrote one, a new referee did.
+
+## 61. Stage 1: do the layers belong to γ?
+- **Yes, for level curves of a Riemann map.** W_C − W_{C_ρ} = 1_S + W_q with a Jordan domain S and a closed curve q made of two short rays and two chords (Theorem 20.2). The decisive scale check of the plan has a simple answer: a level curve is one almost straight arc in discs of radius d/200, d = distance to γ (Koebe). So a packet *below* the collar cannot occur.
+- **A converse came for free.** For |γ| = 0: γ is Liouville regular if and only if the primitive F extends continuously, and no other approximation has smaller jumps than the conformal one (Corollary 20.3).
+- **Polygons fail.** Example 20.7: inscribed polygons that converge as parametrised curves and carry layers that γ does not have. The same example is spurious for shortest curves in annuli.
+- *Not obtained:* a square. Layers need not be single turns, may be needles, and nothing is known about their arrangement.
+- Lean: `LayerTransfer.lean` (common blocks, short gaps without a finiteness hypothesis, interlacing) and `Primitive.lean` (jump of the primitive = oscillation).
+- Referee A: PASS.
+
+## 62. Stage 2: round rings
+- **Computation first.** Two opposite arms of constant speed: no square of any size below a threshold close to λ = wN/R = 2 (ψ = π), 1 (ψ = π/2), ⅔ (ψ = 2π/3). Every tested hairpin and exit gives a square with a vertex *on the joining arc*.
+- This is now a theorem on both sides: Theorem 20.25 (no squares for ψ = π, wN ≤ 2R − 3w) and Theorem 20.22 (every return arm of bounded winding creates one).
+- **Failed: the sweep.** The plan hoped that a one-parameter family of squares on the bridges transfers to γ. On Fermat's double spiral a square follows the bridges at every angle, and the spiral has none. Unwinding is useful for the action filter only (Proposition 20.19).
+- **Failed: closing thick round packets by wN > 2R.** Fermat's law has almost constant speed on every thin part, wN is as large as one likes, and there is no square (Proposition 20.21).
+- **An expectation of ours was wrong.** Remark 20.18 first said that a thin ring with a segment twisted forward and back could well be square-free. Prover 5 tried to construct it and found a proof of the opposite: four radially separated double turns always force a square (Theorem 20.28). So isolated rings with monotone radius have at most 8 turns.
+- Doubling a square-free arc creates no squares (Theorem 20.30), so hairpins as such are harmless.
+- Referee C: PASS (example with net angle 0.7 rad added). Referee F: PASS; the hypothesis N ≥ w/R of Theorem 20.25 was superfluous, and the referee supplied Proposition 20.27 for other offsets. Referee G: PASS; the title and two sentences claimed more than was proved (|z| must be monotone).
+
+## 63. Stage 3.1: parallel turns
+- The determinant of Remark 19.13 has a next term of order h⁴. Instead of computing it by brute force we use an area functional E(u) of a square between two strands: a square exists exactly where E′ = 0. Gaps add up, slopes cancel, and the difference between one gap and two gaps sees κ². Result: Theorem 20.31, and `ParallelRing.lean` for constant gap with an explicit oval as witness.
+- **The general theorem is false.** With gaps that grow by q·p² per turn and q outside [min κ, max κ] the floating point scan found nothing. This is now certified for **all** N at once (Proposition 20.37) and proved for a class (20.38). Without the reduction it was checked independently for N = 3, 4, 6, 8.
+- Referee E found that large wN gives squares back (Corollary 20.39).
+- So "thin ring of parallel turns ⇒ squares" is true for gaps that repeat, and false in general.
+
+## 64. Stage 3.2: rough shapes
+- The way forward was to use the area theorem for almost every small square instead of every one: Lemma 20.41 (a measurable direction field with zero determinant almost everywhere is that of lines, rays, circles or logarithmic spirals).
+- Result: Theorem 20.43 (rectifiable, or tangent off a countable set), without fourfold symmetry; blow-ups (20.44), one corner or cusp suffices (20.45), second-order blow-ups (20.46, by referee H), second differences o(s) (20.47).
+- **Failed ideas** (kept, because they look attractive): (1) "no four climbers with opposite signs ⇒ affine" is false as stated, for example for max(s, 0); plateau points are needed. (2) For nowhere monotone functions the starting points of climbers form Cantor-like sets, and there an order-preserving relation between differences need not be affine. (3) Improvement of flatness breaks down because tiny steep oscillations destroy equicontinuity.
+- A certified square-free rough shape was not found, and no proof that there is none.
+- Referee H: PASS; two sentences about what is open were wrong (one claimed too much for parallel layers, one described the open shapes too narrowly).
+
+## 65. Stage 4: linked coils, Experiment 4
+- The Riemann map of a labyrinth with three linked coils is computed with the geodesic zipper and certified evaluation, down to levels 1 − ρ = 10^(−220).
+- **Conformal pruning gives no fewer squares with sizeable action** than polygonal pruning (62/62, 181/181, 453/451, 686/682).
+- The claim "a chain of coils sustains the action only if the transit arcs make a dense packet" does **not** follow: single coils can carry the area. What is true is Proposition 20.51.
+- Referee D: repairs D1–D9, among them two false sentences of mine after Proposition 20.51 and a wrong transcription in Remark 20.40.
+
+## 66. Errors of this round
+- `s2_sweep.py` said "every angle" but left gaps of about 10^(−15) between the intervals (referee E). Repaired, rerun.
+- Tolerances of `s4_levels.py` were relaxed after a first failure. The file says so.
+- Overclaims were always in summaries and remarks, not in theorems: referees D, G and H each found some.

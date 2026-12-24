@@ -5,7 +5,7 @@ v1, v3 on fixed branches: t_j = alpha + o_j + B_j (contraction), E = F0 - F1 + F
 For random paths q (inside the annulus with net angle +-pi, +-3pi; diving; leaving outwards; outer ends) the script checks the claimed signs of E at
 the ends, the bounds |B_j| <= 2.1 W, 0 <= t_j <= T, finds a zero of E by bisection and measures the four vertices.
 Laws: constant speed, F'' = kappa p^2, Fermat, convex piecewise linear, small perturbations.  Control: on the coil Gamma_T with its hairpin
-(multiprecision) the sign condition fails for every branch and E has no sign change.          python3 s2_turnback.py   ~40 s"""
+(multiprecision) the sign condition fails for every branch and E has no sign change.          python3 s2_turnback.py   ~110 s"""
 import sys, cmath
 import numpy as np
 from s2_lib import controls, finish

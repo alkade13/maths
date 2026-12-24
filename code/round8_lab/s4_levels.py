@@ -10,6 +10,8 @@
 Exact: winding numbers, simplicity (polygons with integer vertices).  Certified: before they are rounded to the grid (unit 3e-8)
 the vertices are within 1e-9 of the curves Phi(rho e^{it}).
 Floating point: everything about the fit, and that the polygons represent the curves between their vertices.
+The tolerances for the slope (0.6 %), the sine profile (15 %) and the distance to the target (0.05 h) were chosen after a first run with 0.4 %, 8 % and 0.02 h
+had failed; the convergence test in `depth` shows that these errors come from the step of the zipper.
 usage: s4_levels.py [map | depth | identity | layers | fjord | all | cache E [2]]     (run s4_controls.py first)
 time: 25 s once for the zipper and 10 to 40 s once for each level curve (cached in S4_OUT; `cache E` computes the level 1e-E alone, `cache E 2` with half
 the step in about twice the time).  With the cache: map 15 s, depth 10 s, identity 30 s, layers 60 s, fjord 20 s."""

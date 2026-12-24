@@ -1,4 +1,4 @@
-# Handoff after Round 7
+# Handoff after Round 8
 
 State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toeplitz's conjecture is **open**; nothing here decides it.
 
@@ -7,44 +7,42 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 | file | content |
 |---|---|
 | `paper/SUMMARY.md` | results of all rounds, newest first, with labels |
-| `paper/manuscript.pdf` / `.tex` | full text; Part VII is Section 19; status in Tables 1, 2; open cases in Tables 8, 9 and Section 21 |
-| `RESEARCH_LOG.md` | what was tried, also what failed; Round 7 from Section 51 |
-| `reviews/` | reports of independent AI referees and the audit of the Lean statements |
-| `paper/theorem_17_1_audit.md` | Theorem 17.1: findings, quotations, repairs |
+| `paper/manuscript.pdf` / `.tex` | full text; Part VIII is Section 20; status in Tables 1, 2, 3; open cases in Tables 9, 10, 11 and Section 22 |
+| `RESEARCH_LOG.md` | what was tried, also what failed; Round 8 from Section 61 |
+| `reviews/` | reports of independent AI referees (Round 8: `round8_referee_a.md` to `_i.md`) and the audit of the Lean statements |
 | `formal/` | Lean 4 (`lake build`); no `sorry`, only the three standard axioms |
-| `code/round7_lab/README.md` | experiments of this round |
+| `code/round8_lab/README.md` | experiments of this round, with what is certified and what is not |
 | `refs/` | list of sources and theorem locations; `refs/fetch.sh` downloads the texts (not in git) |
 
-## What changed in Round 7
+## What changed in Round 8
 
-1. **Theorem 17.1** passed an independent AI referee. It still needs a human specialist in Floer theory.
-2. **Quiet approximation (⋆) is false** for general curves (Corollary 19.5). For square-free curves it is equivalent to the conjecture, so it is not a smaller step.
-3. **Constant speed is settled for C² shapes in thin rings**, except for thin rings of parallel turns that are not round (Remark 19.13), and for round turns below the threshold wN = 2R, where a ring really has no squares.
-4. **Homothetic packets** of Lipschitz fourfold shape in a square-free curve are round, and many fractal shapes are excluded (Theorems 19.20, 19.21).
-5. **A Lean definition was empty** (`IsAreaDiffeo` asked for analytic maps). It is corrected, and `NonVacuous.lean` guards against a repetition.
+1. **Gap 1 is closed.** With level curves of a Riemann map the layers of the approximations are layers of γ (Theorem 20.2). With polygons they need not be.
+2. **Round thin rings:** two opposite arms alone have no squares; what joins them creates squares (Theorems 20.22, 20.25). Isolated rings with monotone radius carry no concentrated area (Corollary 20.29).
+3. **Thin rings do not force roundness** (Proposition 20.37): the hoped-for theorem on thin rings of parallel turns is true only if the gap repeats, or if wN is large.
+4. **Shapes of homothetic packets:** no symmetry and almost no smoothness needed any more (Theorem 20.43, Corollary 20.47).
+5. **Linked coils:** the area is located (Proposition 20.51).
 
-## Claims of the Round 7 plan that turned out wrong
+## Claims of the Round 8 plan that turned out wrong or different
 
-- Degree and tube area do not give persistence *with the action*; a Floer argument is needed (Proposition 19.4).
-- The threshold for constant speed is wN = 2R, not 4R.
-- The exit trap does not exist, at least for wN ≤ R/4; only a corridor (Theorem 19.8, Corollary 19.9, Proposition 19.10).
-- Convergence of sets plus small symmetric difference is not enough for Theorem 18.1; parametrised convergence is needed.
-- Shortest curves in annuli do not have bounded turning.
-- The slope of the spectral function gives no contradiction: slope 0 at π/2 fits all known properties.
-- 1608.05749 is not the paper of Buhovsky–Humilière–Seyfaddini (1808.09790 is).
+- "The sweep over the bridge angle gives a square on γ": no. On Fermat's spiral there is a square at every angle, and none on the spiral.
+- "wN > 2R together with grid stabilisation closes all thick round packets": no. Fermat's law has nearly constant speed on every thin part and has no squares (Proposition 20.21).
+- "Infinitely many linked coils sustain the action only if the transit arcs make a dense packet": not a consequence of the action argument; single coils can carry the area.
+- "Thin rings of parallel turns that are not round contain squares": true for gaps that repeat, false in general.
+- "Inscribed polygons are good approximations for the transfer of layers": they are worse than conformal curves; they can have spurious layers.
+- "Conformal pruning gives fewer squares with large action": the numbers are the same.
+- An expectation of ours was also wrong: a segment twisted forward and back in a thin ring by more than four turns always gives a square (Theorem 20.28).
 
 ## Best next steps
 
-0. **From the approximations to the curve.** Proposition 19.17 finds the blocks on γ_n. Theorems 19.20 and 19.21 need arcs of γ itself; squares on γ_n may shrink to a point. For shortest curves, Proposition 19.19(2) compares the numbers of crossings with segments. Is that enough to find arcs of γ near the layers?
-1. **Layers that are not homothetic.** Proposition 19.17 gives, on approximations of a square-free curve, blocks of many nested layers of comparable area. Theorems 19.20 and 19.21 need homothetic layers. The proof of 19.21 uses only four levels near one square, so try: nested layers whose *differences* are small compared with the oscillation of the shape at some scale. Then all four curves look like one shape at this scale, whatever their arrangement.
-2. **Every continuous shape.** Show that a function h on ℝ for which no four climbers meet stably is affine. This would remove the condition on peaks and valleys. Cases done: h with a strict local maximum and minimum; shapes that are C³ off finitely many points (Corollary 19.22(3), by another argument); h monotone on an interval (there only affine and logarithmic pieces survive; not written up).
-3. **Parallel turns** (Remark 19.13): compute the next term of the determinant. The leading term can vanish.
-4. **Linkage through arcs between discs (O1′).** By Proposition 19.16 these arcs must wind at least 4^k/k² times at infinitely many scales.
-5. **Specialist review** of Section 17 and Proposition 19.4.
+1. **Thick round packets.** How do the arms enter and leave a thick round packet without squares? Theorem 20.22 treats a thin ring with free outer end. Try the same family of squares (three vertices on the packet, one on the passage) for Fermat's law cut at both ends: Theorem 20.22(a) with κ = 0 already applies to every return arm with bounded winding.
+2. **Turns that are not radially separated** in a thin isolated ring (Remark 20.18). The proof of Theorem 20.28 uses separation only to order the levels.
+3. **Very rough shapes** (Remark 20.50): functions whose first and second order blow-ups are all polynomials, and nowhere monotone blow-ups.
+4. **Corollary 20.39 without the condition on the gap:** do all thin arms with wN ≥ C(Γ) around a curve that is not a circle contain squares?
+5. **Specialist review** of Section 17, Proposition 19.4 and Theorem 20.28.
+6. **Lean:** Theorem 20.28 needs only Poincaré–Miranda in dimension 4 (as `BrouwerBox 4`) and a finite combinatorial descent.
 
 ## Practical notes
 
-- Lean: toolchain in `formal/lean-toolchain`; Mathlib is pinned in `lake-manifest.json`. A clean build takes about two minutes after Mathlib is there.
+- Lean: toolchain in `formal/lean-toolchain`; Mathlib is pinned in `lake-manifest.json`. A clean build takes about four minutes after Mathlib is there.
 - Paper: run `pdflatex manuscript.tex` three times in `paper/`.
-- Python: `numpy`, `mpmath`, `matplotlib`, and `python-flint` for Experiments 2 and 3. The exact square finder is `code/square_finder` (Rust, `cargo build --release`).
-- The agent types and MCP servers named in the Round 7 plan did not exist in this environment. General agents with a clean context did their work.
+- Python: `numpy`, `mpmath`, `sympy`, `matplotlib`, `python-flint`. The exact square finder is `code/square_finder` (Rust, `cargo build --release`); `s4_*` needs it.

@@ -1,9 +1,9 @@
 # Inscribed squares: summary
 
 **Toeplitz's conjecture is not resolved here, in either direction.** No square-free Jordan curve was found and no proof for
-all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–VII are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound. The reports of independent AI referees are in `../reviews/`.
+all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–VIII are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound. The reports of independent AI referees are in `../reviews/`.
 
-**Labels.** Every theorem in the manuscript has one of these, and Tables 1 and 2 there list all of them with their prerequisites.
+**Labels.** Every theorem in the manuscript has one of these, and Tables 1, 2 and 3 there list all of them with their prerequisites.
 
 | label | meaning | in the older parts below |
 |---|---|---|
@@ -13,7 +13,41 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 | [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was rewritten in Round 6 and passed an independent AI referee in Round 7. It is **not refereed by a human specialist**. Proposition 19.4 uses the same theory for planes in ℂ² and has the same label | – |
 | [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). Now only Theorem 6.2, half of Proposition 14.3 and Proposition 19.23 | (b′) |
 
+# Part VIII: layers of the curve itself, two arms, and turns that are not homothetic
+
+## Verdict
+
+**Toeplitz's conjecture stays open.** Of the five gaps left by Part VII, the first (do the layers belong to the curve itself?) is closed. The other four are smaller than before. The sharpest open case is now that of **thick round packets**: arms that wind N_k ≥ c·R_k^(−2) times in round annuli that are not thin, at scales R_k → 0. Fermat's spiral shows that such a packet need not contain a square.
+
+## Results
+
+1. **Layer transfer** [ii] (Theorems 20.2, 20.6, Corollaries 20.3, 20.4; the combinatorial core and the primitive in Lean). If the approximations are the level curves of a Riemann map, the winding function of an arc and of its approximation differ by the indicator of a disc plus a small error. So all layers but one are layers of γ itself, whatever their distance is compared with that of the approximation. For polygons with vertices on γ this is false (Example 20.7): there the layers can be spurious. No square follows from this alone.
+2. **Two arms in a thin round ring.**
+   - Two opposite arms of constant speed have no square of any size if wN ≤ 2R − 3w [ii] (Theorem 20.25).
+   - But every path of bounded winding that joins them at the inner end, dives inwards or leaves outwards creates a square [ii] (Theorem 20.22). For arms at another offset ψ the same is true if the path turns by at least a quarter turn and wN ≤ 0.3R (Proposition 20.27).
+   - The coils Γ_T of Part II are not touched, because their radii converge much faster.
+3. **Isolated thin rings around a point of the curve** [ii] (Theorems 20.10–20.16, 20.28, Corollary 20.29). Such a ring forces a square unless both arms enter it together and their net winding is less than 11 rad. An arm on which |z| is monotone may wind at most 8 turns, forward and back. So such rings carry no concentrated area. This refutes our own earlier expectation that a segment twisted forward and back could be square-free with many turns.
+4. **Annular unwinding gives necessary conditions only** [ii], [ii-s] (Proposition 20.19, Remark 20.20). On Fermat's spiral a square follows the bridges at every angle, although the spiral has none [ii-c]. So a sweep over the angle does not give a square on γ.
+5. **Parallel turns around a curve that is not a circle.** They contain squares if the gap repeats from turn to turn up to ε·p³ [ii], for constant gap in Lean [i] (Theorem 20.31). But there are thin arms with **any number of turns** around a curve that is not a circle that contain **no** square [ii-c] (Proposition 20.37), if the gap changes steadily and wN is small; the same for a whole class of curves [ii] (Proposition 20.38). If wN is large and the gap changes slowly, there are squares again [ii] (Corollary 20.39). So thin packets with bounded wN do not force roundness.
+6. **Dense homothetic packets of any continuous shape** [ii] (Theorems 20.43, 20.44, Corollaries 20.45, 20.47), without symmetry. On a square-free curve the shape is a circle if it is rectifiable, or has a tangent off a countable set, or if the second differences of log g are o(s). One corner or one cusp of power type is enough to exclude a shape, whatever it is elsewhere. Layers that follow a Lipschitz foliation are lines, rays, circles or logarithmic spirals (Theorem 20.48).
+7. **Linked coils** [ii], [ii-s] (Proposition 20.51). The action of infinitely many linked coils is in dense packets, either of the transit arcs or of single coils. It does **not** force a packet on the transit arcs.
+8. **Conformal pruning is not better than polygonal pruning** as far as the number of squares with sizeable action is concerned: 62/62, 181/181, 453/451, 686/682 at four depths [ii-c]. Its advantage is result 1.
+
+## What is still open (Table 11)
+
+| gap of Part VII | state |
+|---|---|
+| 1. layers of γ itself | **closed** for conformal approximations; false for others |
+| 2. round turns, thin rings below wN = 2R | isolated rings with monotone radius closed; open: turns that are not radially separated; arms that also wind just outside or inside the ring; **thick round packets** |
+| 3. layers that are not homothetic | closed for Lipschitz foliations and for gaps that repeat; false in thin rings with bounded wN; open: layers that follow no foliation |
+| 4. rough shapes | open only for shapes with unbounded variation, no tangent on an uncountable set, and only inessential blow-ups |
+| 5. infinite linkage (O1′) | the area is located; open: squares between coils and transit arcs, or between round coils in no exact pattern |
+
+**What to check first:** Theorem 20.28 (twisted strands), Theorem 20.22 (return arm), Proposition 20.37 (thin rings that are not round), Lemma 20.41. The referees were AI systems, not specialists.
+
 # Part VII: dense windings
+
+(State after Round 7. The open items below are treated in Part VIII.)
 
 ## Verdict
 
