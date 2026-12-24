@@ -532,14 +532,15 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 - The way forward was to use the area theorem for almost every small square instead of every one: Lemma 20.41 (a measurable direction field with zero determinant almost everywhere is that of lines, rays, circles or logarithmic spirals).
 - Result: Theorem 20.43 (rectifiable, or tangent off a countable set), without fourfold symmetry; blow-ups (20.44), one corner or cusp suffices (20.45), second-order blow-ups (20.46, by referee H), second differences o(s) (20.47).
 - **Failed ideas** (kept, because they look attractive): (1) "no four climbers with opposite signs ⇒ affine" is false as stated, for example for max(s, 0); plateau points are needed. (2) For nowhere monotone functions the starting points of climbers form Cantor-like sets, and there an order-preserving relation between differences need not be affine. (3) Improvement of flatness breaks down because tiny steep oscillations destroy equicontinuity.
+- **Three climbs and a flat place** (Proposition 20.48). The fourth falsifier found the criterion while it certified fractal shapes; I wrote the proof, referee I checked it (PASS) and replaced my hint that all blow-ups of the last example are constant by a proof, which I checked. It needs no blow-up limit, so it reaches shapes with no Hölder exponent and with arbitrary phases (Corollary 20.49). It cannot decide shapes whose oscillation is nearly the same at all places of every scale, because the flat interval is three times as long as the climbs.
 - A certified square-free rough shape was not found, and no proof that there is none.
 - Referee H: PASS; two sentences about what is open were wrong (one claimed too much for parallel layers, one described the open shapes too narrowly).
 
 ## 65. Stage 4: linked coils, Experiment 4
 - The Riemann map of a labyrinth with three linked coils is computed with the geodesic zipper and certified evaluation, down to levels 1 − ρ = 10^(−220).
 - **Conformal pruning gives no fewer squares with sizeable action** than polygonal pruning (62/62, 181/181, 453/451, 686/682).
-- The claim "a chain of coils sustains the action only if the transit arcs make a dense packet" does **not** follow: single coils can carry the area. What is true is Proposition 20.51.
-- Referee D: repairs D1–D9, among them two false sentences of mine after Proposition 20.51 and a wrong transcription in Remark 20.40.
+- The claim "a chain of coils sustains the action only if the transit arcs make a dense packet" does **not** follow: single coils can carry the area. What is true is Proposition 20.53.
+- Referee D: repairs D1–D9, among them two false sentences of mine after Proposition 20.53 and a wrong transcription in Remark 20.40.
 
 ## 66. Errors of this round
 - `s2_sweep.py` said "every angle" but left gaps of about 10^(−15) between the intervals (referee E). Repaired, rerun.

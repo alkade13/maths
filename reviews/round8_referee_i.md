@@ -149,3 +149,92 @@ I compared all replacement texts of reports D-H with the manuscript by a program
 
 ## 5. Not checked
 Steps 1-4 of `thm:twoarm`, `thm:turnback`, `thm:blowup`, `thm:parallel` (audited by other referees; I read them only as far as the new statements use them). The certified programs, except one run of `s2_sweep.py sweep`. The new Tables and the summary (being edited).
+
+---
+
+# Addendum: `prop:climbs` and `cor:lacunary` (fragment `r8/me/climbs.tex`, not yet in the manuscript)
+
+Same referee, not an author of this text. Audited line by line. My program: scratchpad `r8/refi/climbs/t.py` (floating point, only a test).
+
+## A1. Verdicts
+
+| item | verdict |
+|---|---|
+| 1. `prop:climbs` | **PASS**. All constants right, with room. J1: say which part of the old proof is used |
+| 2. `cor:lacunary`(1) | **PASS**. J2: the bracket at the end is badly worded |
+| 3. `cor:lacunary`(2) | **PASS**. All numbers right; the margin is 0.324 - 0.235 - 0.08 = 0.009 |
+| 4. Closing paragraph | claims **true**, but the reason for "all blow-ups are constant" is only a hint, and "no Hoelder exponent" is ambiguous (**GAP** J3, proof supplied). It can say more: no shape in (2) has a tangent at any point |
+| 5. `rem:roughleft` | **needs a change** (J4) |
+
+No FATAL finding. The label [ii] is justified.
+
+## A2. `prop:climbs`, line by line
+- *Angles.* i^k w = x+iy, -y+ix, -x-iy, y-ix, with imaginary parts y, x, -y, -x. And s_0-phi = phi-s_2 = y, s_1-phi = x, s_2-phi = -y, s_3-phi = -x. Right for k = 0, 1, 2, 3.
+- *Constants.* |x| <= d/2, |y| <= d (phi is in the interval of length d), |w| <= 1.1181d. The second-order term is <= 1.2544d^2/(2(1-0.112)) = 0.707d^2 for d <= 1/10. So |arg v_k - s_k| <= d^2, and |Re log(1+i^k w)| <= d + 0.071d <= 1.2d. (Seen in random tests: 0.26d^2 and 1.05d.) 4e = 4.8d+4omega_0+4T, and the negation of (eq:climbs) gives D-O > 5d+4omega_0+4T >= 4e. Then O/2+e < D/2-e, so R exists.
+- *Where H_0 and H_1 are evaluated.* Only at arg v_k, within d^2 of s_k, and s_k is in Q (s_0 in S). So omega_0 with Q and d^2 covers every place. |H_1| <= T is used there and once more on Q (for o). So the hypotheses on H_0, H_1 are needed only on the d^2-neighbourhood of Q; the text may keep the simpler form.
+- *Signs.* s_j = u_j or v_j: |m_j-H_0(s_j)| = |H_0(v_j)-H_0(u_j)|/2 >= D/2 > R+e >= |t|+|E_j|, opposite signs at the two ends. t = +-R: |m_0-H_0(s_0)| <= O/2 < R-e. Both strict. On every face one component of the map and the same component of the affine map have the same sign, so the linear homotopy has no zero on the boundary; degree +-1. If some u_j = v_j, then D = 0 and (eq:climbs) is trivial.
+- *w = 0* means x = 0 and y = 0, that is s_1 = s_3 = phi = s_2, a common point. This is excluded on the whole closed box. Two of the three intervals may be equal.
+- *Levels.* Q lies in [a-d, a+2d]. The m_k are means of values of H_0 on Q (S is compact and connected). 4T < D <= o+2T gives 2T < o, so they differ by <= o+2T < 2o. o is bounded by the modulus of continuity of H at 3d_0. So d_0 depends only on H = log g and on tau. Right.
+- *End of the proof of `thm:blowup`(1).* The part from "Fix such an n" on is about one box and one vector of levels. It uses: degree not 0 over the levels, levels in (0, log(1+tau)), no degenerate square over the closed box, the angles in small compact intervals J_k. Equal levels are allowed: the arcs sigma_k may then be the same arc, the f_k are still defined, and the four vertices are different because the square is not degenerate. Nothing there needs n large. Right.
+
+**J1 (MINOR).** Replace "Now the end of the proof of Theorem~\ref{thm:blowup}(1) applies to $B$ and $(c_k)$ and gives a square on some $S_n(\gamma)$, a contradiction." by
+```latex
+Now the last part of the proof of Theorem~\ref{thm:blowup}(1), from ``Fix such an $n$'' on, applies to $B$ and $(c_k)$: it uses only that the degree over the levels is not $0$, that they are in $(0,\log(1+\tau))$ (some of them may be equal), and that no square over $\overline B$ is degenerate. It gives a square on some $S_n(\gamma)$, a contradiction.
+```
+
+## A3. `cor:lacunary`(1)
+The intervals s_n+r_n[u_j,v_j] have no common point, their set S is s_n+r_nS, d = Lr_n = o(omega_n). In the scaled variable the d^2-neighbourhood has radius L^2 r_n -> 0. So omega_0/omega_n -> 0 by uniform convergence on a compact neighbourhood of Q in I and by the continuity of h. Division by omega_n and the limit are right. Affine h satisfy the inequality, as they must.
+
+**J2 (MINOR).** The bracket "(If $S$ or one of the intervals reaches an end of $I$, there is nothing to change, ...)" describes a case that cannot occur. Replace it by
+```latex
+(The intervals and $S$ are compact subsets of the open interval $I$, so they have a compact neighbourhood in $I$.)
+```
+
+## A4. `cor:lacunary`(2)
+- The phase of s_1-s_2+s_3 is psi_1-psi_2+psi_3, since the coefficients add up to 1; range +-3/5. Disjoint because 2/5 < pi/3. [u_1,v_1] = [u_3,v_3] is allowed.
+- 2 sin(pi/3) sin(1/5) = 0.34410; the lower terms change by <= (1/20)(2/5) = 1/50 on [u_j,v_j] and by <= (1/20)(6/5) = 3/50 on S. 0.34410-0.02 = 0.32410 > 0.324; 1-cos(3/5)+0.06 = 0.23466 < 0.235; 4T = 0.08. Right.
+- All intervals have phases in an interval of length pi/3+2/5 = 1.4472, so d <= 3/(2n_k). n_k|a_k| -> infinity gives n_k -> infinity, hence d -> 0 (so d <= d_0) and d = o(|a_k|). omega_0 <= 1.05 n_k|a_k|d^2 <= 2.4|a_k|/n_k. Right.
+- T is *not* small compared with |a_k|, it is |a_k|/50, and this is what is used. If the constant 1/50 is replaced by t and 1/20 by q, the proof needs 0.344 - 0.4q > 0.1747 + 1.2q + 4t; so 1/50 and 1/20 are not optimal but nearly so for this choice of intervals.
+- *Numerical test* (own program): beta = 1/2, b = 2601 (b^beta = b^{1-beta} = 51), k = 2, true angles of the vertices, the third term exact and the rest of the series replaced by +-|a_3|/50: on 200 random choices of phases and sign, 3000 points on each of the 8 faces, no wrong sign; smallest margin 0.017|a_k|.
+
+## A5. Closing paragraph
+- b^beta >= 51 and b^{1-beta} >= 21 are exactly what the geometric series need (b an integer, eps != 0). Right.
+- a_k = 51^{-k}, n_k = 1000^{k^2}: the tail is exactly |a_k|/50; sum_{j<k} n_ja_j <= 1.05 n_{k-1}a_{k-1}, far below n_ka_k/20; n_ka_k -> infinity. The conditions hold for every k. Right.
+- "It has no Hoelder exponent": meant is "it is not Hoelder continuous with any exponent". True: oscillation of size 51^{-k} on length 1000^{-k^2}.
+- *All blow-ups are constant:* **true**, but the sentence is a hint and not a proof. Two things are missing: that the limit is continuous, so that terms of high relative frequency force a_{k+1} = o(omega_n); and that the *lower* terms give no non-constant affine limit (for other series they can). Proof in J3. It also shows that all second order blow-ups are affine.
+- *`thm:allshapes`:* the shape is really not covered, and the text can say so with a proof for all shapes in (2): none of them has a tangent at any point. Hence H is not differentiable almost everywhere and has unbounded variation on every arc, and none of the hypotheses of (1), (2), (3) holds. `cor:onepoint` and `cor:zyg` do not apply either (the second differences with step pi/n_k are of size |a_k|, much larger than 1/n_k).
+
+**J3 (GAP: incomplete reason).** Replace the closing paragraph by
+```latex
+The signs, the phases and the symmetry play no role in (2). For $H=\eps\sum_{k\ge1}b^{-\beta k}\cos(b^k\theta+\phi_k)$ with $\eps\ne0$ and an integer $b$ the conditions say $b^\beta\ge51$ and $b^{1-\beta}\ge21$; so for every $\beta\in(0,1)$ this shape is excluded if $b$ is large.
+
+No shape in (2) has a tangent at any point, so Theorem~\ref{thm:allshapes} does not apply to it. For let $k$ be as in (2), and let $c|a_k|$, $|c|\le1$, be the value of the $k$-th term at $\theta$. On each of the two intervals of length $2\pi/n_k$ next to $\theta$ this term takes the values $\pm|a_k|$, and the other terms change by at most $(\frac1{25}+\frac{2\pi}{20})|a_k|<0.36\,|a_k|$. So on each side $H-H(\theta)$ takes a value $\ge(0.64-c)|a_k|$ and a value $\le(-0.64-c)|a_k|$. As $n_k|a_k|\to\infty$, there is no finite derivative at $\theta$. If the derivative were $+\infty$ or $-\infty$, then $H-H(\theta)$ would have one sign on the right and the other one on the left for large $k$. This needs $c\le-0.64$ and $c\ge0.64$.
+
+Another example is $H=\eps\sum_{k\ge1}51^{-k}\cos(1000^{k^2}\theta+\phi_k)$, $\eps\ne0$. It is not H\"older continuous with any exponent, and all its blow-ups in the sense of Theorem~\ref{thm:blowup} are constant. For put $a_k=|\eps|51^{-k}$, $n_k=1000^{k^2}$, and let $k=k(n)$ be the smallest index with $n_kr_n\ge\frac1k$. Then $k\to\infty$, $n_{k-1}r_n\to0$ and $n_{k+1}r_n\to\infty$. At a point where the term with index $k+1$ is $\pm a_{k+1}$, the second difference of $H$ with the step $\pi/n_{k+1}$ has modulus $\ge(4-\frac4{50}-\frac{2\pi}{20})a_{k+1}>3a_{k+1}$. This step is $o(r_n)$ and the limit $h$ is continuous, so $a_{k+1}=o(\omega_n)$. Hence the sum of all terms with index $\ge k$ is at most $53a_{k+1}=o(\omega_n)$. The terms with index $<k$ change on intervals of length $O(r_n)$ by $O(n_{k-1}a_{k-1}r_n)=o(a_{k-1})=o(\omega_n)$, because $a_{k-1}=51^2a_{k+1}$. So $h$ is constant. In the same way all blow-ups in Proposition~\ref{prop:secondblow} are affine. So the theorems on blow-ups do not see this shape.
+```
+(Check of the numbers: the terms with index > k change by <= 2|a_k|/50; the lower ones by <= (1/20)n_k|a_k|·2pi/n_k; sum 0.3542|a_k|. a_k + a_{k+1}+... <= (1+1/50)a_k = 52.02a_{k+1}.)
+
+## A6. `rem:roughleft` (J4, needed if the fragment is inserted)
+The remark must name the new necessary condition, and its kind (a) now contains shapes that *are* excluded (the last example). After "and none is piecewise monotone, except constants, affine functions and logarithms." insert
+```latex
+By Proposition~\ref{prop:climbs} the inequality \eqref{eq:climbs} holds for all triples of intervals and all decompositions $H=H_0+H_1$ as there, at all small scales.
+```
+and replace "Two kinds of shapes are not decided by these results. (a) All blow-ups" by
+```latex
+A shape $g$ that satisfies all these conditions is of one of two kinds. (a) All blow-ups
+```
+At the end of (a), after "By Corollary~\ref{cor:zyg} the left side is then not $o(s)$ uniformly.", insert
+```latex
+That the blow-ups are as in (a) is not enough for the other conditions: the last shape after Corollary~\ref{cor:lacunary} has only constant ones and is excluded by Proposition~\ref{prop:climbs}.
+```
+In (b) replace "for which all degrees in Theorem~\ref{thm:blowup}(1) are $0$." by
+```latex
+for which all degrees in Theorem~\ref{thm:blowup}(1) are $0$; in particular it satisfies the inequality of Corollary~\ref{cor:lacunary}(1).
+```
+Optional, for consistency: in Table `tab:eight`, part 4, a row "lacunary series with large ratios, any phases & excluded & Cor.\ \ref{cor:lacunary}"; in Section `sec:open`, *Dense packets*, after "only inessential blow-ups": "and satisfies \eqref{eq:climbs}".
+
+## A7. Not checked
+`s3c_rough.py`; the author's `test.py` and `test2.py` (read, not run).
+
+## A8. Compile check
+The fragment with J1-J4 inserted before `thm:lipfol` compiles in a copy of the present manuscript: no error, no undefined reference. One display is 47 pt too wide: the estimate with 0.324 and 0.235 in the proof of `cor:lacunary`(2). Break it into two displays.
