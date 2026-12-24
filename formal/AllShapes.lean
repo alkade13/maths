@@ -34,9 +34,9 @@ Single steps
 
 Assumed: Brouwer's fixed point theorem for boxes in `ℝ⁴` (`BrouwerBox 4`, a typed hypothesis). The manuscript uses the mapping degree instead.
 
-Not formalized: the propagation lemma `lem:propag` with Theorem 20.43 (if a square-free Jordan curve satisfies `eq:packet` for `g = e^H`
-and `g` is not constant, `H` has no interval of bounded variation), which gives, with `steep_or`, the hypothesis `Steep`; and the remark on stable squares, that is, the step from a Jordan curve that satisfies `eq:packet` to four continuous functions
-close to `log r - H(θ) - c k`. So the statement of Theorem 20.50 itself is not proved here.
+Not in this file: the passage from four functions to arcs of a Jordan curve that satisfies `eq:packet`, and the reduction.  They are in
+`AllShapesArcs.lean`, where Theorem 20.50 is proved from Brouwer's theorem and the propagation lemma `lem:propag`.  That lemma (if a square-free Jordan
+curve satisfies `eq:packet` for `g = e^H` and `g` is not constant, `H` has no interval of bounded variation) is not formalized.
 No `sorry`; only the axioms `propext`, `Classical.choice`, `Quot.sound`.
 -/
 
