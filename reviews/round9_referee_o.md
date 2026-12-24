@@ -174,3 +174,47 @@ All six modes were run again. They end with PASS, each in at most 4 s, and the o
 - Theorem 11 as a whole by numerics; only its growth step. The iteration was checked by hand.
 - Non-convex Γ numerically (the proofs do not use convexity).
 - An example for Cor. 12 (see Section 2), and whether the term log(1/w) is necessary.
+
+---
+
+# Second pass
+
+Object: `scale_paper.tex` (version for the paper, 17:07) and `code/round9_lab/s2_scaling.py` (identical with the copy next to the text). Only the changed places were read again, line by line. **All six proof gaps G1–G6 are closed. One GAP is left, in the description of the script mode `enter` (H1).** Two optional clarifications follow.
+
+| Item | Verdict | What was checked |
+|---|---|---|
+| `def:ringconv` (either orientation, ω is not an end point) | PASS | |
+| `thm:slopewidth`: σ > 0, W > 0, h ≤ l/32 | PASS | abs(W)/σ ≥ 70l/(ω abs(W)) ≥ 1000l; W ≥ -σl then gives W > 0; abs(S₂) ≤ 4h ≤ l/8, so both constants 1.25l are right; 58.5 < 70 unchanged |
+| "contains `cor:wN` up to the values of the constants" | PASS | for pN² ≥ K and small depth N is large, so N ≥ 2+2Λ²l is no restriction |
+| `thm:ringexit`: w > 0 | PASS | gives ω > 0 |
+| `cor:ringexit` and the text after it, inner end | PASS | change to the parallel curve first, then (s,t) → (-s,-t); range c·w/p stated; "abs(s) ≥ c'(w/p)l" in place of "turns" is what is proved |
+| `thm:ringentry`, statement: every c ≤ c_*, C(K,Λ,c) non-increasing in c | PASS | c₂ enters the conditions on w/p only through C/(c₂ω²), in the case w ≥ u/4 and in Step 5; the other conditions need w/p larger than constants without c₂ |
+| `thm:ringentry`, Steps 1–3, order of the estimates | PASS | first h ≤ Cu (all depths in [-u,w]), so abs(S_j) ≤ l/4 during the whole motion and m is constant; then g ≤ 3G, δ ≤ 12G, h ≤ C(e+G), and (growth). Not circular: C₁, c₃ and c_* are chosen in this order. The version for Step 1 is correct |
+| `thm:ringentry`, Steps 4–5 | PASS | unchanged except for the last sentence, which is correct |
+| `cor:ringcarry`: cut one turn earlier, Λ² | PASS | the gaps lost by the cut have the deeper end in (β'-l, β'], so g(s) and g(s-l) are both inside P_k; w' ≥ w-p ≥ w/2; w'/p ≥ (N-2)/Λ; log(1/w') ≤ 1+log(1/w); "at least a third" is right for large k |
+| `cor:ringcollapse`: change of the base curve, x < M | PASS | cω/ω_x is in [c/2, 2c], and 2c ≤ c_*(2K,2Λ); C is bounded by its value at c/2; for x < M the gap g_x is defined and w_x > 0; see O1 |
+| `prop:sharpgap`(a), j ≤ N+o(1) | PASS | pN → 0, so p(N+o(1))² = pN²+o(1) |
+| Sentence on `thm:jump` | PASS | |
+| `rem:sharpnumbers` (2), (3) | PASS | |
+| `rem:ringexit` (2), (3) | PASS | e = 4Cp allows two turns, and a straight line in a thin collar makes less than one |
+| Text after `thm:ringentry`, table, `rem:cascadeopen` | PASS | all hypotheses are named; the second paragraph of the remark is marked as heuristic |
+| Labels | PASS | no label is already used in the manuscript, no reference is undefined |
+| Mode `enter`: certification, parameter `ring`, counts of vertices | PASS | run again, same output, PASS in 2 s. `ring` only selects crossings with v₂ on the ring, the squares are still certified by Krawczyk's operator |
+| Mode `enter`: factor 2 and its control | PASS | my own scan with the same functions: first gap 1.992p no crossing in the tracks 4 to 13, 2.016p, 2.053p, 2.095p crossings in all ten tracks, on all three shapes. So the control is meaningful |
+| Mode `enter`: "the track of Step 2" (header and printed line) | GAP (description) | H1 |
+
+**H1.** In Step 2 of the proof the fourth vertex starts at depth t₂ in [-5G, 0], just *outside* the ring, and v₀ has depth e₁ < 2e, where the gaps are counted down to depth e. In the squares of the second kind v₂ is well inside the ring: 10.4p, 9.1p and 12.8p below its outer end (for the oval). Moreover v₀ is at 67.7p, 51.5p and 55.4p and v₁, v₃ are at 28.7p, 21.2p and 21.3p, so with e the depth of v₁ the condition e₁ < 2e does not hold. The gap at v₀ is also less than twice the gap at v₁ (2.72p against 1.74p, and so on), so these squares do not come from the growth estimate. They are correct and involve the ring and the outer part together, but they are not the track of the proof. In the header replace "the fourth vertex only (slow entry, the track of Step 2 in the proof of Theorem "entry");" by
+
+> the fourth vertex only (slow entry; a track of the same kind as in Step 2 of the proof of Theorem "entry", but with the fourth vertex inside the ring; in the proof it starts at most five gaps outside the ring);
+
+and in `do_enter` replace the printed text "track of Step 2:" by
+
+> fourth vertex on the ring:
+
+(with the same change in `out_enter.txt` by a new run). The third kind (three vertices on the ring, first gap > 2p) does illustrate Step 1, as the header says.
+
+**Optional.**
+- O1 (`cor:ringcollapse`). That the parallel curves satisfy `def:ringconv` with 2K needs cω small. This is contained in "c_* small", but is not said. After "with $2K$" add: "(we take $c_*$ so small that this holds for all depths $\le c_*\omega$)".
+- O2 (after `cor:ringexit`). A blank line is missing before "For two interlaced arms".
+
+Not checked in this pass: unchanged parts of the text, and the other modes of the script beyond their headers.
