@@ -17,8 +17,8 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 ## What changed in Round 8
 
 1. **Gap 1 is closed.** With level curves of a Riemann map the layers of the approximations are layers of γ (Theorem 20.2). With polygons they need not be.
-2. **Round thin rings:** two opposite arms alone have no squares; what joins them creates squares (Theorems 20.22, 20.25). Isolated rings with monotone radius and cones of opening ≤ ½ carry no concentrated area (Corollary 20.29).
-3. **Thin rings do not force roundness** (Proposition 20.37): the hoped-for theorem on thin rings of parallel turns is true only if the gap repeats, or if wN is large.
+2. **Round thin rings:** two opposite arms alone have no squares; if they make at least 2¼ turns, what joins them creates squares unless it winds a lot (Theorems 20.22, 20.25). Isolated rings with monotone radius and cones of opening ≤ ½ carry no concentrated area (Corollary 20.29).
+3. **Thin rings do not force roundness** (Proposition 20.37): the hoped-for theorem on thin rings of parallel turns is false in general. It is true if the gap repeats, or if wN is large and the gap changes slowly.
 4. **Shapes of homothetic packets:** no symmetry and almost no smoothness needed any more (Theorem 20.43, Corollary 20.47).
 5. **Linked coils:** the area is located (Proposition 20.51).
 
@@ -30,7 +30,7 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 - "Thin rings of parallel turns that are not round contain squares": true for gaps that repeat, false in general.
 - "Inscribed polygons are good approximations for the transfer of layers": they are worse than conformal curves; they can have spurious layers.
 - "Conformal pruning gives fewer squares with large action": the numbers are the same.
-- An expectation of ours was also wrong: a segment twisted forward and back in a thin ring by more than four turns always gives a square (Theorem 20.28).
+- An expectation of ours was also wrong: a radial segment that is twisted in a thin ring, with increasing radius, forward by more than four turns and back always gives a square (Corollary 20.29).
 
 ## Best next steps
 

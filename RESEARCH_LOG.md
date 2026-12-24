@@ -515,17 +515,17 @@ Roles as in Round 7, all with clean contexts: five provers, nine referees (A–I
 
 ## 62. Stage 2: round rings
 - **Computation first.** Two opposite arms of constant speed: no square of any size below a threshold close to λ = wN/R = 2 (ψ = π), 1 (ψ = π/2), ⅔ (ψ = 2π/3). Every tested hairpin and exit gives a square with a vertex *on the joining arc*.
-- This is now a theorem on both sides: Theorem 20.25 (no squares for ψ = π, wN ≤ 2R − 3w) and Theorem 20.22 (every return arm of bounded winding creates one; now in Lean, `TwoArms.lean`, all four cases, with explicit examples for constant speed and for Fermat's law. The Lean proof is simpler: an explicit contraction in two angles).
+- This is now a theorem on both sides: Theorem 20.25 (no squares for ψ = π, wN ≤ 2R − 3w) and Theorem 20.22 (every return arm that winds little creates one if the arms make at least 2¼ turns; now in Lean, `TwoArms.lean`, all four cases, with explicit examples for constant speed and for Fermat's law. The Lean proof is simpler: an explicit contraction in two angles).
 - **Failed: the sweep.** The plan hoped that a one-parameter family of squares on the bridges transfers to γ. On Fermat's double spiral a square follows the bridges at every angle, and the spiral has none. Unwinding is useful for the action filter only (Proposition 20.19).
 - **Failed: closing thick round packets by wN > 2R.** Fermat's law has almost constant speed on every thin part, wN is as large as one likes, and there is no square (Proposition 20.21).
-- **An expectation of ours was wrong.** Remark 20.18 first said that a thin ring with a segment twisted forward and back could well be square-free. Prover 5 tried to construct it and found a proof of the opposite: four radially separated double turns always force a square (Theorem 20.28). So isolated rings with monotone radius and cones of opening ≤ ½ have at most 8 turns.
-- Doubling a square-free arc creates no squares (Theorem 20.30), so hairpins as such are harmless.
+- **An expectation of ours was wrong.** Remark 20.18 first said that a thin ring with a segment twisted forward and back could well be square-free. Prover 5 tried to construct it and found a proof of the opposite: four radially separated double turns force a square if the strand stays in cones of opening ≤ ½ just inside and outside the ring (Theorem 20.28). So isolated rings with monotone radius and cones of opening ≤ ½ have at most 8 turns.
+- Doubling a smooth square-free arc that begins with a segment, with a small width proportional to the arc length, creates no squares (Theorem 20.30), so hairpins as such are harmless.
 - Referee C: PASS (example with net angle 0.7 rad added). Referee F: PASS; the hypothesis N ≥ w/R of Theorem 20.25 was superfluous, and the referee supplied Proposition 20.27 for other offsets. Referee G: PASS; the title and two sentences claimed more than was proved (|z| must be monotone).
 
 ## 63. Stage 3.1: parallel turns
 - The determinant of Remark 19.13 has a next term of order h⁴. Instead of computing it by brute force we use an area functional E(u) of a square between two strands: a square exists exactly where E′ = 0. Gaps add up, slopes cancel, and the difference between one gap and two gaps sees κ². Result: Theorem 20.31, and `ParallelRing.lean` for constant gap with an explicit oval as witness.
 - **The general theorem is false.** With gaps that grow by q·p² per turn and q outside [min κ, max κ] the floating point scan found nothing. This is now certified for **all** N at once (Proposition 20.37) and proved for a class (20.38). Without the reduction it was checked independently for N = 3, 4, 6, 8.
-- Referee E found that large wN gives squares back (Corollary 20.39).
+- Referee E found that large wN gives squares back if the gap changes slowly (Corollary 20.39).
 - So "thin ring of parallel turns ⇒ squares" is true for gaps that repeat, and false in general.
 
 ## 64. Stage 3.2: rough shapes

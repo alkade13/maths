@@ -1207,4 +1207,42 @@ example (hAB : ActionBound) : ∃ t, Sq (id ∘ circ) t := by
   have h9 : 0 < spread (id : ℂ → ℂ) := spread_pos continuousOn_id (injOn_id _)
   rw [osc_id, ENNReal.ofReal_pos]; positivity
 
+/-! ### An example that is not a circle -/
+
+/-- A conformal map of the unit disc whose image is not a disc: `z + z² / 3`. -/
+noncomputable def quad (z : ℂ) : ℂ := z + z ^ 2 / 3
+
+/-- `quad` satisfies the standing hypotheses of this file. -/
+theorem quad_ok : DiffContOnCl ℂ quad (Metric.ball 0 1) ∧
+    IntegrableOn (fun z => ‖deriv quad z‖ ^ 2) (Metric.ball (0 : ℂ) 1) ∧ InjOn quad (Metric.ball 0 1) := by
+  have hd : Differentiable ℂ quad := by unfold quad; fun_prop
+  refine ⟨hd.diffContOnCl, ?_, ?_⟩
+  · have e : deriv quad = fun z => 1 + 2 * z / 3 := by
+      ext z
+      have h : HasDerivAt quad (1 + ((2 : ℕ) : ℂ) * z ^ (2 - 1) * 1 / 3) z := by
+        unfold quad; exact (hasDerivAt_id' z).add (((hasDerivAt_id' z).pow 2).div_const 3)
+      rw [h.deriv]; simp
+    rw [e]
+    have hc : Continuous fun z : ℂ => ‖1 + 2 * z / 3‖ ^ 2 := by fun_prop
+    exact (hc.continuousOn.integrableOn_compact (isCompact_closedBall (0 : ℂ) 1)).mono_set Metric.ball_subset_closedBall
+  · intro z hz w hw h
+    rw [mem_ball_zero_iff] at hz hw
+    have h1 : (z - w) * (1 + (z + w) / 3) = 0 := by unfold quad at h; linear_combination h
+    rcases mul_eq_zero.1 h1 with h2 | h2
+    · exact sub_eq_zero.1 h2
+    · exfalso
+      have h3 : z + w = -3 := by linear_combination 3 * h2
+      have h4 := norm_add_le z w
+      rw [h3] at h4; norm_num at h4; linarith
+
+/-- **Non-vacuity of `exists_isPrimitive` and `IsPrimitive.turn` for a curve that is not a circle.** The primitive of the curve
+`quad (e^{iθ})` exists and grows by the enclosed area in one turn. -/
+theorem quad_primitive : ∃ F, IsPrimitive quad F ∧
+    ∀ t ∈ good quad, F (t + 2 * Real.pi) = F t + volume.real (quad '' Metric.ball 0 1) := by
+  obtain ⟨h1, h2, h3⟩ := quad_ok
+  obtain ⟨F, hF⟩ := exists_isPrimitive h1 h2
+  refine ⟨F, hF, fun t ht => ?_⟩
+  rw [← integral_eq_area h1.differentiableOn h3]
+  exact hF.turn h1 h2 ht
+
 end InscribedSquare.Primitive

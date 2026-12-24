@@ -25,7 +25,7 @@ Requirements: `numpy`, `mpmath`, `sympy`, `python-flint`; for the `s4_*` scripts
 | `s3_parallel.py` | `law`, `squares`, `kill`, `second`, `rounded` | squares between parallel turns of an ellipse, two rounded rectangles and a fourfold curve, down to p = 10^(−5); a slope for which two turns do not suffice | squares certified, `law` and `kill` floating point |
 | `s3_parallel_cas.py` | – | the expansion of the defect (a check; the proof is by hand) | computer algebra |
 | `s3_parallel_gap.py` | – | gaps that change from turn to turn | floating point scan |
-| `s3b_theorem.py` | `cases`, `refuse`, `limits` | **no** square on thin rings around a curve that is not a circle, for 13 shapes and growth rates of the gap, each for **all** N at once (**used in the proof** of Proposition 20.37) | certified |
+| `s3b_theorem.py` | `cases`, `refuse`, `limits` | **no** square on thin rings around a curve that is not a circle, for 13 shapes and growth rates of the gap, each for **all** N at once under a bound for pN² that depends on the case (between 3/40 and 150) (**used in the proof** of Proposition 20.37) | certified |
 | `s3b_direct.py` | `main`, `part`, `controls` | the same for single arms with N = 3, 4, 6, 8 turns, without the reduction (109, 219, 622, 1349 patterns of turns) | certified, 160 bits |
 | `s3b_exist.py` | `scan`, `certify`, `other` | which squares appear when pN² grows, and for gaps that violate the hypotheses | `scan` floating point, squares certified |
 
@@ -35,7 +35,7 @@ Requirements: `numpy`, `mpmath`, `sympy`, `python-flint`; for the `s4_*` scripts
 |---|---|---|---|
 | `s4_controls.py` | – | the Riemann map against known formulas (disc, ellipse, rectangle); negative controls | Arb, 200 bits and more |
 | `s4_levels.py` | `map`, `depth`, `identity`, `layers`, `fjord`, `cache E` | level curves of the Riemann map of a body with three linked coils; the identity of Theorem 20.2 in integer arithmetic for 12 arcs; it fails when a tiny coil is inserted in the collar | exact for polygons, map certified |
-| `s4_spectrum.py` | see the file | all squares of the truncated curves and of the level curves, with their actions: squares with action > 0.01 of the area: 62/62, 181/181, 453/451, 686/682 (truncation/level curve) at 1 − ρ = 10^(−100), …, 10^(−220) | exact enumeration, then Krawczyk |
+| `s4_spectrum.py` | see the file | all squares of inscribed polygons of the truncated curves and of the level curves, with their actions: squares with action > 0.01 of the area: 62/62, 181/181, 453/451, 686/682 (truncation/level curve) at 1 − ρ = 10^(−100), …, 10^(−220) | exact enumeration for the polygons; Krawczyk on the smooth curves, for the level curves only for a part of the squares |
 
 Run `s4_controls.py` first, then `s4_levels.py cache 100` and so on (results are cached in `S4_OUT`). The long runs (`s3b_direct.py` with N = 6, 8; `s2_free.py range` with N = 12; `s4_*`) can be split into parts of about a minute.
 
@@ -43,6 +43,7 @@ Run `s4_controls.py` first, then `s4_levels.py cache 100` and so on (results are
 
 - "None found" is never a proof: `s2_squares.py`, `s2_hairpin.py laws`, `s3_parallel_gap.py`, `s3b_exist.py scan`, `s2_turnback.py`.
 - Some floating-point tolerances of `s4_levels.py` were relaxed after the first run; the file says which. The numbers above do not depend on them.
+- `s4_spectrum.py`: for the level curves only a part of the squares of the polygons is certified on the curve itself.
 - `s3b_theorem.py limits` was not run in its final form.
 
 ## Errors found on the way
