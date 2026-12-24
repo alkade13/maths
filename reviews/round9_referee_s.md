@@ -331,3 +331,97 @@ In (G2) and in the text before (G1) "differentiable with ∇w ≠ 0 almost every
 - Whether blocks of a square-free curve can produce examples like (i), (ii). The text does not claim it.
 - `notes.md` was read as a guide only; its wording needs the same changes (S1, S4, S7, S9).
 - The replacement texts are mine and have not been read by a second person. S2, S3b, S3d and S4 contain new arguments and should be.
+
+## 4. Check of the replacement arguments
+
+By the author of `foli.tex`, who did not write the replacement texts. I redid each argument from its statement. Paper proofs only, no computation. **No replacement argument is wrong.** Four small additions are listed at the end.
+
+| Item | Verdict | What was checked |
+|---|---|---|
+| S1, new definition, "iff" in `f:PL` | PASS | √\|x\| is a counterexample to the old text. Vertical case: difference quotients of modulus → ∞ and the intermediate value theorem give one sign on each side; two-sidedness makes the signs opposite. Differentiable with ∇l ≠ 0 implies two-sided (sign change on the segments x = s) |
+| S2, no vertical points on the graph | PASS | Φ is closed. ℓ vertical: at most one point. ℓ not vertical: no interval in Φ (finite slope against vertical field). Accumulation at u₀: on a gap (a,b) of Φ both ends lie on ℓ, the mean value theorem gives a point whose direction is that of ℓ, but near z₀ ≠ p the field is nearly vertical. Φ = ∅: in a flow box at z₀ the level set through z₀ is one arc, both pieces of the graph lie in it; circles and spirals have non-zero curvature, and one-sidedness is invariant under affine maps; rays: C is itself vertical. The gap argument uses only the part of the proof for intervals without vertical points, so it is not circular |
+| S3a, (L) on T′ | PASS | `f:main` uses (L) only at the four vertices, a.e. for (1), at z₀ and a.e. for (2) |
+| S3b, W^{1,1}_loc suffices | PASS | The approximate gradient is the weak gradient a.e. The open sectors {±y > tan ϑ \|x\|} ∩ B(z,r) are connected and miss the level set. If ν = ∇l(z) has a component along ψ(z), the line ν^⊥ is not the tangent line, so for small ϑ both signs of ⟨ν,·⟩ occur on open subsectors of one sector; these have positive density. ν = 0 is allowed. Then ∂_G l = 0 a.e. as a weak derivative, and ACL plus continuity finish |
+| S3c, layers near z and "\|w−t\| < η" | PASS | even w_n(z′) < t, since m_n(t) − 1 < tM_n (t > 0) |
+| S3c, second plane topology fact | PASS | No component of X meets both sides ⇒ X = A ∪ B as stated (clopen subsets, compactness of X ∩ S_l). A ∪ S_l and B ∪ S_r are disjoint and compact, so the function has a definite sign on each; a fine piecewise linear approximation without zeros at vertices has the same signs. Its zeros on ∂R lie on the top and bottom sides only, an odd number on the bottom, and the arcs pair the end points; so one arc joins bottom and top, and it misses X. It does not use fact (a) |
+| S3d, all but countably many t | PASS | Every local extremal value is a supremum or infimum over a member of a countable base. If w(z) = t is not one, there are points arbitrarily near z with w_n > t + δ and with w_n < t − δ for large n, so X^n_t meets every disc about z and z ∈ L_t (t ∉ E). {w = t} ∩ V∖{p} contains with z the whole arc of ℱ in V through z by (2) |
+| S4, corrected example | PASS | For n ≥ 3 the discs have radius ≤ 2/(5n) < 1/(2n), so they are disjoint, and they lie in \|z\| < 0.62. The boundaries converge to {\|z\| = 1} ∪ F for every t, E = ∅, Z = {\|z\| = 1} ∪ F. The grid squares that meet F lie in the √2/n-neighbourhood of F, so \|P_n\|/n² → \|F\|. w = 1 off F, so for u < 1 the first term in (4) is 0 and the bound is attained only through \|Z\| |
+| S5, monotone W^{1,1}, elementary proof | PASS | osc over B(z,r) ≤ osc over ∂B(z,ϱ) for r < ϱ, ≤ ∫\|∇l\| for a.e. ϱ (ACL in polar coordinates); the mean over ϱ ∈ (r,2r) gives r⁻¹ osc ≤ r⁻²∫_{B(z,2r)}\|∇l\|, bounded at Lebesgue points; Stepanov applies |
+| S5, continuous W^{1,2}, nowhere differentiable | PASS | With the choice of s_k in the parenthesis two points at distance ≤ 2s_k from any z have values that differ by ≥ 4^{-k}/2, and s_k 4^k → 0 |
+| S6, S7, S8a–e, S9 | PASS | S7: 4ε + ε and 4ε. S8b: a point of L_s ∩ L_u is in L_t ∩ L_{t′} for t < t′ in Θ ∩ (s,u). S8d: with M_n = n − 1 all sets are non-empty |
+| Remark after S7 (Baire) | PASS | The closed sets {x : f(y) − f(x) ≥ −n(y−x) for 0 ≤ y−x ≤ 1/n} and their analogues for −f cover all but countably many points; one of them contains an interval. So the co-countable alternative in `f:transl`(1) can be dropped |
+
+Additions, used in the paper version:
+
+1. `f:transl`(2): the hypothesis "with disjoint intervals" is not needed. A point in all four climbing intervals would be the floor a₀ = a₁ and the roof b₂ = b₃ at once; just to the right of it h would be larger and smaller than its value there. So the closure of B′ contains no degenerate square, and no excision is needed.
+2. S3c: in `f:limit`(3) the squeeze is exactly t₁ ≤ w_n ≤ t₂, without the terms 1/M_n.
+3. (G4): the Cantor example is excluded by `f:combine` as well: its points with horizontal tangent are crossing. More generally, if the level sets of w in V are graphs v = f(u,c), f continuous and strictly monotone in c, every tangent point is crossing: for a vertical tangent, w − t has opposite signs at the points (u₀ ± s, v₀). So `f:leaves`(2) applies there.
+4. S2 is needed only for the statement that the graph is an arc of *one* curve; the ODE part is unchanged.
+
+## Final check of the paper version
+
+Object: `foli_paper.tex` (md5 cc075af2b38d…), `foli_rows.tex`, `foli_status.tex`. I read all of it once, line by line. **All statements and proofs PASS. What remains is wording (W1–W6); only W1 (a table row) and W2 correct something false.** The arguments of S2, S3b, S3d and S4 are mine; the author has read them, and I have only checked them again.
+
+### 1. Repairs
+
+| Repair | Verdict | Remark |
+|---|---|---|
+| S1 tangent points, cusps | PASS | `fo:tangent`, `fo:PL` in both directions, `fo:leaves`(2); one descriptive clause is wrong, W2 |
+| S2 vertical directions | PASS | Φ discrete, then empty; p is excluded by "open subset of U∖{p}" |
+| S3a (L) on T′ | PASS | `fo:main` even gives D=0 at every square with vertices in T′, which is correct |
+| S3b `fo:leaves`(1) without differentiability | PASS | |
+| S3c `fo:combine`(1) | PASS | the bound w(z′) < t+η/2 is correct, since w_n(z′) ≤ (m_n(t)-1)/M_n < t for t>0; K=2; continuum with proof |
+| S3d `fo:combine`(2) | PASS | |
+| S4 example with area in Z | PASS | Z={abs(z)=1}∪F is right |
+| S5 monotone W^{1,1}, Stepanov; graphs | PASS | |
+| S6 s_n in a compact subset | PASS | |
+| S7 heuristic with constants | PASS | removed; the remaining two sentences are correct |
+| S8 domain of w, Borel, L_t ⊂ {w=t}, example (1) | PASS | in the text; not in the table, W1 |
+| S9 what remains | PASS | "reduced to" is gone; wording W3 |
+
+### 2. The new arguments
+
+- **`fo:transl`(2) without "disjoint intervals": PASS.** A common point σ of the four closed intervals satisfies σ=a₀=a₁ (from a₁ ≤ a₀) and σ=b₂=b₃ (from b₂ ≤ b₃). Just to the right of σ we have h>α′=h(σ) on (a₀,b₀) and h<α+δ=h(σ) on (b₃,a₃), a contradiction. B with -1<c′<δ+1 has no zero on its boundary: zeros have 0 ≤ c′ ≤ δ, and an end point of one interval forces the corresponding end points of all four. So neither excision nor disjointness is needed.
+- **`fo:limit`(3), t₁ ≤ w_n ≤ t₂: PASS.** m_n(t₁) ≥ t₁M_n, and m_n(t₂)-1 ≤ t₂M_n, also if the maximum with 1 is active.
+- **"If the level sets of w are graphs, all tangent points are crossing": PASS.** w is strictly increasing in v. For a non-vertical direction the two sectors contain points above and below z. For g′(u₀)=+∞ the point (u₀+ε,v₀) is below the graph and (u₀-ε,v₀) above it; for -∞ conversely. The second condition of `fo:tangent` is needed here. The text gives no reason; W4 adds one.
+- **Baire remark after `fo:transl`: PASS**, on a compact subinterval with y in it. The countable exceptional set is a union of closed points.
+
+### 3. Wording
+
+**W1 (GAP, overclaim), `foli_rows.tex`.** L_t can be a proper part of a level. Replaces the row "limits of blocks of nested layers & …":
+
+> limits of blocks of nested layers & compact sets, disjoint off a collision set and contained there in the levels of a continuous function & Thm.\ \ref{fo:limit}\\
+
+Replaces the row "the same for a square-free curve, where this function is regular & …":
+
+> the same for a square-free curve, on open sets off the collisions where this function is in $W^{1,1}_{\rm loc}$ with non-zero gradient almost everywhere & round, or lines, rays, spirals & Thm.\ \ref{fo:combine}\\
+
+**W2 (GAP, false clause), after `fo:tangent`.** The strands y=√|x|-ε do pass the height of the cusp. Replaces "and the strands next to it turn around before they reach the cusp.":
+
+> and the strands next to it turn around near the cusp and do not join the two half planes.
+
+**W3 (GAP), `fo:open`(a).** In a thin collapse the area between the layers tends to 0; it does not "go to" $\overline Z$. Example `fo:examples`(2) is about abstract sets. Replaces "The area of a block can go to $\overline Z$: … or $Z$ may be dense.":
+
+> Theorem~\ref{fo:limit} does not exclude that all layers converge to one set $\Gamma^*$, so that no area is left between
+> them; this happens in the thin rings of Proposition~\ref{prop:nonroundfree}, whose arms have no squares. Nor does it
+> exclude that layers collide on a set of positive area, as the abstract nested sets in Example~\ref{fo:examples}(2) do,
+> or that $Z$ is dense.
+
+**W4 (optional), before `fo:combine`.** Replaces "If the level sets of $w$ are graphs as in Theorem~\ref{fo:leaves}(2), all tangent points are crossing.":
+
+> If the level sets of $w$ are graphs as in Theorem~\ref{fo:leaves}(2), all tangent points are crossing: one of the two
+> sectors contains points above the graph through $z$ and the other one points below it, also if the tangent is
+> vertical, because then the graph leaves $z$ upwards on one side and downwards on the other.
+
+**W5 (GAP, small), introduction.** Tangents alone give only the directions. Replaces "For the first question it is enough that almost every point has a tangent to its layer.":
+
+> For the first question it is enough, as far as directions are concerned, that almost every point has a tangent to its
+> layer; to determine the layers themselves we need a little more, for example a level function in $W^{1,1}_{\rm loc}$.
+
+**W6 (small), before `fo:leaves`.** Replaces "If two layers have the same direction almost everywhere, they need not be equal: for the Cantor function":
+
+> If the layers have the direction $\tilde\psi$ almost everywhere, they need not be curves in $\mathcal F$: for the Cantor function
+
+`fo:open`(b), (c), (d) and its last paragraph: PASS, no overclaim. The other rows: PASS. `foli_status.tex`: PASS.
+
+Not checked in this pass: compilation, the fit of the rows into the table, and the items listed in section 3 of the report above.

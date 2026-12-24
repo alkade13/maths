@@ -550,3 +550,42 @@ Roles as in Round 7, all with clean contexts: five provers, twelve referees (A�
 - Tolerances of `s4_levels.py` were relaxed after a first failure. The file says so.
 - Overclaims were always in summaries and remarks, not in theorems: referees D, G, H and I each found some.
 - Referee I read everything that was added after reports D–H (Propositions 20.27 and 20.46, Corollaries 20.39 and 20.47, the shorter hypothesis of Theorem 20.25): PASS. Five sentences outside the proofs claimed too much, for example a heuristic limit that stood unmarked between certified numbers, and a "no square" for a parameter where only small squares had been searched. Corrected in all files.
+
+# Round 9
+
+Roles: four provers, one falsifier, two Lean formalizers, seven referees (M to S), each with a fresh context; authors never certified their own proofs. The main session wrote the small texts (coils, core, tables) and had them refereed.
+
+## 67. Extra check of Theorem 20.28
+- Referee M: PASS. Seven wording gaps, repaired in all files: the statement is about the *range of arg z* on an arc with strictly monotone radius, not about "the number of turns".
+
+## 68. Stage 1A: closing and leaving a round packet
+- **Idea.** Three vertices of a small square run on lower turns, the fourth one runs on the arc and goes through the exit, whatever it does. The British flag identity ρ₁+ρ₃ = ρ₂+ρ₄ gives the sign at the two ends of the motion, deep in the packet. A degree argument (Brouwer in dimension 4) replaces continuity in the exit.
+- Results: Theorems 21.5 (Lean), 21.9, 21.10 (Lean), 21.13, 21.16, Corollary 21.11. Referee N: no FATAL, eight gaps repaired.
+- **The plan's cascade was not needed.** First we expected errors to accumulate from doubling to doubling (the tube lemma loses control at T^(1/3)). For ordered arcs one fixed pattern (A, A+B, A) of full turns has one sign at all distances, and the inequality telescopes: Theorem 21.21. Referee P: PASS for the theorem; nine short repairs around it, one of them a wrong proof of a side remark.
+- **Wrong guess:** that ρ = ρ_* + e^{βθ} with a suitable β would be square-free. False for every β (Theorem 21.28); squares have two vertices on one turn. What survives is doubly exponential convergence (Theorem 21.30).
+- Structure of transit arcs (Theorems 21.32, 21.33). Referee Q: no FATAL; our corollary on "one ring that carries the area" was true but empty, and the referee replaced it by the much better Corollary 21.38. Referee P checked that proof: PASS.
+- **Falsifier.** The barrier of Fermat's spiral is dense and winds outwards, all 27 exits have certified squares. But the statement "wherever the exit goes there is a square" is false because of the route back beside the arm through the core. This is the double strand of Remark 21.14, found independently by the prover as the case the method cannot treat.
+
+## 69. Stage 1B: the core
+- Fermat's core at 0 has no square; the theorem on the inner end does not contradict this (distance > R/(1+√2)). Remark 21.59. My first version listed "three cases" as if complete; referee Q corrected this.
+
+## 70. Stage 2.1: changing-gap rings
+- They are not action-safe alone (Proposition 21.43). Threshold for p·N² (Proposition 21.44); squares for large w·N without a condition on the gaps (Theorem 21.48); exits and entries (Theorems 21.50, 21.53). Referee O: two passes, all proof gaps closed.
+- *Not obtained:* the cascade for general exits (Remark 21.56).
+
+## 71. Stage 2.2: continuous foliations
+- Level sets with tangents almost everywhere are enough (Theorem 21.62); from directions to leaves one needs more (the Cantor function shows this). Translated layers y = f(x)+c: affine if f has bounded variation somewhere. For f only continuous the main step of Theorem 20.50 does not carry over, since the rule s₀ = s₁ − s₂ + s₃ is exact and pieces do not get shorter. Open.
+- Limits of layers that are not homothetic exist (Theorem 21.68), but layers can collide or collapse, and we cannot exclude that the area is lost there.
+- Referee S: one lemma was false as stated (the definition of a tangent allowed cusps), eight more gaps; repaired. The author of the text checked the referee's new arguments.
+
+## 72. Stage 3: coils and the global gate
+- Corollary 21.57. Not closed: (O1′). Referee Q: the proof is right, six passages around it claimed too much (among them that Γ_T with its radial rays satisfies the hypotheses; it does not, a version with steep exits does).
+- Gate: no closure of a Fermat packet comes near the pinching polygon in both quotients. Not triggered.
+
+## 73. Lean
+- `OuterExit.lean`, `SlowGrowth.lean`, `RingArea.lean`, `AllShapesArcs.lean`. Referee R audited the statements: no false or empty statement; one superfluous hypothesis removed, wording repaired. The formalization simplified two proofs: no degree theory for Lemma 21.18, and no Jordan curve theorem for the offset ±π.
+
+## 74. Errors of this round
+- Overclaims were again in summaries and remarks, mostly mine (Section 72).
+- Falsifier: a search grid that was too coarse (a speed 2s instead of 2s²), a control with a wrong tolerance, two swapped interpolation weights; all repaired and rerun.
+- In a status message I gave an incomplete minimum for s_max/diam (0.43 instead of 0.36); the documents have the right number.

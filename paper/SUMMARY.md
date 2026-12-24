@@ -1,9 +1,9 @@
 # Inscribed squares: summary
 
 **Toeplitz's conjecture is not resolved here, in either direction.** No square-free Jordan curve was found and no proof for
-all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–VIII are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound. The reports of independent AI referees are in `../reviews/`.
+all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–IX are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound. The reports of independent AI referees are in `../reviews/`.
 
-**Labels.** Every theorem in the manuscript has one of these, and Tables 1, 2 and 3 there list all of them with their prerequisites.
+**Labels.** Every theorem in the manuscript has one of these, and Tables 1 to 4 there list all of them with their prerequisites.
 
 | label | meaning | in the older parts below |
 |---|---|---|
@@ -12,6 +12,41 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 | [ii-c] | the same, with a certified computation inside the proof | (c) |
 | [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was rewritten in Round 6 and passed an independent AI referee in Round 7. It is **not refereed by a human specialist**. Proposition 19.4 uses the same theory for planes in ℂ² and has the same label | – |
 | [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). Now only Theorem 6.2, half of Proposition 14.3 and Proposition 19.23 | (b′) |
+
+# Part IX: how a packet of turns is entered, closed and left
+
+## Verdict
+
+**Toeplitz's conjecture stays open.** The question of Part VIII was how the arms of a thick round packet get in, join at the core, and get out. For arms that leave **in an ordered way** (nondecreasing distance from the centre) the answer is now known: on a square-free Jordan curve such arcs, if they reach a fixed distance, carry no concentrated area at small scales. What is left are arcs that lose this order at distances that tend to 0. The simplest of them is a **double strand**: two arms that run back together in a corridor narrower than half of the pitch.
+
+## Results
+
+1. **A Fermat packet cannot be closed near by** [i] (Theorem 21.5, `OuterExit.lean`). Two opposite Fermat arms of at least 3¾ turns, joined at the outer or at the inner end by any arc within the ratio 1+√2 of the distances, give an inscribed square. Three vertices are on the turns, one is on the arc. For exits that go further there are squares as long as |z|² has not grown by more than about T^(1/3) times the packet (T = angle of the packet) [ii] (Theorem 21.9); similar for nearly Fermat arms (Theorem 21.13).
+2. **Wide corridors cannot be closed** [ii] (Corollary 21.11). In a nearly round packet of any law, an arc that closes the corridor that is wider than half of the pitch gives a square. The narrower corridor is not covered (Remark 21.14). In thin rings around any smooth curve: Theorem 21.16.
+3. **Slow growth at every distance** [i] (Theorem 21.21, Corollaries 21.22, 21.36(1), `SlowGrowth.lean`). An ordered square-free arc that contains a packet of N turns of comparable pitch makes at least c·N turns between |z|² = X/2 and X, for every X that it reaches. The constant does not get worse with the distance. The packet may be thick or thin; N_k ≥ c·R_k^(−2) is not needed.
+4. **No concentrated area on ordered graphs to a fixed distance** [ii] (Corollary 21.38). For a square-free Jordan curve, X > 0 and a > 0 there is r₀ > 0 such that no subarc that is a graph |z−x|² = P(θ), P nondecreasing, up to |z−x|² = X, sweeps area ≥ a in |z−x| ≤ r₀. The centre x is arbitrary.
+5. **This needs infinitely many scales.** One packet with its exit can be free of squares: strands that converge doubly exponentially to a circle exist with any number of turns and leave to any distance (Theorem 21.30, from the coils Γ_T of Part II). Geometric convergence always has squares, for every rate, if there are enough turns (Theorem 21.28). For ordered graphs that leave quickly the convergence is at least doubly exponential (Theorem 21.33).
+6. **The core** (Remark 21.59). Fermat's spiral joins its arms at the centre without a square, so the inner end is no obstruction. For ordered arcs that reach a fixed distance it is the outer exit that excludes packets.
+7. **Thin rings that are not round** (Proposition 20.37 of Part VIII). Taken alone they are **not** safe: scaled copies carry any area in arbitrarily small discs without squares [ii-c], area and scaling in Lean (Proposition 21.43, `RingArea.lean`). For steadily changing gaps the threshold for p·N² as p → 0 is determined (Proposition 21.44). For large w·N there are squares for **every** law of comparable gaps with slope O(p) (Theorem 21.48, Corollary 21.49); this answers a question of Part VIII. An arc that leaves such a ring must at first go on winding, and an arm cannot come from a comparable distance into such a ring if it has many comparable gaps (Theorems 21.50, 21.53) [ii].
+8. **Foliations** [ii] (Theorems 21.62, 21.63, 21.67, 21.70). The classification of dense layers (lines, rays, circles, logarithmic spirals) holds for larger classes than Lipschitz foliations, for example for quasiconformal images and for continuous W^{1,1} level functions that are differentiable almost everywhere with nonzero gradient. Translated layers y = f(x)+c force f to be affine if f has bounded variation on some interval; for f only continuous this is **open**. Layers that are not homothetic have a limit, but it need not be a foliation: layers can collide, and we cannot exclude that the area is lost there or that the layers collapse to one curve.
+9. **Single and linked coils** [ii-s] (Corollary 21.57). If single round coils carry the area, are ordered and leave quickly, they converge at least doubly exponentially to circles. Such coils exist without squares (Remark 21.58), so (O1′) is **not** closed; one would have to trim all of them together.
+10. **Theorem 20.50 in Lean** up to one lemma (`AllShapesArcs.lean`): it follows there from Brouwer's theorem and the propagation lemma 20.51, which is on paper only.
+
+## Computations (`code/round9_lab`)
+
+- The barrier of Fermat's spiral F_N (all fourth vertices of squares with three vertices on it) consists of many curves that wind outwards with the spiral. Each of 27 exits for N = 5, 10, 20, 50 has at least two certified squares, 852 in all. **Two ways around it:** go on with Fermat's pitch for N more turns, or run back very close beside the arm, through the core and along the other arm. So "every exit hits the barrier" is false.
+- Global test: Fermat packets with N = 3, 5 closed by ellipses, spirals and optimised arcs have s_max/diam ≥ 0.36 and s_max/(radius of the enclosed disc) ≥ 2.2. For the best pinching polygon these are 0.0204 and 0.1547. (0.1547 is the second quotient, not the first.) A thin double strand makes s_max/diam small, but the enclosed area too. Nothing is near a counterexample; the search proves nothing.
+
+## What is still open (Table 13)
+
+| gap | state |
+|---|---|
+| thick round packets | **closed** for ordered graphs that reach a fixed distance; open: double strands in a narrow corridor, arcs that lose their order at distances → 0, turns that are not close to round |
+| thin rings that are not round | alone: no squares, any area; open: such rings at all scales with exits that go on winding |
+| layers that are not homothetic | larger classes of foliations closed; open: merely continuous ones, collisions |
+| linked coils (O1′) | shape of single ordered coils known; open: trimming them together, resonant positions, other exits |
+
+**What to check first:** Theorem 21.21 and Corollary 21.38 (the main results), Theorem 21.32 (structure), Theorem 21.53, Theorem 21.70. The referees were AI systems, not specialists.
 
 # Part VIII: layers of the curve itself, two arms, and turns that are not homothetic
 
@@ -33,7 +68,9 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 7. **Linked coils** [ii], [ii-s] (Proposition 20.55). If infinitely many linked coils, each of finite length, sustain an action, then either the transit arcs carry dense packets or single coils carry the area. It does **not** force a packet on the transit arcs.
 8. **Conformal pruning is not better than polygonal pruning** as far as the number of squares with sizeable action is concerned: 62/62, 181/181, 453/451, 686/682 at four depths (experiment on one body with three coils; exact enumeration for inscribed polygons, only partly certified on the level curves themselves). Its advantage is result 1.
 
-## What is still open (Table 11)
+(State after Round 8. The open items below are treated in Part IX.)
+
+## What is still open (Table 12)
 
 | gap of Part VII | state |
 |---|---|
@@ -144,7 +181,7 @@ I found no curve that realises one of them, and no proof that excludes one.
 8. **Square-free area.** The proposed quantity A_sf(r) is infinite for every r, so A_sf(r) → 0 is false. The correct replacement is result 3.
 9. **Falsification gate (Stage 3): not triggered.** No square-free germ whose area resists trimming came up, so nothing was grafted onto the 0.1547 polygon.
 
-The table "Endgame roadmap" (Table 7) in the manuscript lists every case with its label.
+The table "Endgame roadmap" (Table 10) in the manuscript lists every case with its label.
 
 **What to check first:** the proof of Theorem 17.1. Everything with the label [ii-s] rests on it.
 

@@ -43,6 +43,7 @@ enumeration of all squares on polygonal models of non-regular curves shows no de
 \textbf{Part VI} audits the action bound and attacks these three. (xvi) An adversarial reading of our proof found ten defects; the proof is rewritten, the theorem and its constant stand. The new proof attaches to every Jordan curve of measure zero a \emph{canonical action} $a^*$: on every approximation by Liouville regular curves there are squares whose actions converge to it. (xvii) The filter needs no discs, for any bad set, and is reduced to a statement on approximations (Lean, from the action bound). (xviii) Regular coils linked by exact squares always contain a square through an end cap (Lean), but there is an infinite chain of linked square-free coils across all scales without a square between them. It is harmless, since all its coils can be shortened together. (xix) Dense strands of a square-free curve that converge to a smooth family are parallel lines, rays, concentric circles or logarithmic spirals. Arms cannot pass slowly through a thin fourfold symmetric ring (Lean).
 \textbf{Part VII} corrects and continues this. (xx) The statement on approximations is false for general curves: next to a spiral $r=t^{-\alpha}$, $\alpha<\frac12$, there are tiny squares of every action, and they persist on every approximation. It can only hold for curves without squares. (xxi) Round arms of $N$ turns with constant speed in a thin ring of width $w$ and radius $R$ contain squares if $wN>2R$ (Lean) and none if $wN<2R$. If $wN\le\frac14R$, the arm can leave the ring without a square. All other families of homothetic $C^2$ turns contain squares at constant speed, however thin the ring is (Lean). (xxii) If a square-free curve contains dense homothetic packets of one fourfold symmetric shape, and this shape is Lipschitz, it is a circle. Many fractal shapes are excluded too. (xxiii) Curves inscribe squares if the primitives of their approximations have small jumps (Lean, from the action bound). 
 \textbf{Part VIII} treats what Part VII left open. (xxiv) If the approximations are the level curves of a Riemann map, their layers are layers of the curve itself, up to one layer; for polygons with vertices on the curve this is false. (xxv) In a thin round ring two opposite arms of constant speed inscribe no square if $wN\le2R-3w$. But if they make at least $2\frac14$ turns, every path that joins their inner ends or leads out of the ring there creates one, if its argument stays within $1.5$ of the interval between those of the two ends until then (Lean). Let a strand start at a point of the curve, cross a thin round ring of radius $R$ around it and end at distance $1.42R$. If it stays in cones of opening $\le\frac12$ before the ring, from distance $\frac R2$ on, and after it, and contains in the ring four radially separated arcs of two turns each, then it contains a square, whatever its net winding is. So isolated thin rings with monotone radius (and cones of opening $\le\frac12$) carry no concentrated area. (xxvi) In a thin ring around a curve that is not a circle, arms with parallel turns, more than three of them, and slope at most a constant times the gap contain squares if the gap repeats from turn to turn (Lean for constant gap), but there are such arms with any number of turns and steadily changing gaps that inscribe no square. (xxvii) Dense homothetic packets of any continuous shape on a square-free curve are round; neither symmetry nor smoothness of the shape is needed. (xxviii) If infinitely many linked coils, each of finite length, sustain an action, it is in dense packets of the transit arcs or in single coils that carry the area. The decisive open case is that of thick round packets, which need not contain squares, as Fermat's spiral shows.
+\textbf{Part IX} asks how a curve can close and leave such packets. (xxix) If two Fermat arms of at least $3\frac34$ turns are joined at one end within the ratio $1+\sqrt2$ of the distances, there is a square (Lean). (xxx) If an arc without inscribed squares contains a round packet of $N$ turns of comparable pitch and leaves it in an ordered way, it makes at least $cN$ turns in every later doubling of $|z|^2$, at every distance it reaches (Lean). So on a square-free Jordan curve, arcs that go away from a point with nondecreasing radius up to a fixed distance carry no concentrated area at small scales. (xxxi) This cannot be proved from one packet and its exit alone: strands that converge doubly exponentially to a circle can leave to any distance without squares, while geometric convergence creates squares. (xxxii) Thin rings around curves that are not circles can carry any area in arbitrarily small discs without squares, but an arc that leaves such a ring must at first go on winding. (xxxiii) The theorem on Lipschitz foliations is extended to larger classes of continuous ones. What is left are arcs that lose their order at distances that tend to $0$, above all two strands that run back together in a narrow corridor.
 The conjecture remains open.
 All statements are labelled as verified in Lean, proved from published results, or conditional on preprints.
 \end{abstract}
@@ -165,10 +166,28 @@ Theorem \ref{thm:parallel} & \bI, \bII & \bI: constant gap, $|\tau'|\le\Lambda p
 Lemmas \ref{lem:corrgap}, \ref{lem:osc}, Corollaries \ref{cor:foliation}, \ref{cor:wN}, Propositions \ref{prop:secondorder}, \ref{prop:nonroundgen} & \bII & ---\\
 Proposition \ref{prop:nonroundfree} & \bIIc & interval arithmetic with $128$ bits\\
 Lemmas \ref{lem:measrigid}, \ref{lem:tangents}, \ref{lem:propag}, Theorems \ref{thm:allshapes}, \ref{thm:blowup}, \ref{thm:lipfol}, Corollaries \ref{cor:onepoint}, \ref{cor:zyg}, \ref{cor:lacunary}, \ref{cor:parallel}, Propositions \ref{prop:secondblow}, \ref{prop:climbs} & \bII & Theorem \ref{thm:strip} \bI; de la Vall\'ee Poussin, Whitney\\
-Theorem \ref{thm:allcont} & \bII & Steps 1 to 5 are \bI\ (Brouwer in dimension $4$); Lemma \ref{lem:propag}, Theorem \ref{thm:allshapes} and the passage to arcs of $\gamma$ are \bII\\
+Theorem \ref{thm:allcont} & \bII & Steps 1 to 5 and the passage to arcs of $\gamma$ are \bI\ (Brouwer in dimension $4$); Lemma \ref{lem:propag} and Theorem \ref{thm:allshapes} are \bII\\
 Proposition \ref{prop:where} & \bII, \bIIs & (2): Theorem \ref{thm:jump}\\\bottomrule
 \end{tabular}
 \caption{Status of the numbered statements of Part VIII, continuing Table~\ref{tab:statusb}.}\label{tab:statusc}
+\end{table}
+
+\begin{table}[t]\centering\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\textwidth}l>{\raggedright\arraybackslash}p{.40\textwidth}@{}}\toprule
+statement & label & prerequisites that are not proved here\\\midrule
+Lemmas \ref{lem:cx-square}, \ref{lem:cx-four}, Proposition \ref{prop:cx-return}, Theorems \ref{thm:cx-fermat}, \ref{thm:cx-corridor} & \bI & Brouwer in dimension $4$ (hypothesis)\\
+Lemma \ref{lem:cx-tube}, Theorems \ref{thm:cx-far}, \ref{thm:cx-rough}, \ref{thm:cx-ring}, Corollaries \ref{cor:cx-dich}, \ref{cor:cx-wide}, \ref{cor:cx-annulus} & \bII & Brouwer\\
+Lemmas \ref{lem:tr-sign}, \ref{lem:tr-growth}, Theorem \ref{thm:tr-A}, Corollaries \ref{cor:tr-packet}, \ref{cor:tr-J1}(1) & \bI & Brouwer in dimension $4$ (hypothesis); in Corollary \ref{cor:tr-J1}(1) with a constant that depends on $\gamma$ and $X$ only and is not identified\\
+Theorems \ref{thm:tr-in}, \ref{thm:tr-C}, \ref{thm:tr-geo}, \ref{thm:tr-B}, \ref{thm:tr-D}, Lemmas \ref{lem:tr-two}, \ref{lem:tr-few}, Corollaries \ref{cor:tr-ring}, \ref{cor:tr-packetin}, \ref{cor:tr-J1}(2), \ref{cor:tr-J2}, \ref{cor:tr-J3}, \ref{cor:tr-K}, Proposition \ref{prop:tr-class} & \bII & Brouwer, mapping degree\\
+Theorem \ref{thm:tr-dexp}, Remarks \ref{rem:tr-graph}, \ref{rem:coilex} & \bII & Theorem \ref{thm:O} \bI\\
+Proposition \ref{prop:ringarea} & \bI, \bIIc & area, winding number, scaling \bI; no squares: Proposition \ref{prop:nonroundfree}\\
+Proposition \ref{prop:sharpgap}, Lemmas \ref{lem:tubecoord}, \ref{lem:track}, Theorems \ref{thm:slopewidth}, \ref{thm:ringexit}, \ref{thm:ringentry}, Corollaries \ref{cor:wNgen}, \ref{cor:ringexit}, \ref{cor:ringcarry}, \ref{cor:ringcollapse} & \bII & ---\\
+Lemma \ref{fo:band}, Theorems \ref{fo:main}, \ref{fo:leaves}, \ref{fo:combine}, Corollary \ref{fo:classes} & \bII & uses Theorem \ref{thm:strip} \bI, Lemma \ref{lem:measrigid}; de la Vall\'ee Poussin, Calder\'on, Stepanov, Gehring--Lehto\\
+Lemmas \ref{fo:stable}, \ref{fo:PL}, Theorem \ref{fo:transl} & \bII & mapping degree, first part of the proof of Theorem \ref{thm:peaks}, de la Vall\'ee Poussin\\
+Theorem \ref{fo:limit}, Example \ref{fo:examples} & \bII & ---\\
+Corollary \ref{cor:coilshape} & \bIIs & Proposition \ref{prop:where}(2)\\\bottomrule
+\end{tabular}
+\caption{Status of the numbered statements of Part IX, continuing Table~\ref{tab:statusc}.}\label{tab:statusd}
 \end{table}
 
 On novelty: Theorem~\ref{thm:A} sharpens a known criterion, Theorems~\ref{thm:B}--\ref{thm:gap} are standard degree
@@ -3133,11 +3152,12 @@ lacunary series with large ratios, any phases, any (or no) H\"older exponent & a
 source of the area, if every coil has finite length & packets on the transit arcs, or on single coils & Prop.\ \ref{prop:where}\\
 \textbf{squares that link coils with transit arcs, or round coils in no exact pattern} & \textbf{open} & after Prop.\ \ref{prop:where}\\\bottomrule
 \end{tabular}
-\caption{The open items of Table~\ref{tab:seven} after Part VIII. Labels are in Table~\ref{tab:statusc}.}\label{tab:eight}
+\caption{The open items of Table~\ref{tab:seven} after Part VIII. Labels are in Table~\ref{tab:statusc}. Table~\ref{tab:nine} has the state after Part IX.}\label{tab:eight}
 \end{table}
 
 \emph{The sharpest remaining obstruction.} All dense packets that we could not exclude are round, or their layers are not homothetic and do not follow a Lipschitz foliation. Among them the thick round packets are the decisive ones. A square-free curve could have, at scales $R_k\to0$ around one of its points or in disjoint discs, round annuli of fixed or slowly changing ratio in which its arms wind $N_k\ge cR_k^{-2}$ times. This is the least winding that sustains the action $\pm a^*$. By Theorem~\ref{thm:F} such a packet need not contain a square, and the theorems of this section exclude only thin rings whose arms do not wind just outside or inside of them. So a proof must use how the arms enter and leave such packets, or the packets of all scales together.
 
+\clearpage
 \section{How a packet of turns is entered, closed and left}\label{sec:nine}
 
 This section is Part IX. By Theorem~\ref{thm:F} no argument inside a round packet can give a square, and by Proposition~\ref{prop:ringarea} below the same is true for some thin rings that are not round, even if they carry a fixed area at small scales. So we ask how a curve gets into such a packet, how its two arms are joined, and how it gets out. The results have one form: near the packet the curve must go on winding in nearly the same way, or there is a square with three vertices on the turns. The conjecture remains open.
@@ -3148,7 +3168,7 @@ This section is Part IX. By Theorem~\ref{thm:F} no argument inside a round packe
 
 \emph{Notation.} For a path $\Lambda:[0,1]\to\C\setminus\{0\}$ let $\theta$ be a continuous argument, called the \emph{level}, and $\rho=|\Lambda|^2$. We use $\Lambda$, $\theta$, $\rho$ with an index if there are several paths.
 
-\begin{lemma}[squares near a point; coordinates; \bII]\label{lem:cx-square}
+\begin{lemma}[squares near a point; coordinates; \bI]\label{lem:cx-square}
 Let $x_0,x_1,x_3>0$, $M=\frac12(x_1+x_3)$ and
 \[ \xi=\frac{(x_0-M)-\frac i2(x_1-x_3)}M . \]
 Suppose $|\xi|<1$ and put $x=\xi/(1+\sqrt{1-|\xi|^2})$, $g_k=\arg(1+i^kx)\in(-\frac\pi2,\frac\pi2)$ for $0\le k\le3$, $b_k=g_k-g_0$. Let $|z_0|^2=x_0$.
@@ -3167,7 +3187,7 @@ Suppose $|\xi|<1$ and put $x=\xi/(1+\sqrt{1-|\xi|^2})$, $g_k=\arg(1+i^kx)\in(-\f
 (3) $|g_k|\le\arcsin|x|$. (4) $|x_0-M|=|x_2-M|$ and $\frac12|x_1-x_3|$ are at most $\min(M-r,R-M)$. So $|\xi|\le\sqrt2\min(1-\frac rM,\frac RM-1)$, and the minimum is largest for $M=\frac{r+R}2$.
 \end{proof}
 
-\begin{lemma}[four paths; \bII]\label{lem:cx-four}
+\begin{lemma}[four paths; \bI]\label{lem:cx-four}
 Let $0<\kappa<1$ and $\beta=\beta_\kappa$. Let $\Lambda_0,\dots,\Lambda_3:[0,1]\to\C\setminus\{0\}$ be paths with levels $\theta_k$ and $\rho_k=|\Lambda_k|^2$, and let $\nu_1,\nu_2,\nu_3\in2\pi\Z$. For $(s,t)=(s,t_1,t_2,t_3)\in[0,1]^4$ let $\xi$ be the number of Lemma \ref{lem:cx-square} for $x_0=\rho_0(s)$, $x_1=\rho_1(t_1)$, $x_3=\rho_3(t_3)$, and let $b_k(s,t)$ be the numbers of that lemma for $\xi\min(1,\kappa/|\xi|)$ in place of $\xi$. Let $Z$ be the set of all $(s,t)$ with
 \begin{equation}\label{eq:cx-Z} \theta_k(t_k)=\theta_0(s)+b_k(s,t)-\nu_k,\qquad k=1,2,3, \end{equation}
 and $E(s,t)=\rho_0(s)+\rho_2(t_2)-\rho_1(t_1)-\rho_3(t_3)$. Suppose that
@@ -3190,7 +3210,7 @@ At a point of $Z$ with $E=0$ we have $|\xi|\le\kappa$, so the $b_k$ are the numb
 In the applications $\Lambda_1,\Lambda_2$ are parts of one injective path $\Lambda$ or of two disjoint arcs. If they are parts of the same path, traversed with the same level function, and $\nu_1\ne\nu_2$, the points cannot be equal: otherwise $\theta(t_1)\ne\theta(t_2)$, so $t_1\ne t_2$, and $\Lambda(t_1)=\Lambda(t_2)$.
 \end{remark}
 
-\begin{proposition}[first return to a level; \bII]\label{prop:cx-return}
+\begin{proposition}[first return to a level; \bI]\label{prop:cx-return}
 Let $c\ne0$, $\lambda\in\R$, $T\ge7\pi$ and $c\theta>0$ for $\theta\in[\lambda,\lambda+T]$. Let $\Lambda:[0,1]\to\C\setminus\{0\}$ be an injective path with level $\theta$ that begins with the arc $\rho=c\theta$, on which $\theta$ increases from $\lambda$ to $\lambda+T$. Put $W=\theta-\rho/c$ on $\Lambda$, so that $W=0$ on this arc. Let $\ell\in(\lambda+6\pi+\beta_\kappa,\lambda+T]$, let $s_0$ be the parameter of the arc with level $\ell$, and let $s_1>s_0$ with $\theta(s_1)=\ell$ and $\theta>\ell$ on $(s_0,s_1)$. Suppose that $0<\kappa<1$ and
 \begin{enumerate}
 \item[$(V_\kappa)$] $|\xi|\le\kappa$ whenever $s\in[s_0,s_1]$, $t_1,t_2,t_3\in[0,s_1]$, $\rho(s)+\rho(t_2)=\rho(t_1)+\rho(t_3)$, $|\theta(t_2)-\theta(s)+6\pi|\le\beta_\kappa$ and $|\theta(t_j)-\theta(s)+2\pi|\le\beta_\kappa$, $|\theta(t_k)-\theta(s)+4\pi|\le\beta_\kappa$ for $\{j,k\}=\{1,3\}$. ($\xi$ belongs to $\rho(s),\rho(t_1),\rho(t_3)$.)
@@ -3209,7 +3229,7 @@ The last statement is Lemma \ref{lem:cx-square}(4). Let $\beta=\beta_\kappa<\pi$
 At $s_0$ we have $x_0=c\ell$. So $x_0-M=\frac c2(\nu_1+\nu_3-b_1-b_3)$ has the sign of $c$. And $x_1-x_3=c(\nu_3-\nu_1+b_1-b_3)$ has the sign of $c(\nu_3-\nu_1)$, because $|b_1-b_3|=|g_1-g_3|<\pi$. By Lemma \ref{lem:cx-square}(2) $\delta$ has the sign of $\nu_3-\nu_1$. (The factor $\min(1,\kappa/|\xi|)$ does not change signs.) So at $s_0$ the number $E/c$ has the sign of $\nu_3-\nu_1$, which is the sign of $W(s_1)$. At $s_1$ $E/c=\delta-W(s_1)$ has the opposite sign. The lemma gives a square; by Remark \ref{rem:cx-nondeg} it is not a point.
 \end{proof}
 
-\begin{theorem}[a Fermat packet cannot be closed near by; \bII]\label{thm:cx-fermat}
+\begin{theorem}[a Fermat packet cannot be closed near by; \bI]\label{thm:cx-fermat}
 Let $c>0$, $u_{\rm in}>0$, $T\ge\frac{15}2\pi$, $U=u_{\rm in}+T$, and let $\gamma$ be a Jordan curve that contains the two arcs $A_\pm=\{\pm\sqrt{cu}\,e^{iu}:u_{\rm in}\le u\le U\}$.
 \begin{enumerate}
 \item[(1)] \emph{Outer end.} Let $E\subset\gamma$ be an arc that joins the outer ends $\pm\sqrt{cU}\,e^{iU}$ and has no other point in common with $A_+\cup A_-$. If
@@ -3298,7 +3318,7 @@ In a thick packet, $a\le\frac b2$, the theorem allows $|z|^2$ on $E$ up to $\fra
 
 The method needs no law for the arms. It needs the position of a few turns at \emph{one} level.
 
-\begin{theorem}[closing a corridor; \bII]\label{thm:cx-corridor}
+\begin{theorem}[closing a corridor; \bI]\label{thm:cx-corridor}
 Let $\Lambda:[0,1]\to\C\setminus\{0\}$ be an injective path with level $\theta$ and $\rho=|\Lambda|^2$. Let $u\in\R$, $0<s_0<s_1<1$ with $\theta(s_0)=\theta(s_1)=u$ and $\theta\ge u$ on $[s_0,s_1]$. Put $A_+=\Lambda[0,s_0]$, $A_-=\Lambda[s_1,1]$. Let $0<\kappa<1$, $\beta=\beta_\kappa$, let $m_1,m_2,m_3\ge1$ be integers, $\sigma_1,\sigma_2,\sigma_3\in\{+,-\}$, and $m^*=\max m_k$. Suppose that
 \begin{enumerate}
 \item[(a)] $\theta(0),\theta(1)<u-2\pi m^*-\beta$;
@@ -3411,7 +3431,7 @@ if $C_\Gamma$ is large. By (b) and the table, $t(\Lambda_1(t_1))+t(\Lambda_3(t_3
 
 \emph{Idea.} For one fixed pattern of full turns the defect $E$ of Lemma \ref{lem:cx-four} has one sign along the whole arc, if there is no square. In a packet with nearly uniform pitch this sign says that $\rho=|z|^2$ increases over the last $A$ turns by at most as much as over the $B$ turns before, with $B$ slightly larger than $A$. This stays true at all distances. Integrated over the angle, the inequality telescopes, and no errors accumulate.
 
-\begin{lemma}[one sign; \bII]\label{lem:tr-sign}
+\begin{lemma}[one sign; \bI]\label{lem:tr-sign}
 In the situation of Lemma \ref{lem:cx-four} assume only {\rm(i)}, and suppose that $E\ne0$ on $Z$.
 \begin{enumerate}
 \item[(1)] Either for every $s\in[0,1]$ there is a point of $Z$ over $s$ with $E>0$, or for every $s\in[0,1]$ there is one with $E<0$.
@@ -3441,7 +3461,7 @@ Both functions are nondecreasing, $F$ is continuous from the right, $f(\theta(t)
 \end{equation}
 We assume $L_1>0$, $l'>0$. The set $Z$ and $E=\rho_0+\rho_2-\rho_1-\rho_3$ are those of Lemma \ref{lem:cx-four} for this pattern, with $\Lambda_1=\Lambda_2=\Lambda_3=\Lambda$ and a part of $\Lambda$ as $\Lambda_0$. As $\nu_1\ne\nu_2$, the squares are not points if $\Lambda$ is injective (Remark \ref{rem:cx-nondeg}).
 
-\begin{lemma}[growth; \bII]\label{lem:tr-growth}
+\begin{lemma}[growth; \bI]\label{lem:tr-growth}
 Let $F$ be nondecreasing on $[v_0-L_1-L_2,\bar v]$, $L_2\ge L_1>0$, and
 \begin{equation}\label{eq:tr-C} F(v)\le2F(v-L_1)-F(v-L_1-L_2)\qquad(v_0\le v\le\bar v). \end{equation}
 Let $P_0=F(v_0-L_1-L_2)$, $D=F(v_0)-P_0$ and $y=F-P_0$. Then
@@ -3453,7 +3473,7 @@ Let $v=w+L_1$. Write \eqref{eq:tr-C} as $y(t)-y(t-L_1)\le y(t-L_1)-y(t-L_1-L_2)$
 All values of $y$ are $\ge0$. The left side is at least $\frac{L_1}2\bigl(y(w)+y(w+\frac12L_1)\bigr)-L_1D$, and the right side is at most $L_2\,y(w)$.
 \end{proof}
 
-\begin{theorem}[slow growth; \bII]\label{thm:tr-A}
+\begin{theorem}[slow growth; \bI]\label{thm:tr-A}
 Let $\Lambda$ be an injective $\omega$-increasing path without four vertices of a square, and let $\eta\le\frac1{40}$. Let $\alpha+W<u_s\le u_0<\tau$ be such that
 \begin{enumerate}
 \item[(a)] $F(u_s)-F(u_s-l)\le F(u_s-l)-F(u_s-l-l')$;
@@ -3485,7 +3505,7 @@ At the point under consideration $\rho_1,\rho_2,\rho_3\in[m_-,m_+]$ by \eqref{eq
 \emph{End.} By the claim and (c) there is no point of $Z$ with $E=0$ at all. As above there is a point with $E<0$ over every $t\in[t_s,1]$. If the level of this point is $u\ge u_0$, then $\rho(t)=\rho_0\le2F(u-2\pi A+\beta)-F(u-W)$. So \eqref{eq:tr-C2} holds for $u_0-\omega\le v\le\tau-\omega$, and Lemma \ref{lem:tr-growth} gives (2), because $y(w)\le F(w)-P_0$, $D=\delta P_0$ and $F(w)\ge P_0$. As in \eqref{eq:tr-ratio} $F(v-L_1)\le1.345F(v-L_1-L_2)$ for these $v$, and \eqref{eq:tr-C2} gives $F(v)\le(2-\frac1{1.345})F(v-L_1)<1.26F(v-L_1)$. In the same way we get (3) from the bound for $\rho(t)$, with $v=\theta(t)-\omega$.
 \end{proof}
 
-\begin{corollary}[packets of comparable pitch; \bII]\label{cor:tr-packet}
+\begin{corollary}[packets of comparable pitch; \bI]\label{cor:tr-packet}
 Let $K\ge0$, $\omega=2\pi K$, $C\ge1$, $p>0$, and let $\Lambda$ be an injective $\omega$-increasing path with a packet of $N\in\mathbb N$ turns: for some $\lambda\geq\alpha$ with $\lambda+2\pi N<\tau$
 \[ p\le F(u+2\pi)-F(u)\le Cp\qquad(\lambda\le u\le\lambda+2\pi(N-1)). \]
 Let $a=F(\lambda)$, $b=F(\lambda+2\pi N)$, $\bar t=Np/a$ (so $\bar t\le\frac{b-a}a$) and $H=C(1+\ln C+\bar t)$. Suppose $N\ge2\cdot10^5(K+1)CH$. If $\Lambda$ contains no four vertices of a square, then for every $X\in[1.6\,b,F(\tau-\omega)]$ there is an interval of levels of at least $\frac N{220H}$ turns on which $\frac X2<|z|^2<X$.
@@ -3743,7 +3763,7 @@ At levels $u\ge v_1+\omega$ we have $\rho\ge F(u-\omega)>\frac X2$. Take levels 
 
 In all these corollaries the arc $\Lambda$ is ordered about $x$ on its whole length, from the packet up to the distance $\sqrt X$, and $X$ does not depend on the packet. Nothing is said about arcs of $\gamma$ that pass through the packet and lose the order about $x$ before this distance. Other passages of $\gamma$ through the same disc play no role. The proofs use only that $\Lambda$ contains no four vertices of a square, not that $\gamma$ has none. If $\Lambda$ is ordered with decreasing level, apply complex conjugation.
 
-\begin{corollary}[packets on transit arcs; \bII]\label{cor:tr-J1}
+\begin{corollary}[packets on transit arcs; (1) \bI, (2) \bII]\label{cor:tr-J1}
 Let $\gamma$ be a Jordan curve without inscribed squares, $X>0$.
 \begin{enumerate}
 \item[(1)] Let $\Lambda$ be a $2\pi K$-increasing arc of $\gamma$ about some $x$, with a packet of $N$ turns as in Corollary \ref{cor:tr-packet}, with $b=F(\lambda+2\pi N)\le\frac X{1.6}$ and $F(\tau-\omega)\ge X$. Then
@@ -3832,7 +3852,7 @@ Put $\omega=\max\kappa-\min\kappa$. This is $0$ only for a circle. The letters $
 
 \paragraph{The ring alone: area and the sharp law.}
 
-\begin{proposition}[area at small scales; \bIIc]\label{prop:ringarea}
+\begin{proposition}[area at small scales; \bIIc, area and scaling \bI]\label{prop:ringarea}
 Let $\Gamma$ and $P$ be as in Proposition~\ref{prop:nonroundfree}, $H=1-\frac1{50}\cos4\theta$. For all $a>0$, $R>0$ there is an arm in $B(0,R)$ that contains no inscribed square and has signed area $\ge a$. One can take $N=\lceil a/(2.82R^2)\rceil$ turns and $\frac{R}{1.0232}P$ with $p=\min(\frac1{100N},\frac2{5N^2})$. It lies in a ring of width at most $\frac25\frac RN$, and at most $1.13\,R^3/a$. All its gaps are between $0.99$ and $1$ times the largest one.
 
 More precisely, for integer $N$ the winding function of $P$, closed by its (radial) chord, is $\ge0$ everywhere and equal to $N$ on $B(0,0.97)$, and
@@ -4132,6 +4152,255 @@ How can two arms be joined at the inner end of a round packet? We know the follo
 The outer end is different. If an ordered arc without squares contains a packet of $N$ turns of comparable pitch, then it makes at least $c\,N$ turns between $|z|^2=\frac X2$ and $|z|^2=X$, for \emph{every} $X$ that it reaches beyond the packet (Corollary \ref{cor:tr-packet}), whatever the core is. A Jordan curve makes only a bounded number of turns at a fixed distance. So for ordered arcs that reach a fixed distance, packets of comparable pitch with $N\to\infty$ are excluded by the outer exit and not by the core (Corollary \ref{cor:tr-J1}). In discs that shrink one needs in addition a quick exit, as in (b) of Corollary \ref{cor:coilshape}.
 \end{remark}
 
+\subsection*{Foliations that are not Lipschitz, and limits of layers that are not homothetic}
+
+Theorem~\ref{thm:lipfol} treats dense layers that follow a \emph{Lipschitz} foliation. We ask two questions. How much of the Lipschitz hypothesis is needed? And do the blocks of layers of Proposition~\ref{prop:blocks} and Corollary~\ref{cor:ownlayers} have a foliation as a limit? For the first question it is enough, as far as directions are concerned, that almost every point has a tangent to its
+layer; to determine the layers themselves we need a little more, for example a level function in $W^{1,1}_{\rm loc}$. For the second there is always a limit family of disjoint layers, but only outside a set where layers collide, and its level function is only continuous.
+
+Throughout, $\gamma$ is a square-free Jordan curve, $S_n$ are similarities, $U\subset\C$ is open and connected, and $l:U\to\R$ is continuous. Given a direction $\psi$ at $z$, let $x=x(w-z)$ and $y=y(w-z)$ be the coordinates of $w$ along $e^{i\psi}$ and across it. $D$ is the function \eqref{eq:Dpsi}, and rigid fields are defined before Lemma~\ref{lem:measrigid}.
+
+\begin{definition}\label{fo:tangent}
+$z\in U$ is a \emph{tangent point} of $l$ with direction $\psi(z)$ if for every $\vartheta>0$ there is $r>0$ such that all points $w\ne z$ of $\{l=l(z)\}\cap B(z,r)$ satisfy $|y|<\tan\vartheta\,|x|$, and if for every $r>0$ this set contains points with $x>0$ and points with $x<0$. Let $T$ be the set of tangent points. For $T'\subset T$ we say that {\rm(L)} \emph{holds on} $T'$ if for every finite set $A\subset T'$, every sufficiently small $a>0$ (depending on $A$) and every $\eta>0$ there are infinitely many $n$ such that for every $z\in A$ the curve $S_n(\gamma)$ contains an arc in $B(z,3a)\cap\{|l-l(z)|<\eta\}$ that joins the half planes $x\le-a$ and $x\ge a$.
+\end{definition}
+So the level set through $z$ has a tangent line and leaves $z$ on both sides, and the line is unique. The second condition excludes cusps: for $l=y-\sqrt{|x|}$ the level set through $0$ is in every cone about the vertical, but only on its upper side, and the strands next to it turn around near the cusp and do not join the two half planes. If $l$ is differentiable at $z$ with $\nabla l(z)\ne0$, then $z\in T$ and $\psi(z)\perp\nabla l(z)$. For $|l-l(z)|\ge\frac12|\nabla l(z)||y|$ near $z$ off a thin cone, and for small $s\neq0$ the function $l-l(z)$ changes sign on the segment $x=s$, $|y|\le|s|$. The hypothesis of Theorem~\ref{thm:lipfol} is (L) on the set of these points.
+
+\begin{lemma}[thin bands; \bII]\label{fo:band}
+Let $z\in T$ and $K\ge1$. For every small $a>0$ there is $\eta>0$ such that $|y|<a/K$ on $\overline B(z,3a)\cap\{|l-l(z)|<\eta\}$.
+\end{lemma}
+\begin{proof}
+Choose $\vartheta$ with $\tan\vartheta<\frac1{3K}$, $r$ as in the definition, and $3a<r$ with $\overline B(z,3a)\subset U$. On the compact set $Q=\{|w-z|\le3a,\ |y|\ge a/K\}$ we have $|y|\ge\frac1{3K}|w-z|\geq\tan\vartheta\,|x|$. So $l\ne l(z)$ on $Q$, and we take for $\eta$ the minimum of $|l-l(z)|$ on $Q$.
+\end{proof}
+
+\begin{theorem}[continuous level functions; \bII]\label{fo:main}
+Suppose that $T'\subset T$ has full measure in $U$, $\psi$ is measurable on $T'$, and {\rm(L)} holds on $T'$. Then there is a rigid field $\tilde\psi$, defined on $\C$ or on $\C\setminus\{p\}$, such that $\psi=\tilde\psi$ at \emph{every} point of $T'\setminus\{p\}$.
+\end{theorem}
+\begin{proof}
+Let $v_0,\dots,v_3\in T'$ be the vertices of a square, and suppose that $D(\psi(v_0),\dots,\psi(v_3))\ne0$. Let $K\geq1$ be the constant of Theorem~\ref{thm:strip} for this square and these directions. Take $a$ so small that Lemma~\ref{fo:band} applies at the $v_k$ and the discs $B(v_k,3a)$ are disjoint, and $\eta$ smaller than the four numbers of the lemma. By (L) some $S_n(\gamma)$ contains four disjoint arcs that cross the boxes $|x|\le a$, $|y|\le a/K$ at the $v_k$. By Theorem~\ref{thm:strip} there is a square on $S_n(\gamma)$, a contradiction. So $D=0$ at every square with vertices in $T'$. The maps $(m,d)\mapsto m+i^kd$ are submersions, so almost every small square in $U$ is of this kind. By Lemma~\ref{lem:measrigid} there is a rigid field $\tilde\psi$ with $\psi=\tilde\psi$ almost everywhere.
+
+Let $z_0\in T'\setminus\{p\}$. For almost all small $d$ the points $v_k=z_0+(i^k-1)d$, $k=1,2,3$, are in $T'$ and $\psi(v_k)=\tilde\psi(v_k)$. So \eqref{eq:Elin} holds with $E_0=e^{2i\psi(z_0)}$ and $E_k=\tilde E(v_k)$, where $\tilde E=e^{2i\tilde\psi}$. For $d\to0$ we have $A\to-2i\tilde E(z_0)$ and $B\to-2i\tilde E(z_0)^2$. Hence $E_0=\tilde E(z_0)$.
+\end{proof}
+
+Let $\mathcal F$ be the family of integral curves of $\tilde\psi$ in $U\setminus\{p\}$: arcs of parallel lines, or of concentric circles, rays or logarithmic spirals about $p$. If the layers have the direction $\tilde\psi$ almost everywhere, they need not be curves in $\mathcal F$: for the Cantor function $C$ the level sets of $l=x+C(y)$ have a vertical tangent at almost every point, but they are not vertical lines. So the following needs an additional hypothesis.
+
+\begin{theorem}[from directions to leaves; \bII]\label{fo:leaves}
+Let $l$, $T'$ and $\tilde\psi$ be as in Theorem~\ref{fo:main}.
+\begin{itemize}\itemsep1pt
+\item[(1)] If $l\in W^{1,1}_{\rm loc}(U)$, then $l$ is constant on every connected arc in $U\setminus\{p\}$ of a curve in $\mathcal F$.
+\item[(2)] Let $T'=T$. Suppose that in an open subset of $U\setminus\{p\}$, in suitable affine coordinates $(u,v)$, the level sets of $l$ are graphs $v=f(u,c)$, $u\in I$, with $f$ continuous on $I\times J$ and strictly increasing in $c\in J$. If $f(\cdot,c)$ has bounded variation on compact parts of $I$, or has a derivative in $[-\infty,\infty]$ at all but countably many points of $I$, then its graph is an arc of a curve in $\mathcal F$. If this holds for a dense set of $c$, it holds for all $c$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) Near a point of $U\setminus\{p\}$ there are smooth coordinates $(F,G)$ in which the curves in $\mathcal F$ are the lines $F=\mathrm{const}$. We show that the weak derivative $\partial_Gl$ is $0$ almost everywhere. At almost every $z$ the function $l$ is approximately differentiable, and the approximate gradient is the weak gradient $\nu=\nabla l(z)$. Let also $z\in T'\setminus\{p\}$, and let $\vartheta$ and $r$ be as in Definition~\ref{fo:tangent}. On each of the two open sectors $\{\pm y>\tan\vartheta\,|x|\}\cap B(z,r)$ the function $l-l(z)$ has no zero, hence one sign. If $\nu$ were not orthogonal to $\psi(z)$, then for small $\vartheta$ the function $\langle\nu,w-z\rangle$ would take both signs on open subsectors of one of them. The same would hold for $l-l(z)=\langle\nu,w-z\rangle+o(|w-z|)$, where the expansion holds on a set of density $1$ at $z$. So $\nu$ is orthogonal to $\psi(z)=\tilde\psi(z)$, which is the direction of $\partial_Gz$, and $\partial_Gl=0$. A continuous function in $W^{1,1}$ is absolutely continuous on almost every line $F=\mathrm{const}$, with the weak derivative as derivative. So $l(F,\cdot)$ is constant for almost every $F$, and by continuity for every $F$.
+
+(2) Let $g=f(\cdot,c)$. If $g$ has a derivative in $[-\infty,\infty]$ at $u$, then $(u,g(u))\in T$ with the direction of $(1,g'(u))$; if $g'(u)=\pm\infty$, then $g-g(u)$ has opposite signs on the two sides of $u$, so this is not a cusp. Let $R(u,v)\in[-\infty,\infty]$ be the slope of $\tilde\psi$. By Theorem~\ref{fo:main}, $g'(u)=R(u,g(u))$ wherever $g'(u)$ exists in $[-\infty,\infty]$.
+
+\emph{Intervals without vertical directions.} Let $I'\subset I$ be an open interval on which $R(u,g(u))$ is finite, hence continuous. If $g$ has a derivative off a countable set, then $g$ minus a primitive of $R(u,g(u))$ has derivative $0$ off a countable set, so it is constant. If $g$ has locally bounded variation, then $g'=R(u,g(u))$ almost everywhere. If the singular part $\mu$ of its derivative were not $0$, then at $|\mu|$-almost every point $g'$ would exist and be $\pm\infty$ (de la Vall\'ee Poussin, as in the proof of Theorem~\ref{thm:allshapes}(2)). But $R$ is finite. So in both cases $g$ is a $C^1$ solution of $g'=R(u,g)$ on $I'$, that is, an arc of a curve in $\mathcal F$.
+
+\emph{There are no vertical directions on the graph.} $g$ has a finite derivative almost everywhere, since the points with $g'=\pm\infty$ form a null set (proof of Theorem~\ref{thm:allshapes}(2)). So $\mathcal F$ does not consist of vertical lines, and if $\mathcal F$ consists of other parallel lines we are done. Otherwise the points where $\tilde\psi$ is vertical lie on one line $\ell$ through $p$. Let $\Phi=\{u\in I:(u,g(u))\in\ell\}$, which is closed in $I$. We first show that $\Phi$ is discrete. This is clear if $\ell$ is vertical. If it is not, $\Phi$ contains no interval, because there $g'$ would be finite. Let $u_0\in\Phi$ and $z_0=(u_0,g(u_0))$. Near $z_0\neq p$ the directions $\tilde\psi$ are nearly vertical, so different from that of $\ell$. If $\Phi$ had two points close to $u_0$, there would be a component $(a,b)$ of $I\setminus\Phi$ between them. On it $g$ is $C^1$ with $g'=R(u,g)$, and by the mean value theorem $g'$ takes the slope of $\ell$, a contradiction. Now let $u_0\in\Phi$ again. Near $z_0$ the pieces of the graph over $u<u_0$ and $u>u_0$ are arcs of curves in $\mathcal F$ that end at $z_0$. So both are in the curve $C\in\mathcal F$ through $z_0$, whose tangent there is vertical. If $\mathcal F$ consists of rays, $C$ is vertical, which is impossible. Circles and logarithmic spirals have non-zero curvature. So near $z_0$ the curve $C$ is on one side of the line $u=u_0$, but the graph is on both sides. This contradiction shows that $\Phi=\emptyset$, and we take $I'=I$.
+
+Let $c_j\to c$, and let the statement hold for all $c_j$. Then $f(\cdot,c_j)\to f(\cdot,c)$ uniformly on compact sets. In coordinates $(F,G)$ as in (1) $F$ is locally constant on the graphs of $f(\cdot,c_j)$, hence on that of $f(\cdot,c)$.
+\end{proof}
+
+\begin{corollary}[classes of foliations; \bII]\label{fo:classes}
+Let {\rm(L)} hold on the set $T'$ of all points where $l$ is differentiable with $\nabla l\ne0$. Then Theorems~\ref{fo:main} and~\ref{fo:leaves}{\rm(1)} apply in the following cases.
+\begin{itemize}\itemsep1pt
+\item[(a)] $l$ is continuous, $l\in W^{1,p}_{\rm loc}(U)$ with $p>2$, and $\nabla l\ne0$ almost everywhere.
+\item[(b)] $l$ is continuous, $l\in W^{1,1}_{\rm loc}(U)$, $\nabla l\ne0$ almost everywhere, and the maximum and the minimum of $l$ over every closed disc in $U$ are attained on its boundary.
+\item[(c)] $l=L\circ\phi$, where $L$ is $C^1$ with $\nabla L\neq0$ and $\phi$ is a homeomorphism in $W^{1,1}_{\rm loc}$ whose differential is invertible almost everywhere. For example, $\phi$ is quasiconformal or conformal and, off its zeros and locally, $l=\log|\phi|$ or $l=\arg\phi$.
+\end{itemize}
+Theorem~\ref{fo:main} also applies if {\rm(L)} holds on $T$, the level sets of $l$ are graphs as in Theorem~\ref{fo:leaves}{\rm(2)}, $f(\cdot,c)$ has a derivative in $[-\infty,\infty]$ almost everywhere for almost every $c$, for example because it has bounded variation, and $f(u,\cdot)$ maps null sets to null sets for almost every $u$.
+\end{corollary}
+\begin{proof}
+In (a), (b) and (c) we show that $T'$ has full measure; $\psi$ is measurable since $\nabla l$ is. For (a) this is a theorem of Calder\'on. (b) The oscillation of $l$ over $B(z,r)$ is at most that over $\partial B(z,\varrho)$ for $\varrho>r$, so at most $\int_{\partial B(z,\varrho)}|\nabla l|\,ds$ for almost every $\varrho\in(r,2r)$. The mean over $\varrho$ gives
+\[ \tfrac1r\operatorname{osc}_{B(z,r)}l\le r^{-2}\int_{B(z,2r)}|\nabla l|\,dA , \]
+which is bounded for $r\to0$ at almost every $z$. So $l$ is differentiable almost everywhere by Stepanov's theorem. (c) A planar homeomorphism that has partial derivatives almost everywhere is differentiable almost everywhere, by the theorem of Gehring and Lehto. So $\nabla l=(D\phi)^{\mathsf T}\nabla L(\phi)\ne0$ almost everywhere, and $l\in W^{1,1}_{\rm loc}$.
+
+For graphs, let $N$ be the set of $(u,c)$ such that $f(\cdot,c)$ has no derivative in $[-\infty,\infty]$ at $u$, and $N_u=\{c:(u,c)\in N\}$. $N$ is a Borel set, and null by Fubini's theorem. All points of $U$ off the image of $N$ under $(u,c)\mapsto(u,f(u,c))$ are in $T$. This image has the measure $\int|f(u,N_u)|\,du=0$. The direction $\psi$ is measurable, since $\partial_uf$ is a Borel function off $N$.
+\end{proof}
+Approximate differentiability, which every function in $W^{1,1}_{\rm loc}$ has almost everywhere, does not suffice for this method. It allows the bands $\{|l-l(z)|<\eta\}$ to have thin fingers in other directions, and the arcs in (L) may follow them.
+
+\paragraph{Translated layers.} Let $I$ be an open interval, $f:I\to\R$ continuous, $\tau>0$, and
+\[ \Omega=\{(x,y):x\in I,\ f(x)<y<f(x)+\tau\},\qquad l(x,y)=y-f(x) . \]
+This is the analogue of the packets \eqref{eq:packet} for translations instead of homotheties. We assume:
+\begin{equation}\label{fo:P}
+\begin{minipage}{.86\textwidth}
+for every finite set of pairs $(c,[x_1,x_2])$ with $0<c<\tau$, $[x_1,x_2]\subset I$ and every $\eta>0$ there are infinitely many $n$ for which $S_n(\gamma)$ contains, for each pair, an arc in $\{x_1\le x\le x_2,\ |l-c|<\eta\}$ from the line $x=x_1$ to the line $x=x_2$.
+\end{minipage}
+\end{equation}
+We write squares as $v_2=(s_2,Y)$, $v_3=v_2+(p,q)$, $v_1=v_2+(-q,p)$, $v_0=v_1+v_3-v_2$. If $s_k$ is the abscissa of $v_k$, then $p=s_3-s_2$, $q=s_2-s_1$, $s_0=s_1-s_2+s_3$, and
+\begin{equation}\label{fo:heights}
+\begin{aligned} l(v_2)&=Y-f(s_2),& l(v_1)&=Y+(s_3-s_2)-f(s_1),\\ l(v_3)&=Y+(s_2-s_1)-f(s_3),& l(v_0)&=Y+(s_3-s_1)-f(s_0). \end{aligned}
+\end{equation}
+
+\begin{lemma}[stable squares; \bII]\label{fo:stable}
+Assume \eqref{fo:P}. Let $B$ be a bounded open set of squares such that all squares in $\overline B$ are non-degenerate and have their vertices in $\Omega$. If $c_0,\dots,c_3\in(0,\tau)$ and $(l(v_k)-c_k)_k$ has no zero on $\partial B$, its degree on $B$ is $0$.
+\end{lemma}
+\begin{proof}
+Let $[x_1,x_2]\subset I$ contain the abscissae of all vertices over $\overline B$ in its interior. Let $0<\eta<\min_{\partial B}\max_k|l(v_k)-c_k|$, with $[c_k-\eta,c_k+\eta]\subset(0,\tau)$. Take $n$ and arcs $\alpha_k\subset S_n(\gamma)$ as in \eqref{fo:P} for $c_k$ and $[x_1,x_2]$. In the coordinates $(x,l)$ the set $V=\Omega\cap\{x_1<x<x_2\}$ is a rectangle. Let $V_k^+$ be the component of $V\setminus\alpha_k$ that contains $V\cap\{l\ge c_k+\eta\}$. It does not meet $\{l\le c_k-\eta\}$: otherwise there is a path off $\alpha_k$ in the rectangle $[x_1,x_2]\times[c_k-\eta,c_k+\eta]$ from the bottom side to the top side, and it must meet $\alpha_k$, which joins the other two sides in this rectangle. Let $f_k=\operatorname{dist}(\cdot,\alpha_k)$ on $V_k^+$ and $f_k=-\operatorname{dist}(\cdot,\alpha_k)$ on the rest of $V$. The boundary of $V_k^+$ in $V$ is in $\alpha_k$, so $f_k$ is continuous. It vanishes only on $\alpha_k$, and has the sign of $l-c_k$ where $|l-c_k|\ge\eta$. For every square in $\partial B$ this is the case at $v_k$ for some $k$. So the linear homotopy from $(l(v_k)-c_k)_k$ to $(f_k(v_k))_k$ has no zero on $\partial B$. If the degree were not $0$, there would be a square in $B$ with $v_k\in\alpha_k$ for all $k$, and $\gamma$ would inscribe a square.
+\end{proof}
+
+\begin{lemma}[\bII]\label{fo:PL}
+$(x_0,y_0)\in\Omega$ is a tangent point of $l$ if and only if $f'(x_0)\in[-\infty,\infty]$ exists, and its direction is that of $(1,f'(x_0))$. Under \eqref{fo:P}, {\rm(L)} holds on $T$.
+\end{lemma}
+\begin{proof}
+The level set through $z=(x_0,y_0)$ is the graph of $f+c$, $c=l(z)$. If $f'(x_0)$ exists in $[-\infty,\infty]$, it is in the cones about $(1,f'(x_0))$ and leaves $z$ on both sides. Conversely, let $z\in T$. If the direction is not vertical, the cone condition says that $f'(x_0)$ exists. If it is vertical, the moduli of the difference quotients tend to $\infty$. So $f-f(x_0)$ has a constant sign on each side of $x_0$, and the two signs are different, since the graph has points above and below $z$. Hence $f'(x_0)=\pm\infty$.
+
+Let $z\in T$ and let $a$ be small. Follow the graph of $f+c$ from $z$ to the right and to the left up to the first points at distance $2a$ from $z$, and let $x_2>x_0$ and $x_1<x_0$ be their abscissae. This piece is in a thin cone about $\psi(z)$. So at its ends the coordinate along $\psi(z)$ has modulus $\ge\frac32a$. It has no zero on either half of the piece without $z$, and the signs on the two halves are opposite since $z\in T$. For $\eta<\frac a4$ all points of $\{x_1\le x\le x_2,\ |l-c|<\eta\}$ are at a distance $<\eta$ from a point of the piece with the same abscissa. So this set is in $B(z,3a)$, and an arc in it from $x=x_1$ to $x=x_2$ joins the two half planes in (L). We apply \eqref{fo:P} to all $z$ in the finite set $A$.
+\end{proof}
+
+\begin{theorem}[translated layers; \bII]\label{fo:transl}
+Let a square-free Jordan curve satisfy \eqref{fo:P}.
+\begin{itemize}\itemsep1pt
+\item[(1)] If $f$ has bounded variation on some interval of positive length, then $f$ is affine on $I$.
+\item[(2)] Let $s_n$ be in a compact subset of $I$, $r_n\to0$, $r_n,\omega_n>0$, $r_n/\omega_n\to0$, and suppose that $\omega_n^{-1}(f(s_n+r_ns)-f(s_n))\to h(s)$ locally uniformly on $\R$. Then $h$ does not have a peak and a valley of the same height with floor $<$ base and roof $<$ top, as in Theorem~\ref{thm:peaks}. In particular, $h$ does not have both a strict local maximum and a strict local minimum.
+\end{itemize}
+\end{theorem}
+The hypothesis of (1) also holds if $f$ has a derivative in $[-\infty,\infty]$ at all but countably many points of an interval. For then the closed sets of all $x$ with $\pm(f(y)-f(x))\ge-n(y-x)$ for $0\le y-x\le\frac1n$ cover the interval up to a countable set, and by Baire's theorem one of them contains an interval, on which $f+nx$ or $f-nx$ is monotone.
+\begin{proof}
+(1) \emph{Step 1.} Let $f$ have bounded variation on the open interval $J$. By Lemma~\ref{fo:PL} and Theorem~\ref{fo:main}, applied to $\Omega\cap\{x\in J\}$ and $T'=T$, there is a rigid field $\tilde\psi$ with $\psi=\tilde\psi$ on $T\setminus\{p\}$. As $\psi$ depends only on $x$ and $\partial_y\arg(z-p)\neq0$ for $\operatorname{Re}z\ne\operatorname{Re}p$, $\tilde\psi$ is constant. It is not vertical, since $f'$ is finite almost everywhere. So there is $\kappa$ with $f'(x)=\kappa$ at every $x\in J$ where $f'(x)$ exists in $[-\infty,\infty]$. By the theorem of de la Vall\'ee Poussin the derivative of $f$ has no singular part on $J$, and $f$ is affine on $J$.
+
+\emph{Step 2: propagation.} Let $J$ be a maximal open interval on which $f$ is affine, $f=\kappa x+\mathrm{const}$, and suppose that $J\ne I$. After a reflection $x\mapsto-x$ the right end $\theta$ of $J$ is in $I$. For small $u>0$ consider the squares $v(t)$, $|t|<u$, with $p=u$, $q=-u$, $s_2=\theta-2u+t$, $Y=Y_0+\kappa t$. Then $s_1=s_3=\theta-u+t$ and $s_0=\theta+t$. So $v_1,v_2,v_3$ are over $J$, and $l(v_k(t))=c_k$ does not depend on $t$ for $k=1,2,3$. Near these vertices $l$ is affine, and by \eqref{fo:heights} the derivatives of $l(v_2)$, $l(v_3)$, $l(v_1)$ with respect to $(s_2,Y,p,q)$ are
+\[ (-\kappa,1,0,0),\qquad(-\kappa,1,-\kappa,1),\qquad(-\kappa,1,1,\kappa) . \]
+They are linearly independent, and their common kernel is spanned by $(1,\kappa,0,0)$, the direction of the family. So $t$ and $w_k=l(v_k)-c_k$, $k=1,2,3$, are coordinates near the family $\{v(t)\}$, which is given by $w=0$. If $l(v_0(t_1))\ne l(v_0(t_2))$ with $t_1<t_2$, choose $c_0$ strictly between. For small $\varrho$ the map $(w,l(v_0)-c_0)$ has degree $\pm1$ on $\{t_1<t<t_2,\ |w|<\varrho\}$. If $u$ is small, the numbers $l(v_k)$ and $c_k$ that occur are in an interval of length $<\tau$, and for suitable $Y_0$ they are in $(0,\tau)$. This contradicts Lemma~\ref{fo:stable}. So $l(v_0(t))$ is constant, that is, $f(\theta+t)=f(\theta)+\kappa t$ for $|t|<u$. This contradicts the maximality of $J$.
+
+(2) Put $s_2=s_n+r_n\sigma_2$, $p=r_np'$, $q=r_nq'$, $Y=Y_n+\omega_nc'$. The abscissae are $s_n+r_n\sigma_k$, where $(\sigma_k)$ runs through all solutions of $\sigma_0+\sigma_2=\sigma_1+\sigma_3$. The differences $s_i-s_j$ in \eqref{fo:heights} are $O(r_n)=o(\omega_n)$. So
+\[ \omega_n^{-1}\bigl(l(v_k)-Y_n+f(s_n)\bigr)\to c'-h(\sigma_k) \]
+uniformly on compact sets. Suppose that $h$ has such a peak and valley. By the first part of the proof of Theorem~\ref{thm:peaks} the limit map takes the value $(-\alpha',-\alpha',-\alpha,-\alpha)$ with degree $\pm1$ on the set $B$ of all $(\sigma,c')$ with $\sigma_k$ in the open intervals of the four climbers and $-1<c'<\delta+1$. A degenerate square in $\overline B$ would give a point in all four closed intervals. It would be $a_0=a_1=b_2=b_3$, and immediately to the right of it $h$ would be both larger and smaller than at this point. So all squares in $\overline B$ are non-degenerate. As $h$ is not constant and $f$ is uniformly continuous near the $s_n$, we have $\omega_n\to0$. With $Y_n=f(s_n)+\frac\tau2$ all $l(v_k)$ and all four levels are in $(0,\tau)$ for large $n$, and the degree is still $\pm1$. This contradicts Lemma~\ref{fo:stable}. The last claim follows as in Theorem~\ref{thm:peaks}.
+\end{proof}
+What is left are functions $f$ that have bounded variation on no interval. The proof of Theorem~\ref{thm:allcont} does not carry over. Its gain is the quadratic correction to the rule $\arg v_0\approx\arg v_1-\arg v_2+\arg v_3$, and for abscissae the rule $s_0=s_1-s_2+s_3$ is exact.
+
+\paragraph{Limits of dense layers.} For each $n$ let $U^n_1\supseteq\dots\supseteq U^n_{M_n}$ be nonempty open sets in a fixed closed disc $\Delta$, with $M_n\to\infty$. For $t\in[0,1]$ let $m_n(t)=\max(1,\lceil tM_n\rceil)$, $X^n_t=\partial U^n_{m_n(t)}$, and let $w_n(z)=\frac1{M_n}\#\{m:z\in U^n_m\}$. So $z\in U^n_m$ if and only if $M_nw_n(z)\ge m$. For a block of layers of Proposition~\ref{prop:blocks} or Corollary~\ref{cor:ownlayers}, rescaled to $\Delta$, $M_nw_n$ is off the curve the winding function, cut off at the ends of the block.
+
+\begin{theorem}[limits of nested layers; \bII]\label{fo:limit}
+After passing to a subsequence there are a countable set $E\subset[0,1]$ and nonempty compact sets $L_t\subset\Delta$, $t\in[0,1]\setminus E$, with the following properties. All indices $s,t,u$ are in $[0,1]\setminus E$.
+\begin{itemize}\itemsep1pt
+\item[(1)] $X^n_t\to L_t$ for every $t$, and $t\mapsto L_t$ is continuous, both in the Hausdorff distance. If all $\partial U^n_m$ are connected, the $L_t$ are continua.
+\item[(2)] If $s<t<u$, then $L_s\cap L_u\subset L_t$. Let $Z$ be the set of all points that are in two of the sets $L_t$, the \emph{collision set}. It is a countable union of compact sets.
+\item[(3)] There is a continuous function $w:\Delta^\circ\setminus Z\to[0,1]$ such that every $z\in\Delta^\circ\setminus Z$ has for every $\eps>0$ a neighbourhood on which $|w_n-w(z)|\le\eps$ for all large $n$. So $w_n\to w$ uniformly on compact subsets of $\Delta^\circ\setminus Z$. Moreover $w=t$ on $L_t\cap\Delta^\circ\setminus Z$.
+\item[(4)] For $s<u$ we have $\limsup_n|U^n_{m_n(s)}\setminus U^n_{m_n(u)}|\le|\{z\in\Delta^\circ\setminus Z:s\le w(z)\le u\}|+|Z|$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) Let $\mathcal Q_k$ be the finite set of all closed dyadic squares of side $2^{-k}$ that meet $\Delta$, and $\mathcal Q^n_k(t)$ the set of those that meet $X^n_t$. As in the proof of Proposition~\ref{prop:grid}, a connected set $Q$ does not meet $\partial U^n_m$ if and only if $Q\subset U^n_m$ or $Q\cap\overline{U^n_m}=\emptyset$. The first holds for an initial segment of indices $m$, the second for a final one. So the indices $m$ for which $Q$ meets $\partial U^n_m$ are consecutive, and $t\mapsto\mathcal Q^n_k(t)$ is a step function with at most $2|\mathcal Q_k|$ jumps and finitely many possible values. After passing to a diagonal subsequence, for every $k$ the jumps converge to a finite set $E_k$, and for $t\notin E_k$ the set $\mathcal Q^n_k(t)$ is equal to a set $\mathcal Q_k(t)$ for all large $n$, where $\mathcal Q_k(\cdot)$ is locally constant off $E_k$. Let $E=\bigcup_kE_k$ and $t\notin E$. The Hausdorff distance of $X^n_t$ and $\bigcup\mathcal Q^n_k(t)$ is at most $\sqrt2\,2^{-k}$. So $(X^n_t)_n$ is a Cauchy sequence. The limit $L_t$ has distance $\le\sqrt2\,2^{-k}$ from $\bigcup\mathcal Q_k(t)$, which gives the continuity in $t$. Limits of continua are continua.
+
+(2) Let $z\in L_s\cap L_u$ and let $Q$ be the union of the squares in $\mathcal Q_k$ that contain $z$. It is connected and a neighbourhood of $z$ in $\Delta$. So for large $n$ it meets $X^n_s$ and $X^n_u$, and hence $X^n_t$. As $k$ is arbitrary, $z\in L_t$. Let $\Theta$ be a countable dense subset of $[0,1]\setminus E$. If $z\in L_s\cap L_u$, $s<u$, then $z\in L_t\cap L_{t'}$ for all $t<t'$ in $\Theta\cap(s,u)$. So $Z$ is the union of the sets $L_t\cap L_{t'}$ with $t<t'$ in $\Theta$.
+
+(3) Let $P$ be a countable dense subset of $\Delta^\circ$. We pass to a subsequence for which the numbers $1_{U^n_{m_n(t)}}(q)$ converge for all $t\in\Theta$ and $q\in P$. Let $z\in\Delta^\circ$, $t\in\Theta$ and $z\notin L_t$. A small disc $B$ about $z$ does not meet $X^n_t$ for large $n$. So $B\subset U^n_{m_n(t)}$ for all large $n$, or $B\cap\overline{U^n_{m_n(t)}}=\emptyset$ for all large $n$, as one sees at a point of $P\cap B$. We say that $z$ is inside, or outside, at $t$. If $z$ is inside at $t$, it is inside at all smaller $t'\in\Theta$ with $z\notin L_{t'}$. Let $z\notin Z$. Then $z\in L_t$ for at most one $t$. Let $w(z)$ be the supremum of all $t\in\Theta$ at which $z$ is inside, and $w(z)=0$ if there are none. Let $t_1<w(z)<t_2$ be in $\Theta$ and close to $w(z)$, with $z\notin L_{t_1}\cup L_{t_2}$. Then $z$ is inside at $t_1$ and outside at $t_2$. So for large $n$ on a disc about $z$
+\[ t_1\le\tfrac{m_n(t_1)}{M_n}\le w_n\le\tfrac{m_n(t_2)-1}{M_n}\le t_2 . \]
+If $w(z)$ is $0$ or $1$, one of the two bounds is trivial. This is the first claim of (3). It gives $w_n(z')\to w(z')$ for all $z'\in\Delta^\circ\setminus Z$, hence $|w(z')-w(z)|\le\eps$ near $z$. So $w$ is continuous, and compact sets are covered by finitely many of the neighbourhoods.
+
+Let $z\in L_t\cap\Delta^\circ\setminus Z$, and let $t_1<t<t_2$ with $t_1,t_2\in\Theta$. Every disc about $z$ contains for large $n$ points of $X^n_t$, hence points of $U^n_{m_n(t)}\subset U^n_{m_n(t_1)}$ and points that are not in $U^n_{m_n(t)}\supset U^n_{m_n(t_2)}$. So $z$ is inside at $t_1$ and outside at $t_2$, and $t_1\le w(z)\le t_2$. Hence $w(z)=t$.
+
+(4) If $z\in\Delta^\circ\setminus Z$ and $w(z)<s$, then $z\notin U^n_{m_n(s)}$ for large $n$. If $w(z)>u$, then $z\in U^n_{m_n(u)}$ for large $n$. So the upper limit of the indicator functions of $U^n_{m_n(s)}\setminus U^n_{m_n(u)}$ is at most the indicator function of $\{s\le w\le u\}\cup Z$ on $\Delta^\circ$, and (4) follows from Fatou's lemma.
+\end{proof}
+So there is always a limit in form of a monotone family of compact sets, disjoint off the collision set. The set $L_t$ can be a proper part of $\{w=t\}$, and $\{w=t\}$ can contain open sets. In Proposition~\ref{prop:grid} the layers have Hausdorff distance $\le h$; if $h\to0$ along the blocks, all $L_t$ are one set $\Gamma^*$, and $Z=\Gamma^*$. More cannot be expected from compactness alone:
+
+\begin{example}[\bII]\label{fo:examples}
+(1) Let $l$ be continuous on $\Delta$, $l(\Delta)=[0,1]$, without local extrema in $\Delta^\circ$. Let $M_n=n-1$ and let $U^n_m$ be the interior of the closure of $\{l>\frac mn\}$. In $\Delta^\circ$ this is $\{l>\frac mn\}$, since a point of $\{l=\frac mn\}$ in the interior of $\{l\ge\frac mn\}$ would be a local minimum. So $w=l$, $L_t\cap\Delta^\circ=\{l=t\}\cap\Delta^\circ$ and $Z\cap\Delta^\circ=\emptyset$. For example, $l$ can be an affine function of $y-f(x)$ with a nowhere differentiable $f$.
+
+(2) \emph{$Z$ can carry all the area.} Let $F\subset\{|z|\le\frac14\}$ be compact with $|F|>0$, $n\ge3$, let $P_n$ be the set of the centres of the squares of a grid of side $\frac1n$ that meet $F$, and
+\[ U^n_m=\{|z|<1\}\setminus\bigcup_{q\in P_n}\overline B\Bigl(q,\frac{1+m/M_n}{5n}\Bigr),\qquad1\le m\le M_n . \]
+The small discs are disjoint, and $L_t=\{|z|=1\}\cup F$ for \emph{all} $t$. So $Z=\{|z|=1\}\cup F$, and $w=1$ on $\{|z|<1\}\setminus F$. As $|P_n|/n^2\to|F|$, the area between the layers with the indices $s<u$ tends to $\frac\pi{25}\bigl((1+u)^2-(1+s)^2\bigr)|F|>0$. For $u<1$ only the term $|Z|$ in Theorem~\ref{fo:limit}(4) accounts for it.
+
+We do not claim that such layers occur on a square-free curve.
+\end{example}
+
+Now we connect the limit with the first part. Call a tangent point $z$ of $w$ in an open subset of $\Delta^\circ\setminus Z$ \emph{crossing} if for small $r$ and $\vartheta$ the signs of $w-w(z)$ on the two sectors $\{\pm y>\tan\vartheta\,|x|\}\cap B(z,r)$ are opposite. (The signs are constant, since $w\neq w(z)$ there.) Points where $w$ is differentiable with $\nabla w\ne0$ are crossing. If the level sets of $w$ are graphs as in Theorem~\ref{fo:leaves}(2), all tangent points are crossing: one of the two
+sectors contains points above the graph through $z$ and the other one points below it, also if the tangent is
+vertical, because then the graph leaves $z$ upwards on one side and downwards on the other.
+
+\begin{theorem}[limits of blocks of a square-free curve; \bII]\label{fo:combine}
+Let $\alpha_n$ be arcs of the square-free curve $\gamma$ with chords $c_n$, and suppose that for the similarities $S_n$ there are sets $U^n_m\subset\Delta$ as above with $\partial U^n_m\subset S_n(\alpha_n)\cup S_n(c_n)$, for example the layers of Corollary~\ref{cor:ownlayers}. Take a subsequence as in Theorem~\ref{fo:limit} for which $S_n(c_n)\cap\Delta$ converges to a set $c^*$, a segment, a point or $\emptyset$. Let $V\subset\Delta^\circ\setminus(\overline Z\cup c^*)$ be open and connected.
+\begin{itemize}\itemsep1pt
+\item[(1)] {\rm(L)} holds for $w$ on the set $T'$ of all crossing tangent points in $V$.
+\item[(2)] Suppose that almost every point of $V$ is in $T'$ and that $\psi$ is measurable, for example that $w$ is differentiable with $\nabla w\ne0$ almost everywhere in $V$. Then $\psi$ agrees on $T'\setminus\{p\}$ with a rigid field. If moreover $w\in W^{1,1}_{\rm loc}(V)$, then $w$ is constant on the connected arcs in $V\setminus\{p\}$ of the curves in $\mathcal F$, and for all but countably many $t$ the set $L_t\cap V\setminus\{p\}$ is a union of such arcs: of parallel lines, or of concentric circles, rays or logarithmic spirals about $p$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(1) Let $z\in T'$ and $t=w(z)$. Then $0<t<1$, since $w-t$ takes both signs. Let $a$ be so small that $\overline B(z,4a)\subset V$ and Lemma~\ref{fo:band} holds with $K=2$, and let $\eta$ be at most the number in the lemma. Let $R=\{|x|\le a,\ |y|\le a\}$. We may assume that $w\ge t+\eta$ on $R\cap\{y\ge\frac a2\}$ and $w\le t-\eta$ on $R\cap\{y\le-\frac a2\}$. For large $n$ we have $|w_n-w|<\frac\eta2$ on $\overline B(z,4a)$. So the first of these sets is in $U^n_{m_n(t)}$, and the second one does not meet it. Moreover $|w-t|<\eta$ on $X^n_t\cap\overline B(z,3a)$. For let $z'$ be in this set. Then $z'\notin U^n_{m_n(t)}$, so $w_n(z')<t$ and $w(z')<t+\frac\eta2$. Arbitrarily close to $z'$ there are points with $w_n\ge t$, so $w(z')\ge t-\frac\eta2$. (We do not use that $t\notin E$.)
+
+So $X=X^n_t\cap R$ is a compact subset of $|y|<\frac a2$ that meets every path in $R$ from the bottom side to the top side. \emph{A component of $X$ meets the left side $S_l$ and the right side $S_r$.} Otherwise $X=A\cup B$ with disjoint compact sets $A$, $B$ such that $A\cap S_r=\emptyset=B\cap S_l$, because components of compact sets are intersections of open and closed subsets. The function $\operatorname{dist}(\cdot,A\cup S_l)-\operatorname{dist}(\cdot,B\cup S_r)$ is negative on $A\cup S_l$ and positive on $B\cup S_r$. Let $\phi$ be a piecewise linear function on a fine triangulation of $R$ that has the same signs on these sets and is not $0$ at any vertex. Then $\{\phi=0\}$ consists of finitely many disjoint polygonal arcs with ends on $\partial R$ and of closed polygons. The ends are on the bottom and the top side, an odd number of them on the bottom side. So one of the arcs joins these two sides, and it does not meet $X$, a contradiction.
+
+For large $n$ the segment $S_n(c_n)$ does not meet $\overline B(z,3a)$. So this component is a connected compact subset of the arc $S_n(\alpha_n)$, hence a subarc. It is in $B(z,3a)\cap\{|w-t|<\eta\}$ and joins $x=-a$ to $x=a$. For finitely many points $z$ we take $n$ large for all of them.
+
+(2) The first two claims are Theorems~\ref{fo:main} and~\ref{fo:leaves}(1). For the last one let $t\notin E$ not be the value of $w$ at a local extremum in $V$. This excludes only countably many $t$, because each such value is the maximum or minimum of $w$ on a set of a countable base. We have $L_t\cap V\subset\{w=t\}$. Conversely let $z\in V$ and $w(z)=t$. Arbitrarily close to $z$ there are points with $w>t$ and points with $w<t$. For large $n$ the former are in $U^n_{m_n(t)}$ and the latter are not. So $X^n_t$ meets every disc about $z$ for large $n$, and $z\in L_t$. Hence $L_t\cap V=\{w=t\}\cap V$, and with a point $z\ne p$ this set contains the arc in $V\setminus\{p\}$ of the curve in $\mathcal F$ through $z$.
+\end{proof}
+
+\begin{remark}[what is open for layers that are not homothetic]\label{fo:open}
+Theorem~\ref{fo:combine} does not settle the packets of Proposition~\ref{prop:blocks}. The following is missing.
+
+(a) \emph{Collisions.} Theorem~\ref{fo:limit} does not exclude that all layers converge to one set $\Gamma^*$, so that no area is left between
+them; this happens in the thin rings of Proposition~\ref{prop:nonroundfree}, whose arms have no squares. Nor does it
+exclude that layers collide on a set of positive area, as the abstract nested sets in Example~\ref{fo:examples}(2) do,
+or that $Z$ is dense. If the relative areas $4^{-j_n}$ of the layers in Corollary~\ref{cor:ownlayers} tend to $0$, all area is lost in the limit in a disc of fixed relative size.
+
+(b) \emph{Regularity.} Off $Z$ the function $w$ is only continuous. If it does not have tangent points almost everywhere, we have no method, except for homothetic layers (Theorem~\ref{thm:allcont}). Even for the translated layers $y=f(x)+c$ it is open whether a continuous $f$ that has bounded variation on no interval must be affine, that is, whether such layers always force a square. We expect that they do.
+
+(c) \emph{Folds.} At tangent points where $w-w(z)$ has the same sign on both sides we get no strands.
+
+(d) \emph{Leaves.} If $w$ is not in $W^{1,1}_{\rm loc}$ and the leaves are not graphs of bounded variation, we know at best the directions of the layers at the crossing tangent points.
+
+Even if all this were settled, the result would be that the limit layers are \emph{round}, or lines, rays or spirals. It would not be a square: round packets need not contain squares, as Fermat's spiral shows.
+\end{remark}
+
+\subsection*{Experiments}
+
+The programs in \lean{code/round9\_lab} test the statements of this section. ``Certified'' means Krawczyk's test in ball arithmetic with $160$ bits (exits) or $192$ bits (rings). There are controls with a known answer and controls that must fail. Let $F_N$ be Fermat's spiral $\pm\sqrt u\,e^{iu}$, $0\le u\le T=2\pi N$, and for a point $z$ outside of it $x=|z|^2/T-1$ and $W=\arg z-|z|^2$ modulo $\pi$. So $W=0$ is the continuation of the spiral. The \emph{barrier} of $F_N$ is the set of all fourth vertices of squares with three vertices on $F_N$.
+\begin{itemize}\itemsep1pt
+\item \emph{The barrier.} By $|z_1|^2+|z_3|^2=|z_2|^2+|z_4|^2$ it lies in $|x|<1$. If $z_4$ is outside, $\rho_k=|z_k|^2$ and $z_k\in F_N$ for $k\le3$, then
+\[ |\tan W(z_4)|=\frac{|(\rho_4-\rho_2)(\rho_3-\rho_1)|}{(\rho_1+\rho_3)\sqrt{4\rho_1\rho_3-(\rho_4-\rho_2)^2}} \]
+(computer algebra; checked in balls on $119$ certified squares, while the formula changed by $1\%$ is refused each time). In floating point the barrier consists of many curves that wind outwards with the spiral (Figure~\ref{fig:barrier}): $175$, $707$ and $2839$ for $N=5,10,20$. They leave a channel around $W=0$. Its width is about $x/(4N\sqrt{1-x^2})$ by a heuristic limit law, which agrees with the computation for large $N$. A path that starts at the end of an arm, stays outside the disc and avoids the barrier has $|W|\le0.19$, $0.12$, $0.084$, $0.051$ for $N=5,10,20,50$, up to $x=0.71$, $0.86$, $0.93$, $0.97$.
+\item \emph{Exits.} For $N=5,10,20,50$ each of $27$ exits (straight lines, circles, ellipses, spirals of another pitch) has at least two certified squares with one vertex on the exit, $852$ in all; on every exit one of them has side $\ge1.34\sqrt T$. The number of such squares on the radial exit is about $2.45N^3$.
+\item \emph{Two ways around the barrier.} (a) Continue the spiral to $x=1$, that is, by $N$ more turns of each arm; after that no square has three vertices on $F_N$. This is what Theorem~\ref{thm:cx-far} and Corollary~\ref{cor:tr-packet} predict, and the longer packet has its own barrier. (b) Turn back at the end of the arm and run beside it, very close to it, through the core and along the other arm to its end. No square with three vertices on $F_N$ was found for $N\le10$ and distances $\le10^{-3}$. This path never leaves the disc. It is a double strand in a narrow corridor (Remark~\ref{rem:cx-narrow}). So \emph{it is false that every arc that joins the outer ends makes a square with three vertices on the packet}, and the lower bound for $|z|^2$ in Theorem~\ref{thm:cx-fermat}(1) cannot be omitted, as far as this computation shows.
+\item \emph{Other laws.} In the annulus $\frac12\le|z|\le1$ packets with $\log|z|$ linear in the angle behave like Fermat's. For constant pitch in $|z|$, and for other laws, even the continuation by the same law has such squares. All other exits that were tried have some. With offset $\frac{2\pi}3$ or $\frac\pi2$ of the arms and for one arm the result is the same.
+\item \emph{A global test.} $F_N$, $N=3,5$, was closed to a Jordan curve by half ellipses, by spirals with half ellipses, and by arcs optimised by simulated annealing in $|z|\le2\sqrt T$; all squares of the polygons were enumerated exactly. The quotient $s_{\max}/\diam$ was at least $0.36$ and $s_{\max}$ divided by the radius of the largest enclosed disc at least $2.2$. For the best pinching polygon of Section~\ref{sec:oddsink} these numbers are $0.0204$ and $0.1547$. Closing along a thin double strand as in (b) can make $s_{\max}/\diam$ as small as one likes ($0.0006$ for $N=1$), but then the area is small too, and the second quotient is at least $2$. So nothing here is close to a counterexample. The step from the smooth curves to the polygons is not certified, $N\ge10$ was not run, and a failed search proves nothing.
+\item \emph{Rings that are not round.} The area in Proposition~\ref{prop:ringarea} is certified, the thresholds of Proposition~\ref{prop:sharpgap} are reproduced, and squares as in Theorems~\ref{thm:slopewidth}, \ref{thm:ringexit} and~\ref{thm:ringentry} are certified in examples with constants that are much better than the proved ones.
+\end{itemize}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{../code/round9_lab/s1_locus_N5.png}
+\caption{The barrier of Fermat's spiral $F_5$ (floating point). Left: the curves in the coordinates $(x,W)$; blue: the centre of the plane is outside the circumscribed circle of the square, red: inside. Middle: near the continuation $W=0$, with $NW$ in place of $W$, and the heuristic limit law of the channel (dashed). Right: in the plane.}\label{fig:barrier}
+\end{figure}
+
+\subsection*{Where the endgame stands after Part IX}
+
+\begin{table}[ht]\centering\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.46\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}@{}}\toprule
+case & state & reference\\\midrule
+\multicolumn{3}{@{}l}{\emph{1. Thick round packets: how they are closed and left}}\\
+two Fermat arms, at least $3\frac34$ turns, ends joined within the ratio $1+\sqrt2$ of the distances & squares & Thm.\ \ref{thm:cx-fermat}\\
+the same with a far exit, or nearly Fermat arms & squares, up to a distance that grows with the number of turns & Thms.\ \ref{thm:cx-far}, \ref{thm:cx-rough}\\
+round packet, a corridor wider than half of the pitch is closed & squares & Cors.\ \ref{cor:cx-wide}, \ref{cor:cx-annulus}\\
+ordered arc after a packet of $N$ turns of comparable pitch & $\ge cN$ turns in every later doubling of $|z|^2$, or squares & Cor.\ \ref{cor:tr-packet}\\
+ordered graphs of a curve that reach a fixed distance & \emph{no} area $\ge a$ at small scales & Cor.\ \ref{cor:tr-J3}\\
+core of Fermat's spiral; strands with doubly exponential convergence & \emph{no squares} & Rem.\ \ref{rem:core}, Thm.\ \ref{thm:tr-dexp}\\
+\textbf{narrow corridor closed at both ends (double strands); arcs that lose their order at distances that tend to $0$; turns that are not close to round} & \textbf{open} & Rems.\ \ref{rem:cx-narrow}, \ref{rem:tr-limits}\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{2. Thin rings that are not round}}\\
+rings as in Proposition \ref{prop:nonroundfree}, taken alone & \emph{no squares}, any area in any ball & Prop.\ \ref{prop:ringarea}\\
+steadily changing gaps, $p\to0$: the threshold for $pN^2$ & determined & Prop.\ \ref{prop:sharpgap}\\
+any law of the gaps, width $W$, slope at most $\omega W^2/70l$ & squares & Thm.\ \ref{thm:slopewidth}, Cor.\ \ref{cor:wNgen}\\
+an arc that leaves the ring without winding; rings entered from outside & squares, if the ring is not too thin compared with its pitch & Thms.\ \ref{thm:ringexit}, \ref{thm:ringentry}, \ref{thm:cx-ring}\\
+\textbf{such rings at all scales, with exits that go on winding} & \textbf{open} & Rem.\ \ref{rem:cascadeopen}\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{3. Layers that are not homothetic}}\\
+strands dense along a continuous foliation whose layers have tangents almost everywhere & directions of parallel lines, circles, rays or logarithmic spirals & Thm.\ \ref{fo:main}, Cor.\ \ref{fo:classes}\\
+the same with a level function in $W^{1,1}_{\rm loc}$, or layers that are graphs of bounded variation & layers are arcs of such curves & Thm.\ \ref{fo:leaves}\\
+translated layers $y=f(x)+c$, $f$ of bounded variation on some interval & $f$ is affine & Thm.\ \ref{fo:transl}\\
+limits of blocks of nested layers & compact sets, disjoint off a collision set and contained there in the levels of a continuous function & Thm.\ \ref{fo:limit}\\
+the same for a square-free curve, on open sets off the collisions where this function is in $W^{1,1}_{\rm loc}$ with non-zero gradient almost everywhere & round, or lines, rays, spirals & Thm.\ \ref{fo:combine}\\
+\textbf{translated layers with $f$ only continuous; layers that collide; level functions that are only continuous; folds} & \textbf{open} & Rem.\ \ref{fo:open}\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{4. Coils in disjoint discs, {\rm(O1$'$)}}}\\
+single round coils that carry the area, ordered, with a quick exit & converge at least doubly exponentially & Cor.\ \ref{cor:coilshape}\\
+\textbf{trimming of all such coils together; resonant positions; other exits} & \textbf{open} & after Cor.\ \ref{cor:coilshape}\\\bottomrule
+\end{tabular}
+\caption{State after Part IX, continuing Table~\ref{tab:eight}. Labels are in Table~\ref{tab:statusd}.}\label{tab:nine}
+\end{table}
+
+\emph{The sharpest remaining obstruction.} Before this part it was not known how a thick round packet could be left. Now it is known for ordered arcs: if the arc leads from the packet to a fixed distance, with increasing radius, the packet cannot carry area at small scales. So round packets that carry the area on a square-free curve must be on arcs that do not go away in this way: the order is lost at distances that tend to $0$, for example because two strands run back together in a corridor narrower than half of the pitch, or because the arc goes on to another packet. We know no argument, local or not, that finds a square there. The estimate behind Lemma \ref{lem:cx-tube} loses control after a number of turns that depends on the packet, and the square with three vertices on the turns is not forced if the closed corridor is the narrow one (Remark \ref{rem:cx-narrow}). The coils of Theorem \ref{thm:tr-dexp} show in addition that no argument about one packet with its exit can suffice.
+
+\clearpage
 \section{Formal verification and reproducibility}\label{sec:lean}
 
 The file \lean{formal/InscribedSquare.lean} builds with \lean{lake build} against Mathlib v4.37.1. It contains no \lean{sorry}; every theorem depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. It states Toeplitz's conjecture (as a definition) and proves:
@@ -4168,7 +4437,7 @@ The files for Part VII are the following. The computations are in \lean{code/rou
 \item \lean{ManyTurns.lean}: Lemma~\ref{lem:multiturn} (\lean{many\_turn\_square}), Theorem~\ref{thm:phase}(1) (\lean{phase\_square'}), and, for Theorems~\ref{thm:phase}(2) and~\ref{thm:free}, the exclusion of centred squares: \lean{no\_centred\_square} and \lean{no\_centred\_square\_convex}.
 \item \lean{NonRoundRing.lean}: Corollary~\ref{cor:homothetic} without any hypothesis from topology. The main theorem is \lean{homothetic\_ring}.
 \item \lean{RoughShapes.lean}: Theorem~\ref{thm:peaks} for four curves $r=e^{q(\theta)}$ with $q$ continuous on $\R$, with Brouwer's theorem in dimension $5$ as hypothesis. The turns of a spiral are not of this form. The four climbers are \lean{four\_climbers}, and an explicit function satisfies the hypotheses (\lean{rough\_example}). The step from such curves to arcs that wind twice, and Corollary~\ref{cor:fractal}, are on paper only.
-\item \lean{AllShapes.lean}: Steps 1 to 5 of the proof of Theorem~\ref{thm:allcont}, with Brouwer's theorem in dimension $4$ as hypothesis instead of the mapping degree. Let $H$ be continuous and $2\pi$-periodic, and suppose that every interval contains, for both directions, pairs of points that are steeper than every given slope (\lean{Steep}). Then for every $\tau>0$ there are levels $c_0,\dots,c_3\in(0,\tau)$ and $\eps>0$ such that any four continuous functions that are $\eps$-close to $\log r-H(\theta)-c_k$ on a sector have a non-degenerate square whose $k$-th vertex is a zero of the $k$-th function (\lean{robust\_square\_all}; for four curves $r=e^{q_k(\theta)}$ \lean{RobustSquare.graphs}). Step~4 is \lean{transfer}, Step~3 is \lean{regular\_height}. The function $\sum2^{-n}|\sin3^n\theta|^{1/2}$ satisfies the hypotheses (\lean{robust\_square\_fractal}). On paper only: Lemma~\ref{lem:propag} with Theorem~\ref{thm:allshapes}, which give the hypothesis on $H$ if $\gamma$ is square-free and $g$ is not constant, and the step from arcs of a Jordan curve to the four functions (the remark on stable squares).
+\item \lean{AllShapes.lean}: Steps 1 to 5 of the proof of Theorem~\ref{thm:allcont}, with Brouwer's theorem in dimension $4$ as hypothesis instead of the mapping degree. Let $H$ be continuous and $2\pi$-periodic, and suppose that every interval contains, for both directions, pairs of points that are steeper than every given slope (\lean{Steep}). Then for every $\tau>0$ there are levels $c_0,\dots,c_3\in(0,\tau)$ and $\eps>0$ such that any four continuous functions that are $\eps$-close to $\log r-H(\theta)-c_k$ on a sector have a non-degenerate square whose $k$-th vertex is a zero of the $k$-th function (\lean{robust\_square\_all}; for four curves $r=e^{q_k(\theta)}$ \lean{RobustSquare.graphs}). Step~4 is \lean{transfer}, Step~3 is \lean{regular\_height}. The function $\sum2^{-n}|\sin3^n\theta|^{1/2}$ satisfies the hypotheses (\lean{robust\_square\_fractal}). On paper only: Lemma~\ref{lem:propag} with Theorem~\ref{thm:allshapes}, which give the hypothesis on $H$ if $\gamma$ is square-free and $g$ is not constant. The step from arcs of a Jordan curve to the four functions is in \lean{AllShapesArcs.lean}, see below.
 \item \lean{Packets.lean}: Proposition~\ref{prop:grid} (\lean{grid\_stabilisation\_hausdorff}) and Corollary~\ref{cor:packet}(1),(2) (\lean{disc\_packet}, \lean{packet\_short\_gaps}).
 \item \lean{BoundedJump.lean}: Theorem~\ref{thm:jump} from the hypothesis \lean{ActionBound} with the constant $\frac12\cdot\frac\pi2c(\varphi)$ (\lean{bounded\_jump}), and from the existence of squares with action near $a^*$ with the constant of the text (\lean{bounded\_jump\_canonical}).
 \end{itemize}
@@ -4177,6 +4446,13 @@ The files for Part VIII are the following. The computations are in \lean{code/ro
 \item \lean{LayerTransfer.lean}: the step from the identity \eqref{eq:transfer} to interlaced layers (\lean{layer\_interlaced}), common blocks (\lean{common\_block}) and short gaps (\lean{short\_gaps}). The identity itself is on paper only.
 \item \lean{Primitive.lean}: short rays exist (\lean{exists\_short\_ray}), Green's formula in polar coordinates, the primitive of a Jordan curve that is the boundary of a conformal image (\lean{exists\_isPrimitive}), $J=\operatorname{osc}_F$ for conformal approximations (\lean{IsPrimitive.jump\_eq\_osc}; that $\operatorname{osc}_F\le J$ for all other approximations, Corollary~\ref{cor:primitive}(3), is on paper only), and squares if $\operatorname{osc}_F$ is small, from the hypothesis \lean{ActionBound} and from area-preserving diffeomorphisms that map $e^{i\theta}$ to the scaled point $\gamma_\rho(\theta)$; they are part of the data, and their existence is on paper only (Lemma~\ref{lem:approx} and the remark after its proof). The equivalence of a continuous primitive with Liouville regularity is on paper only. The existence and the period of the primitive are checked for $\Phi(z)=z$ and for $\Phi(z)=z+\frac13z^2$ (\lean{quad\_primitive}), the theorem on squares for the circle only. There is no example in Lean of a conformal map with $\operatorname{osc}_F\ne0$, and none of approximations \lean{f n} for a curve that is not a circle.
 \item \lean{ParallelRingAux.lean}, \lean{ParallelRing.lean}: Theorem~\ref{thm:parallel}(1) for constant gap and slope $|\tau'|\le\Lambda p$, with $\Gamma$ of class $C^2$ and arms of class $C^1$, uniformly in the arm (\lean{parallel\_ring}), with the explicit example of an oval that is not a circle (\lean{parallel\_ring\_oval}). There is no hypothesis from topology: the squares are found as critical points of an area functional. \item \lean{TwoArms.lean}: Theorem~\ref{thm:turnback} in all four cases (\lean{return\_arm}, \lean{return\_arm\_neg}, \lean{dive}, \lean{exit\_inner\_end}, \lean{exit\_outer\_end}) and Corollary~\ref{cor:tblaws}(i), (ii), with the hypotheses and constants of the text. The continuous argument $\alpha$ of the path is part of the data. The proof differs from the text: the angles $\beta_1,\beta_3$ are found as the fixed point of an explicit contraction, without the centre of the square. All five statements are applied to explicit arms and paths, for constant speed and for Fermat's law, with no hypothesis left (\lean{nonvacuous\_constant\_speed}, \lean{nonvacuous\_fermat}). The number $1.9$ for $\lambda$ in (i) is on paper only.
+\end{itemize}
+The files for Part IX are the following. The computations are in \lean{code/round9\_lab}.
+\begin{itemize}\itemsep1pt
+\item \lean{OuterExit.lean}: Lemmas~\ref{lem:cx-square} and~\ref{lem:cx-four}, Proposition~\ref{prop:cx-return}, Theorem~\ref{thm:cx-fermat} for both ends (\lean{fermat\_outer}, \lean{fermat\_inner}, and for Jordan curves \lean{fermat\_outer\_jordan}, \lean{fermat\_inner\_jordan}) and Theorem~\ref{thm:cx-corridor} (\lean{corridor}), with Brouwer's theorem in dimension $4$ as hypothesis. An explicit Jordan curve satisfies all hypotheses of Theorem~\ref{thm:cx-fermat} (\lean{witness\_outer}, \lean{witness\_inner}). The Poincar\'e--Miranda theorem replaces the degree. The offset of the second arm may be any odd multiple of $\pi$, so the Jordan curve theorem is not used.
+\item \lean{SlowGrowth.lean}: Lemmas~\ref{lem:tr-sign} and~\ref{lem:tr-growth}, Theorem~\ref{thm:tr-A} for every $\omega\ge0$ (\lean{slow\_growth}), Corollary~\ref{cor:tr-packet} (\lean{packet\_slow}), even with $H=C(1+\bar t)$, without the term $\ln C$, and Corollary~\ref{cor:tr-J1}(1) (\lean{jordan\_packet}, \lean{jordan\_packet\_uniform}). Arcs of Fermat's spiral satisfy the hypotheses of the first two theorems. The uniform version is about Jordan curves without inscribed squares, so there can be no example for it.
+\item \lean{RingArea.lean}: Proposition~\ref{prop:ringarea}. Without any hypothesis: the arm is injective, its winding number about the points of $|z|<0.97$ is $N$, its signed area is between $3.095N$ and $3.133N$, and the scaled arms lie in $B(0,R)$ and carry area $\ge a$ (\lean{scaling}). That they have no squares follows from Proposition~\ref{prop:nonroundfree}, which is the hypothesis \lean{NonRoundFree} and is known from a certified computation only (\lean{area\_at\_small\_scales}). For arcs of $\frac{23}{100}$ of a turn it is proved in Lean.
+\item \lean{AllShapesArcs.lean}: Theorem~\ref{thm:allcont} from Brouwer's theorem in dimension $4$ and Lemma~\ref{lem:propag} (\lean{allcont}), including the passage from four functions to arcs of the curve. For the shape $\exp\sum2^{-n}|\sin3^n\theta|^{1/2}$ the lemma is not needed (\lean{no\_fractal\_packet}).
 \end{itemize}
 One step of Corollary~\ref{cor:dich}, from fast decay to finite length, was on paper only before. It is now in \lean{ArmLength.lean}. The folder \lean{reviews} contains an audit of the definitions that occur in the Lean statements, in all files before \lean{RoughShapes.lean}; the definitions of that file were compared with the text by a referee, and those in the files for Part VIII by another one (\lean{reviews/round8\_referee\_j.md}). After the audit three theorems were strengthened to the statements of the text: \lean{gap\_extremum}, \lean{universal\_filter} and the implication \lean{square\_of\_quiet\_approximation}.
 
@@ -4193,12 +4469,12 @@ The Rust finder uses $128$-bit integers with overflow checks. Its tests include 
 \begin{enumerate}\itemsep2pt
 \item \textbf{Toeplitz's conjecture} itself. Nothing here decides it.
 \item \textbf{Beyond $\sqrt2$.} The trapezoid count breaks exactly when trapezoids of size $\eps$ exist in odd number. By the proof of Theorem~\ref{thm:A}, a square-free Jordan curve inscribes a special trapezoid with $k<1$ of \emph{every} size $\eps\le\frac12$. Can this be contradicted, or realised?
-\item \textbf{Dense packets.} By Proposition~\ref{prop:blocks} and Theorem~\ref{thm:transfer} a square-free curve of measure zero that is not Liouville regular contains itself blocks of many nested layers of comparable area, at arbitrarily small scales. If such packets are homothetic in the sense of \eqref{eq:packet}, with a continuous shape, the shape is a circle (Theorem~\ref{thm:allcont}), and round packets need not contain squares. What can be said about layers that follow no foliation?
-\item \textbf{Thick round packets.} Fermat's spiral is square-free. Can a square-free Jordan curve have round packets with $N_k\ge cR_k^{-2}$ turns at scales $R_k\to0$ (see the end of Section~\ref{sec:eight})? How can the arms enter and leave a thick packet without squares?
+\item \textbf{Dense packets.} By Proposition~\ref{prop:blocks} and Theorem~\ref{thm:transfer} a square-free curve of measure zero that is not Liouville regular contains itself blocks of many nested layers of comparable area, at arbitrarily small scales. If such packets are homothetic in the sense of \eqref{eq:packet}, with a continuous shape, the shape is a circle (Theorem~\ref{thm:allcont}), and round packets need not contain squares. For layers that follow a foliation see Theorem~\ref{thm:lipfol} and its extensions in Section~\ref{sec:nine}. Is the shape $f$ of dense translated layers $y=f(x)+c$ affine if $f$ is only continuous? What can be said about layers that follow no foliation?
+\item \textbf{Thick round packets.} On a square-free Jordan curve they cannot carry area at small scales on graphs $|z-x|^2=P(\theta)$, $P$ nondecreasing, that reach a fixed distance (Corollary~\ref{cor:tr-J3}). What about arcs that lose this order at distances that tend to $0$? The simplest case is a \emph{double strand}: two arms at a distance of less than half of the pitch, joined by hairpins at both ends of the packet (Remark~\ref{rem:cx-narrow}). Must a Jordan curve that contains it have a square of a size comparable to the packet? Is there a bound like Corollary~\ref{cor:tr-packet} if only the back-running is limited (Remark~\ref{rem:tr-limits})?
 \item \textbf{Quiet approximation without squares.} Show that a square-free curve has approximations as in (\ref{eq:star}). This is equivalent to the conjecture, but it says where the hypothesis has to be used. For curves with squares the statement is false (Corollary~\ref{cor:starfalse}).
 \item \textbf{The slope at the right angle.} Is $\ell_\infty'(\frac\pi2)=0$ (Proposition~\ref{prop:flat}) possible for the spectral function of an actual curve?
-\item \textbf{Infinite linkage, (O1$'$).} Is there a square-free Jordan curve with coils in disjoint discs that are linked across all scales as in Corollary~\ref{cor:chain}? Between the coils this is possible (Theorem~\ref{thm:chain}), but then they can be trimmed together. The linkage would have to use the arcs between the discs, or coils without an exact pattern. If the single coils have finite length, the area is in dense packets of the transit arcs, or single coils carry it (Proposition~\ref{prop:where}). Which families of round coils can be trimmed simultaneously?
-\item \textbf{Arms around the bad point, (O2$'$).} In an isolated thin round ring around a point of a square-free curve, with cones of opening $\le\frac12$ and strictly monotone radius, $\arg z$ has a range of at most eight turns on each arm (Corollary~\ref{cor:hairpin}). Is there such a bound if the turns are not radially separated? Can a radial segment that is twisted forward and back by one turn be square-free? For turns around a curve $\Gamma$ that is not a circle: do all thin arms with $wN\ge C(\Gamma)$ contain squares, without a condition on the change of the gap (Corollary~\ref{cor:wN})? Do these conditions, for all scales together, exclude infinite length?
+\item \textbf{Infinite linkage, (O1$'$).} Is there a square-free Jordan curve with coils in disjoint discs that are linked across all scales as in Corollary~\ref{cor:chain}? Between the coils this is possible (Theorem~\ref{thm:chain}), but then they can be trimmed together. The linkage would have to use the arcs between the discs, or coils without an exact pattern. If the single coils have finite length, the area is in dense packets of the transit arcs, or single coils carry it (Proposition~\ref{prop:where}). Which families of round coils can be trimmed simultaneously? If ordered round coils with quick exits carry the area, they converge at least doubly exponentially to circles (Corollary~\ref{cor:coilshape}). Can every such coil be shortened without creating squares?
+\item \textbf{Arms around the bad point, (O2$'$).} In an isolated thin round ring around a point of a square-free curve, with cones of opening $\le\frac12$ and strictly monotone radius, $\arg z$ has a range of at most eight turns on each arm (Corollary~\ref{cor:hairpin}). Is there such a bound if the turns are not radially separated? Can a radial segment that is twisted forward and back by one turn be square-free? For turns around a curve $\Gamma$ that is not a circle: all thin arms of large $wN$ with comparable gaps and slope $O(p)$ contain squares, whatever the law of the gaps is (Corollary~\ref{cor:wNgen}). Can such rings, or those of Proposition~\ref{prop:ringarea}, occur at all scales on a square-free curve, with exits that go on winding (Remark~\ref{rem:cascadeopen})? Do these conditions, for all scales together, exclude infinite length?
 \item \textbf{The value $a^*(\gamma)$.} Compute it for a curve that is not Liouville regular. Does every Jordan curve of measure zero inscribe a square of action $\pm a^*(\gamma)$, in the sense of a limit of actions? By \cite[Remarks~4.2, 5.7]{AI1} the vanishing of one cohomology class on the diagonal would be enough for all curves of measure zero.
 \item \textbf{Checking the action bound.} Theorem~\ref{thm:action} carries all statements with the label \bIIs, except Proposition~\ref{prop:persist}, which uses the same theory for planes. Our own audit and an AI referee replace no specialist. A formal proof would need filtered Floer complexes of one torus in $\C^2$. Is there an elementary proof, at least for curves that are $C^1$ without cusps off one copy of the sink of Theorem~\ref{thm:sink}? There only the rectangles of Corollary~\ref{cor:forced} are known by elementary means.
 \item \textbf{Logarithmic paths.} Can the pure logarithmic relation avoiding paths with odd winding (Proposition~\ref{prop:path}) be excluded for envelopes of Jordan curves? This is needed to derive Theorem~3 of \cite{Hug} from the spiral conjecture.
