@@ -410,3 +410,40 @@ Plan: Stage 0 (hostile audit of Theorem 17.1, gate), Stages 1–3 (obstructions 
 3. **Theorem 18.8**, part (II): the bookkeeping of the two families and the two arms.
 4. **Theorem 18.10(2)**: the polarisation argument.
 
+
+# Part VII (Round 7)
+
+Plan: Stage 0 (independent referee for Theorem 17.1, gate), Stage 1 (few turns, constant speed, bounded jumps), Stage 2 (dense packets), Stage 3 (experiments), Stage 4 (deliverables).
+The agent types and MCP servers named in the plan (`floer-referee`, `lean-formalizer`, `computational-falsifier`, `literature-scout`, `prover`, `arxiv-latex-mcp`, `lean-lsp-mcp`) do not exist in this environment. General agents with a clean context took these roles. Sources came from arxiv.org.
+
+## 51. Stage 0: independent referee of Theorem 17.1 (gate passed)
+- Sources in `refs/` (git ignores the texts; `fetch.sh` gets them again, `LOCATIONS.md` lists the theorems used). The identifier 1608.05749 in the plan is wrong (a machine learning paper); Buhovsky–Humilière–Seyfaddini is 1808.09790.
+- Two rounds, `reviews/theorem_17_1_referee.md`. Theorem 17.1 and Corollary 17.3 PASS; Lemma 17.2 and Theorem 18.1 PASS after small repairs, which the referee has not read again.
+- Answers to the five checks: the ambient space is ℂ² with filtered complexes only, so vanishing of the quantum homology does no harm; no compactification is used, so the monotonicity problems do not arise; the torus is orientable with minimal Maslov number 2; m₀ cancels because both branes have the same disc count; a\* is fixed through a path of Hamiltonian maps with small energy, not through symmetric differences.
+- The convergence in the plan (distance → 0 and symmetric difference → 0) is weaker than what the proof needs (uniform convergence of parametrised curves). S-shaped folds show the difference.
+- **Lean error found by an agent, made by me in Round 5:** `ContDiff ℝ ⊤` means real analytic. The only compactly supported analytic map is the identity. So `ActionBound` was a statement about the circle and the theorems of `ActionFilter.lean` were empty. Fixed (C^∞); all proofs compile unchanged. `NonVacuous.lean` shows non-trivial examples.
+
+## 52. (⋆) is false
+- The double spiral of the plan has squares of every small action. Proved for r = t^(−α), α < ½ (Theorem 19.2). The formula in the plan for M is right.
+- *The plan's argument for persistence has a gap.* Degree and the area of a tube do not control the action of the new square: an approximation can wind many times near one vertex. Repaired with a Floer argument (Proposition 19.3): move the plane by a Hamiltonian displacement that avoids the coils, so that their depth does not enter.
+- *Failed first proof:* the behaviour at infinity was not controlled (referee, G1). The second proof uses planes that are linear outside a ball.
+- α = ½: the identity 𝒜 = π log((t₁+t₃)/(t₀+t₂)) makes density plausible; 32 certified squares. No full proof.
+
+## 53. Constant speed
+- The threshold is wN = 2R, not 4R (Theorem 19.5). The computation agrees: for N = 8 … 256 squares appear just above 2 − 1/(2N²).
+- **The exit trap of the plan is false.** Continue the ring with F = r², F″ constant: no square of any size (Theorem 19.7). The vertex z₃ does run around a loop, but the exit arc can cross it between two passes. What remains is a corridor (Proposition 19.9).
+- *My first refutation of the trap was also wrong* (small squares were overlooked). Corrected with Lemma 19.6.
+- Non-round homothetic turns: the gap between neighbouring turns is ∝ 1/|∇F| and has an extremum, which gives a small square at any speed. This closes the fourfold thin ring (Corollary 19.11, Lean).
+- Parallel turns have constant gap. The next order term is |∂_u(κ²/24 − σ²/(2h²))|·h⁴ and can be made 0 in its main term. Open.
+
+## 54. Packets, few turns, jumps
+- Grid stabilisation is in Lean. The sets U_m must be interiors of closures; with {W ≥ m} itself the statement about chords is false (points of the chord have no winding number).
+- "In particular M_k = O(1)" and more: Σ M_k 4^(−k) < ∞ at each point suffices (Proposition 19.15).
+- Bounded jumps: Theorem 19.16. Coils of finite area at a sequence of points stay below the bound; one infinite coil of finite area does too.
+
+## 55. Stage 2: what did not work
+- **Shortest curves do not give bounded turning.** The layers of a dense packet follow the boundary of the annulus, which can be as rough as the curve itself. They do give valid approximations (Proposition 19.17).
+- **Slope of the spectral function.** For a square-free curve the slope at π/2 is 0. A model function has all known properties and slope 0, so there is no contradiction. Tiny squares have every action, so a dense packet does not force a positive slope.
+- **Rough fourfold shapes.** Only C¹, or Lipschitz with constant < 1 for log g (Theorem 19.18). The proof by areas needs that squares near the centre form one family. With steeper corners there are other families. For a fractal shape nothing is proved.
+- *Error in the first two versions of Theorem 19.18* (referee, N1): the direction of a vertex need not be monotone along the family. Repaired by arcs that wind twice.
+

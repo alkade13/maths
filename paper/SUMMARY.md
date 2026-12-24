@@ -1,19 +1,55 @@
 # Inscribed squares: summary
 
 **Toeplitz's conjecture is not resolved here, in either direction.** No square-free Jordan curve was found and no proof for
-all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–VI are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound.
+all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`). `liouville_boundary.md` describes the class of curves that Parts II–VII are about, `hugelmeyer_audit.md` is the audit of arXiv 2301.01340, and `theorem_17_1_audit.md` is the audit of the action bound. The reports of independent AI referees are in `../reviews/`.
 
-**Labels.** Every theorem in the manuscript has one of these, and Table 1 there lists all of them with their prerequisites.
+**Labels.** Every theorem in the manuscript has one of these, and Tables 1 and 2 there list all of them with their prerequisites.
 
 | label | meaning | in the older parts below |
 |---|---|---|
 | [i] | verified in Lean 4: no `sorry`, standard axioms; Brouwer and Leray–Schauder appear as explicit hypotheses | (a) |
 | [ii] | unconditional paper proof; uses only [i] and refereed publications | (b) |
 | [ii-c] | the same, with a certified computation inside the proof | (c) |
-| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was audited and rewritten in Round 6, and is **not refereed by a specialist** | – |
-| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). After Round 5 only Theorem 6.2 and half of Proposition 14.3 | (b′) |
+| [ii-s] | paper proof through the action bound of Theorem 17.1, which uses the published theory of filtered Floer complexes of one torus. No preprint. The proof is new, was rewritten in Round 6 and passed an independent AI referee in Round 7. It is **not refereed by a human specialist**. Proposition 19.3 uses the same theory for planes in ℂ² and has the same label | – |
+| [iii] | conditional on preprints that I did not verify (Greene–Lobb 2404.05179, 2604.17116; Asano–Ike 2412.21057, 2609.11598). Now only Theorem 6.2, half of Proposition 14.3 and Proposition 19.19 | (b′) |
+
+# Part VII: dense windings
+
+## Verdict
+
+**Toeplitz's conjecture stays open.** The lemma (⋆) of Part VI, "quiet approximation", is **false** as a statement about all curves. It can only hold for curves without squares, and for those it is as strong as the conjecture. What is left are square-free curves with dense packets of turns of one rough shape, at infinitely many scales.
+
+## Results
+
+1. **Theorem 17.1 passed an independent AI referee** (two rounds, `../reviews/theorem_17_1_referee.md`). All citations were compared with the source text. No gap; a few details were missing and are added.
+2. **(⋆) is false.** Next to a spiral r = t^(−α), α < ½, there are transverse squares of size → 0 with every prescribed action [ii] (Theorem 19.2; the square itself in Lean, Lemma 19.1). They persist with their action on **every** approximation by Liouville regular curves [ii-s] (Proposition 19.3, Corollary 19.4). Brouwer degree and an area bound for tubes are not enough for this. An approximation can wind many times near a vertex and change the action there; a Floer argument shows that this does not matter.
+3. **Round rings have a sharp threshold** (Theorem 19.5). An arm of N turns with constant speed in a thin ring of radius R and width w has squares if wN ≥ (2+ε)R [i] and none if wN ≤ (2−ε)R [ii-c].
+4. **There is no exit trap.** An arm can leave such a thin ring without creating a square if its speed grows in the right way [ii-c] (Theorem 19.7, Corollary 19.8). What is true: it must stay in a narrow corridor [ii] (Proposition 19.9).
+5. **All other rings with homothetic turns are closed** [i] (Corollary 19.11). r = g(θ)(R − cθ) with g of class C², periodic and not constant has a square between neighbouring turns as soon as the turns are dense, below and above the threshold. This covers smooth fourfold rings. No topology is assumed in the Lean proof. Theorem 19.10 [ii] is the version for general families of turns. It does not cover turns that are parallel curves.
+6. **Packets** [i] (Proposition 19.13, Corollary 19.14). Of M nested winding layers in a disc of radius r, at least M^½/19 consecutive ones are within √2·M^(−¼)·r of each other, and at most 2M^¼ have a long gap on the chord.
+7. **Few turns are harmless** [ii-s] (Proposition 19.15). Every square-free curve of measure zero has a point around which at least 4^k/k² turns occur at infinitely many scales 2^(−k).
+8. **Bounded jumps** [ii-s]; in Lean from the action bound (Theorem 19.16). If the primitives of the approximations jump by less than ½·min(a\*, A−a\*) near every point, the curve has a square.
+9. **Shortest curves as approximations** [ii] (Proposition 19.17). The shortest closed curve in a thin annulus around γ is a valid approximation without unnecessary turns. But this gives **no** bound on the turning of its layers.
+10. **Rough shapes, first step** [ii] (Theorem 19.18). If homothetic turns of a square-free curve become dense and their shape is fourfold symmetric and C¹, or makes angles below 45° with the circles, the shape is a circle.
+11. **The slope of the spectral function** [iii] (Proposition 19.19). For a square-free curve it has slope 0 at the right angle. The known properties do not contradict this, so this route gives nothing yet.
+
+By-products: the pinching constant improves to σ\* < 0.15038 (same polygon, better disc). For α = ½ there are also tiny squares of every tested action (32 certified; a proof of density is only sketched).
+
+## What is still open
+
+| | closed in Part VII | open |
+|---|---|---|
+| (O1) | few turns per scale; small jumps | infinite linkage through the arcs between the discs, if it is hyper-dense |
+| (O2) | bounded number of turns per scale; constant speed through a ring of homothetic C² turns; homothetic packets of C¹ or 45°-Lipschitz fourfold shape | packets of rougher fourfold shape; thin rings of parallel turns that are not round |
+| (O3) | (⋆) refuted | (⋆) for curves without squares: equivalent to the conjecture |
+
+**An error of mine that is now corrected.** In Rounds 5 and 6 the Lean file `ActionFilter.lean` asked for real analytic maps instead of C^∞ maps. Only the identity satisfies this, so the Lean theorems of that file said nothing. The paper proofs were not affected. The definition is corrected, all proofs still work, and `NonVacuous.lean` proves that the hypotheses now have non-trivial examples.
+
+**What to check first:** Section 17; then Proposition 19.3 (exact planes in ℂ² that are fixed near infinity) and Theorem 19.18. The referees were AI systems, not specialists.
 
 # Part VI: the audit, and the last three obstructions
+
+*Written after Round 6. Part VII above corrects it: (⋆) is false for general curves, and rows (O2), (O3) have changed.*
 
 ## Verdict
 
@@ -47,7 +83,7 @@ all Jordan curves. The full text is `manuscript.tex` (compiled: `manuscript.pdf`
 
 # Part V: endgame
 
-*Written after Round 5. Part VI above has the present state of (O1)–(O3).*
+*Written after Round 5. Parts VI and VII above have the present state of (O1)–(O3).*
 
 Part IV left three ways out for a curve with one bad point: (i) coils whose every shortening creates a new square, (ii) coils that are not round, (iii) arms with oscillating radius. Part V attacks these, the dependence on preprints, and arbitrary sets of bad points.
 
@@ -122,7 +158,7 @@ One isolated bad point of odd index whose area cannot be trimmed. Three forms ar
 - **coils that are not round**;
 - **arms around the point with oscillating radius** that sweep area without crossing a thin round ring slowly.
 
-I know no square-free germ of any of these kinds. Since no such sink was found, nothing was grafted onto the best pinching polygon, and its record 0.1547 is unchanged.
+I know no square-free germ of any of these kinds. Since no such sink was found, nothing was grafted onto the best pinching polygon, and its record 0.1547 is unchanged (now 0.1504, with a better disc).
 
 # Part III: cutting off a bad point
 

@@ -225,3 +225,80 @@ This needs that $\phi\mapsto\arg v_k(\phi)$ is injective. With the constant $\fr
 | `thm:rigid` (3) in the paper | **PASS** as now printed |
 
 Not checked: compilation of the Lean files; the preprints; the Taylor expansion of `rem:parallel` as a proof (numerics only). Scripts of this round: `t_inj.py` (its second part did not finish; only the monotonicity table was used), `t_inj2.py`.
+
+---
+
+# Third round
+
+- **Date:** 23 December 2026. Same referee (an AI, not a human specialist), same rules.
+- **Reviewed:** `paper/manuscript.tex` at commit `9c9ee2e`, sha256 `147bab4f75c6b853bc64762339d8b144c9e08228f97a158f41d40be646bb4150`: `thm:lip` as a new proof, the passages outside Part VII, and `formal/NonRoundRing.lean` against `cor:homothetic`. Lean files read, not compiled.
+
+## Result
+
+`thm:lip` is correct in the stronger form. N1 is repaired. `cor:homothetic` matches its Lean statement. The *theorems* are in order. The *summaries* are not: the abstract claims more than is proved (T1, T2), and Table `tab:seven` contradicts `cor:homothetic` (T3).
+
+## `thm:lip`: PASS
+
+- **Step 1.** The two equations and their signs are right. For $K<1$: $\log|1+z|=\operatorname{Re}z+O(|z|^2)$ and $\arg(1+z)=\operatorname{Im}z+O(|z|^2)$, with errors of Lipschitz constant $O(|z|)$; composed with $H$ this gives a contraction with constant $K+O(|w|)$ in the maximum norm. For $H\in C^1$: the determinant is $1+H'(\phi)^2+o(1)\ge\frac12$, uniformly in $\phi$, and $w=0$ solves the case $a=b=0$ by the symmetry of $H$. So the solution is unique in a ball that does not depend on $\phi$. Steep slopes do no harm.
+  Numerically (own code): exactly one solution, degree $1$, for the tent function with $K=0.5$ and $0.95$, a random piecewise linear $H$ with $K=0.95$, and a smooth $H$ with $\max|H'|>4$ (150 random cases each).
+- **Step 2.** The recombination of the four functions is linear with determinant $\pm1$. In $w$ the degree is $1$, $\varrho$ enters monotonically, and $c_1-\mu$ changes sign over $[\phi_1,\phi_2]$; the degree is $\pm1$. All four levels are values of the family, so they are in $(0,\log(1+\tau))$. An arc that winds twice passes every direction at angular distance $\ge\pi-\delta$ from its ends. The subarc is a crosscut of the box, and a linear homotopy on the boundary of the parameter box carries the degree over. Correct, no counting left.
+- **Step 3.** Every small $(\phi,w)$ occurs: take $2a=A_0-A_2$, $2b=A_1-A_3$ and use uniqueness. For $K<1$ the family is Lipschitz in $\phi$ (contraction whose right side is Lipschitz in $\phi$), for $C^1$ it is $C^1$. So $\int v_k\times dv_k=\int r_k^2\,d\theta_k=e^{2c_k}\int g^2$, also if $\theta_k$ is not monotone, since it has degree $1$. The Fourier factor is right; at real $w$ its second-order term is $16\nu^2w^2$.
+- **The $45^\circ$ remark** is right, but write "can fail" for "fails": for the tent function Step 1 holds with any $K$. It does fail for a kink with slopes $3.6$ and $-1.2$ (several small solutions, total degree $1$).
+
+## Earlier findings
+
+| finding | status |
+|---|---|
+| N1 / m11, m4, m9, m12 | **resolved** |
+| N2 (label of `prop:flat`), N5, N6 | **resolved** |
+| N3 ([ii-s], reference, table) | **resolved**, except one sentence in Section `sec:open` (T5) |
+| N4 (passages outside Part VII) | **partly**: `eq:star`, `cor:star`, the text after `thm:fourfold`, Table `tab:road`, items 3, 4 and 7 of `sec:open` no longer say what Part VII refutes; new contradictions T1–T4 |
+
+## New findings
+
+**T1 (serious for the abstract). (xxii) and the last sentence of the Part VII paragraph.**
+(a) "if this shape is fourfold symmetric and $C^1$, or Lipschitz with angles below $45^\circ$, it is round". `thm:lip` needs a *homothetic* packet: arcs near $r=\lambda g$ for all $\lambda$ in a fixed interval $[1,1+\tau]$. The packets of `cor:packet` are layers that are close to each other, and nothing is known about how they are arranged. So this is not proved for the packets in the sentence before.
+(b) "What is left are packets whose shape is a rough curve." This contradicts Table `tab:road` and `sec:open`: linkage (O1′), thin rings with parallel turns that are not round, and round turns below the threshold are also left. Round packets are not excluded by anything in the paper.
+*Repair:* "homothetic packets of a fourfold symmetric shape that is …are round"; delete or complete the list of what is left.
+
+**T2 (gap in the connecting text). "A square-free curve must have dense packets of turns of one shape at infinitely many scales"** (abstract; the same in `sec:open`, item 3, and "The arcs in a counterexample are dense packets" after `prop:few`).
+This does not follow from `prop:few` and `cor:packet`. $M_k$ is a supremum over *points*. Take a rectifiable curve with a double logarithmic spiral of fixed ratio and $4^k$ turns in a disc of radius $\frac1{10}2^{-k}$ at distance $2^{-k}$ from $x_0$, for each $k$. Then $M_k\ge4^k/k^2$, but no two consecutive turns are close compared with their size; the block in `cor:packet` (1) consists of the tiny inner turns. I should have objected to the sentence after `prop:few` in the earlier rounds.
+*Repair:* use the area, not the supremum. If $\gamma$ is not LR, there are arcs in discs of radius $r\to0$ with $\int|W|\ge\epsilon$, so $\sum_m|U_m|\ge\frac\epsilon2$ for one sign. The $|U_m|$ decrease. Hence for some $j$ there are $\ge c\,\epsilon\,4^j/(r^2(j+1)^2)\to\infty$ consecutive $m$ with $4^{-j-1}<|U_m|/\pi r^2\le4^{-j}$. Then apply `prop:grid`. The error is small compared with the size of the turns if the $h$-neighbourhood of the largest layer has comparable area (part (3)); say this. Both places must also say "of measure zero", which `prop:few` assumes.
+
+**T3 (contradiction). Table `tab:seven`.**
+- Row "constant speed, thin ring of fourfold or other square-swept shape: **open**, numerical evidence only". For homothetic turns this is closed by `cor:homothetic`, [i], and Table `tab:road` says so. Only parallel and similar non-homothetic turns are open.
+- Row "homothetic packets, Lipschitz fourfold shape: round": the theorem needs $C^1$ or $K<1$.
+- Row "packets whose limit shape is not Lipschitz …: open": Lipschitz shapes with $K\ge1$ that are not $C^1$, and packets that are not homothetic, are open too.
+- Labels: `thm:phase` (1) is [i], (2) is [ii-c]; `cor:notrap` is [ii-c]; `prop:grid` and `cor:packet` (1), (2) are [i]. The table says [ii] for all.
+
+**T4 (contradiction). Introduction, "Which statements still depend on preprints":** "Only Theorem `thm:C` and the second paragraph of `prop:gap` … remain conditional." `prop:flat` is [iii] too.
+
+**T5 (minor).**
+- Abstract (xxi): both statements on $wN$ need a *thin* ring. "Leaving such a ring creates no square" is proved for $wN\le\frac14R$, not for all $wN<2R$.
+- `sec:open`: "Theorem `thm:action` carries all statements with the label [ii-s]" is not true for `prop:persist`.
+- `sec:six`, introduction: "in (O2) dense turns must be round" holds for turns that converge to a $C^2$ family; parallel turns in a thin ring are open.
+- `sec:lean`: `NonVacuous.lean` proves that the image of the unit circle is not *the unit circle*; "not a circle" is not in the file. The rest of the correction about `ActionFilter.lean` is accurate: only the definition was changed.
+- `sec:lean` refers to `code/round7_lab`, which is not in the repository at this commit (untracked). `chord_lemma.py`, on which the [ii-c] labels of `lem:chords`, `thm:free`, `cor:notrap` and `thm:phase` (2) depend, must be committed.
+- After `cor:packet`: "the first of the cases left in (O2′), a bounded number of turns per scale" refers to an earlier version of Table `tab:road`.
+
+## `cor:homothetic` against Lean
+
+`homothetic_ring`: $g\in C^2$, positive, $2\pi$-periodic, not constant; $\exists\varepsilon>0$ for all $R,c,\alpha,\omega$ with $0<c$, $0\le\alpha$, $\alpha+6\pi\le\omega$, $c(1+\omega)\le\varepsilon R$; four parameters in $[\alpha,\omega]$; `IsSquare4` excludes the degenerate square. This is the first sentence of the corollary. `slow_ring_rho` is the second; the hypotheses are needed on the interval only. `slow_ring_lipschitz` has length $>4\pi$ and difference quotients, as the text says. No topological hypothesis. **The label [i] is honest.**
+
+## Verdicts
+
+| item | verdict |
+|---|---|
+| `thm:lip` | **PASS** |
+| `cor:homothetic`, label [i] | **PASS** |
+| `thm:phase`, `cor:packet`, `prop:few`, `rem:parallel`, `prop:flat` (conditional) | **PASS** |
+| all other statements of Part VII | unchanged from round 2: **PASS** |
+| label definitions, Tables `tab:status`, `tab:statusb`, `tab:road` | **PASS** |
+| text around `eq:star` and `cor:star`, after `thm:fourfold` | **PASS** |
+| `sec:lean` | **PASS WITH MINOR REPAIRS** (T5) |
+| introduction | **PASS WITH MINOR REPAIRS** (T4) |
+| Table `tab:seven` | **FALSE** in one row, repairs in three (T3) |
+| abstract, Part VII | **NOT PROVED AS STATED** (T1, T2) |
+| `sec:open`, item 3; last sentence after `prop:few` | **GAP** (T2) |
+
+Not checked: compilation of Lean and of the manuscript; the preprints. Script of this round: `t_lip3.py`. The findings refer to commit `9c9ee2e`. The working tree was edited while I wrote this: Table `tab:seven` is being repaired there along the lines of T3, and a new remark `rem:lituus` and a subsection "Experiments" have appeared. I have not refereed these. The new remark refers to a label `thm:fermat` that does not exist (probably `thm:F`).

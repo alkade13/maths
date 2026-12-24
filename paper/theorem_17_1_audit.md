@@ -6,7 +6,9 @@ c(φ) = min over |m|²+|d|² = 1 of ¼|φ(m+d) − φ(m−d)|² + 2|m|². Then �
 **Verdict.** The theorem and its constant stand. The proof printed in Round 5 does not pass as written: it cited two theories outside their stated hypotheses (F1, F2), one estimate in a form that is not in the reference (F5), and one lemma was only sketched (F10).
 All ten findings are repaired in the new Section 17 of the manuscript. No finding changes the constant or weakens a later statement. The new proof gives a stronger result, the number a\*(γ) of Theorem 18.1.
 
-**What this audit is not.** The same author wrote the proof and the audit. No specialist in Floer theory has read either. The label [ii-s] therefore stays on everything that uses Theorem 17.1, and in Lean the theorem remains a hypothesis (`ActionBound` in `formal/ActionFilter.lean`), not a theorem.
+**Update (Round 7).** Two independent AI referees with a clean context compared Section 17 with the sources; the reports are in `../reviews/`. Theorem 17.1 and Corollary 17.3 passed. Lemma 17.2 and Theorem 18.1 passed after small repairs. Two hypotheses of 17.1 are now explicit (the brane structures, and limits of Liouville regular curves need measure zero). The Lean file had one serious mistake that this audit did not find: smoothness was stated with the wrong exponent, so the hypothesis `ActionBound` was about the identity only. It is corrected.
+
+**What this audit is not.** The same author wrote the proof and the audit. No human specialist in Floer theory has read either. The label [ii-s] therefore stays on everything that uses Theorem 17.1, and in Lean the theorem remains a hypothesis (`ActionBound` in `formal/ActionFilter.lean`), not a theorem.
 
 ## 1. Findings
 

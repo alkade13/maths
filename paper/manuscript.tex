@@ -746,7 +746,7 @@ Let $\sigma^*$ be the infimum of $s_{\max}(P)/\operatorname{inradius}(P)$ over s
 \begin{proof}
 Approximate $\gamma$ uniformly by simple polygons that all enclose a fixed disc, and apply Lemma~\ref{lem:limit}.
 \end{proof}
-The data give $\sigma^*\le0.18404$ (improved to $0.1547$ in Section~\ref{sec:pinchsink}) and show no sign of a positive limit. We expect $\sigma^*=0$. That would mean that no lower bound for squares in terms of the inradius alone exists, and that a quantitative proof of the conjecture must use the modulus of
+The data give $\sigma^*\le0.18404$ (improved to $0.1504$ in Section~\ref{sec:pinchsink}) and show no sign of a positive limit. We expect $\sigma^*=0$. That would mean that no lower bound for squares in terms of the inradius alone exists, and that a quantitative proof of the conjecture must use the modulus of
 injectivity $m_\gamma$, as Theorem~\ref{thm:A} does. We could not prove $\sigma^*=0$. We tried to assemble exact lobes, whose only square has a vertex at the common corner, into a wedge without other squares; about $45{,}000$ random combinations and a local search failed, always leaving squares spread over
 several lobes.
 
@@ -998,7 +998,7 @@ We inserted germs into the best pinching polygon of Section~\ref{sec:B} ($s_{\ma
 \item \emph{Action compensates.} No square inside this disc has action $\ge0.05$ of the area, apart from two squares on coils that are not small. Squares of type I with action $\ge0.05$ lie outside, and for all sinks and symmetric germs their number is odd. So for these regular germs parity of the squares outside is restored by the action. This is the mechanism of \cite{AI1} at work.
 \item \emph{A single sink does not help to pinch.} We minimised $s_{\max}$ by simulated annealing over polygons containing one germ, $40$ seconds from each of three starts. The best values of $s_{\max}$ divided by the radius of the enclosed disc were $0.160$ with the sink, $0.167$ with its mirror image, $0.163$ with the symmetric germ, and $0.155$ with no germ. The differences between starts are as large ($0.155$ to $0.165$ without a germ). In the best run with a sink, the sink had shrunk to a radius of $0.0002$.
 \end{itemize}
-The control run gives a new best pinching polygon ($42$ vertices, $9$ squares, checked by the independent program). So $\sigma^*\le0.1547$ for the constant of Proposition~\ref{prop:sigma}.
+The control run gives a new best pinching polygon ($42$ vertices, $9$ squares, checked by the independent program). So $\sigma^*\le0.1547$ for the constant of Proposition~\ref{prop:sigma}. The number uses the largest disc about $0$. The same polygon contains a disc of radius $>2396098$ about $(-131342,61684)$, in its integer coordinates, and the exact value of $s_{\max}^2$ then gives $\sigma^*<0.15038$.
 
 \section{An odd sink with concentrated area?}\label{sec:oddsink}
 
@@ -1607,6 +1607,12 @@ This changes sign at a value $j=J(1+o(1))$, from $-$ to $+$, and by a fixed prop
 The right side is $2\alpha(K+\frac12)J^{-2\alpha-2}\bigl(-(2\alpha+1)+(2\alpha+2)\bigr)(1+o(1))\ne0$. So $dj=0$ and all $dt_k=0$.
 \end{proof}
 
+\begin{remark}[the exponent $\frac12$]\label{rem:lituus}
+The theorem does not include $\alpha=\frac12$, but the conclusion seems to hold there too. On the arms $r^2=1/t$, $\theta=2\pi t+c$, a primitive is $\pi\log t$ and a square satisfies $\sum(-1)^k/t_k=0$. This gives $t_1t_3/(t_0t_2)=(t_1+t_3)/(t_0+t_2)$, so
+\[ \mathcal A(Q)=\pm\pi\log\Bigl(1+\frac{t_1+t_3-t_0-t_2}{t_0+t_2}\Bigr)\quad\text{up to integer multiples of the area.} \]
+The centre of such a square has a distance from $0$ that is comparable to its size, so Lemma~\ref{lem:multiturn} does not apply. The programs (\lean{exp1\_spiral.py}) certify $32$ transverse squares with prescribed actions between $-8$ and $20$ and sizes down to $2^{-40}$ on a pair of such arms. On Fermat's spiral $r^2=t$, which is a different curve, there are no squares (Theorem~\ref{thm:fermat}).
+\end{remark}
+
 The next statement has to be proved for curves $\gamma$ that are not Liouville regular. For points of $\gamma$ near which $\gamma$ is $C^1$ (or which can be reached from the inside of $\gamma$ by a segment) we define $f(t)-f(s)$ modulo $\pi$ by the area formula of Lemma~\ref{lem:prim}, with an arc $\sigma$ in the interior of $\gamma$. This does not depend on $\sigma$. If all four vertices of a square are such points, $\mathcal A(Q)=f(t_2)-f(t_1)+f(t_4)-f(t_3)$ is defined modulo $\pi$. On a smooth arm it is given by a primitive along the arm.
 
 \begin{proposition}[squares persist with their action; \bIIs]\label{prop:persist}
@@ -1849,6 +1855,15 @@ So a curve inscribes a square if some limit $\ell_\infty$ has a positive upper s
 \[ \ell(x)=\tfrac1{1+\epsilon}\max\bigl(x,\min(2x,\tfrac23)\bigr)+\tfrac\epsilon{1+\epsilon}\Bigl(4(x-\tfrac12)^3+\tfrac12\Bigr),\qquad\epsilon=\tfrac1{20}, \]
 is increasing, Lipschitz and subadditive, with $\ell(0)=0$, $\ell(1)=1$ and $\ell'(\frac12)=0$. The hope that a dense packet forces a positive slope is not supported either. By Corollary~\ref{cor:starfalse} tiny squares have every action, and they have slope nearly $0$. A lower bound for $\ell'$ near $\frac\pi2$ has to come from the curve as a whole.
 
+\subsection*{Experiments}
+
+The programs in \lean{code/round7\_lab} test the statements of this section. Only the computer algebra of Lemma~\ref{lem:chords} is used in a proof. Every program has controls with a known answer (circle, ellipse, pinching polygon) and controls that must fail.
+\begin{itemize}\itemsep1pt
+\item \emph{Tiny squares with large action.} $150$ transverse squares are certified (Krawczyk's test, at least $240$ bits) on the arms with $\alpha=\frac14$ and $\frac13$, with prescribed actions, at scales down to $2^{-40}$. On $170$ polygons with coils of up to $128$ turns at the vertices of a transverse square, some square always stayed close to the old one with nearly the old action, as Proposition~\ref{prop:persist} says.
+\item \emph{A thin ring inside the pinching polygon.} A thin finger of the polygon is wound into a ring of width $w=R/100$. All squares of the polygons were enumerated exactly. The quotient $s_{\max}/\diam$ never fell below its value $0.0204$ for the polygon without ring; it rose to $0.2$ or more. If the finger takes a third of the width of the ring and makes four turns, there are $92$ small squares whose action differs from the integer multiples of the area by more than $0.02$ of the area. There are none if the finger ends after two turns, and $90$ to $92$ for the shortest curves in annuli of width less than half of the finger. (Many more small squares have all vertices on the ring. They depend on the number of corners per turn, and none in samples of $40$ was near a certified square of the smooth ring.) Level curves of a Riemann map were not computed; they enter a thin finger only up to some depth, so they should behave like the shorter fingers.
+\item \emph{Slopes.} For $\theta$ within $0.1$ of $\frac\pi2$ the families of small rectangles on the spiral have slope proportional to their size squared, so nearly $0$, and they occur at every action level. So the slope separates large squares from small ones, which is no more than their size does, but it does not stop $\ell$ from following a family of small ones.
+\end{itemize}
+
 \subsection*{Where the endgame stands after Part VII}
 
 \begin{table}[ht]\centering\scriptsize
@@ -1858,13 +1873,15 @@ quiet approximation (\ref{eq:star}) for curves with squares & \emph{false} & Thm
 quiet approximation for square-free curves & \textbf{open} & equivalent to the conjecture\\
 bounded jumps of the primitives & closed & Thm.\ \ref{thm:jump} \bIIs\\
 $\sum_kM_k4^{-k}<\infty$ for the turns per scale & closed & Prop.\ \ref{prop:few} \bIIs\\
-constant speed, round, $wN>2R$ and thin & squares & Thm.\ \ref{thm:phase}(1) \bII\\
-constant speed, round, $wN<2R$ and thin & no squares in the ring & Thm.\ \ref{thm:phase}(2) \bII\\
-exit from such a ring & no local obstruction, only a corridor & Cor.\ \ref{cor:notrap}, Prop.\ \ref{prop:corridor} \bII\\
-constant speed, thin ring of fourfold or other square-swept shape & \textbf{open} & numerical evidence only\\
-packets of many turns & one limit shape & Prop.\ \ref{prop:grid}, Cor.\ \ref{cor:packet} \bII\\
-homothetic packets, Lipschitz fourfold shape & round & Thm.\ \ref{thm:lip} \bII\\
-\textbf{packets whose limit shape is not Lipschitz and has only inessential squares} & \textbf{open} & \\
+constant speed, round, $wN>2R$ and thin & squares & Thm.\ \ref{thm:phase}(1) \bI\\
+constant speed, round, $wN<2R$ and thin & no squares in the ring & Thm.\ \ref{thm:phase}(2) \bIIc\\
+exit from such a ring & no local obstruction, only a corridor & Cor.\ \ref{cor:notrap} \bIIc, Prop.\ \ref{prop:corridor} \bII\\
+constant speed, homothetic $C^2$ turns that are not round (fourfold or any other shape) & squares, for every $N\ge3$ if thin & Cor.\ \ref{cor:homothetic} \bI\\
+other $C^2$ families of turns without parallel curves & squares & Thm.\ \ref{thm:nonround} \bII\\
+thin ring of parallel turns that are not round & \textbf{open} & Rem.\ \ref{rem:parallel}\\
+packets of many turns & one limit shape & Prop.\ \ref{prop:grid}, Cor.\ \ref{cor:packet} \bI\\
+homothetic packets, fourfold shape in $C^1$ or with angles below $45^\circ$ & round & Thm.\ \ref{thm:lip} \bII\\
+\textbf{packets whose limit shape is rougher than this and has only inessential squares} & \textbf{open} & \\
 positive slope of $\ell_\infty$ at $\frac\pi2$ & would suffice; \textbf{open} & Prop.\ \ref{prop:flat} \bIII\\\bottomrule
 \end{tabular}
 \caption{The cases treated in Part VII. The remaining cases of Table~\ref{tab:road} are unchanged.}\label{tab:seven}
