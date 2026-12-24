@@ -8,7 +8,7 @@ corridor  random exits: the strip |y - t - nu - pD^2/R| < 1/2 + C w/R (y = depth
 import sys
 import numpy as np
 from flint import arb, fmpq
-from exp23_controls import Q, A, PI, certify, segment
+from exp23_controls import Q, A, PI, certify, controls, finish, segment
 from exp2_free import Arm, Free
 from exp2_ring import ring_piece
 
@@ -162,5 +162,5 @@ def mode_corridor(cnt=30):
 
 if __name__ == "__main__":
     m = sys.argv[1] if len(sys.argv) > 1 else "free"
-    r = dict(free=mode_free, fermat=mode_fermat, exits=mode_exits, corridor=mode_corridor)[m]()
-    print("PASS" if r else "FAIL"); sys.exit(0 if r else 1)
+    r = controls() and dict(free=mode_free, fermat=mode_fermat, exits=mode_exits, corridor=mode_corridor)[m]()
+    finish(r)

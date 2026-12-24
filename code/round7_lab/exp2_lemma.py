@@ -8,7 +8,7 @@ estimate with sup |h| on |s| = r; then h/s^2 > 0 by branch and bound.  No float 
 Controls: the claim with zeta = 0.35 s (above 1/sqrt 12) must fail, and the leading term must be s^2 (1/12 - z^2)."""
 import sys
 from flint import acb, arb, arb_poly, fmpq, fmpq_poly, ctx
-from exp23_controls import box, PI
+from exp23_controls import box, controls, finish, PI
 
 ctx.prec = 160
 NT = 22
@@ -150,8 +150,8 @@ def main():
     for k in range(NT, -1, -1): v = v * s + ca[k](z)
     w = (g_ball(acb(s), z) / s).real; c2 = bool(abs(v - w) < B * (s / R0) ** (NT + 1) * 2); print("control, direct value:", w.str(12), v.str(12), c2)
     r = lead and cnt is not None and ok and not bad and c2
-    print("PASS" if r else "FAIL"); return 0 if r else 1
+    print("explicit chord lemma:", "certified" if r else "FAILED"); return r
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    finish(controls() and main())

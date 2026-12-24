@@ -92,10 +92,12 @@ def centred_candidates(sh, N, p, per=6):
 
 def small_candidates(sh, N, p, a, b, n0=0):
     """start values for small squares on turns n0 + (0, (a-b)/2, a, (a+b)/2); a = b mod 2"""
-    n = np.array([0, (a - b) // 2, a, (a + b) // 2]); x = sh.grid(); q, r = sh.lq(x)
-    E = (1 + q * q - r) * ((a - 1j * b) ** 2 / (1 + 1j * q) ** 2).real; i = np.nonzero(E * np.roll(E, -1) < 0)[0]; out = []
-    for k in i:
-        h = x[1] - x[0]; e1, e2 = E[k], E[(k + 1) % len(x)]; y = x[k] + h * e1 / (e1 - e2); qq = float(sh.lq(y)[0]); tau = y / (2 * np.pi)
+    n = np.array([0, (a - b) // 2, a, (a + b) // 2]); x = sh.grid()
+    if sh.m > 1024: x = x[:64 * 256]                            # 256 of the shortest periods are enough
+    q, r = sh.lq(x)
+    E = (1 + q * q - r) * ((a - 1j * b) ** 2 / (1 + 1j * q) ** 2).real; i = np.nonzero(E[:-1] * E[1:] < 0)[0]; out = []
+    for k in i[::max(1, len(i) // 24)]:
+        h = x[1] - x[0]; e1, e2 = E[k], E[k + 1]; y = x[k] + h * e1 / (e1 - e2); qq = float(sh.lq(y)[0]); tau = y / (2 * np.pi)
         w = p / 2 * (a - 1j * b) / (1 + 1j * qq) / (1 - p * (tau + n0 + a / 2.))
         t = tau + n0 + n + np.angle(1 + w * (1j) ** np.arange(4)) / (2 * np.pi)
         if t.min() > 0 and t.max() < N: out.append(list(t))

@@ -145,7 +145,8 @@ def action(pieces, prim, u):
     return prim(u[1]) - prim(u[0]) + prim(u[3]) - prim(u[2])
 
 
-def main():
+def controls():
+    """positive and negative controls; every exp2_*.py and exp3_*.py runs them first"""
     ok = True
     # unit circle: side sqrt 2, action A/2; the squares form a family, so Krawczyk's test must refuse
     c = ellipse(1, 1); u = [arb(k) / 4 for k in range(4)]
@@ -172,8 +173,12 @@ def main():
                 * (complex(*q) - complex(*p))) for p, q in zip(V, V[1:] + V[:1]))         # radius of the enclosed disc about 0
     a = len(s) == 9 and abs(s[-1] / r - .1547) < 1e-4 and bad == 0
     print("pinching 42-gon: certified squares", len(s), "largest side", round(s[-1] / r, 5) if s else None, "unresolved", bad, a); ok &= a
-    print("PASS" if ok else "FAIL"); return 0 if ok else 1
+    print("controls:", "ok" if ok else "FAILED", flush=True); return ok
+
+
+def finish(ok):
+    print("PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    finish(controls())

@@ -7,7 +7,7 @@ shape     isolated squares of the closed curve r = 1 + eps cos 4x (random starts
 import sys
 import numpy as np
 from flint import ctx, fmpq
-from exp23_controls import Q, certify, krawczyk, newton
+from exp23_controls import Q, certify, controls, finish, krawczyk, newton
 from exp3_shape import Shape, centred_candidates, inside, pred_threshold, show, side, small_candidates
 
 
@@ -88,5 +88,5 @@ def mode_shape(tries=3000):
 
 if __name__ == "__main__":
     m = sys.argv[1] if len(sys.argv) > 1 else "small"
-    r = dict(small=mode_small, tiny=mode_tiny, centred=mode_centred, shape=mode_shape)[m]()
-    print("PASS" if r else "FAIL"); sys.exit(0 if r else 1)
+    r = controls() and dict(small=mode_small, tiny=mode_tiny, centred=mode_centred, shape=mode_shape)[m]()
+    finish(r)

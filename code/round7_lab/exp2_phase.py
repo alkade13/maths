@@ -7,7 +7,7 @@ python3 exp2_phase.py map              floating point: the set of lam with centr
 import sys
 import numpy as np
 from flint import arb, fmpq
-from exp23_controls import Q, certify
+from exp23_controls import Q, certify, controls, finish
 from exp2_free import Arm, Free, RingCell
 from exp2_ring import ring_piece
 
@@ -107,8 +107,9 @@ def main(a):
             print("N = %4d  threshold %.7f  (2 - threshold) N^2 = %.4f  gaps in [threshold, %.2f]: %3d, total length %.4f, last one ends at %.4f"
                   % (N, u[0][0], (2 - u[0][0]) * N * N, min(3.5, .6 * N), len(g), sum(d - c for c, d in g), g[-1][1]), flush=True)
             if N >= 12: ok &= abs((2 - u[0][0]) * N * N - .5) < .01
-    print("PASS" if ok else "FAIL"); return 0 if ok else 1
+    else: ok = False
+    return ok
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or ["squares"]))
+    finish(controls() and main(sys.argv[1:] or ["squares"]))

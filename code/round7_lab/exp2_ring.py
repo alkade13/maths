@@ -9,7 +9,7 @@ import sys
 from mpmath import mp, mpf, atan2, sqrt, pi, findroot
 from flint import arb, fmpq
 import exp2_lemma
-from exp23_controls import Q, certify, PI
+from exp23_controls import Q, certify, controls, finish, PI
 from exp2_free import Arm, Free
 
 
@@ -32,7 +32,7 @@ def obstruction(k, c):
 
 
 def main():
-    ok = exp2_lemma.main() == 0
+    ok = controls() and exp2_lemma.main()
     p = fmpq(1, 1000)
     f = Free(Arm(p, [0], [2], 10), dmin=3)
     print("ring N = 10, w = 0.01, wN/R = 0.1:"); r = f.run(); ok &= r; print("  no square of any size:", r)
@@ -48,8 +48,8 @@ def main():
         z = certify([ring_piece(pp)] * 4, g.guess((tag, a, b)), cap=.05)
         if z and all(q - arb(z[1]) > 0 and q + arb(z[1]) < 8 for q in z[0]): hit = True; print("control wN/R = 2.5: unresolved", tag, "= certified square, turns", [round(float(q), 4) for q in z[0]])
     ok &= hit
-    print("PASS" if ok else "FAIL"); return 0 if ok else 1
+    return ok
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    finish(main())
