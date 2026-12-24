@@ -35,8 +35,9 @@ State of the branch `claude/determined-allen-yg0zgb` on 24 December 2026. Toepli
 
 ## Best next steps
 
+0. **From the approximations to the curve.** Proposition 19.17 finds the blocks on γ_n. Theorems 19.20 and 19.21 need arcs of γ itself; squares on γ_n may shrink to a point. For shortest curves, Proposition 19.19(2) compares the numbers of crossings with segments. Is that enough to find arcs of γ near the layers?
 1. **Layers that are not homothetic.** Proposition 19.17 gives, on approximations of a square-free curve, blocks of many nested layers of comparable area. Theorems 19.20 and 19.21 need homothetic layers. The proof of 19.21 uses only four levels near one square, so try: nested layers whose *differences* are small compared with the oscillation of the shape at some scale. Then all four curves look like one shape at this scale, whatever their arrangement.
-2. **Every continuous shape.** Show that a function h on ℝ for which no four climbers meet stably is affine. This would remove the condition on peaks and valleys. Cases done: h with a strict local maximum and minimum; h monotone on an interval (there only affine and logarithmic pieces survive; not written up).
+2. **Every continuous shape.** Show that a function h on ℝ for which no four climbers meet stably is affine. This would remove the condition on peaks and valleys. Cases done: h with a strict local maximum and minimum; shapes that are C³ off finitely many points (Corollary 19.22(3), by another argument); h monotone on an interval (there only affine and logarithmic pieces survive; not written up).
 3. **Parallel turns** (Remark 19.13): compute the next term of the determinant. The leading term can vanish.
 4. **Linkage through arcs between discs (O1′).** By Proposition 19.16 these arcs must wind at least 4^k/k² times at infinitely many scales.
 5. **Specialist review** of Section 17 and Proposition 19.4.

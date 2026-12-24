@@ -462,7 +462,7 @@ Details, run times and limits: `code/round7_lab/README.md`.
 
 ## 57. Audit of the Lean statements
 - `reviews/lean_statement_audit.md`: 92 definitions in 79 statements. One serious error (analytic instead of C^∞, see 51). Three theorems said a little less than the text and are strengthened (`gap_extremum`, `universal_filter`, `square_of_quiet_approximation`). One step was on paper only and is now in Lean (`ArmLength.lean`).
-- New files: `Packets`, `BoundedJump`, `ManyTurns`, `NonRoundRing`, `NonVacuous`, `ArmLength`.
+- New files: `Packets`, `BoundedJump`, `ManyTurns`, `NonRoundRing`, `NonVacuous`, `ArmLength`, `RoughShapes`.
 
 ## 58. Status of every open case
 
@@ -476,8 +476,18 @@ Details, run times and limits: `code/round7_lab/README.md`.
 | non-round homothetic C² turns at constant speed | squares [i] |
 | parallel non-round turns in a thin ring | **open** |
 | homothetic packets, Lipschitz fourfold shape | only circles [ii] |
-| homothetic packets, shapes with a sharp peak and valley | squares [ii] |
+| homothetic packets, shapes with a sharp peak and valley | squares [ii]; [i] for turns that are graphs |
+| homothetic packets, piecewise C³ fourfold shapes, cusps allowed | only circles [ii-c] |
+| round turns: dense packets, thin rings with wN < 2R and their exits | **open** |
+| **from layers on γ_n to arcs of γ** | **open** |
 | **blocks of layers that are not homothetic** | **open** |
 | **(O1′)** infinite linkage through arcs between discs | **open**; the arcs must wind ≥ 4^k/k² times |
 | Toeplitz's conjecture | **open** |
 
+## 59. Fourth referee round (`reviews/round7_referee_b.md`)
+A new referee passed Theorems 19.20, 19.21, Proposition 19.17 and the statement of Corollary 19.22, and tried to break them with random slopes, 400 climber systems and actual spiral packets. Findings and repairs:
+- **Gap in Section 21.** The blocks of layers are on the approximations γ_n, the rigidity theorems are about arcs of γ. The text now says so, and the passage from γ_n to γ is listed as open.
+- **Wrong label.** `exp3_peaks.py` used double precision. It is rewritten in ball arithmetic; the numbers did not change.
+- **An open question had an easy answer.** log g = |sin 2θ|^{1/2} satisfies neither theorem. But Theorems 18.10 (rigidity of dense strands) and 19.20 together exclude every piecewise C³ fourfold shape: now Corollary 19.22(3).
+- **Tables.** The exit from a ring is proved for wN ≤ R/4 only. Round turns were missing in the list of open cases.
+- Small omissions in the proofs of 19.20 and 19.21 are filled in.
